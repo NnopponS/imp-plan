@@ -82,7 +82,7 @@ for(const season of [1,2,3]){
    const region=dialog.getByRole('region',{name:'How to play'})
    await expect(region,key).toHaveAttribute('data-lesson-kind','worked-example')
    const pic=region.locator('.brief-scene-object')
-   await expect(pic.locator('svg:visible,img:visible,table:visible,.duel-preview-board:visible,.montage-lesson:visible,.rule-demo-bank:visible').first(),key).toBeVisible()
+   await expect(pic.locator('svg:visible,img:visible,table:visible,.duel-preview-board:visible,.montage-lesson:visible,.rule-demo-bank:visible,.qt-line:has(.qt-card[data-qt-face=card]):visible').first(),key).toBeVisible()
    const title=region.locator('.brief-live').getByRole('heading',{level:3})
    const firstArt=await pic.innerHTML(),firstTitle=await title.innerText()
    await region.press('ArrowRight')

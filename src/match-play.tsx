@@ -1,16 +1,23 @@
 import {useCallback,useEffect,useLayoutEffect,useRef,useState} from 'react'
 import {isDuel,type GameView} from './engine'
 import type {Seat,Snapshot} from './room'
-import {PlayerFigure} from './player-wardrobe'
+import {SeatFigure} from './seat-figure'
 import './match-play.css'
 
 type ActiveSnapshot=Snapshot&{game:GameView}
 function actingSeat(game:GameView):string|null{
  if(game.done)return null
+ if(game.prisonPuzzle)return game.prisonPuzzle.actor
+ if(game.sniperHoldem)return game.sniperHoldem.actor
+ if(game.eitherOr)return game.eitherOr.phase==='nominate'?game.eitherOr.nominee:['draft','grass','markers'].includes(game.eitherOr.phase)?game.eitherOr.actor:game.eitherOr.buzzer
+ if(game.rulesRace)return game.rulesRace.actor
+ if(game.questionTruth)return game.questionTruth.actor
+ if(game.hiddenWell)return game.hiddenWell.actor
  if(game.hitStay)return game.hitStay.turn
  if(game.doubtBet)return game.doubtBet.turn
  if(game.equationHighLow)return game.equationHighLow.turn
  if(game.bigSmall)return game.bigSmall.phase==='seal'?game.bigSmall.duelist:game.bigSmall.phase==='predict'?game.bigSmall.bettor:null
+ if(game.cardJanggi)return game.cardJanggi.controller
  if(game.colorLink)return game.colorLink.actor
  if(game.wallGo2)return game.wallGo2.turn
  if(game.heavy13)return game.heavy13.currentSeat
@@ -60,10 +67,10 @@ export function useBoardFocus(match:string|undefined,finishedMatch:string|undefi
  }}
 }
 
-function MatchSeat({seat,you,watching,turn,featured=false,teammate=false}:{seat:Seat;you:boolean;watching:boolean;turn:boolean;featured?:boolean;teammate?:boolean}){
+function MatchSeat({seat,you,watching,turn,featured=false,teammate=false,ordinal=0}:{seat:Seat;ordinal?:number;you:boolean;watching:boolean;turn:boolean;featured?:boolean;teammate?:boolean}){
  const detail=watching?'Watching':!seat.online?'Offline':you?'You':seat.bot?'Bot':teammate?'Teammate':'Opponent'
  return <div className="match-seat" data-match-role={you?'self':'opponent'} data-turn-seat={turn||undefined} data-featured-seat={featured||undefined}>
-  <div className="match-seat-character"><PlayerFigure look={seat.appearance??0}/></div>
+  <div className="match-seat-character"><SeatFigure seat={seat} ordinal={ordinal}/></div>
   <div className="match-seat-copy">
    <strong title={seat.name}>{seat.name}</strong>
    <small>{detail}{turn&&<span> · To move</span>}</small>
@@ -76,7 +83,7 @@ export function MatchInstruments({snap,title,active,control}:{snap:ActiveSnapsho
  const byId=new Map(snap.seats.map(seat=>[seat.id,seat]))
  const self=byId.get(you)
  const cast=game.seats.map(id=>byId.get(id)).filter((seat):seat is Seat=>!!seat)
- const yourTeam=game.gradation?.teams.find(side=>side.includes(you))
+ const yourTeam=game.gradation?.teams.find(side=>side.includes(you))??(game.halloweenMonster?.alliance&&game.halloweenMonster.alliance.length>1?game.halloweenMonster.alliance:undefined)
  const turn=active?actingSeat(game):null
  const moving=cast.find(seat=>seat.id===turn)
  const lead=moving??self??cast[0]
@@ -84,9 +91,9 @@ export function MatchInstruments({snap,title,active,control}:{snap:ActiveSnapsho
  const watching=(seat:Seat)=>seat.id===you&&!game.seats.includes(you)
  return <div className="match-instruments">
   {!control.focused?<section className="match-seats" aria-label="At this table" data-crowded={others.length>2||undefined}>
-   {lead&&<MatchSeat key={lead.id} seat={lead} you={lead.id===you} watching={watching(lead)} turn={lead.id===turn} featured/>}
-   {others.length>0&&<div className="match-opponents" role="group" aria-label={others.some(seat=>seat.id===you)||yourTeam&&game.seats.length>2?'Other seats':game.coopPuzzle?'Teammates':'Opponents'} tabIndex={others.length>1?0:undefined}>
-    {others.map(seat=><MatchSeat key={seat.id} seat={seat} you={seat.id===you} watching={watching(seat)} teammate={!!game.coopPuzzle||!!yourTeam?.includes(seat.id)} turn={false}/>)}
+   {lead&&<MatchSeat key={lead.id} seat={lead} you={lead.id===you} watching={watching(lead)} turn={lead.id===turn} featured ordinal={snap.seats.indexOf(lead)}/>}
+   {others.length>0&&<div className="match-opponents" role="group" aria-label={others.some(seat=>seat.id===you)||yourTeam&&game.seats.length>2?'Other seats':game.coopPuzzle||game.secretVault||game.hiddenWell?.coop||game.prisonPuzzle?.coop?'Teammates':'Opponents'} tabIndex={others.length>1?0:undefined}>
+    {others.map(seat=><MatchSeat key={seat.id} seat={seat} you={seat.id===you} watching={watching(seat)} teammate={!!game.coopPuzzle||!!game.secretVault||!!game.hiddenWell?.coop||!!game.prisonPuzzle?.coop||!!yourTeam?.includes(seat.id)} turn={false} ordinal={snap.seats.indexOf(seat)}/>)}
    </div>}
    <span className="sr" role="status">{moving?moving.name+' to move.':''}</span>
   </section>:<div className="match-focus-title" aria-hidden="true"><small>BOARD VIEW</small><strong>{title}</strong></div>}

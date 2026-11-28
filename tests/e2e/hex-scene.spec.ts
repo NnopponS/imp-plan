@@ -38,7 +38,9 @@ for(const viewport of [{width:320,height:568},{width:844,height:390},{width:768,
     expect(area.height).toBeGreaterThanOrEqual(44)
     expect(area.width).toBeGreaterThanOrEqual(44)
    }
+   await page.clock.pauseAt(await page.evaluate(()=>Date.now())+150)
    await page.clock.fastForward(30_500)
+   await page.clock.runFor(240)
    const target=stage.locator('.puzzle-target strong')
    const lock=stage.getByRole('button',{name:'Lock answer'})
    await expect(target).toBeInViewport({ratio:1})
@@ -55,6 +57,11 @@ for(const viewport of [{width:320,height:568},{width:844,height:390},{width:768,
    await expect(lock).toBeEnabled()
    if(process.env.HEX_SCENE_PROOF)await page.screenshot({path:`${process.env.HEX_SCENE_PROOF}/hex-${viewport.width}-selected.png`})
    await lock.press('Enter')
+   const next=page.getByRole('dialog',{name:'Round 2',exact:true})
+   await expect(next).toBeVisible()
+   await page.clock.runFor(3_300)
+   await expect(next).toHaveCount(0)
+   await expect(bench.getByText('Target 2 / 8',{exact:true})).toBeVisible()
    await expect(bench.getByText('1 correct',{exact:true})).toBeVisible()
    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(viewport.width)
   }finally{await context.close()}

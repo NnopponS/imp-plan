@@ -4,13 +4,13 @@
     "season": 1,
     "title": "The Virus Game",
     "category": "Main D1",
-    "counts": "6–16 native",
+    "counts": "6–16 party; practice with five bots",
     "genre": "Social deduction",
     "original": "partial",
     "sources": [
       "https://www.namu.moe/w/%EB%8D%B0%EB%B8%94%EC%8A%A4%20%ED%94%8C%EB%9E%9C%28%EC%8B%9C%EC%A6%8C%201%29/1%EC%9D%BC%EC%B0%A8"
     ],
-    "game": null
+    "game": "virusGame"
   },
   {
     "id": "S1-02",
@@ -31,13 +31,14 @@
     "season": 1,
     "title": "Rules Race",
     "category": "Main D2",
-    "counts": "3–16",
+    "counts": "3–12",
     "genre": "Race/negotiation",
     "original": "partial",
     "sources": [
+      "https://www.subtitlecat.com/subs/966/The.Devils.Plan.S01E03.720p.WEB.h264-EDITH_track3_%5Beng%5D.html",
       "https://www.namu.moe/w/%EB%8D%B0%EB%B8%94%EC%8A%A4%20%ED%94%8C%EB%9E%9C%28%EC%8B%9C%EC%A6%8C%201%29/2%EC%9D%BC%EC%B0%A8"
     ],
-    "game": null
+    "game": "rulesRace"
   },
   {
     "id": "S1-04",
@@ -83,13 +84,13 @@
     "season": 1,
     "title": "Zoo",
     "category": "Main D4",
-    "counts": "3–12",
+    "counts": "3–10 players • solo with two bots",
     "genre": "Auction/shared board",
     "original": "partial",
     "sources": [
       "https://www.namu.moe/w/%EB%8D%B0%EB%B8%94%EC%8A%A4%20%ED%94%8C%EB%9E%9C%28%EC%8B%9C%EC%A6%8C%201%29/4%EC%9D%BC%EC%B0%A8"
     ],
-    "game": null
+    "game": "zoo"
   },
   {
     "id": "S1-08",
@@ -210,12 +211,12 @@
     "sources": [
       "https://www.namu.moe/w/%EB%8D%B0%EB%B8%94%EC%8A%A4%20%ED%94%8C%EB%9E%9C%28%EC%8B%9C%EC%A6%8C%201%29/7%EC%9D%BC%EC%B0%A8"
     ],
-    "game": null
+    "game": "dicePoker"
   },
   {
     "id": "S1-17",
     "season": 1,
-    "title": "Prison puzzle",
+    "title": "Prison Puzzle",
     "category": "Hidden/side challenge",
     "counts": "1–16",
     "genre": "Spatial",
@@ -223,7 +224,7 @@
     "sources": [
       "https://en.wikipedia.org/wiki/The_Devil%27s_Plan"
     ],
-    "game": null
+    "game": "prisonPuzzle"
   },
   {
     "id": "S1-18",
@@ -234,23 +235,22 @@
     "genre": "Escape puzzle",
     "original": "partial",
     "sources": [
-      "https://en.wikipedia.org/wiki/The_Devil%27s_Plan",
+      "https://www.subtitlecat.com/subs/567/The.Devils.Plan.S01E10.KOREAN.NF.WEB.h264-EDITH.en.html",
       "https://www.namu.moe/w/%EB%8D%B0%EB%B8%94%EC%8A%A4%20%ED%94%8C%EB%9E%9C%28%EC%8B%9C%EC%A6%8C%201%29/5%EC%9D%BC%EC%B0%A8"
     ],
-    "game": null
+    "game": "chamberUnlock"
   },
   {
     "id": "S2-01",
     "season": 2,
     "title": "Crooked Cops / Corrupt Police",
     "category": "Main D1",
-    "counts": "6–16",
     "genre": "Hidden movement",
     "original": "partial",
     "sources": [
       "https://www.namu.moe/w/%EB%8D%B0%EB%B8%94%EC%8A%A4%20%ED%94%8C%EB%9E%9C%3A%20%EB%8D%B0%EC%8A%A4%EB%A3%B8/1%EC%9D%BC%EC%B0%A8"
     ],
-    "game": null
+    "game": "crookedCops"
   },
   {
     "id": "S2-02",
@@ -303,7 +303,7 @@
     "sources": [
       "https://www.namu.moe/w/%EB%8D%B0%EB%B8%94%EC%8A%A4%20%ED%94%8C%EB%9E%9C%3A%20%EB%8D%B0%EC%8A%A4%EB%A3%B8/3%EC%9D%BC%EC%B0%A8"
     ],
-    "game": null
+    "game": "halloweenMonster"
   },
   {
     "id": "S2-06",
@@ -314,9 +314,10 @@
     "genre": "Poker",
     "original": "partial",
     "sources": [
-      "https://www.namu.moe/w/%EB%8D%B0%EB%B8%94%EC%8A%A4%20%ED%94%8C%EB%9E%9C%3A%20%EB%8D%B0%EC%8A%A4%EB%A3%B8/3%EC%9D%BC%EC%B0%A8"
+      "https://www.subtitlecat.com/subs/1740/The.Devil%27s.Plan.S02E06.en.html",
+      "https://www.subtitlecat.com/subs/1740/The.Devil%27s.Plan.S02E07.en.html"
     ],
-    "game": null
+    "game": "sniperHoldem"
   },
   {
     "id": "S2-07",
@@ -432,13 +433,15 @@
     "season": 2,
     "title": "Question and Truth",
     "category": "Final D7",
-    "counts": "Duel",
+    "counts": "2",
     "genre": "Deduction",
     "original": "partial",
     "sources": [
+      "https://www.netflix.com/tudum/articles/the-devils-plan-death-room-release-date-news",
+      "https://www.subtitlecat.com/subs/1744/The.Devil%27s.Plan.S02E12.en.html",
       "https://www.namu.moe/w/%EB%8D%B0%EB%B8%94%EC%8A%A4%20%ED%94%8C%EB%9E%9C%3A%20%EB%8D%B0%EC%8A%A4%EB%A3%B8/7%EC%9D%BC%EC%B0%A8"
     ],
-    "game": null
+    "game": "questionTruth"
   },
   {
     "id": "S2-16",
@@ -464,7 +467,7 @@
     "sources": [
       "https://en.wikipedia.org/wiki/The_Devil%27s_Plan"
     ],
-    "game": null
+    "game": "hiddenWell"
   },
   {
     "id": "S3-01",
@@ -477,7 +480,7 @@
     "sources": [
       "https://www.namu.moe/w/%EB%8D%B0%EB%B8%94%EC%8A%A4%20%ED%94%8C%EB%9E%9C%3A%20%EB%8D%B0%EB%93%9C%20%EC%96%B4%EA%B2%8C%EC%9D%B8/1%EC%9D%BC%EC%B0%A8"
     ],
-    "game": null
+    "game": "eitherOr"
   },
   {
     "id": "S3-02",
@@ -544,24 +547,26 @@
     "genre": "Deduction/economy",
     "original": "partial",
     "sources": [
+      "https://www.subtitlecat.com/subs/1789/The.Devil%27s.Plan.S03E04.en.html",
       "https://www.namu.moe/w/%EB%8D%B0%EB%B8%94%EC%8A%A4%20%ED%94%8C%EB%9E%9C%3A%20%EB%8D%B0%EB%93%9C%20%EC%96%B4%EA%B2%8C%EC%9D%B8/2%EC%9D%BC%EC%B0%A8",
       "https://quoridorgame.com/en/season/3/"
     ],
-    "game": null
+    "game": "mysteryMarket"
   },
   {
     "id": "S3-07",
     "season": 3,
     "title": "Gem Black Market",
     "category": "Main D3",
-    "counts": "3–16",
+    "counts": "3–9",
     "genre": "Hidden objectives/trade",
     "original": "partial",
     "sources": [
       "https://www.namu.moe/w/%EB%8D%B0%EB%B8%94%EC%8A%A4%20%ED%94%8C%EB%9E%9C%3A%20%EB%8D%B0%EB%93%9C%20%EC%96%B4%EA%B2%8C%EC%9D%B8/3%EC%9D%BC%EC%B0%A8",
-      "https://quoridorgame.com/en/season/3/"
+      "https://www.subtitlecat.com/subs/1797/The.Devil%27s.Plan.S03E07.en.html",
+      "https://www.subtitlecat.com/subs/1797/The.Devil%27s.Plan.S03E08.en.html"
     ],
-    "game": null
+    "game": "gemMarket"
   },
   {
     "id": "S3-08",
@@ -618,16 +623,15 @@
   {
     "id": "S3-12",
     "season": 3,
-    "title": "Russian Roulette (virtual Hazard Deduction)",
+    "title": "Sigil Deduction",
     "category": "Prison D2",
     "counts": "3–16",
-    "genre": "Hidden risk",
+    "genre": "Hidden glyph deduction",
     "original": "partial",
     "sources": [
-      "https://www.namu.moe/w/%EB%8D%B0%EB%B8%94%EC%8A%A4%20%ED%94%8C%EB%9E%9C%3A%20%EB%8D%B0%EB%93%9C%20%EC%96%B4%EA%B2%8C%EC%9D%B8/2%EC%9D%BC%EC%B0%A8",
-      "https://quoridorgame.com/en/season/3/"
+      "https://www.subtitlecat.com/subs/1791/The.Devil%27s.Plan.S03E05.en.html"
     ],
-    "game": null
+    "game": "sigilDeduction"
   },
   {
     "id": "S3-13",
@@ -800,7 +804,7 @@
     "genre": "Escape/logic",
     "original": "partial",
     "sources": [],
-    "game": null
+    "game": "secretVault"
   },
   {
     "id": "S3-26",
@@ -820,13 +824,14 @@
     "season": 3,
     "title": "Card Janggi",
     "category": "Final D7",
-    "counts": "Duel",
+    "counts": "2 players • solo with a bot",
     "genre": "Abstract board/cards",
     "original": "partial",
     "sources": [
-      "https://transcripts.foreverdreaming.org/viewtopic.php?p=385991"
+      "https://transcripts.foreverdreaming.org/viewtopic.php?p=385991",
+      "https://www.puzzlthink.com/en/card-janggi"
     ],
-    "game": null
+    "game": "cardJanggi"
   },
   {
     "id": "S3-28",

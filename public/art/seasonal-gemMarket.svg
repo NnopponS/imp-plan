@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" role="img" aria-labelledby="title desc">
+ <title id="title">Gem Black Market</title><desc id="desc">An engraved gem dealer’s scale over a black-blue counter, with samples and a row of buyers’ cards.</desc>
+ <defs>
+  <linearGradient id="velvet" x2="0" y2="1"><stop stop-color="#32464b"/><stop offset="1" stop-color="#10191d"/></linearGradient>
+  <linearGradient id="brass" x2="1" y2="1"><stop stop-color="#ffdea0"/><stop offset=".49" stop-color="#a77347"/><stop offset="1" stop-color="#dcb785"/></linearGradient>
+  <linearGradient id="diamond" x2=".45" y2="1"><stop stop-color="#d7ffff"/><stop offset="1" stop-color="#4c8996"/></linearGradient>
+  <linearGradient id="bord" x2="0" y2="1"><stop stop-color="#434745"/><stop offset="1" stop-color="#241e1e"/></linearGradient>
+  <pattern id="cloth" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 0l9 9m-9 0 9-9" stroke="#bfac86" stroke-opacity=".12" stroke-width=".7"/></pattern>
+  <pattern id="stipple" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".6" fill="#fff0bb" opacity=".2"/></pattern>
+  <g id="back"><rect width="55" height="76" rx="4" fill="#315158" stroke="#d4a775"/><rect x="4" y="4" width="47" height="68" rx="2" fill="url(#cloth)" stroke="#b79168"/><path d="M27.5 16 44 38 27.5 60 11 38zM27.5 24 38 38 27.5 52 17 38z" fill="none" stroke="#dfbf91"/><path d="m27.5 31 5.5 7-5.5 7-5.5-7z" fill="#e5cda1"/></g>
+ </defs>
+ <rect width="640" height="380" fill="url(#velvet)"/><rect width="640" height="380" fill="url(#cloth)"/>
+ <path d="M17 17H623V363H17zM25 25H615V355H25z" fill="none" stroke="#ae875e"/>
+ <path d="M31 56V32h24m530 0h24v24m0 268v24h-24m-530 0H31v-24" fill="none" stroke="#e8c797" stroke-width="3"/>
+ <g opacity=".55" stroke="#98816a" fill="none"><circle cx="320" cy="167" r="131" stroke-dasharray=".4 4"/><circle cx="320" cy="167" r="120"/><circle cx="320" cy="167" r="108" stroke-dasharray="2 4"/><path d="M320 34v232M186 167h268m-231-95 194 194m0-194L223 266"/></g>
+ <g stroke="#5d625b" fill="#17262b"><path d="m98 81 16 16-16 16-16-16z"/><path d="m542 81 16 16-16 16-16-16z"/></g>
+ <g stroke="#eac589" stroke-width="2" fill="url(#brass)">
+  <path d="M320 64c10 0 13 10 8 15l-5 4v156h-6V83l-5-4c-5-5-2-15 8-15Z"/>
+  <path d="M177 128c67-7 88-23 143-24 53-1 76 17 143 24l5 7c-57 3-103-19-148-19s-91 22-148 19Z"/>
+  <path d="m300 226-23 22q43-8 86 0l-23-22-20 3z"/>
+ </g>
+ <g stroke="#ccb68d" fill="none" opacity=".9"><path d="m176 133-47 81h94l-47-81m288 0-47 81h94l-47-81"/><path d="M176 133v80m288-80v80"/></g>
+ <g fill="url(#brass)" stroke="#edc791" stroke-width="1.5"><path d="M124 213h103q-14 25-51.5 24T124 213Z"/><path d="M413 213h103q-14 25-51.5 24T413 213Z"/></g>
+ <g stroke="#e3ffff" fill="url(#diamond)" stroke-width="1.8" stroke-linejoin="round"><g><animateTransform data-cover-at="0.17s" attributeName="transform" type="translate" begin="indefinite" fill="remove" dur="1.54s" keyTimes="0;.29;.66;1" values="0 0;0 -7;2 2;0 0"/><path d="m139 185 15-14h45l15 14-38 27z"/><path d="M139 185h75m-60-14 8 14 14 27 13-27 10-14m-37 14 14-14 13 14" fill="none"/></g></g>
+ <g stroke="#f6c2ac" fill="#6a4244" stroke-width="1.9"><circle cx="463" cy="193" r="17"/><path d="M460 174v-6h7v6m-3-6c8-11 15-1 17-10m-22 34 5 6 6-8" fill="none"/><path d="M485 152l-2 4 5-1m-7-5v-4" fill="none"/></g>
+ <path d="M79 260h482l24 30v47H55v-47Z" fill="url(#bord)" stroke="#c6a47e"/><path d="M55 289h530m-512 34h494m-486-30h471" stroke="#6c5445" fill="none"/>
+ <g transform="translate(156 238)"><use href="#back" transform="rotate(-11 27 38)"/><use href="#back" x="92" transform="rotate(-4 119 38)"/><use href="#back" x="182" transform="rotate(6 209 38)"/><path d="M259 14v64" stroke="#9b7b5d" stroke-dasharray="3 4"/><use href="#back" x="274" transform="rotate(11 301 38)"/></g>
+ <g fill="none" stroke="#ddba81"><circle cx="98" cy="306" r="18"/><circle cx="98" cy="306" r="13"/><path d="m98 296 6 10-6 10-6-10z"/><circle cx="542" cy="306" r="18"/><circle cx="542" cy="306" r="13"/><path d="m542 296 6 10-6 10-6-10z"/></g>
+ <path d="M55 289h530v47H55z" opacity=".45" fill="url(#stipple)"/>
+ <path d="M216 341h208" stroke="#9b7b5d" fill="none"/>
+ <text x="320" y="350" text-anchor="middle" font-family="monospace" font-size="7" fill="#e5d0ad" letter-spacing="3">THE BUYER'S COUNTER</text>
+</svg>

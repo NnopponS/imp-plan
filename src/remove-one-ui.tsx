@@ -1,3 +1,4 @@
+import {SeatFigure} from './seat-figure'
 import {useEffect,useRef,useState} from 'react'
 import {base} from './brand'
 import type {Snapshot} from './room'
@@ -29,13 +30,20 @@ function RoundClock({snap}:{snap:Snapshot}){
  return <span className="remove-clock" aria-label="Time remaining">{game.done?'Finished':Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')}</span>
 }
 
-export function RemoveOneBoard({snap,active,submit,name}:{snap:Snapshot;active:boolean;submit:(n:number)=>void;name:(s:string)=>string}){
+export function RemoveOneBoard({snap,active,submit,name,resumeDiscardFocus}:{snap:Snapshot;active:boolean;resumeDiscardFocus?:boolean;submit:(n:number)=>void;name:(s:string)=>string}){
  const game=snap.game!,sealed=game.mine!==null
+ const identities=new Map(snap.seats.map(seat=>[seat.id,seat]))
  // Never reanimate data already visible when opening or resuming a table.
  const joined=useRef({reveal:game.reveal?.round??0,round:game.round,sealed})
  const pendingFocus=useRef<{round:number;acknowledged:boolean}|null>(null)
  const heading=useRef<HTMLParagraphElement>(null)
  const firstChoice=useRef<HTMLButtonElement>(null)
+ // The round scene temporarily replaces the board, so its per-card focus history
+ // is gone on remount. Restore an actionable target only if no new focus was chosen.
+ useEffect(()=>{
+  if(resumeDiscardFocus&&active&&document.activeElement===document.body)
+   (firstChoice.current??heading.current)?.focus({preventScroll:true})
+ },[resumeDiscardFocus,active])
  useEffect(()=>{
   const pending=pendingFocus.current
   if(!pending)return
@@ -69,8 +77,9 @@ export function RemoveOneBoard({snap,active,submit,name}:{snap:Snapshot;active:b
     <div className="remove-public-label">{reveal?'Round '+reveal.round+' reveal':'Sealed table'}</div>
     <ul className="remove-seats" aria-label={reveal?'Public reveal, round '+reveal.round:'Sealed public table'} key={reveal?.round??0}>
      {game.seats.map((id,i)=>{
-      const value=last?.[i]??0,won=id===reveal?.winner
+      const value=last?.[i]??0,won=id===reveal?.winner,seat=identities.get(id)
       return <li key={id} className="remove-seat" data-winner={won||undefined} data-reveal-motion={flip&&value>0||undefined}>
+        {seat&&<SeatFigure seat={seat} ordinal={snap.seats.indexOf(seat)}/>}
        <Card value={value||undefined} visibility={reveal?(value?'public':'empty'):'sealed'}/>
        <span className="sr">{reveal?(value?'Kept '+value+'.':'No submission.'):'Face down.'}</span>
        <strong className="remove-seat-name" title={name(id)}>{name(id)}</strong>

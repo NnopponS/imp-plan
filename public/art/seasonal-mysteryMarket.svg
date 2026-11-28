@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-label="Engraved exchange board and a sealed order ticket">
+ <defs>
+  <linearGradient id="wall" x2="1" y2="1"><stop stop-color="#536963"/><stop offset=".48" stop-color="#183034"/><stop offset="1" stop-color="#0c1f26"/></linearGradient>
+  <linearGradient id="metal" x2=".63" y2="1"><stop stop-color="#9d734a"/><stop offset=".35" stop-color="#d7af76"/><stop offset=".62" stop-color="#9b6c41"/><stop offset="1" stop-color="#64482f"/></linearGradient>
+  <linearGradient id="paper" x2="1" y2="1"><stop stop-color="#fff4d3"/><stop offset="1" stop-color="#d6bb87"/></linearGradient>
+  <radialGradient id="light"><stop stop-color="#dfbe80" stop-opacity=".28"/><stop offset="1" stop-color="#dfbe80" stop-opacity="0"/></radialGradient>
+  <pattern id="tiles" width="86" height="86" patternUnits="userSpaceOnUse"><path d="m0 43 43-43 43 43-43 43zM0 0h86v86H0z" stroke="#9dc7af" stroke-opacity=".11" fill="none"/></pattern>
+  <pattern id="lines" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 11h14" stroke="#8db9a6" stroke-opacity=".07"/></pattern>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="4" dy="13" stdDeviation="12" flood-opacity=".52"/></filter>
+ </defs>
+ <path d="M0 0h960v540H0z" fill="url(#wall)"/><path d="M0 0h960v540H0z" fill="url(#tiles)"/>
+ <ellipse cx="141" cy="39" rx="465" ry="415" fill="url(#light)"/>
+ <path d="M39 29h882v482H39zM52 43h856v454H52z" fill="none" stroke="#b48b56" stroke-opacity=".75" stroke-width="2"/>
+ <path d="M0 395h960v145H0z" fill="#101e21" opacity=".65"/>
+ <path d="M53 420h854m-854 20h854m-854 24h854m-854 20h854" fill="none" stroke="#557275" stroke-opacity=".3"/>
+ <g filter="url(#shadow)">
+  <path d="M110 83h654l26 25v263l-26 24H110l-28-24V108z" fill="url(#metal)" stroke="#e6bb83" stroke-width="2"/>
+  <path d="M119 95h637l21 21v243l-21 23H119l-24-23V116z" fill="#1b3439" stroke="#54412a" stroke-width="4"/>
+  <path d="M119 95h637l21 21v243l-21 23H119l-24-23V116z" fill="url(#lines)"/>
+  <path d="M117 155h634m-634 39h634m-634 39h634m-634 39h634m-634 39h634m-634 39h634M204 153v204m86-204v204m86-204v204m86-204v204m86-204v204m86-204v204m86-204v204" fill="none" stroke="#527471" stroke-opacity=".54"/>
+  <text x="120" y="132" fill="#ebc382" font-family="Georgia,serif" font-size="28" letter-spacing="7">THE EXCHANGE</text>
+  <text x="747" y="131" text-anchor="end" fill="#d2bb86" font-family="monospace" font-size="14" letter-spacing="2">S 3  /  0 6</text>
+  <path d="m130 315 89-37 78 12 72-47 71 14 87-44 84 15 116-56" fill="none" stroke="#e1b777" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <path d="m130 332 89-19 78 6 72-32 71 16 87-48 84 8 116-29" fill="none" stroke="#81b7a0" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <g fill="#f5c781" stroke="#203a3a" stroke-width="3"><circle cx="130" cy="315" r="7"/><circle cx="219" cy="278" r="7"/><circle cx="297" cy="290" r="7"/><circle cx="369" cy="243" r="7"/><circle cx="440" cy="257" r="7"/><circle cx="527" cy="213" r="7"/><circle cx="611" cy="228" r="7"/><circle cx="727" cy="172" r="9">
+   <animate data-cover-at="0.16s" attributeName="opacity" begin="indefinite" fill="remove" dur="1.3s" keyTimes="0;.32;.54;1" values="1;.26;1;1"/>
+  </circle></g>
+  <g stroke="#d2ac71" fill="#21383c"><circle cx="111" cy="112" r="5"/><circle cx="762" cy="112" r="5"/><circle cx="111" cy="366" r="5"/><circle cx="762" cy="366" r="5"/></g>
+ </g>
+ <g transform="translate(537 319) rotate(-10 157 80)" filter="url(#shadow)">
+  <g>
+   <path d="M0 12 15 0h310l15 12v124l-15 13H15L0 136z" fill="url(#paper)" stroke="#9e794e" stroke-width="3"/>
+   <path d="M14 15h313v118H14z" fill="none" stroke="#aa8755" stroke-width="1.5"/>
+   <path d="M22 51h296m-296 27h212m-212 23h194m-194 22h296" fill="none" stroke="#9b7f56" stroke-width="1.5" stroke-dasharray="5 4"/>
+   <text x="25" y="41" fill="#253936" font-family="Georgia,serif" font-size="19" letter-spacing="3">PRIVATE ORDER TICKET</text>
+   <text x="26" y="74" fill="#374743" font-family="monospace" font-size="14">A–E · POSTED PRICE ONLY</text>
+   <text x="26" y="117" fill="#374743" font-family="monospace" font-size="12" letter-spacing="3">FICTIONAL CHIPS</text>
+   <g transform="translate(269 97)">
+    <g><path d="m0-33 11 3 11 1 7 9 4 9 3 11-5 10-3 10-9 5-10 8-10-2-11 2-9-7-10-6-2-11-4-9 4-10 4-12 8-6 11-2z" fill="#843d45" stroke="#572d31" stroke-width="2"/>
+     <circle r="24" fill="none" stroke="#d08b77" stroke-width="2"/><path d="m-11 1 8 8 13-17" fill="none" stroke="#ecbf9c" stroke-width="3"/>
+     <animateTransform data-cover-at="0.22s" attributeName="transform" type="scale" begin="indefinite" fill="remove" dur="1.03s" keyTimes="0;.42;.56;1" values="1;1.18;.93;1"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <g fill="url(#metal)" stroke="#674d33" stroke-width="2" filter="url(#shadow)"><circle cx="181" cy="444" r="31"/><circle cx="216" cy="453" r="31"/><circle cx="254" cy="437" r="31"/><path d="M243 437h22m-11-11v22m-45 4h14m-19 8h24" fill="none" stroke="#745434" stroke-width="2"/></g>
+</svg>

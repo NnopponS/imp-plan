@@ -2,7 +2,7 @@ import {readFile} from 'node:fs/promises'
 import {chooseGame} from '../lobby-controls'
 import {expect,test,type Locator} from '@playwright/test'
 import {countRectangles} from '../../src/puzzles'
-import {startMatch} from './start-match'
+import {acceptRematch,startMatch} from './start-match'
 
 async function hasTouchTarget(button:Locator){
  await expect(button).toBeVisible()
@@ -96,7 +96,8 @@ test('844×390 Point Gomoku marks live, winning, draw and paused states from act
    await expect(p.getByRole('region',{name:'Match record'}).locator('[data-match-seal=win]')).toBeVisible()
   }
   const guestResult=guest.getByRole('region',{name:'Match record'})
-  await expect(guestResult.getByRole('button',{name:/rematch|return to lobby/i})).toHaveCount(0)
+  await expect(guestResult.getByRole('button',{name:'Return to lobby',exact:true})).toHaveCount(0)
+  await hasTouchTarget(guestResult.getByRole('button',{name:'Rematch',exact:true}))
   await hasTouchTarget(guestResult.getByRole('button',{name:'Export result',exact:true}))
   expect(await guest.evaluate(()=>document.documentElement.scrollWidth)).toBe(844)
   await guestResult.scrollIntoViewIfNeeded()
@@ -120,6 +121,7 @@ test('844×390 Point Gomoku marks live, winning, draw and paused states from act
    await expect(p.getByRole('list',{name:'Point Gomoku scores'}).getByText('0 pts',{exact:true})).toHaveCount(2)
   }
   await host.getByRole('button',{name:'Rematch',exact:true}).press('Enter')
+  await acceptRematch(guest)
   await expect(guest.getByRole('heading',{name:'Your turn',exact:true})).toBeVisible()
   await host.getByRole('button',{name:'Leave room'}).click()
   await expect(guest.getByRole('heading',{name:'Controls paused'}).locator('[data-round-mark=paused]')).toBeVisible()

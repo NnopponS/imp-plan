@@ -83,3 +83,20 @@
 .wardrobe-selection{margin:5px 0 0;color:#efd7b6;font-size:.68rem;line-height:1.3;font-weight:700;min-height:1.25em}
 .wardrobe-foot{flex-wrap:wrap}
 .wardrobe-foot button[aria-pressed=true]{color:#f7e4bf;box-shadow:inset 0 -1px 0 #d1ae79}
+
+.join-wardrobe{min-width:0}
+.join-wardrobe-toggle{
+ display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:6px 9px;
+ color:#f3d4a1;background:#2c231d;border:1px solid #97714d;border-radius:3px;
+ text-align:left;font-size:.82rem;font-weight:700
+}
+.join-wardrobe-toggle svg{flex:none}
+.join-wardrobe-toggle>span{margin-inline-start:auto;font-size:.63rem;font-weight:600;color:#ddbc8b}
+.join-wardrobe-toggle:is(:hover,[aria-expanded=true]){background:#463226;border-color:#d2a471}
+.join-wardrobe-toggle:focus-visible{outline:2px solid #f0c984;outline-offset:2px}
+#join-wardrobe-drawer:not([hidden]){padding-top:5px}
+.join-wardrobe .wardrobe-foot .wardrobe-done{background:#dbb079;border:1px solid #e7c894;color:#2e211a;padding-inline:12px}
+@media(max-width:370px){
+ .join-wardrobe .wardrobe-body{grid-template-columns:minmax(55px,.78fr) minmax(136px,1.22fr)}
+ .join-wardrobe .wardrobe-foot{gap:3px}
+}

@@ -1,5 +1,5 @@
 import {expect,test,type Page} from '@playwright/test'
-import {startMatch} from './start-match'
+import {acceptRematch,startMatch} from './start-match'
 import {chooseGame,chooseSetting,settingChoice} from '../lobby-controls'
 
 const board=(page:Page)=>page.getByRole('region',{name:'Color Link board'})
@@ -88,7 +88,8 @@ test('Color Link private duel hides drafts, races on six pairs and completes a r
   await control(host,'Submit proof').click()
   await expect(board(guest).getByRole('status')).toContainText('Ada submitted all six routes')
   await expect(board(guest).locator('[data-link-trace]')).toHaveCount(6)
-  await expect(board(guest)).toHaveAttribute('data-round','2')
+  // The 4.5s review is advanced by a host tick, which can be throttled in a background tab.
+  await expect(board(guest)).toHaveAttribute('data-round','2',{timeout:10_000})
   await cell(guest,'A1').tap();await cell(guest,'F1').tap()
   await control(guest,'Place pair A').tap()
   await control(host,'Accept').click()
@@ -102,6 +103,7 @@ test('Color Link private duel hides drafts, races on six pairs and completes a r
   }
   expect(await guest.evaluate(()=>document.documentElement.scrollWidth)).toBe(320)
   await host.getByRole('button',{name:'Rematch'}).click()
+  await acceptRematch(guest)
   await expect(board(guest).getByRole('status')).toContainText('Your turn')
  }finally{await Promise.allSettled([desktop.close(),phone.close()])}
 })

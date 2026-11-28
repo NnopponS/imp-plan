@@ -3,6 +3,7 @@ import {useRef,useState,type ReactNode} from 'react'
 import {blindCoverAction,tutorials,type BlindCover,type GameView} from './engine'
 import {ChamberScene,CoverTray,InlaidStone,coverNames} from './blind-chamber'
 import './blind-match.css'
+import {ResultPresentation} from './result-card'
 import {TableMakersMark,tableMaterial} from './engraved-tables'
 
 const side=15
@@ -133,6 +134,7 @@ export function BlindMatchStage({game:g,you,name,active,practice,leg,legs,submit
     {!g.done?<CoverTray choice={cover} setChoice={setCover} disabled={!legal.size}/>:<div className="duel-verdict" role="region" aria-label="Chamber record" data-board-result tabIndex={-1}>
      <strong>Chamber record</strong>
      <p>{marks.size?'Gold rings trace the winning line.':'The final positions are shown on the table.'}</p>
+     <ResultPresentation game={g} name={name} label="Shared result"/>
     </div>}
     {g.done?<ChamberScene game={g} practice={practice}/>:<details className="match-atmosphere"><summary>Chamber artwork</summary><ChamberScene game={g} practice={practice}/></details>}
     {!g.done&&<details className="duel-coordinates"><summary>Place by coordinates</summary><div className="duel-coordinate-controls">

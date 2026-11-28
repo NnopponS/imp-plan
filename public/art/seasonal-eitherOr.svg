@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" fill="none">
+ <defs>
+  <radialGradient id="room" cx=".5" cy=".35" r=".85"><stop stop-color="#695b41"/><stop offset="1" stop-color="#1c211e"/></radialGradient>
+  <linearGradient id="paper" x2="1" y2="1"><stop stop-color="#846245"/><stop offset="1" stop-color="#423023"/></linearGradient>
+  <linearGradient id="jade" x2="1" y2="1"><stop stop-color="#4b7466"/><stop offset="1" stop-color="#273b34"/></linearGradient>
+  <pattern id="grain" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 0h12M0 6h12" stroke="#eccc97" opacity=".1"/></pattern>
+  <filter id="shadow"><feDropShadow dx="0" dy="14" stdDeviation="11" flood-color="#191612" flood-opacity=".75"/></filter>
+ </defs>
+ <path d="M0 0h960v540H0z" fill="url(#room)"/><path d="M0 0h960v540H0z" fill="url(#grain)" opacity=".5"/>
+ <rect x="27" y="22" width="906" height="496" rx="14" stroke="#ba9967" opacity=".55" stroke-width="2"/>
+ <rect x="40" y="35" width="880" height="470" rx="10" stroke="#927451" opacity=".6"/>
+ <g transform="translate(58 54)"><path d="M0 6h96m0 0 7-6 7 6-7 6z" stroke="#d2ae77"/><text x="0" y="30" fill="#eec795" font-family="Georgia" font-size="13" letter-spacing="4">DAY 01</text></g>
+ <g stroke="#a98c67" opacity=".8"><path d="M60 472h245m350 0h245"/><circle cx="480" cy="242" r="171" stroke-dasharray="2 7"/><circle cx="480" cy="242" r="155" opacity=".6"/></g>
+ <g filter="url(#shadow)" transform="translate(247 105) rotate(-13 118 128)"><g><animateTransform data-cover-at="0.23s" attributeName="transform" type="translate" begin="indefinite" fill="remove" dur="1.32s" keyTimes="0;.61;1" values="0 0;-13 -6;0 0"/>
+  <rect width="236" height="261" rx="14" fill="url(#paper)" stroke="#e4bd83" stroke-width="3"/>
+  <rect x="11" y="11" width="214" height="239" rx="9" stroke="#dfb887" opacity=".57"/>
+  <path d="M118 30 183 72v75l-65 39-65-39V72z" fill="#503628" stroke="#d6a771" stroke-width="2"/>
+  <path d="m118 65 38 23-38 24-38-24zm-38 23v35l38 25 38-25V88m-38 24v36" fill="#c89d6c" stroke="#efd8b0" stroke-width="2"/>
+  <path d="m100 100 17-10 19 11m-18 47 18-25v-22" stroke="#916848"/>
+  <text x="118" y="230" text-anchor="middle" fill="#f9dfaa" font-family="Georgia" font-size="34">A</text>
+ </g></g>
+ <g filter="url(#shadow)" transform="translate(484 105) rotate(13 118 128)">
+  <rect width="236" height="261" rx="14" fill="url(#jade)" stroke="#b4c1a1" stroke-width="3"/>
+  <rect x="11" y="11" width="214" height="239" rx="9" stroke="#c6d3b1" opacity=".57"/>
+  <path d="M118 30 183 72v75l-65 39-65-39V72z" fill="#30463b" stroke="#aab396" stroke-width="2"/>
+  <path d="M89 63h59v91H89z" fill="#d8c5a0" stroke="#f0dcbb" stroke-width="2" transform="rotate(-14 118 108)"/>
+  <path d="M97 67h61v91H97z" fill="#eee1be" stroke="#f4e8cf" stroke-width="2" transform="rotate(12 129 108)"/>
+  <path d="M127 91c-8 14-18 13-18 23 0 8 12 10 16 3-1 5-3 9-6 11h15c-3-2-5-6-6-11 5 7 17 5 17-3 0-10-10-9-18-23z" fill="#3b5144"/>
+  <text x="118" y="230" text-anchor="middle" fill="#eaf0d1" font-family="Georgia" font-size="34">B</text>
+ </g>
+ <g filter="url(#shadow)"><circle cx="480" cy="254" r="36" fill="#231e18" stroke="#e2b982" stroke-width="2"/><path d="M480 271v-15m0 0-14-14m14 14 14-14m-28 8v-8h8m20 8v-8h-8" stroke="#f5d191" stroke-width="2"/></g>
+ <g text-anchor="middle" fill="#f7e3c2" font-family="Georgia"><text x="480" y="446" font-size="39" letter-spacing="9">EITHER OR</text><text x="480" y="477" font-size="13" letter-spacing="4" fill="#d9ba8b">TEN DECISIONS · FOUR TABLES</text></g>
+</svg>

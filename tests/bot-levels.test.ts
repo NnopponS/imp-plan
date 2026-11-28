@@ -1,3 +1,17 @@
+import {gemBot} from '../src/gem-market'
+import {monsterBot} from '../src/halloween-monster'
+import {zooBot} from '../src/zoo'
+import {sigilBot} from '../src/sigil-deduction'
+import {playHalloweenMonster,playSigil} from '../src/engine'
+import {copsBot} from '../src/crooked-cops'
+import {virusBot} from '../src/virus-game'
+import {raceBot} from '../src/rules-race'
+import {pokerBot} from '../src/dice-poker'
+import {sniperBot} from '../src/sniper-holdem'
+import {eitherBot} from '../src/either-or'
+import {janggiBot} from '../src/card-janggi'
+import {marketBot} from '../src/mystery-market'
+import {truthBot} from '../src/question-truth-bot'
 import {hitBot} from '../src/hit-stay'
 import {islandBot} from '../src/treasure-island'
 import {piggyBot} from '../src/piggy-bank'
@@ -12,7 +26,7 @@ import {bigSmallBot} from '../src/big-small'
 import {diceBot} from '../src/triple-dice'
 import {botThreeRow} from '../src/three-row'
 import {expect,it} from 'vitest'
-import {botAction,minSeats,playHitStay,playTreasureIsland,playPiggy,playHiddenWord,playUnknown,playDoubtBet,playEquationTower,playGradation,move,playBigSmall,playEquationHighLow,playColorLink,playHeavy13,playThreeRow,playTripleDice,playAuctionBingo,start,titles,view,type BotLevel,type Game} from '../src/engine'
+import {botAction,minSeats,playGemMarket,playZoo,playVirus,playCrookedCops,playRulesRace,playQuestionTruth,playEitherOr,playCardJanggi,playMysteryMarket,playDicePoker,playSniper,playHitStay,playTreasureIsland,playPiggy,playHiddenWord,playUnknown,playDoubtBet,playEquationTower,playGradation,move,playBigSmall,playEquationHighLow,playColorLink,playHeavy13,playThreeRow,playTripleDice,playAuctionBingo,start,titles,view,type BotLevel,type Game} from '../src/engine'
 import {colorLinkBot} from '../src/color-link'
 import {Host,decode,defaults,humanOnly} from '../src/room'
 import {buyer,contactAction,guessAction} from "../src/secret"
@@ -78,12 +92,65 @@ it('changing difficulty preserves the complete practice roster but swapping game
 it('every game offering AI has legal deterministic opening choices at all three levels',()=>{
  const games=(Object.keys(titles) as Game[]).filter(game=>!humanOnly(game))
  expect(games.length).toBeGreaterThanOrEqual(24)
- expect(games).toEqual(expect.arrayContaining(['unknown','doubtBet','equationTower','hitStay','piggyBank']))
+ expect(games).toEqual(expect.arrayContaining(['unknown','doubtBet','equationTower','hitStay','piggyBank','virusGame','crookedCops','halloweenMonster','sigilDeduction']))
  for(const game of games){
-  const seats=['a','b','c'].slice(0,Math.max(2,minSeats(game)))
+  const seats=Array.from({length:Math.max(2,minSeats(game))},(_,i)=>String.fromCharCode(97+i))
   const g=start(game,seats,25000,0,{seed:733})
   for(const level of levels){
    const v=view(g,'a')
+   if(v.halloweenMonster){
+    const a=monsterBot(v.halloweenMonster,seats,level)
+    expect(a,game+' '+level).not.toBeNull()
+    expect(playHalloweenMonster(g,'a',a!,1)).not.toBeNull()
+    expect(monsterBot(v.halloweenMonster,seats,level)).toEqual(a)
+    continue
+   }
+   if(v.gemMarket){
+    const a=gemBot(v.gemMarket,'a',level,19)
+    expect(a,game+' '+level).not.toBeNull()
+    expect(playGemMarket(g,'a',a!,1)).not.toBeNull()
+    expect(gemBot(v.gemMarket,'a',level,19)).toEqual(a)
+    continue
+   }
+   if(v.zoo){
+    const a=zooBot(v.zoo,'a',19,level)
+    expect(a,game+' '+level).not.toBeNull()
+    expect(playZoo(g,'a',a!,1)).not.toBeNull()
+    expect(zooBot(v.zoo,'a',19,level)).toEqual(a)
+    continue
+   }
+   if(v.crookedCops){
+    const actor=v.crookedCops.thieves[0].id,projection=view(g,actor).crookedCops!
+    const a=copsBot(projection,actor,19,level)
+    expect(a,game+' '+level).not.toBeNull()
+    expect(playCrookedCops(g,actor,a!,1)).not.toBeNull()
+    expect(copsBot(projection,actor,19,level)).toEqual(a)
+    continue
+   }
+   if(v.virusGame){
+    for(const seat of seats){
+     const projection=view(g,seat).virusGame!
+     const action=virusBot(projection,19)
+     expect(action,game+' '+level+' '+seat).toBeDefined()
+     expect(playVirus(g,seat,action!,1)).not.toBeNull()
+     expect(virusBot(projection,19)).toEqual(action)
+    }
+    continue
+   }
+   if(v.rulesRace){
+    const action=raceBot(v.rulesRace,'a',19,level)
+    expect(action,game+' '+level).not.toBeNull()
+    expect(playRulesRace(g,'a',action!,1)).not.toBeNull()
+    expect(raceBot(v.rulesRace,'a',19,level)).toEqual(action)
+    continue
+   }
+   if(v.questionTruth){
+    const action=truthBot(v.questionTruth,'a',19,level)
+    expect(action,game+' '+level).not.toBeNull()
+    expect(playQuestionTruth(g,'a',action!,1)).not.toBeNull()
+    expect(truthBot(v.questionTruth,'a',19,level)).toEqual(action)
+    continue
+   }
    if(v.hitStay){
     const seat=v.hitStay.turn!,projection=view(g,seat).hitStay!
     const a=hitBot(projection,seat,level)
@@ -119,6 +186,20 @@ it('every game offering AI has legal deterministic opening choices at all three 
     expect(a,game+' '+level).not.toBeNull()
     expect(playGradation(g,'a',a!.order,a!.target,1)).not.toBeNull()
     expect(gradationBot(v.gradation,'a',19,level)).toEqual(a)
+    continue
+   }
+   if(g.eitherOr){
+    const a=eitherBot(g.eitherOr,'a',15000,level)
+    expect(a,game+' '+level).toBeDefined()
+    expect(playEitherOr(g,'a',a!,15000)).not.toBeNull()
+    expect(eitherBot(g.eitherOr,'a',15000,level)).toEqual(a)
+    continue
+   }
+   if(v.mysteryMarket){
+    const a=marketBot(v.mysteryMarket,19,level)
+    expect(a,game+' '+level).not.toBeNull()
+    expect(playMysteryMarket(g,'a',a!,1)).not.toBeNull()
+    expect(marketBot(v.mysteryMarket,19,level)).toEqual(a)
     continue
    }
    if(v.auctionBingo){
@@ -182,6 +263,36 @@ it('every game offering AI has legal deterministic opening choices at all three 
     expect(a,game+' '+level).not.toBeNull()
     expect(playTreasureIsland(g,'a',a!,1)).not.toBeNull()
     expect(islandBot(v.treasureIsland,'a',19,level)).toEqual(a)
+    continue
+   }
+   if(v.cardJanggi){
+    const actor=g.seats[g.turn],own=view(g,actor).cardJanggi!
+    const a=janggiBot(own,actor,19,level)
+    expect(a,game+' '+level).toBeDefined()
+    expect(playCardJanggi(g,actor,a!,1)).not.toBeNull()
+    expect(janggiBot(own,actor,19,level)).toEqual(a)
+    continue
+   }
+   if(v.dicePoker){
+    const a=pokerBot(v.dicePoker,'a',level)
+    expect(a,game+' '+level).not.toBeNull()
+    expect(playDicePoker(g,'a',a!,1),game+' '+level).not.toBeNull()
+    expect(pokerBot(v.dicePoker,'a',level)).toEqual(a)
+    continue
+   }
+   if(v.sniperHoldem){
+    const actor=v.sniperHoldem.actor!,own=view(g,actor).sniperHoldem!
+    const a=sniperBot(own,actor,level)
+    expect(a,game+' '+level).not.toBeNull()
+    expect(playSniper(g,actor,a!,1),game+' '+level).not.toBeNull()
+    expect(sniperBot(own,actor,level)).toEqual(a)
+    continue
+   }
+   if(v.sigilDeduction){
+    const a=sigilBot(v.sigilDeduction,'a',19,level)
+    expect(a,game+' '+level).not.toBeNull()
+    expect(playSigil(g,'a',a!,1),game+' '+level).not.toBeNull()
+    expect(sigilBot(v.sigilDeduction,'a',19,level)).toEqual(a)
     continue
    }
    const a=botAction(v,'a',g.publicMoves,19,level)

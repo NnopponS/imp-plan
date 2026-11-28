@@ -2,7 +2,7 @@ import type {Peer as PeerType,DataConnection} from 'peerjs'
 import type {TestPeer} from './test-transport'
 type Endpoint=PeerType|TestPeer
 type Channel=DataConnection|ReturnType<TestPeer['connect']>
-import {Host,decode,id,roomCode,type Snapshot,type Command} from './room'
+import {Host,decode,id,roomCode,rematchVersion,type Snapshot,type Command} from './room'
 import {appearancePreset,legacyAppearance,wardrobeVersion} from './wardrobe-look'
 export type ConnectOptions={iceServers?:RTCIceServer[],appearance?:number}
 type JoinStage='signaling'|'peer'|'snapshot'
@@ -83,7 +83,7 @@ export async function hostRoom(name:string,listener:Listener,options:ConnectOpti
   const key=id(),now=performance.now(),info={c,authorized:false,seq:0,seen:now,window:now,count:0,extendedWardrobe:false}
   clients.set(key,info)
   // The existing capability stays valid for v1 guests; only v2 guests acknowledge wardrobe.
-  c.on('open',()=>send(c,{type:capability,appearance:1,wardrobe:wardrobeVersion}))
+  c.on('open',()=>send(c,{type:capability,appearance:1,wardrobe:wardrobeVersion,rematch:rematchVersion}))
   const drop=()=>{
    if(!clients.delete(key))return
    const before=h.rev;h.disconnect(key);if(h.rev!==before)update()
@@ -98,7 +98,7 @@ export async function hostRoom(name:string,listener:Listener,options:ConnectOpti
    info.seen=now
    if(m.type==='hello'){
     if(info.authorized)return
-    const result=h.join(key,m.name,m.token,m.appearance)
+    const result=h.join(key,m.name,m.token,m.appearance,m.rematch===rematchVersion)
     if(!result){send(c,{type:'closed',reason:'Room is locked, full, playing, or this seat cannot be resumed.'});setTimeout(()=>c.close(),250);return}
     info.authorized=true
     info.extendedWardrobe=m.wardrobe===wardrobeVersion
@@ -122,7 +122,7 @@ export async function hostRoom(name:string,listener:Listener,options:ConnectOpti
     if(err)rejected(err)
     update();return
    }
-   if(privateHold||err||(m.command.kind==='memory-lock'||m.command.kind==='heavy-lock'||m.command.kind==='three-row'||m.command.kind==='flags-lock'||m.command.kind==='gradation-lock'||m.command.kind==='dice-lock'||m.command.kind==='bingo-lock'||m.command.kind==='equation-high-low'||m.command.kind==='hidden-word')&&h.rev===before){
+   if(privateHold||err||(m.command.kind==='sigil-deduction'||m.command.kind==='monster-table'||m.command.kind==='virus-act'||m.command.kind==='chamber-unlock'||m.command.kind==='hidden-well'||m.command.kind==='prison-tile'||m.command.kind==='memory-lock'||m.command.kind==='heavy-lock'||m.command.kind==='three-row'||m.command.kind==='flags-lock'||m.command.kind==='gradation-lock'||m.command.kind==='dice-lock'||m.command.kind==='market'||m.command.kind==='cops'||m.command.kind==='bingo-lock'||m.command.kind==='equation-high-low'||m.command.kind==='hidden-word'||m.command.kind==='dice-poker')&&h.rev===before){
     if(err)rejected(err)
     sendState(key)
    }else update()
@@ -146,7 +146,7 @@ export async function hostRoom(name:string,listener:Listener,options:ConnectOpti
    if(error&&c.action==='hold')holdRejection=request
    const notice=c.action==='hold'?error:''
    if(h.rev===before)ownUpdate(notice);else update(notice)
-  }else if((c.kind==='memory-lock'||c.kind==='heavy-lock'||c.kind==='heavy-act'||c.kind==='three-row'||c.kind==='flags-lock'||c.kind==='gradation-lock'||c.kind==='dice-lock'||c.kind==='bingo-lock'||c.kind==='equation-high-low'||c.kind==='hidden-word')&&h.rev===before)ownUpdate(error)
+  }else if((c.kind==='sigil-deduction'||c.kind==='monster-table'||c.kind==='virus-act'||c.kind==='chamber-unlock'||c.kind==='hidden-well'||c.kind==='prison-tile'||c.kind==='memory-lock'||c.kind==='heavy-lock'||c.kind==='heavy-act'||c.kind==='three-row'||c.kind==='flags-lock'||c.kind==='gradation-lock'||c.kind==='dice-lock'||c.kind==='market'||c.kind==='cops'||c.kind==='bingo-lock'||c.kind==='equation-high-low'||c.kind==='hidden-word'||c.kind==='dice-poker')&&h.rev===before)ownUpdate(error)
   else update(error)
   return request
  },close:()=>{
@@ -172,7 +172,7 @@ export function joinRoom(code:string,name:string,listener:Listener,options:Conne
   const p=peer
   await new Promise<void>((resolve,reject)=>{
    let c:Channel|undefined,timer:ReturnType<typeof setTimeout>|undefined,helloTimer:ReturnType<typeof setTimeout>|undefined
-   let stage:'peer'|'snapshot'='peer',accepted=false,firstState=false,finished=false,helloSent=false,appearanceSupported=false,extendedWardrobe=false
+   let stage:'peer'|'snapshot'='peer',accepted=false,firstState=false,finished=false,helloSent=false,appearanceSupported=false,extendedWardrobe=false,rematchSupported=false
    const finish=(message?:string)=>{
     if(finished)return
     finished=true;authorized=false;clearTimeout(timer);clearTimeout(helloTimer)
@@ -205,6 +205,7 @@ export function joinRoom(code:string,name:string,listener:Listener,options:Conne
     helloSent=true;clearTimeout(helloTimer)
     send(channel,{version:1,type:'hello',name,token,
      ...(extendedWardrobe?{wardrobe:wardrobeVersion}:{}),
+     ...(rematchSupported?{rematch:rematchVersion}:{}),
      ...(appearanceSupported&&appearance!==undefined?{appearance:extendedWardrobe?appearance:legacyAppearance(appearance)}:{})
     })
    }
@@ -226,6 +227,7 @@ export function joinRoom(code:string,name:string,listener:Listener,options:Conne
      if(m.type===capability&&m.appearance===1&&!helloSent){
       appearanceSupported=true
       extendedWardrobe=m.wardrobe===wardrobeVersion
+      rematchSupported=m.rematch===rematchVersion
       if(stage==='snapshot')hello()
       return
      }

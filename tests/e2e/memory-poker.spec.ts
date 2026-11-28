@@ -1,6 +1,6 @@
 import {test,expect,type Page} from '@playwright/test'
 import {chooseGame,selectedGame,tableSwitch} from '../lobby-controls'
-import {startMatch} from './start-match'
+import {acceptRematch,startMatch} from './start-match'
 
 const table=(page:Page)=>page.getByRole('region',{name:'Memory Poker table'})
 const cards=(page:Page)=>table(page).getByRole('group',{name:'Card layout'}).getByRole('button')
@@ -86,6 +86,10 @@ test('two players play four hands, keep locks and assistance private, then revie
     else await expect(revealed.getByText('0.5 pts',{exact:true})).toHaveCount(2)
    }
    await advanceRoom(host,guest,6_250)
+   if(round<4){
+    // Opening the next hand briefly replaces the board, while the study clock is paused.
+    await advanceRoom(host,guest,3_200)
+   }
   }
   await expect(host.getByRole('heading',{name:'Bee wins'})).toBeVisible()
   await expect(guest.getByRole('heading',{name:'Bee wins'})).toBeVisible()
@@ -93,6 +97,7 @@ test('two players play four hands, keep locks and assistance private, then revie
   await expect(guest.getByRole('button',{name:'Export result'})).toBeVisible()
   expect(await guest.evaluate(()=>document.documentElement.scrollWidth)).toBe(360)
   await host.getByRole('button',{name:'Rematch'}).click()
+  await acceptRematch(guest)
   await expect(table(guest).getByRole('heading',{name:'Study the cards'})).toBeVisible()
   await expect(table(host).getByText('Round 1 / 4',{exact:true})).toBeVisible()
   await expect(roundResults(host,1)).toHaveCount(0)

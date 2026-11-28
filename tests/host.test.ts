@@ -1,5 +1,5 @@
 import {expect,it} from 'vitest'
-import {Host,decode,nickname,seatRules} from '../src/room'
+import {Host,decode,id,nickname,seatRules,type Command} from '../src/room'
 import type {Game} from '../src/engine'
 import {appearanceCount,appearancePreset,legacyAppearance,lookToOutfit,outfitToLook} from '../src/wardrobe-look'
 it('rejects malformed and spoofed messages; processes commands only once at a matching revision',()=>{
@@ -128,10 +128,11 @@ it('accepts the legacy hello and sanitizes only the additive preset field',()=>{
 
 it('matches audited table limits for all choices, rather than falling back to a generic room',()=>{
  const gameRules={
-  blind:[2,4],morris:[2,4],point:[2,4],equations:[2,4],wallGo:[2,4],wallGo2:[2,3],bagh:[2,2],
+  crookedCops:[6,16],
+  rulesRace:[3,12],questionTruth:[2,2],mysteryMarket:[2,16],eitherOr:[4,16],virusGame:[6,16],gemMarket:[3,9],zoo:[3,10],blind:[2,4],morris:[2,4],point:[2,4],equations:[2,4],wallGo:[2,4],wallGo2:[2,3],bagh:[2,2],cardJanggi:[2,2],
   auction:[2,16],remove:[3,16],knight:[2,16],hex:[2,16],rectangles:[2,16],cubes:[2,16],exile:[2,16],
   grass1:[2,12],grass3:[2,16],mancala:[2,8],secret:[3,16],divine:[2,16],codeLock:[2,16],pyramid:[2,16],
-  fragments:[2,8],spot:[2,16],scale:[2,6],fence:[2,16],tower:[2,8],piece:[2,4],memoryPoker:[2,16],montage:[2,16],heavy13:[2,7],colorLink:[2,2],symmetry:[2,16],threeRow:[3,4],tripleDice:[2,8],flags:[2,16],coopPuzzle:[2,16],gradation:[2,16],bigSmall:[2,2],auctionBingo:[2,16],equationHighLow:[2,8],hiddenWord:[3,16],unknown:[2,12],doubtBet:[2,10],equationTower:[2,8],hitStay:[2,8],treasureIsland:[2,16],piggyBank:[3,8]
+  chamberUnlock:[2,16],hiddenWell:[1,16],fragments:[2,8],spot:[2,16],scale:[2,6],fence:[2,16],tower:[2,8],piece:[2,4],memoryPoker:[2,16],montage:[2,16],heavy13:[2,7],colorLink:[2,2],symmetry:[2,16],threeRow:[3,4],tripleDice:[2,8],flags:[2,16],coopPuzzle:[2,16],gradation:[2,16],bigSmall:[2,2],auctionBingo:[2,16],equationHighLow:[2,8],hiddenWord:[3,16],unknown:[2,12],doubtBet:[2,10],sigilDeduction:[3,16],halloweenMonster:[3,16],dicePoker:[2,8],sniperHoldem:[2,8],prisonPuzzle:[1,16],secretVault:[1,16],equationTower:[2,8],hitStay:[2,8],treasureIsland:[2,16],piggyBank:[3,8]
  } as const satisfies Record<Game,readonly [number,number]>
  for(const game of Object.keys(gameRules) as Game[]){
   const [min,max]=gameRules[game]
@@ -139,7 +140,7 @@ it('matches audited table limits for all choices, rather than falling back to a 
   const room=new Host('Host')
   expect(room.command('host','configure',room.rev,{kind:'config',settings:{...room.settings,game,capacity:16}})).toBeNull()
   expect(room.settings.capacity).toBe(max)
-  expect(room.command('host','not-enough',room.rev,{kind:'start'})).toMatch(/more connected/i)
+  if(min>1)expect(room.command('host','not-enough',room.rev,{kind:'start'})).toMatch(/more connected/i)
   for(let i=1;i<max;i++){
    expect(room.join('g'+i,'Guest '+i)).not.toBeNull()
    expect(room.command('g'+i,'ready',room.rev,{kind:'ready'})).toBeNull()
@@ -219,4 +220,225 @@ it('round trips all wardrobe choices to compact unique IDs without changing the 
  expect(names.size).toBe(appearanceCount)
  expect(appearancePreset(appearanceCount)).toBeUndefined()
  expect(appearancePreset(Number.POSITIVE_INFINITY)).toBeUndefined()
+})
+
+function rematchTable(guests=1,legacy=false){
+ let now=10_000,request=0
+ const room=new Host('Host',()=>now)
+ const send=(connection:string,command:object,rev=room.rev)=>room.command(connection,'request-'+(++request),rev,command as Parameters<Host['command']>[3])
+ expect(send('host',{kind:'config',settings:{...room.settings,game:'scale',matchLimitSeconds:60}})).toBeNull()
+ const people=Array.from({length:guests},(_,i)=>{
+  const key='guest'+i,name='Guest '+i
+  const seat=room.join(key,name,undefined,undefined,!legacy)!
+  expect(send(key,{kind:'ready'})).toBeNull()
+  return {key,name,...seat}
+ })
+ expect(send('host',{kind:'start'})).toBeNull()
+ const finish=()=>{now+=60_000;expect(room.tick()).toBe(true)}
+ const advance=(ms:number)=>{now+=ms}
+ const state=(key='host')=>room.snapshot(key)!
+ return {room,send,finish,advance,state,people}
+}
+
+it('collects one approval per authenticated human and only starts after the final acceptance',()=>{
+ const {room,send,finish,state,people:[one,two]}=rematchTable(2)
+ const match=room.match
+ expect(send(one.key,{kind:'rematch-request',match})).not.toBeNull()
+ finish()
+ expect(send('host',{kind:'next'})).toMatch(/consent|agree/i)
+ expect(room.match).toBe(match)
+ expect(send(one.key,{kind:'rematch-request',match},room.rev-1)).not.toBeNull()
+ expect(send(one.key,{kind:'rematch-request',match})).toBeNull()
+ const invitation=state().rematch!
+ expect(invitation).toMatchObject({status:'pending',from:one.id,accepted:1,total:3,yours:false})
+ expect(state(one.key).rematch).toMatchObject({status:'pending',yours:true})
+ if(invitation.status!=='pending')throw new Error('Missing pending offer')
+ const vote={kind:'rematch-vote',match,offer:invitation.offer,answer:'accept'}
+ const rev=room.rev
+ expect(send('host',vote,rev-1)).not.toBeNull()
+ expect(send('unregistered',vote)).not.toBeNull()
+ expect(send('host',{...vote,offer:'0'.repeat(32)})).not.toBeNull()
+ expect(send('host',{...vote,match:'0'.repeat(32)})).not.toBeNull()
+ expect(send('host',{...vote,answer:'cancel'})).toMatch(/Only the requester/)
+ expect(send('host',vote,rev)).toBeNull()
+ expect(send('host',vote,rev)).not.toBeNull()
+ expect(room.match).toBe(match)
+ expect(state(two.key).rematch).toMatchObject({status:'pending',accepted:2,total:3,yours:false})
+ expect(send(two.key,vote,rev)).toBeNull()
+ expect(room.match).not.toBe(match)
+ expect(state().game?.done).toBe(false)
+ expect(state().rematch).toBeUndefined()
+ expect(send(one.key,vote,room.rev)).not.toBeNull()
+})
+
+it('keeps the result after a decline and does not let a requester reprompt for that result',()=>{
+ const {room,send,finish,state,people:[guest]}=rematchTable()
+ finish()
+ const match=room.match
+ expect(send('host',{kind:'rematch-request',match})).toBeNull()
+ const offer=state().rematch
+ if(offer?.status!=='pending')throw new Error('Missing pending offer')
+ const reply={kind:'rematch-vote',match,offer:offer.offer,answer:'decline'}
+ expect(send(guest.key,reply)).toBeNull()
+ expect(state().rematch).toMatchObject({status:'closed',reason:'declined',by:guest.id})
+ expect(state().game?.done).toBe(true)
+ expect(room.match).toBe(match)
+ expect(send('host',{kind:'rematch-request',match})).not.toBeNull()
+ expect(send(guest.key,{...reply,answer:'accept'})).not.toBeNull()
+ expect(send('host',{kind:'lobby'})).toBeNull()
+ expect(state().rematch).toBeUndefined()
+})
+
+it('closes pending consent when the deadline arrives or an authorized seat changes connection',()=>{
+ for(const cause of ['expiry','reconnect','disconnect'] as const){
+  const {room,send,finish,state,advance,people:[guest]}=rematchTable()
+  finish()
+  const match=room.match
+  expect(send('host',{kind:'rematch-request',match})).toBeNull()
+  const offer=state().rematch
+  if(offer?.status!=='pending')throw new Error('Missing pending offer')
+  const accept={kind:'rematch-vote',match,offer:offer.offer,answer:'accept'}
+  if(cause==='expiry'){
+   advance(60_000)
+   expect(room.tick()).toBe(true)
+  }else if(cause==='reconnect'){
+   expect(room.join('resumed',guest.name,guest.token)?.id).toBe(guest.id)
+   expect(send('resumed',accept)).not.toBeNull()
+  }else room.disconnect(guest.key)
+  expect(send(guest.key,accept)).not.toBeNull()
+  expect(room.match).toBe(match)
+  expect(state().rematch).toMatchObject({status:'closed',reason:cause==='expiry'?'expired':'roster'})
+ }
+})
+
+it('negotiates rematch support additively and validates vote shape without client-supplied identity',()=>{
+ expect(decode(JSON.stringify({version:1,type:'hello',name:'Guest',rematch:1}))).toMatchObject({rematch:1})
+ expect(decode(JSON.stringify({version:1,type:'hello',name:'Guest',rematch:2}))).toBeNull()
+ const {room,send,finish,state}=rematchTable(1,true)
+ finish()
+ expect(state().rematch).toEqual({status:'unsupported'})
+ expect(send('host',{kind:'rematch-request',match:room.match})).not.toBeNull()
+ expect(send('host',{kind:'next'})).not.toBeNull()
+ const vote={version:1,type:'command',epoch:room.epoch,match:room.match,seq:1,request:'0'.repeat(32),rev:room.rev,
+  command:{kind:'rematch-vote',match:room.match,offer:'1'.repeat(32),answer:'accept'}}
+ expect(decode(JSON.stringify(vote))).toMatchObject(vote)
+ expect(decode(JSON.stringify({...vote,command:{...vote.command,seat:room.owner}}))).toBeNull()
+ expect(decode(JSON.stringify({...vote,command:{...vote.command,offer:'x'}}))).toBeNull()
+ expect(decode(JSON.stringify({...vote,command:{...vote.command,answer:'force'}}))).toBeNull()
+})
+
+it('host count-in sends no puzzle or clock before the actual start and cannot be forced by a guest',()=>{
+ let now=1000
+ const room=new Host('Host',()=>now)
+ const guest=room.join('guest','Guest')!
+ const send=(seat:string,command:Command)=>room.command(seat,id(),room.rev,command)
+ expect(send('host',{kind:'config',settings:{...room.settings,game:'fence',matchLimitSeconds:60}})).toBeNull()
+ expect(send('guest',{kind:'ready'})).toBeNull()
+ expect(send('guest',{kind:'start',countIn:true})).not.toBeNull()
+ expect(send('host',{kind:'start',countIn:true})).toBeNull()
+ for(const seat of ['host','guest'])expect(room.snapshot(seat)).toMatchObject({countIn:{until:4000},game:null,match:''})
+ expect(room.snapshot('guest')?.matchClock).toBeUndefined()
+ expect(send('guest',{kind:'cancel-count-in'})).not.toBeNull()
+ expect(send('host',{kind:'start'})).not.toBeNull()
+ expect(room.join('late','Late')).toBeNull()
+ now=3999
+ expect(room.tick()).toBe(false)
+ now=6200
+ expect(room.tick()).toBe(true)
+ const snap=room.snapshot('host')!
+ expect(snap.countIn).toBeUndefined()
+ expect(snap.matchClock?.deadline).toBe(66200)
+ expect(snap.game?.deadline).toBe(246200)
+ expect(snap.game?.seats).toEqual([room.owner,guest.id])
+})
+
+it('host can cancel count-in without clearing ready seats and disconnect cancels safely',()=>{
+ let now=0
+ const room=new Host('Host',()=>now)
+ room.join('guest','Guest')
+ const send=(seat:string,command:Command)=>room.command(seat,id(),room.rev,command)
+ expect(send('guest',{kind:'ready'})).toBeNull()
+ expect(send('host',{kind:'start',countIn:true})).toBeNull()
+ expect(send('host',{kind:'cancel-count-in'})).toBeNull()
+ expect(room.snapshot('guest')).toMatchObject({game:null,seats:[{ready:true},{ready:true}]})
+ expect(send('host',{kind:'start',countIn:true})).toBeNull()
+ room.disconnect('guest')
+ now=5000
+ expect(room.tick()).toBe(false)
+ expect(room.snapshot('host')).toMatchObject({game:null,match:''})
+ expect(room.snapshot('host')?.countIn).toBeUndefined()
+})
+
+it('counts in every actual Rectangle round without publishing the next puzzle or consuming either clock',()=>{
+ let now=1000
+ const room=new Host('Host',()=>now,true)
+ const send=(command:Command)=>room.command('host',id(),room.rev,command)
+ expect(send({kind:'config',settings:{...room.settings,game:'rectangles',matchLimitSeconds:120}})).toBeNull()
+ expect(send({kind:'start',countIn:true})).toBeNull()
+ now=4000
+ expect(room.tick()).toBe(true)
+ const first=room.snapshot('host')!
+ expect(first.game?.round).toBe(1)
+ const oldRoundTime=first.game!.deadline!-first.hostNow
+ now=first.game!.deadline!
+ expect(room.tick()).toBe(true)
+ const wait=room.snapshot('host')!
+ expect(wait.countIn).toMatchObject({round:2})
+ expect(wait.game?.round).toBe(1)
+ expect(wait.game?.legal).toEqual([])
+ expect(send({kind:'move',action:0})).toMatch(/counting in/i)
+ expect(send({kind:'cancel-count-in'})).not.toBeNull()
+ now+=2000
+ expect(room.tick()).toBe(false)
+ expect(room.snapshot('host')?.hostNow).toBe(wait.hostNow)
+ now+=1000
+ expect(room.tick()).toBe(true)
+ const second=room.snapshot('host')!
+ expect(second.countIn).toBeUndefined()
+ expect(second.game?.round).toBe(2)
+ expect(second.game!.deadline!-second.hostNow).toBe(oldRoundTime)
+ expect(second.matchClock!.deadline-second.hostNow).toBe(wait.matchClock!.deadline-wait.hostNow)
+})
+
+it('counts in the next paired fixture with exactly those playing, not the other room members',()=>{
+ let now=10
+ const room=new Host('Host',()=>now)
+ const send=(seat:string,command:Command)=>room.command(seat,id(),room.rev,command)
+ expect(send('host',{kind:'config',settings:{...room.settings,game:'point',capacity:3}})).toBeNull()
+ const river=room.join('river','River')!,ash=room.join('ash','Ash')!
+ for(const name of ['river','ash'])expect(send(name,{kind:'ready'})).toBeNull()
+ expect(send('host',{kind:'start',countIn:true})).toBeNull()
+ const opening=room.snapshot('host')!.countIn!
+ expect(opening.seats).toHaveLength(2)
+ expect(opening.seats!.every(seat=>[room.owner,river.id,ash.id].includes(seat))).toBe(true)
+ now+=3000;expect(room.tick()).toBe(true)
+ expect(room.snapshot('host')!.game?.seats).toEqual(opening.seats)
+ room.game={...room.game!,done:true}
+ expect(send('host',{kind:'next'})).toBeNull()
+ const next=room.snapshot('host')!.countIn!
+ expect(next.label).toBe('Leg')
+ expect(next.round).toBe(2)
+ expect(next.seats).toHaveLength(2)
+ expect(next.seats).not.toEqual(opening.seats)
+})
+
+it('does not count in a second time when rematching a game ended by the match limit',()=>{
+ let now=1000
+ const room=new Host('Player',()=>now,true)
+ const send=(command:Command)=>room.command('host',id(),room.rev,command)
+ expect(send({kind:'config',settings:{...room.settings,game:'rectangles',matchLimitSeconds:60}})).toBeNull()
+ expect(send({kind:'start',countIn:true})).toBeNull()
+ now=4000;expect(room.tick()).toBe(true)
+ now=49000;expect(room.tick()).toBe(true)
+ now=52000;expect(room.tick()).toBe(true)
+ now=67000;expect(room.tick()).toBe(true)
+ expect(room.snapshot('host')?.matchClock?.expired).toBe(true)
+ expect(room.game?.round).toBe(2)
+ expect(send({kind:'next'})).toBeNull()
+ expect(room.snapshot('host')?.countIn?.round).toBe(1)
+ now+=3000;expect(room.tick()).toBe(true)
+ const restarted=room.snapshot('host')!
+ expect(restarted.countIn).toBeUndefined()
+ expect(restarted.game?.round).toBe(1)
+ expect(restarted.matchClock!.deadline-restarted.hostNow).toBe(60000)
 })

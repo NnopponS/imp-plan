@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+ <defs><radialGradient id="g"><stop stop-color="#426447"/><stop offset="1" stop-color="#132d29"/></radialGradient><pattern id="grain" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M0 28 28 0M-2 13 13-2M15 30 30 15" fill="none" stroke="#efc681" opacity=".08"/></pattern></defs>
+ <path d="M0 0h960v540H0z" fill="url(#g)"/><path d="M0 0h960v540H0z" fill="url(#grain)"/>
+ <rect x="31" y="31" width="898" height="478" rx="23" fill="none" stroke="#b29261"/><rect x="43" y="43" width="874" height="454" rx="19" fill="none" stroke="#78674a"/>
+ <g transform="translate(93 93)"><path d="M0 12h504v330H0z" fill="#17322c" stroke="#907754"/>
+  <path d="M30 75H460v95H44v126h411" fill="none" stroke="#67593f" stroke-width="44" stroke-linejoin="round"/>
+  <path d="M30 75H460v95H44v126h411" fill="none" stroke="#d6ae70" stroke-width="1.5" stroke-dasharray="6 8"/>
+  <g fill="#d7ad65" stroke="#f8d698"><path d="m144 63 12 12-12 12-12-12zm246 96 12 12-12 12-12-12zM44 208l12 12-12 12-12-12zm248 76 12 12-12 12-12-12z"/></g>
+  <g fill="#c4825b" stroke="#f5c497" stroke-width="2"><g><animateTransform data-cover-at="0.11s" attributeName="transform" type="translate" begin="indefinite" fill="remove" dur="1.41s" keyTimes="0;.4;.67;1" values="0 0;31 0;31 22;0 0"/><circle cx="222" cy="75" r="11"/></g><path d="m140 159 12 21h-24zm232 126 12 12-12 12-12-12z"/></g>
+  <path d="M460 279v34m-8-34v34m16-31h-24m24 8h-24m24 8h-24m24 8h-24" stroke="#d7bd81"/>
+ </g>
+ <g transform="translate(624 132)" stroke="#d1a46d" stroke-width="3" stroke-linejoin="round">
+  <path d="m31 45 80-33 82 41v114l-79 42-83-41Z" fill="#31523e"/><path d="m31 45 83 38 79-30m-79 30v126" fill="none"/>
+  <g fill="#fae0a3" stroke="none"><circle cx="108" cy="46" r="6"/><circle cx="66" cy="107" r="6"/><circle cx="92" cy="148" r="6"/><circle cx="60" cy="167" r="6"/><circle cx="154" cy="127" r="6"/><circle cx="174" cy="152" r="6"/></g>
+  <path d="M25 253h183m-183 28h183" stroke="#846c4f"/><rect x="34" y="241" width="43" height="51" rx="5" fill="#645035"/><rect x="92" y="241" width="43" height="51" rx="5" fill="#496246"/><rect x="150" y="241" width="43" height="51" rx="5" fill="#7a4836"/>
+  <path d="M47 267h17m37 0h22m38 0h21" stroke="#e6c18a"/>
+ </g>
+</svg>

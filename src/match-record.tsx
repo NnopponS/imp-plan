@@ -6,6 +6,7 @@ import './match-record.css'
 import {PointBowl} from './point-table-art'
 import {KnightResultImageActions,KnightResultPrint} from './knight-result'
 import {knightPrintData} from './knight-result-art'
+import {ResultPresentation} from './result-card'
 
 type RoundMark='move'|'wait'|'watch'|'paused'
 type ResultMark='win'|'draw'|'complete'|'closed'
@@ -53,6 +54,26 @@ function TableSeal({kind}:{kind:ResultMark}){
 }
 
 function resultLabel(g:GameView):{mark:ResultMark,label:string}{
+ if(g.secretVault?.result){
+  if(g.secretVault.result==='escaped')return {mark:'complete',label:'Vault opened'}
+  return {mark:'closed',label:g.secretVault.result==='timeout'?'Vault closed · time expired':'Vault closed · no attempts left'}
+ }
+ if(g.prisonPuzzle?.results){
+  if(g.prisonPuzzle.coop||g.seats.length===1)return g.prisonPuzzle.reward?{mark:'complete',label:'Window restored'}:{mark:'closed',label:'Window recorded · time expired'}
+  if(g.prisonPuzzle.results.filter(row=>row.rank===1).length>1)return {mark:'draw',label:'Shared window result'}
+  return {mark:'complete',label:'Window standings recorded'}
+ }
+ if(g.hiddenWell?.results){
+  if(g.hiddenWell.coop||g.seats.length===1)return g.hiddenWell.reward?{mark:'complete',label:'Atlas Key recovered'}:{mark:'closed',label:'Descent recorded · time expired'}
+  if(g.hiddenWell.results.filter(r=>r.rank===1).length>1)return {mark:'draw',label:'Shared descent result'}
+  return {mark:'complete',label:'Descent standings recorded'}
+ }
+ if(g.chamberUnlock){
+  const winners=g.chamberUnlock.standings.filter(row=>row.rank===1)
+  return winners.length===0?{mark:'closed',label:'Safe remained locked'}:winners.length>1?{mark:'draw',label:'Shared fastest unlock'}:{mark:g.seats.length===1?'complete':'win',label:g.seats.length===1?'Chamber opened':'Fastest unlock'}
+ }
+ if(g.halloweenMonster?.results)return g.halloweenMonster.results.filter(r=>r.rank===1).length>1?{mark:'draw',label:'Shared victory score'}:{mark:'complete',label:'Battle standings recorded'}
+ if(g.sigilDeduction?.end==='rounds'&&g.sigilDeduction.standings.filter(r=>r.rank===1).length>1)return {mark:'draw',label:'Shared lead'}
  if(g.treasureIsland?.result){
   const {reason,standings}=g.treasureIsland.result
   if(g.seats.length===1)return reason==='treasure'?{mark:'complete',label:'Treasure found'}:{mark:'closed',label:'Practice complete'}
@@ -60,7 +81,11 @@ function resultLabel(g:GameView):{mark:ResultMark,label:string}{
  }
  if(g.gradation)return g.gradation.winner===null?{mark:'draw',label:'Six-round draw'}:{mark:'win',label:(g.gradation.winner===0?'Copper':'Jade')+' wins'}
  if((g.wallGo2?.result?.winners.length??0)>1)return {mark:'draw',label:'Shared fortress'}
+ if((g.mysteryMarket?.leaders.length??0)>1)return {mark:'draw',label:'Shared lead'}
+ if((g.crookedCops?.results?.filter(row=>row.rank===1).length??0)>1)return {mark:'draw',label:'Shared lead'}
  if((g.auctionBingo?.leaders.length??0)>1)return {mark:'draw',label:'Shared lead'}
+ if(g.dicePoker?.end!=='clock'&&(g.dicePoker?.leaders.length??0)>1)return {mark:'draw',label:'Shared lead'}
+ if(g.sniperHoldem?.end!=='clock'&&(g.sniperHoldem?.leaders.length??0)>1)return {mark:'draw',label:'Shared lead'}
  if((g.hitStay?.leaders.length??0)>1)return {mark:'draw',label:'Shared lead'}
  if((g.doubtBet?.leaders.length??0)>1)return {mark:'draw',label:'Shared lead'}
  if((g.equationHighLow?.leaders.length??0)>1)return {mark:'draw',label:'Shared lead'}
@@ -104,14 +129,15 @@ export function LeagueStandings({snap,name}:{snap:Snapshot,name:SeatName}){
  </section>
 }
 
-export function MatchRecord({snap,name,active,onExport,onReturn,onNext,folio}:{snap:Snapshot,name:SeatName,active:boolean,onExport:()=>void,onReturn?:()=>void,onNext?:()=>void;folio?:ReactNode}){
+export function MatchRecord({snap,name,active,onExport,onReturn,onNext,folio}:{snap:Snapshot,name:SeatName,active:boolean,onExport?:()=>void,onReturn?:()=>void,onNext?:()=>void;folio?:ReactNode}){
  if(!snap.game?.done)return null
  const expired=snap.matchClock?.expired
  const {mark,label}=expired?{mark:'closed' as const,label:'Match time expired'}:resultLabel(snap.game)
  const knight=expired?null:knightPrintData(snap.game)
  const repeat=onNext&&<button className="match-action primary" type="button" disabled={!active} onClick={onNext}><TableMark kind={snap.seriesDone?'rematch':'next'}/>{snap.seriesDone?'Rematch':'Next leg'}</button>
  return <section className={'match-record'+(knight?' knight-match-record':'')} aria-label="Match record" data-board-result tabIndex={-1}>
-  {knight?<><div className="match-record-imprint"><TableSeal kind={mark}/><h3>Match record{folio}</h3></div><KnightResultPrint result={knight}/></>:<div className="match-record-imprint"><TableSeal kind={mark}/><div><h3>Match record{folio}</h3><p>{label}{mark==='win'&&snap.game.winner?' · '+name(snap.game.winner):''}</p>{expired&&<small>No winner or league points for this game.</small>}</div></div>}
+  {knight?<><div className="match-record-imprint"><TableSeal kind={mark}/><h3>Match record{folio}</h3></div><KnightResultPrint result={knight}/></>:<div className="match-record-imprint"><TableSeal kind={mark}/><div><h3>Match record{folio}</h3>{expired&&<small>No winner or league points for this game.</small>}</div></div>}
+  <ResultPresentation key={snap.match} game={snap.game} name={name} label={label} expired={expired}/>
   {!expired&&snap.game.symmetry?.results&&<section className="league-ledger" aria-label="Symmetrical Puzzle standings"><h4>Standings</h4>
    <ol role="list">{snap.game.symmetry.results.map(({seat,rank,score})=><li key={seat}>
     <b className="league-rank"><span className="sr">Rank </span>{rank}</b><span>{name(seat)}</span>
@@ -121,7 +147,7 @@ export function MatchRecord({snap,name,active,onExport,onReturn,onNext,folio}:{s
   <LeagueStandings snap={snap} name={name}/>
   <div className="match-record-actions">
    {knight&&<><KnightResultImageActions key={snap.match} result={knight}/>{repeat}</>}
-   {!expired&&<button className="match-action" type="button" onClick={onExport}><TableMark kind="export"/>Export result</button>}
+   {!expired&&onExport&&<button className="match-action" type="button" aria-description="Save a detailed local JSON file, including player names." onClick={onExport}><TableMark kind="export"/>Export result</button>}
    {onReturn&&<ReturnToLobby active={active} onReturn={onReturn}/>}
    {!knight&&repeat}
   </div>

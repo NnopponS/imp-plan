@@ -8,8 +8,9 @@ const forms:Cell[][]=[
  [[1,0],[0,1],[1,1],[2,1],[1,2]],[[0,0],[1,0],[2,0],[2,1],[2,2]],
  [[0,0],[1,0],[0,1],[1,1],[0,2]]
 ]
-export function orient(shape:number,transform:number):Cell[]{
- let cells=forms[shape].map(([x,y]):Cell=>[transform>=4?-x:x,y])
+export function orient(shape:number,transform:number):Cell[]{return orientCells(forms[shape],transform)}
+export function orientCells(form:readonly Cell[],transform:number):Cell[]{
+ let cells=form.map(([x,y]):Cell=>[transform>=4?-x:x,y])
  for(let i=0;i<transform%4;i++)cells=cells.map(([x,y]):Cell=>[-y,x])
  const loX=Math.min(...cells.map(c=>c[0])),loY=Math.min(...cells.map(c=>c[1]))
  return cells.map(([x,y])=>[x-loX,y-loY])

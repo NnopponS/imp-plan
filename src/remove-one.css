@@ -112,3 +112,10 @@
 }
 @media (prefers-reduced-motion:reduce){.remove-hand .remove-card,.remove-seat .remove-card{animation:none!important}}
 [data-game-motion=off] :is(.remove-hand,.remove-seat) .remove-card{animation:none!important}
+
+/* These standing figures belong to the named seats below them, not the backdrop. */
+.remove-shared{padding-top:38px}
+.remove-seat{grid-template-rows:auto auto auto auto;--figure-height:clamp(62px,12vw,156px)}
+.remove-seat svg.wardrobe-figure{height:var(--figure-height);width:auto;max-width:100%;margin-bottom:-3px;filter:drop-shadow(0 4px 4px #1a1010)}
+@media(max-width:750px){.remove-seat{--figure-height:clamp(51px,15vw,106px)}}
+@media(min-width:650px) and (max-height:535px){.remove-seat{--figure-height:58px}.remove-shared{padding-top:31px}}

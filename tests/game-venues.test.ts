@@ -22,10 +22,11 @@ it('does not imply unaired slots or unsupported settings were played',()=>{
  expect(getGameVenue({id:'S4-01',season:4,category:'New event'})).toMatchObject({kind:'unconfirmed',label:'Setting unconfirmed'})
 })
 
-it('labels all currently playable adaptations without assigning an unconfirmed or unaired venue',()=>{
+it('labels the original playable fan table without implying the unaired slot was played',()=>{
  for(const item of catalog.filter(entry=>entry.game)){
   const venue=getGameVenue(item)
-  expect(['unconfirmed','unaired']).not.toContain(venue.kind)
+  if(item.id==='S1-16')expect(venue).toMatchObject({kind:'unaired',caption:'Season 1 · Not played on air'})
+  else expect(['unconfirmed','unaired']).not.toContain(venue.kind)
   expect(venue.caption).toMatch(new RegExp('^Season '+item.season+' · '))
  }
 })

@@ -1,7 +1,7 @@
 import {useId,useLayoutEffect,useRef,useState} from 'react'
 import {mills,points,type GameView} from './engine'
 import {base} from './brand'
-import {PlayerFigure} from './player-wardrobe'
+import {SeatFigure} from './seat-figure'
 import type {Seat} from './room'
 import {CarvedBoard,MorrisMark,MorrisPawn,morrisPosition as p} from './morris-art'
 import './morris.css'
@@ -41,7 +41,7 @@ export function MorrisBoard({v,you,name,active,seats,submit}:{v:GameView;you:str
  return <section className="morris-stage" aria-label="Nine Men’s Morris table">
   <img className="morris-chamber-art" src={base+'art/morris-stone-chamber.svg'} alt="" width={1400} height={780} decoding="async"/>
   {actor&&<div key={actor.id} className="morris-actor" data-morris-actor={v.seats.indexOf(actor.id)} aria-hidden="true">
-   <PlayerFigure look={actor.appearance??0}/>
+   <SeatFigure seat={actor} ordinal={seats.indexOf(actor)}/>
    <span>{actor.name}</span>
   </div>}
   <header className="morris-score">

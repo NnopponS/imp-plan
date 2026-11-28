@@ -1,5 +1,6 @@
 import {expect,test} from '@playwright/test'
 import {startMatch} from './start-match'
+import {expectedCatalog} from './catalog-expectations'
 
 test.describe('engraved in-game art',()=>{
  for(const [game,title,material,width,height] of [
@@ -38,16 +39,30 @@ test.describe('engraved in-game art',()=>{
    await expect(engraving).toBeVisible()
   })
  }
- test('each playable game gets a corresponding actual table mark',async({page})=>{
-  await page.emulateMedia({reducedMotion:'reduce'})
+ const keys=expectedCatalog().playableKeys
+ test('the practice gallery covers the entire playable catalog',async({page})=>{
   await page.goto('./')
-  const ids=await page.locator('button[id^="practice-gallery-"]').evaluateAll(nodes=>nodes.map(node=>node.id.replace('practice-gallery-','')))
-  expect(ids.length).toBeGreaterThanOrEqual(30)
-  for(const game of ids){
-   await page.locator('#practice-gallery-'+game).click()
-   await startMatch(page)
-   await expect(page.locator('.match .table-makers-mark')).toHaveAttribute('data-table-game',game)
-   await page.getByRole('button',{name:'Leave room',exact:true}).click()
-  }
+  const gallery=page.locator('button[id^="practice-gallery-"]')
+  expect(keys.length).toBeGreaterThanOrEqual(30)
+  await expect(gallery).toHaveCount(keys.length)
+  expect(await gallery.evaluateAll(nodes=>nodes.map(node=>node.id.replace('practice-gallery-','')).sort())).toEqual(keys)
  })
+ // Each real opening may include a full three-second countdown. Give small
+ // batches their own normal test deadline, without suppressing those scenes.
+ const batchSize=5
+ for(let i=0;i<keys.length;i+=batchSize){
+  const batch=keys.slice(i,i+batchSize)
+  test('actual table engravings: '+batch.join(', '),async({page})=>{
+   await page.emulateMedia({reducedMotion:'reduce'})
+   await page.goto('./')
+   for(const game of batch)await test.step(game,async()=>{
+    await page.locator('#practice-gallery-'+game).click()
+    await startMatch(page)
+    const engraving=page.locator('.room[data-live-match] .match .table-makers-mark')
+    await expect(engraving).toHaveAttribute('data-table-game',game)
+    await expect(engraving.locator('[data-token-engraving] path').first()).toBeAttached()
+    await page.getByRole('button',{name:'Leave room',exact:true}).click()
+   })
+  })
+ }
 })

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+ <defs>
+  <radialGradient id="night" cx="50%" cy="45%" r="65%"><stop stop-color="#775766"/><stop offset=".65" stop-color="#35283c"/><stop offset="1" stop-color="#221a26"/></radialGradient>
+  <linearGradient id="gold" x2=".8" y2="1"><stop stop-color="#f2d49d"/><stop offset=".5" stop-color="#af7950"/><stop offset="1" stop-color="#8c634d"/></linearGradient>
+  <pattern id="lines" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 16 16 0M-4 4 4-4m8 24 8-8" stroke="#e9c99c" stroke-opacity=".14" stroke-width="1"/></pattern>
+  <g id="cell"><rect width="42" height="42" rx="4" fill="currentColor" stroke="#efcfa0" stroke-width="1.7"/><path d="M7 31V8h23m5 4v23H13" stroke="#f0d9a8" stroke-opacity=".58" fill="none"/></g>
+  <g id="pin"><path d="m0-8 8 8-8 8-8-8z" fill="#272030" stroke="#f2d7a0" stroke-width="1.7"/></g>
+  <g id="ring" fill="none"><circle r="83" stroke="#a57355" stroke-width="3"/><circle r="72" stroke="#dcb988" stroke-dasharray="2 6" stroke-width="1.6"/><circle r="57" stroke="#a87960" stroke-width="1.5"/>
+   <path d="M0-82v15m0 134v15M-82 0h15m134 0h15M-20 2v-12a20 20 0 0 1 40 0V2m-27 0h54v29h-54zM0 8v13" stroke="#e4bf86" stroke-width="2.5"/>
+  </g>
+ </defs>
+ <rect width="960" height="540" fill="url(#night)"/>
+ <path d="M37 30h886v480H37Z" fill="url(#lines)" stroke="#906950"/>
+ <g fill="none" stroke="#c69a70" opacity=".52"><circle cx="491" cy="265" r="188"/><circle cx="491" cy="265" r="221" stroke-dasharray="2 7"/><path d="M491 32v472M74 270h812m-644-179 503 356m0-356L242 447"/></g>
+ <path d="M237 70h486l75 64v258l-75 63H237l-75-63V134z" fill="#211a29" fill-opacity=".57" stroke="url(#gold)" stroke-width="2"/>
+ <path d="M246 84h468l70 56v247l-70 54H246l-70-54V140z" fill="none" stroke="#c39b73" stroke-opacity=".62" stroke-dasharray="2 5"/>
+ <text x="480" y="120" fill="#edd0a5" font-family="Georgia,serif" font-size="17" letter-spacing="7" text-anchor="middle">THE FRAGMENT SAFE</text>
+ <g transform="translate(655 264)"><g><animateTransform data-cover-at="0.24s" attributeName="transform" type="rotate" begin="indefinite" fill="remove" dur="1.56s" keyTimes="0;.45;.77;1" values="0;19;-4;0"/><use href="#ring"/></g></g>
+ <g color="#bc8d5a" transform="translate(257 156) rotate(-12 64 64)"><use href="#cell" x="44"/><use href="#cell" y="44"/><use href="#cell" x="44" y="44"/><use href="#cell" x="44" y="88"/><use href="#cell" x="88" y="88"/><use href="#pin" x="65" y="21"/></g>
+ <g color="#80a097" transform="translate(356 260) rotate(9 65 45)"><use href="#cell"/><use href="#cell" x="88"/><use href="#cell" y="44"/><use href="#cell" x="44" y="44"/><use href="#cell" x="88" y="44"/><use href="#pin" x="21" y="21"/></g>
+ <g color="#a87070" transform="translate(461 155) rotate(32 40 72) scale(.83)"><use href="#cell"/><use href="#cell" y="44"/><use href="#cell" y="88"/><use href="#cell" y="132"/><use href="#cell" x="44" y="88"/><use href="#pin" x="21" y="21"/></g>
+ <g fill="#e8c18c" font-family="Georgia,serif" font-size="12" letter-spacing="5" text-anchor="middle">
+  <text x="480" y="408">ASSEMBLE · DECIPHER · OPEN</text>
+ </g>
+ <g stroke="#d6a983" fill="none"><path d="M63 51h58M63 51v51m834-51h-58m58 0v51M63 487h58m-58 0v-51m834 51h-58m58 0v-51"/><path d="m99 267 12-12 12 12-12 12zm743 0 12-12 12 12-12 12z"/></g>
+</svg>

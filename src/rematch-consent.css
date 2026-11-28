@@ -1,0 +1,18 @@
+.rematch-dialog{
+ width:min(440px,calc(100% - 24px));max-height:calc(100% - 24px);max-height:calc(100dvh - 24px);
+ overflow:auto;box-sizing:border-box;padding:0;border:1px solid #a57b48;border-radius:7px;
+ color:#efe3ce;background:#211719;box-shadow:0 20px 65px #080607ab
+}
+.rematch-dialog::backdrop{background:#0b0709b3}
+.rematch-heading{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:14px;padding:14px 16px;background:#522e2b;border-bottom:1px solid #a57b48}
+.rematch-heading svg{width:40px;height:40px;color:#f5d095}
+.rematch-heading p{margin:0 0 3px;color:#f2c998;overflow-wrap:anywhere;font-size:.86rem}
+.rematch-heading h2{margin:0;color:#fff0d6;font:700 clamp(1.2rem,5vw,1.55rem)/1.18 Georgia,serif}
+.rematch-message{padding:14px 16px 16px}
+.rematch-message p{margin:0 0 14px}
+.rematch-choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rematch-choices button,.rematch-note button{min-height:44px;margin:0}
+.rematch-choices button:not(.primary),.rematch-note button{background:#31251f;border-color:#956b42;color:#f2dfbc}
+.rematch-choices button:focus-visible,.rematch-note button:focus-visible{outline:2px solid #f5d095;outline-offset:2px}
+.rematch-note{display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap;margin:9px 0;padding:8px 10px;border:1px solid #956b42;border-radius:5px;background:#2b201e;color:#f2dfbc}
+.rematch-note p{margin:0}

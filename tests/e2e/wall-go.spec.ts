@@ -1,6 +1,6 @@
 import {expect,test,type Page} from '@playwright/test'
 import {chooseGame,selectedGame,chooseSetting} from '../lobby-controls'
-import {startMatch} from './start-match'
+import {acceptRematch,startMatch} from './start-match'
 
 const arena=(page:Page)=>page.getByRole('region',{name:'Wall Go territory board'})
 const cell=(page:Page,coordinate:string)=>arena(page).getByRole('button',{name:new RegExp('^'+coordinate+'\\b')})
@@ -121,6 +121,7 @@ test('Wall Go commits on board edges by keyboard, touch and mouse without sharin
   }
   expect(await guest.evaluate(()=>document.documentElement.scrollWidth)).toBe(360)
   await host.getByRole('button',{name:'Rematch'}).click()
+  await acceptRematch(guest)
   await expect(mode(host)).toContainText('Mina’s turn')
   await expect(walls(host)).toHaveCount(0)
  }finally{await Promise.allSettled([desk.close(),phone.close()])}

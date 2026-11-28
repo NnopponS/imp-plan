@@ -1,3 +1,4 @@
+import {prisonSizes,type PrisonSize} from './prison-puzzle'
 import {symmetryAxes} from './symmetry'
 import {useId,useRef,useState,type CSSProperties,type KeyboardEvent,type ReactNode} from 'react'
 import {fragmentCounts,type FragmentCount} from './fragments'
@@ -161,8 +162,11 @@ export function TableInstruments({snap,solo,readOnly,config}:{snap:Snapshot;solo
  const noBots=hold||humanOnly(s.game)
  const hasBots=snap.seats.some(seat=>seat.bot)
  const dualGame=s.game==='divine'||s.game==='knight'
- const gameTimer=s.game==='hitStay'||s.game==='treasureIsland'||s.game==='doubtBet'||s.game==='gradation'||s.game==='auction'&&!hold||s.game==='remove'||s.game==='secret'||s.game==='heavy13'||s.game==='wallGo'||s.game==='colorLink'||s.game==='threeRow'||(s.game==='tripleDice'||s.game==='auctionBingo'||s.game==='equationHighLow')||s.game==='hiddenWord'||s.game==='unknown'
+ const gameTimer=s.game==='gemMarket'||s.game==='zoo'||s.game==='sigilDeduction'||s.game==='crookedCops'||s.game==='virusGame'||s.game==='mysteryMarket'||s.game==='eitherOr'||s.game==='sniperHoldem'||s.game==='dicePoker'||s.game==='hitStay'||s.game==='treasureIsland'||s.game==='doubtBet'||s.game==='gradation'||s.game==='auction'&&!hold||s.game==='remove'||s.game==='secret'||s.game==='heavy13'||s.game==='wallGo'||s.game==='colorLink'||s.game==='threeRow'||(s.game==='tripleDice'||s.game==='auctionBingo'||s.game==='equationHighLow')||s.game==='hiddenWord'||s.game==='unknown'
  const switches=[
+  ...(s.game==='prisonPuzzle'?[{label:'Allow flipped prison pieces',face:'Flip pieces',mark:'loop' as const,checked:!!s.prisonReflect,change:()=>config({prisonReflect:!s.prisonReflect})},
+   ...(!solo?[{label:'Share the prison window',face:'Shared turns',mark:'casual' as const,checked:!!s.prisonCoop,change:()=>config({prisonCoop:!s.prisonCoop})}]:[])]:[]),
+  ...(s.game==='hiddenWell'&&!solo?[{label:'Share the Atlas descent',face:'Shared turns',mark:'casual' as const,checked:!!s.wellCoop,change:()=>config({wellCoop:!s.wellCoop})}]:[]),
   ...(s.game==='coopPuzzle'?[{label:'Allow mirrored pieces',face:'Flip pieces',mark:'loop' as const,checked:s.coopReflect??false,change:()=>config({coopReflect:!s.coopReflect})}]:[]),
   ...(s.game==='gradation'?[{label:'Secret double-point gate',face:'Marked gate',mark:'key' as const,checked:s.gradationMarked??false,change:()=>config({gradationMarked:!s.gradationMarked})}]:[]),
   ...(s.game==='divine'?[{label:'Deduce the numeral key',face:'Hidden numerals',mark:'key' as const,checked:s.divineHard??false,change:()=>config({divineHard:!s.divineHard})}]:[]),
@@ -185,13 +189,15 @@ export function TableInstruments({snap,solo,readOnly,config}:{snap:Snapshot;solo
    {s.game==='symmetry'&&<Choices name="Mirror axis" value={s.symmetryAxis??'surprise'} readOnly={readOnly}
     choices={[{value:'surprise',label:'Surprise me',face:'Surprise'},...symmetryAxes.map(axis=>({value:axis,label:axis[0].toUpperCase()+axis.slice(1)}))]}
     choose={value=>config({symmetryAxis:symmetryAxes.find(axis=>axis===value)})}/>}
+   {s.game==='prisonPuzzle'&&<Choices name="Window size" value={String(s.prisonSize??5)} readOnly={readOnly}
+    choices={prisonSizes.map(n=>({value:String(n),label:n+' × '+n,face:n+' × '+n}))} choose={size=>config({prisonSize:Number(size) as PrisonSize})}/>}
    {s.game==='divine'&&<Timer name="Time limit" seconds={s.seconds} presets={[120,300,600,900]} readOnly={readOnly} minutes config={config}/>}
    {s.game==='knight'&&<Timer name="Minutes" seconds={s.seconds} presets={[180,240,300,360,420,480]} readOnly={readOnly} minutes config={config}/>}
    {s.game==='auction'&&!solo&&<Choices name="Time Auction mode" caption="Auction mode" value={hold?'hold':'sealed'} readOnly={readOnly} choose={v=>config({auctionMode:v==='hold'?'hold':'sealed'})}
     choices={[{value:'sealed',label:'Sealed bids',face:'Sealed',art:<Mark name="sealed"/>},{value:'hold',label:'Hold & release (episode-inspired)',face:'Hold & release',art:<Mark name="hold"/>,unavailable:hasBots?'Remove bots to use Hold & release.':undefined}]}/>}
-   {gameTimer&&<Timer name={s.game==='treasureIsland'?'Seconds per auction or expedition':s.game==='doubtBet'?'Seconds per declaration or response':s.game==='gradation'?'Seconds to arrange the weights':s.game==='colorLink'?'Seconds to place or respond':s.game==='secret'?'Seconds per contact round':s.game==='heavy13'?'Seconds per selection or placement':s.game==='threeRow'?'Seconds per turn or ballot':s.game==='auctionBingo'?'Seconds per shape or bid phase':s.game==='equationHighLow'?'Seconds per wager or declaration':s.game==='tripleDice'?'Seconds to seal three dice':s.game==='wallGo'||s.game==='unknown'||s.game==='hitStay'?'Seconds per turn':s.game==='hiddenWord'?'Seconds per word phase':'Seconds to submit'}
-    caption={s.game==='hitStay'||s.game==='treasureIsland'?'Phase clock':s.game==='doubtBet'?'Turn clock':s.game==='colorLink'?'Link clock':s.game==='secret'?'Contact clock':s.game==='heavy13'?'Play clock':s.game==='wallGo'||s.game==='threeRow'||s.game==='unknown'?'Turn clock':s.game==='hiddenWord'?'Word clock':'Submission clock'}
-    seconds={s.seconds} presets={(s.game==='doubtBet'||s.game==='colorLink'||(s.game==='tripleDice'||s.game==='auctionBingo'||s.game==='equationHighLow'))?[15,30,45,60,90]:s.game==='heavy13'?[15,25,45,60,90]:[10,15,25,45,60,90]} readOnly={readOnly} config={config}/>}
+   {gameTimer&&<Timer name={s.game==='gemMarket'?'Seconds per auction, briefing or swap':s.game==='zoo'?'Seconds per Zoo phase':s.game==='sigilDeduction'?'Seconds per research or nomination phase':s.game==='crookedCops'?'Seconds per route, patrol, or ballot':s.game==='virusGame'?'Seconds per sealed order':s.game==='mysteryMarket'?'Seconds to seal each ticket':s.game==='eitherOr'?'Seconds per decision and park turn':s.game==='sniperHoldem'?'Seconds per bet or declaration':s.game==='dicePoker'?'Seconds per draw or wager phase':s.game==='treasureIsland'?'Seconds per auction or expedition':s.game==='doubtBet'?'Seconds per declaration or response':s.game==='gradation'?'Seconds to arrange the weights':s.game==='colorLink'?'Seconds to place or respond':s.game==='secret'?'Seconds per contact round':s.game==='heavy13'?'Seconds per selection or placement':s.game==='threeRow'?'Seconds per turn or ballot':s.game==='auctionBingo'?'Seconds per shape or bid phase':s.game==='equationHighLow'?'Seconds per wager or declaration':s.game==='tripleDice'?'Seconds to seal three dice':s.game==='wallGo'||s.game==='unknown'||s.game==='hitStay'?'Seconds per turn':s.game==='hiddenWord'?'Seconds per word phase':'Seconds to submit'}
+    caption={s.game==='gemMarket'||s.game==='sigilDeduction'||s.game==='sniperHoldem'||s.game==='dicePoker'||s.game==='hitStay'||s.game==='treasureIsland'?'Phase clock':s.game==='doubtBet'?'Turn clock':s.game==='colorLink'?'Link clock':s.game==='secret'?'Contact clock':s.game==='heavy13'?'Play clock':s.game==='wallGo'||s.game==='threeRow'||s.game==='unknown'?'Turn clock':s.game==='hiddenWord'?'Word clock':'Submission clock'}
+    seconds={s.seconds} presets={s.game==='gemMarket'?[15,25,45,60,90,180]:(s.game==='mysteryMarket'||s.game==='doubtBet'||s.game==='colorLink'||(s.game==='tripleDice'||s.game==='auctionBingo'||s.game==='equationHighLow'))?[15,30,45,60,90]:s.game==='heavy13'?[15,25,45,60,90]:[10,15,25,45,60,90]} readOnly={readOnly} config={config}/>}
    {s.game==='fragments'&&<>
     <Timer name="Exhibit study time" caption="Study clock" seconds={s.fragmentStudySeconds??45} presets={[20,30,45,60,90]} readOnly={readOnly} config={({seconds})=>config({fragmentStudySeconds:seconds})}/>
     <Timer name="Seconds per recall question" caption="Recall clock" seconds={s.fragmentRecallSeconds??20} presets={[10,15,20,30,45,60]} readOnly={readOnly} config={({seconds})=>config({fragmentRecallSeconds:seconds})}/>
@@ -206,6 +212,7 @@ export function TableInstruments({snap,solo,readOnly,config}:{snap:Snapshot;solo
    {!noBots&&<Choices name="Bot difficulty" value={s.botLevel??'normal'} readOnly={readOnly} choose={v=>config({botLevel:v as 'easy'|'normal'|'hard'})}
     choices={[{value:'easy',label:'Easy',art:<Stones count={1}/>},{value:'normal',label:'Standard',art:<Stones count={2}/>},{value:'hard',label:'Hard',art:<Stones count={3}/>}]}/>}
    {switches.length>0&&<div className="instrument-latches">{switches.map(item=><Latch key={item.label} {...item} readOnly={readOnly||!!('disabled'in item&&item.disabled)}/>)}</div>}
+   {s.game==='secretVault'&&<p className="instrument-caption">Shared 5-minute timer · 5 code attempts</p>}
    <MatchLimit key={s.game} seconds={s.matchLimitSeconds??0} readOnly={readOnly} config={config}/>
   </div>
  </section>

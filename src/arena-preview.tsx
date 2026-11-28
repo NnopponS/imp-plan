@@ -439,6 +439,24 @@ function Gradation(){
 function Flags(){
  return <>{[0,1,2].map(i=><g key={i} className="ap-pop" style={time(180+i*240)} transform={`translate(${72+i*20} 51)`}><path d="M0 0h16v23H0zM3 4h10v9H3zM3 17h10" className="ap-gold-line"/><path d={i===0?'M4 8h8':i===1?'M8 5v7':'M5 11l3-5 3 5'} className="ap-rose-fill"/></g>)}<path d="M88 84l7 7 13-13" className="ap-gold-line ap-draw" style={time(1000)}/></>
 }
+function QuestionTruthPreview(){
+ return <>
+  <path d="M54 53H155v34H54z" className="ap-secondary-line"/>
+  {[0,1,2,3,4,5,6,7].map(i=><g key={i} transform={'translate('+(59+i*11)+' 58)'}>
+   <g className="ap-pop" style={time(150+i*125)}><rect className={i===2||i===5?'ap-rose-fill':'ap-gold-line'} width="9" height="24" rx="1"/>
+    <path d="M2 10h5v5H2zm0 0 2.5 2.5L7 10" className="ap-gold-line" strokeWidth=".7"/>
+   </g></g>)}
+   <path d="M64 49v-6h55v6m-30-15 3 4 3-4 3 4" className="ap-gold-line ap-draw" style={time(1350)}/>
+ </>
+}
+function RulesRaceDemo(){
+ return <>
+  <path className="ap-gold-line" d="M59 48h78v18H67v21h77m-70-39v6m25-6v6m24-6v6m-39 12v6m24-6v6m-16 15v-6m23 6v-6"/>
+  <path className="ap-pop ap-jade-fill" d="m105 42 5 6-5 6-5-6z" style={time(340)}/>
+  <circle className="ap-pop ap-rose-fill" cx="74" cy="86" r="5" style={time(810)}/>
+  <path className="ap-draw ap-gold-line" d="M130 86h13m-5-3 5 3-5 3" style={time(1450)}/>
+ </>
+}
 function BigSmall(){
  return <>
   <g transform="translate(60 37)"><g className="ap-pop" style={time(220)}><rect className="ap-gold-line" width="29" height="45" rx="3"/><path className="ap-gold-line" d="M17 32V14L8 27h13"/></g></g>
@@ -535,14 +553,145 @@ function PiggyBankPreview(){
   <circle cx="75" cy="43" r="3.5" className="ap-rose-fill ap-pop" style={time(610)}/>
  </g>
 }
+function UnlockPreview(){
+ return <g>
+  <path d="M34 42h132l10 10v39l-10 10H34L24 91V52Z" className="ap-secondary-line"/>
+  <path d="M42 60h9v-9h9v9h9v9h-9v9h-9v-9h-9Z" className="ap-gold-fill ap-pop" style={time(225)}/>
+  <path d="M80 70h6v-7h7v7h7v14H80Z" className="ap-rose-fill ap-pop" style={time(570)}/>
+  <circle cx="138" cy="72" r="18" className="ap-gold-line"/>
+  <path d="M134 72v-5a4 4 0 0 1 8 0v5m-10 0h12v8h-12z" className="ap-gold-line ap-pop" style={time(1000)}/>
+ </g>
+}
+function WellPreview(){
+ return <g>
+  <path d="m100 29 25 9 10 19v23l-12 12H77L65 80V57l10-19z" className="ap-gold-line"/>
+  <circle cx="100" cy="64" r="22" className="ap-secondary-line"/>
+  <path d="M83 77h12V65h10V53h12" className="ap-gold-line ap-draw" style={time(480)}/>
+  <circle cx="117" cy="53" r="5" className="ap-rose-fill ap-pop" style={time(810)}/>
+ </g>
+}
+function EitherOrPreview(){
+ return <g><path d="M100 86V72m0 0L80 55m20 17 20-17" className="ap-gold-line ap-draw" style={time(150)}/>
+  <Tile x={72} y={53} label="A"/><Tile x={129} y={53} label="B"/><Tile x={100} y={85} label="◆"/>
+ </g>
+}
+function SecretVaultPreview(){
+ return <g>
+  <path d="M61 91V47l17-17h44l17 17v44Z" className="ap-secondary-line"/>
+  <path d="M69 90V50l13-12h36l13 12v40" className="ap-gold-line"/>
+  <circle cx="100" cy="60" r="12" className="ap-rose-fill ap-pop" style={time(300)}/>
+  <path d="m100 53 2 5 5 2-5 2-2 5-2-5-5-2 5-2zM88 79h24" className="ap-gold-line ap-draw" style={time(750)}/>
+  <path d="M47 91h106" className="ap-secondary-line"/>
+ </g>
+}
+function DicePokerPreview(){
+ return <g>
+  <path d="M38 45H162l12 10v36l-12 10H38L26 91V55Z" className="ap-secondary-line"/>
+  <path d="M42 50h116l11 9v28l-11 9H42l-11-9V59Z" className="ap-secondary-line"/>
+  {[4,4,4,1,6].map((v,i)=><Tile key={i} x={49+i*25} y={67} label={i===3?'↻':String(v)} motion="ap-pop" delay={150+i*185}/>)}
+ </g>
+}
+function CardJanggiPreview(){
+ return <g>
+  <rect x="46" y="35" width="50" height="60" rx="2" className="ap-board-fill" stroke="#ba8652"/>
+  <path d="M56 35v60m10-60v60m10-60v60m10-60v60M46 45h50m-50 10h50m-50 10h50m-50 10h50m-50 10h50" stroke="#ba8652" opacity=".74" strokeWidth=".7"/>
+  <path d="m68 37 6 0 2 3-2 3h-6l-2-3zm0 50h6l2 3-2 3h-6l-2-3z" fill="#c28361" stroke="#ffe4b1" strokeWidth=".5"/>
+  <path d="M71 80q-5-11-20-10m20 10q5-11 20-10" className="ap-gold-line ap-draw" style={time(550)}/>
+  <circle cx="51" cy="70" r="2" className="ap-gold-line ap-pop" style={time(900)}/><circle cx="91" cy="70" r="2" className="ap-gold-line ap-pop" style={time(1100)}/>
+  <g transform="translate(120 47) rotate(8 15 18)" className="ap-pop" style={time(180)}>
+   <rect width="30" height="37" rx="3" fill="#d9b176" stroke="#fff0bb"/>
+   <path d="m7 28 4-9 5-5-2-3 4 1 3-4 2 7 4 5-3 3-6-2-4 7Z" fill="none" stroke="#4b3021" strokeWidth="1.25"/>
+  </g>
+ </g>
+}
+function PrisonPreview(){
+ return <g>
+  <path d="M73 90V47l14-15h26l14 15v43z" className="ap-gold-line"/>
+  <path d="M79 49h42v36H79zM93 49v36m14-36v36m-28-24h42M79 73h42" className="ap-secondary-line"/>
+  <path d="M79 49h14v24H79zM107 61h14v24h-14z" className="ap-rose-fill ap-pop" style={time(320)}/>
+  <path d="M93 49h28v12H93zM79 73h28v12H79z" className="ap-gold-line ap-draw" style={time(720)}/>
+ </g>
+}
+function SniperPreview(){
+ return <g>
+  <path d="M35 47h130l13 12v21l-13 12H35L22 80V59Z" className="ap-secondary-line"/>
+  <circle cx="100" cy="69" r="27" className="ap-secondary-line"/>
+  {[4,5,6,7].map((v,i)=><Tile key={i} x={58+i*26} y={67} label={String(v)} motion="ap-pop" delay={150+i*155}/>)}
+  <path d="M91 94h18m-9-8v16" className="ap-gold-line ap-pop" style={time(850)}/>
+ </g>
+}
+function MarketPreview(){
+ return <g>
+  <path d="M32 35h135v58H32zM39 52h121m-121 15h121m-121 15h121" className="ap-secondary-line"/>
+  <path d="M49 77l19-11 19 7 20-24 20 7 21-16" className="ap-gold-line ap-draw" style={time(200)}/>
+  <path d="M56 86V73m20 13V71m20 15V66m20 20V60m20 26V54" className="ap-rose-line ap-draw" style={time(540)}/>
+  <path d="M144 41l7-3-1 7" className="ap-gold-line ap-pop" style={time(980)}/>
+ </g>
+}
+function VirusStill(){
+ return <g><ellipse cx="100" cy="64" rx="49" ry="20" fill="none" stroke="#c7a36c" strokeDasharray="3 3"/>
+  <Tile x={51} y={64} label="1"/><Tile x={149} y={64} label="6"/><Tile x={100} y={44} label="◆"/>
+  <path d="m100 56 10 10-10 10-10-10z" stroke="#d8bb79" fill="#6c7659"/>
+ </g>
+}
+function HalloweenPreview(){
+ return <g>
+  <path d="M63 44q10-10 23 0v26H63zm25 0q11-10 23 0v26H88zm25 0q11-10 23 0v26h-23z" className="ap-secondary-line"/>
+  <path d="M69 56h4m6 0h4m11 1h4m5 0h4m11-1h4m6 0h4" className="ap-gold-line ap-draw" style={time(400)}/>
+  <path d="m68 80 7-6 7 6-7 6Zm26 0 7-6 7 6-7 6Z" className="ap-rose-fill ap-pop" style={time(820)}/>
+ </g>
+}
+function CrookedCopsPreview(){
+ return <g>
+  <path d="M65 38h70v48H65zm0 16h70M65 70h70M82 38v48m18-48v48m18-48v48" className="ap-secondary-line"/>
+  <path d="M82 70h18V54h18" className="ap-gold-line ap-draw" style={time(340)}/>
+  <circle cx="82" cy="70" r="4" className="ap-gold-line ap-pop" style={time(180)}/>
+  <circle cx="118" cy="54" r="5" className="ap-rose-fill ap-pop" style={time(690)}/>
+  <path d="m96 82 4-4 4 4-4 4z" className="ap-gold-line"/>
+ </g>
+}
+function SigilPreview(){
+ return <g>
+  <path d="M34 43h132l10 9v40l-10 9H34l-10-9V52Z" className="ap-secondary-line"/>
+  {[0,1,2,3].map(i=><Tile key={i} x={52+i*32} y={66} label={i===1?'◇':i===2?'↔':'·'} motion="ap-pop" delay={200+i*180}/>)}
+  <path d="M69 86h62" className="ap-gold-line ap-draw" style={time(850)}/>
+ </g>
+}
 const previewScenes={
+ gemMarket:{ms:1800,draw:()=> <g>
+  <rect x="55" y="35" width="90" height="55" rx="3" className="ap-secondary-line"/>
+  <Tile x={72} y={60} label="?" /><Tile x={100} y={60} label="◇" /><Tile x={128} y={60} label="?" />
+  <path d="M57 44C71 24 113 22 142 39m-7-2 7 2-1-7m1 52c-18 15-62 15-84-1m8 1-8-1 1 7" className="ap-gold-line ap-draw" style={time(165)}/>
+ </g>},
+ zoo:{ms:1850,draw:()=> <g>
+  <path d="M72 39h58v52H72zM72 49h58m-58 11h58m-58 10h58m-58 11h58m-46-42v52m11-52v52m12-52v52m12-52v52" className="ap-secondary-line"/>
+  <path d="M101 38v41m-4-4 4 5 4-5" className="ap-gold-line ap-draw" style={time(150)}/>
+  <rect x="74" y="82" width="8" height="7" rx="1" fill="#9eaf86" className="ap-pop" style={time(430)}/>
+  <rect x="86" y="82" width="8" height="7" rx="1" fill="#b48c67" className="ap-pop" style={time(790)}/>
+  <rect x="97" y="82" width="8" height="7" rx="1" fill="#97bbc4" className="ap-pop" style={time(1150)}/>
+  <Tile x={53} y={60} label="A"/><Tile x={149} y={60} label="B"/>
+ </g>},
+ sigilDeduction:{ms:1650,draw:SigilPreview},
+ crookedCops:{ms:1800,draw:CrookedCopsPreview},
+ halloweenMonster:{ms:1800,draw:HalloweenPreview},
+ virusGame:{ms:1600,draw:VirusStill},
+ mysteryMarket:{ms:1820,draw:MarketPreview},
+ secretVault:{ms:1800,draw:SecretVaultPreview},
+ dicePoker:{ms:1600,draw:DicePokerPreview},
+ cardJanggi:{ms:1770,draw:CardJanggiPreview},
+ prisonPuzzle:{ms:1800,draw:PrisonPreview},
+ sniperHoldem:{ms:1680,draw:SniperPreview},
+ eitherOr:{ms:1700,draw:EitherOrPreview},
+ hiddenWell:{ms:1850,draw:WellPreview},
+ rulesRace:{ms:1880,draw:RulesRaceDemo},
+ chamberUnlock:{ms:1710,draw:UnlockPreview},
  hitStay:{ms:1700,draw:HitStayStill},
  treasureIsland:{ms:2100,draw:TreasureIslandPreview},
  piggyBank:{ms:1800,draw:PiggyBankPreview},
  equationTower:{ms:1900,draw:EquationTowerPreview},
  doubtBet:{ms:2070,draw:DoubtBetPreview},
  equationHighLow:{ms:2110,draw:EquationHighLowPreview},
- bigSmall:{ms:2150,draw:BigSmall},wallGo2:{ms:2100,draw:WallGo2Preview},
+ questionTruth:{ms:1850,draw:QuestionTruthPreview},bigSmall:{ms:2150,draw:BigSmall},wallGo2:{ms:2100,draw:WallGo2Preview},
  blind:{ms:2240,draw:()=> <Gomoku/>},morris:{ms:1920,draw:Morris},
  auction:{ms:2100,draw:Auction},point:{ms:2060,draw:()=> <Gomoku point/>},
  remove:{ms:1900,draw:Remove},knight:{ms:1920,draw:Knight},

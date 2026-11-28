@@ -1,3 +1,17 @@
+import {gemAct,gemRules,gemStart,gemTick,gemView,type GemAction,type GemMarketState} from './gem-market'
+import {zooStart,zooTick,zooAct,zooView,zooMaxSeats,type ZooState,type ZooAction} from './zoo'
+import {sigilApply,sigilClose,sigilRules,sigilStandings,sigilStart,sigilTick,sigilView,type SigilAction,type SigilState} from './sigil-deduction'
+import {monsterStart,monsterAct,monsterTick,monsterView,monsterRules,type MonsterMatch,type MonsterAction} from './halloween-monster'
+import {virusStart,virusAct,virusTick,virusView,virusScores,virusRules,type VirusState,type VirusAction} from './virus-game'
+import {raceStart,raceAct,raceTick,raceView,raceRules,type Race,type RaceAction} from './rules-race'
+import {vaultStart,vaultStep,vaultTick,vaultView,type Vault,type VaultAction} from './secret-vault'
+import {pokerApply,pokerClose,pokerRules,pokerStart,pokerTick,pokerView,type PokerAction,type PokerState} from './dice-poker'
+import {prisonStart,prisonPlay,prisonTick,prisonView,type Prison,type PrisonAction,type PrisonSize} from './prison-puzzle'
+import {sniperApply,sniperClose,sniperRules,sniperStart,sniperTick,sniperView,type SniperAction,type SniperState} from './sniper-holdem'
+import {eitherStart,eitherApply,eitherTick,eitherView,type EitherAction,type EitherState} from './either-or'
+import {dealTruth,seededTruthIndex,truthStart,truthApply,truthTick,truthView,type TruthAction,type TruthState} from './question-truth'
+import {wellStart,wellPlay,wellTick,wellView,wellRules,type Well,type WellAction} from './hidden-well'
+import {chamberApply,chamberClose,chamberDone,chamberRules,chamberStandings,chamberStart,chamberTick,chamberView,type ChamberAction,type ChamberState} from './chamber-unlock'
 import {hitApply,hitRules,hitStart,hitTick,hitView,type HitAction,type HitState} from './hit-stay'
 import {islandOpen,islandAccept,islandTick,islandView,type IslandState,type IslandAction} from './treasure-island'
 import {doubtStart,doubtStep,doubtTick,doubtView,doubtMaxSeats,type DoubtAction,type DoubtState} from './doubt-bet'
@@ -10,11 +24,14 @@ import {piggyStart,piggyApply,piggyTick,piggyView,piggyRules,type PiggyBank,type
 import {equationTowerStart,equationTowerApply,equationTowerTick,equationTowerView,type EquationTower,type EquationTowerMode,type TowerCommand} from './equation-tower'
 import {gradationStart,gradationLock,gradationTick,gradationView,type Gradation} from './gradation'
 import {bigSmallStart,bigSmallStep,bigSmallView,type BigSmallAction,type BigSmallState} from './big-small'
+import {marketStart,marketApply,marketAdvance,marketView,type MarketAction,type MarketState} from './mystery-market'
+import {copsStart,copsApply,copsAdvance,copsMin,copsView,type CopsAction,type CopsState} from './crooked-cops'
 import {bingoStart,bingoApply,bingoAdvance,bingoView,type BingoAction,type BingoState} from './auction-bingo'
 import {diceStart,diceLock,diceTick,diceView,type DiceBand,type DiceState} from './triple-dice'
 import {flagsStart,flagsStep,flagsTick,flagsView,type FlagsMode,type FlagsState} from './flags'
 import {applyThreeRow,createThreeRow,threeRowView,tickThreeRow,type ThreeRowAction,type ThreeRowState} from './three-row'
 import {compareSymmetryScores,symmetryStart,symmetryStep,symmetryTime,symmetryTimeout,symmetryView,type SymmetryAxis,type SymmetryBoard} from './symmetry'
+import {janggiAct,janggiStart,janggiTick,janggiView,type JanggiState,type JanggiAction} from './card-janggi'
 import {colorLinkAct,colorLinkStart,colorLinkTick,colorLinkView,type ColorLink,type LinkAction} from './color-link'
 import {heavy13Action,heavy13Bot,heavy13Start,heavy13Tick,heavy13View,type Heavy13} from './heavy-13'
 import {montageAdvance,montageBuzz,montageOpenRound,montageStart,montageView,type Montage,type MontageCommand} from './montage'
@@ -38,11 +55,26 @@ import {buyer,candidates,clue,contactAction,guessAction,initSecret,secretScore,s
 import {balance,compare,makeMancala,pitType,plant,sow,total,type Mancala} from './mancala'
 import {puzzleRounds,countRectangles,hexLines,isPuzzle,puzzle as makePuzzle,type PuzzleGame} from './puzzles'
 import {deal,lowestUnique,tourRoute,tourLegal,type Card,type TourSize} from './season-two'
-export type Game='treasureIsland'|'blind'|'morris'|'auction'|'point'|'remove'|'knight'|PuzzleGame|GrassGame|'mancala'|'bagh'|'secret'|'divine'|'equations'|'codeLock'|'pyramid'|'fragments'|'spot'|'scale'|'fence'|'tower'|'piece'|'memoryPoker'|'wallGo'|'montage'|'heavy13'|'colorLink'|'symmetry'|'threeRow'|'flags'|'coopPuzzle'|'gradation'|'bigSmall'|'tripleDice'|'wallGo2'|'auctionBingo'|'equationHighLow'|'hiddenWord'|'unknown'|'doubtBet'|'equationTower'|'hitStay'|'piggyBank'
+export type Game='gemMarket'|'zoo'|'sigilDeduction'|'halloweenMonster'|'crookedCops'|'virusGame'|'rulesRace'|'chamberUnlock'|'hiddenWell'|'questionTruth'|'mysteryMarket'|'eitherOr'|'sniperHoldem'|'prisonPuzzle'|'cardJanggi'|'dicePoker'|'secretVault'|'treasureIsland'|'blind'|'morris'|'auction'|'point'|'remove'|'knight'|PuzzleGame|GrassGame|'mancala'|'bagh'|'secret'|'divine'|'equations'|'codeLock'|'pyramid'|'fragments'|'spot'|'scale'|'fence'|'tower'|'piece'|'memoryPoker'|'wallGo'|'montage'|'heavy13'|'colorLink'|'symmetry'|'threeRow'|'flags'|'coopPuzzle'|'gradation'|'bigSmall'|'tripleDice'|'wallGo2'|'auctionBingo'|'equationHighLow'|'hiddenWord'|'unknown'|'doubtBet'|'equationTower'|'hitStay'|'piggyBank'
 export const botLevels=['easy','normal','hard'] as const
 export type BotLevel=typeof botLevels[number]
-export const titles={treasureIsland:'Treasure Island',blind:'Blind Gomoku',morris:'Nine Men’s Morris',auction:'Time Auction',point:'Point Gomoku',remove:'Remove One',knight:'Knight’s Tour',hex:'Hexagon',rectangles:'Count the Rectangles',cubes:'Count the Cubes',exile:'Exile Rectangle Counting',mancala:'Balance Mancala',bagh:'Bagh Chal',secret:'Secret Number',grass1:'Laying Grass',grass3:'Lay the Grass',divine:'Divine Test',equations:'Equation Lights',codeLock:'Secret Code',pyramid:'Equation Pyramid',fragments:'Fragments of Memory',spot:'Spot the Difference',scale:'Scale Game',fence:'Loop Fence Puzzle',tower:'Word Tower',piece:'Piece Puzzle',memoryPoker:'Memory Poker',wallGo:'Wall Go',montage:'Montage',heavy13:'Heavy 13',colorLink:'Color Link',symmetry:'Symmetrical Puzzle',threeRow:'Four-Player Three in a Row',flags:'Flags Around the World',gradation:'Gradation',coopPuzzle:'Cooperative Puzzle',bigSmall:'Big Small',tripleDice:'Triple Dice',wallGo2:'Wall Go II',auctionBingo:'Auction Bingo',equationHighLow:'Equation High-Low',hiddenWord:'Hidden Word',unknown:'Unknown',doubtBet:'Doubt and Bet',equationTower:'Tower of Equations',hitStay:'Hit, Stay',piggyBank:'Piggy Bank'}
+export const titles={gemMarket:'Gem Black Market',zoo:'Zoo',sigilDeduction:'Sigil Deduction',halloweenMonster:'Halloween Monster',crookedCops:'Crooked Cops',virusGame:'The Virus Game',rulesRace:'Rules Race',chamberUnlock:'Piece / Secret Chamber Unlock',hiddenWell:'The Hidden Well',questionTruth:'Question & Truth',mysteryMarket:'Mystery Stock Market',eitherOr:'Either Or',sniperHoldem:'Sniper Hold’em',prisonPuzzle:'Prison Puzzle',cardJanggi:'Card Janggi',dicePoker:'Dice Poker',secretVault:'Secret Vault',treasureIsland:'Treasure Island',blind:'Blind Gomoku',morris:'Nine Men’s Morris',auction:'Time Auction',point:'Point Gomoku',remove:'Remove One',knight:'Knight’s Tour',hex:'Hexagon',rectangles:'Count the Rectangles',cubes:'Count the Cubes',exile:'Exile Rectangle Counting',mancala:'Balance Mancala',bagh:'Bagh Chal',secret:'Secret Number',grass1:'Laying Grass',grass3:'Lay the Grass',divine:'Divine Test',equations:'Equation Lights',codeLock:'Secret Code',pyramid:'Equation Pyramid',fragments:'Fragments of Memory',spot:'Spot the Difference',scale:'Scale Game',fence:'Loop Fence Puzzle',tower:'Word Tower',piece:'Piece Puzzle',memoryPoker:'Memory Poker',wallGo:'Wall Go',montage:'Montage',heavy13:'Heavy 13',colorLink:'Color Link',symmetry:'Symmetrical Puzzle',threeRow:'Four-Player Three in a Row',flags:'Flags Around the World',gradation:'Gradation',coopPuzzle:'Cooperative Puzzle',bigSmall:'Big Small',tripleDice:'Triple Dice',wallGo2:'Wall Go II',auctionBingo:'Auction Bingo',equationHighLow:'Equation High-Low',hiddenWord:'Hidden Word',unknown:'Unknown',doubtBet:'Doubt and Bet',equationTower:'Tower of Equations',hitStay:'Hit, Stay',piggyBank:'Piggy Bank'}
 export const tutorials={
+ gemMarket:'Seal a Piece bid for first exchange. Hold one hidden card and make one compulsory swap in each direction. Gems score by matching their kind in the three buyer slots; bombs deduct points but pay the holder +3 if another seat takes them. Your final score is your total times that of your secret friend.',
+ zoo:'Order a secret three-animal trail and show just one species. Bid in secret on one of two four-tile lots, and pre-plan its columns. The lower combined total wins; its unique high bidder’s plan is dropped onto the shared 5 × 5 reserve. Everyone pays on success. Tied totals, tied high bids or an empty lower lot refund and retry once. Score each straight trail in either direction. Your private count condition can double the score. Five rounds; joint leads share the result.',
+ sigilDeduction:'Original abstract Fan Mode. Twelve folios hide nine Crests and three Echoes. Every player starts with 16 influence. Secretly choose to inspect a folio for 1, survey an adjacent pair for 1, exchange two folios for 2, or pass. Purchases resolve from the rotating priority seat. Private notes and public survey counts follow the folios after an exchange. Then nominate a folio in secret or abstain. Only nominated glyphs are revealed, and more than one player can pick the same folio. A Crest grants 2 influence. An Echo or abstention adds 1 suspicion. After six rounds, lowest suspicion wins, then highest influence. No player is removed and nothing has real value.',
+ halloweenMonster:'Start with five victory points and one Moonblade. Match the same invitation with up to two allies; that team stays for the game. Teammates can offer gifts before each round, but donors must keep a point. Seal one attack with a reusable Dagger (1) or a single-use Moonblade (3). Higher points act first. A finishing hit gains the monster’s reward and the next monster fills that lane immediately. After six rounds or an empty reserve and battlefield, allies share their exact average score.',
+ crookedCops:'Read your private dossier. Thieves secretly travel up to two links and collect caches. Every officer can move one link and scan, or stay to attempt an arrest. Scans look for recent traces, not confirmed positions. Crooked officers privately see the live thieves and their arrests fail. Review arrests before escapes. When the chase ends, precincts seal their accusations. Ties expose no one. All loot and scores are fictional.',
+ virusGame:'Read your secret role and lock one order per round. One opening marker moves around numbered seats, skipping seats that leave. Only aggregate marker counts are public. Citizens can collaborate on two workshop steps; Saboteurs, Marshal and Wildcard have separate goals. This is a fictional hidden-role tabletop game.',
+ secretVault:'This is an original fan puzzle, not the TV clue trail. Inspect the room objects and read the route and shift notes. Add the shift to each engraved number and keep only its ones digit. Enter the four digits in route order, then align the three dials to collect one virtual seal for the whole team. You share five minutes and five code attempts. One private hint per stage costs the team twenty seconds.',
+ dicePoker:'Dice Poker — original fan variant (unaired slot). Start with 20 fictional chips and pay 1 chip per round. You get five private dice. Reroll any selection once, or keep the original roll, then lock your hand. In the next phase, wager a fixed 2 chips or fold. A short stack can play just its ante. Only players still in reveal. Strongest to weakest: five of a kind, four of a kind, full house, straight, three of a kind, two pair, one pair, high dice. Compare repeated values first, then high remaining dice; a 2–6 straight beats 1–5. Exact ties split the pot; odd chips follow the rotating opener. If all fold, antes are returned. Timeouts lock the dice or fold. After ten rounds or when just one seat has chips left, the most chips wins. No real money.',
+ prisonPuzzle:'This is an original fan puzzle, not a televised prison board. Choose an enamel piece, rotate it, then place it to cover its matching numbered pin without covering any other pin or tile. Flipping is available only when enabled. Fill the entire window within three minutes. Race on private boards, or enable shared turns for one cooperative board.',
+ sniperHoldem:'Fan adaptation of the Season 2 prison match. Use four copies each of numbers 1 to 10. Start with 20 fictional chips and ante 1 per hand. See two private cards and two shared cards, then check, call, raise or fold. Two more shared cards open the second betting street. At most 3 chips per street, or less if a live seat cannot match, and one raise after the opening bet. Then each contender can declare a category plus rank to mark matching opponents last, without changing their cards or finding a backup hand. For example, 8 Straight means 4–8; a full house names the triple. Compare category, main number, top private card, then private sum. Tied leaders, or all contenders if all are sniped, split the pot. Folded cards stay hidden. After 8 hands or when one seat has chips, the highest stack wins. No real money.',
+ eitherOr:'Seal ten private decisions across four linked games. Count cubes for tie priority, buzz on rectangles, fit a grass tile, then climb the Memory Poker ladder. Scores and fictional Pieces carry through. Short browser rounds, original puzzle boards and resized tables are fan adaptations.',
+ rulesRace:'Draft a private condition and benefit. Optionally exchange your rule with a willing player. Roll, escape jail, and use dice-landed offices to take a ticket, roll again, or set a rule for everyone. Race 32 spaces; first to finish wins. This fan table uses bounded English blocks and fictional rewards.',
+ questionTruth:'Each player privately arranges eight different cards; ranks rise left to right within each suit (A is low). Start with ten fictional tokens and seal a bid in 30 seconds. Both pay; ties start a new auction. The higher bidder asks a factual clue or submits the entire eight-rank order without suits. A wrong call gives no feedback. Each new auction adds two tokens. In this fan table, take two minutes to set up and one minute to act; after 36 auctions without a solution, draw.',
+ hiddenWell:'An original digital fan puzzle. Examine four objects in each of three galleries. First place the four sigils in order. Then use the sum and difference to set Level and Flow. Finally trace six marked channels from A4 to D1 and recover the virtual Atlas Key. You have five minutes; using the private hint in a gallery costs thirty seconds. A party can race on private boards or share rotating turns.',
+ chamberUnlock:'Fan adaptation of the Season 1 chamber discovery. Select one of three fragments, rotate it, then place its marked pin on a legal cell. Fill the entire outline without overlap. Read the four ordered number clues that appear and enter their digits at the fictional safe, keeping any initial zero. The five-minute clock covers all stages. Each wrong code costs ten seconds, up to five tries. In a party, each seat has its own tray; order successful unlocks by time including penalties. Solo players can continue into separate Blind Gomoku practice. No season Pieces or stakes.',
  hitStay:'Start with 20 fictional chips. Every hand costs two chips. Hit to draw a private card or stay to lock your total; the seventh card locks automatically. Aces count as 1 or 11, face cards as 10. Closest to 21 without going over takes the pot. Ties split it; if all bust, return the antes. Most chips after eight hands wins. A timed-out turn stays.',
  treasureIsland:'Start at E5 with 15 fictional chips and a one-square arrow. Secretly bid or pass on each of the two lots per seat. Only the winner pays; equal high bids use rotating seat priority. For each of up to five expeditions, rotate and join owned arrows without reusing a tile or crossing water, reefs or your own route. Only the endpoint is dug. The four squares beside E5 always hold clue caches; the treasure is two to four grid steps from E5. Caches give a private distance and row-parity clue. Find the treasure for a 10-point bonus and a win; same-round finders share it. Otherwise rank by unique caches, then closest dig. No loans.',
  piggyBank:'Each bank starts with one black and one white coin. Add one to five coins to your lower bank and pass it to another seat. The deposit is public, but the bank stays closed. The receiver claims the count of the requested color; black and white alternate each exchange. The first rival to doubt opens the bank. A wrong claim earns the caller one point and costs the receiver one; doubting an exact claim costs the caller one. The point loser starts again with a new bank. Up to four times, all but one seat can request fresh banks. The holdout may seal both counts for every bank: +3 for all correct, −2 otherwise. First to five points or the leader after 24 exchanges wins; ties share the lead. Fan table for 3–8 seats; solo seats you with three bots.',
@@ -54,11 +86,13 @@ export const tutorials={
  coopPuzzle:'Fill the entire rectangular frame with the tray pieces: each covers three to five squares. Choose a piece, turn it, and aim its top-left corner; flipping is only allowed when enabled in setup. On your twenty-second turn, place one piece without overlap or remove one placed piece; everyone may suggest a fit without spending a turn. The team scores one point per covered square and clears the frame only when every square is filled, before five minutes or the turn limit of twenty plus three per player.',
  gradation:'Arrange the seven weights in secret, using each number once. Seal both trays to open the gates from left to right; the larger weight earns one point and a tie earns neither side a point. Win three gates in a row for one extra point, once per side per round. If marked gates are on, secretly choose one gate to earn an extra point if you win it. The higher total after five rounds wins; play one extra round if tied, then share a draw.',
  bigSmall:'Start with ten fictional chips and cards numbered 0–10. When the dealer shows a reference, the duelist seals an unused card and calls Big or Small. The bettor predicts its rank relative to the reference and stakes up to three chips. At reveal, the duelist earns the gap for a correct call, and the bettor gains or loses their stake for a correct or wrong prediction; equal cards refund the stake. Swap roles each round; play eighteen rounds or stop at an empty stack, with most chips winning and a two-round tiebreak for equal stacks.',
+ mysteryMarket:'Start with 100 fictional chips. Use the three-step sample tape and round signals to infer the five price rules. Lock one ticket per round: buy or sell up to five shares per stock at the posted price. Only sell shares you own; sale proceeds can fund buys. Unsealed tickets do not trade. Demand can move prices after clearing. Before round seven, spend five chips once for a private rule dossier. Public hints arrive in rounds four and seven. After eight rounds, cash plus shares at final prices decides rank. Shared totals share rank.',
  auctionBingo:'In seven rounds, secretly choose a triangle, circle, or star. See where everyone chose, then seal a bid with whole coins from your 30-coin purse, or pass. Everyone pays their bid; the highest positive bid earns one shape per ticket, splitting ties evenly and discarding leftovers. The most expensive lots stay sealed and shapes are revealed after round seven. Rank by completed rows, columns and diagonals, then filled cells, then coin value left. Coins have no value outside this game.',
  tripleDice:'Two dice are open, one is private to you, and one stays blind. Choose three dice from your tray. Forecast your base points and seal. Triple beats straight, double, then high dice. Base is seats minus rank, averaging ties; a correct forecast adds three, a miss subtracts one, and points stop at zero. Highest total after eight rounds wins; points have no value outside the game.',
  flags:'Study twelve named flags for forty seconds. In Recall, select up to twelve of the previously seen flags from twenty options. In Name match, pair the study names to the twenty flags; in either mode you have sixty seconds. Seal once: hits add one, mistakes subtract one, scores cannot go below zero, and higher score then faster seal wins with exact ties shared.',
  threeRow:'Stamp an empty square and make a line of three Laurels for three Ally points. Saboteur scores three for a Thorn line or no Laurel line after twelve turns; each Ally may bluff with Thorn twice. Every seat seals a private ballot for another player. A strict majority of Allies must find the Saboteur for two Ally points; otherwise Saboteur gets two.',
  symmetry:'Rotate the tiles and place all of them on your private board. Do not overlap. The whole shape must be connected edge to edge, and the occupied cells must match across the marked mirror line. You have four minutes. Fastest full solve wins; otherwise, most tiles in a connected symmetric shape wins. Exact ties share a rank.',
+ cardJanggi:'Secretly arrange the animal cards. Lock five cards if you start or four if you play second; after the opening, each reload uses all five. Both reveal their first card together. Use the face-up move on any one of your pieces and reveal the next card. Capture the rival great piece or take yours to its starting square. Win two rounds to take the match. You have 3 minutes to order cards and 90 seconds to move, or the rival takes your turn. This fan table skips a card with no legal move, defaults expired layouts, and draws rounds after 100 turns. The rival gets 30 seconds to choose for you, after which the host makes a legal move.',
  colorLink:'Place a matching pair on any two open cells. Accept your opponent’s pair to keep playing, or challenge if the pairs cannot all connect. Routes use horizontal and vertical steps and never share a cell. If you challenge a connectable board, the placer wins the round. Accept six pairs to race; the first complete valid set of paths wins. Win two rounds to take the match.',
  heavy13:'Private rounds start by locking one number and one color. Reveal together: rainbow first, then descending numbers, with equal numbers called clockwise from the marker. On your call, place on the matching stand or choose any stand with rainbow. You can defer once, except on the final regular call. Deferred players place in reverse pass order. At 13 or more, take every old cube as one penalty each; your new cube remains. Both hands refill after seven rounds. After 14 rounds, fewest penalties wins, then older most recent penalty.',
  montage:'Watch one portrait every three seconds. Buzz before a portrait disappears if you have seen it earlier in this round. The first correct buzz earns one fictional Piece and clears the round. An incorrect buzz adds one team error; the eleventh error or any missed repeat ends the match. Clear all five rounds together.',
@@ -96,7 +130,7 @@ export const tutorials={
 export const mills=[[0,1,2],[3,4,5],[6,7,8],[9,10,11],[12,13,14],[15,16,17],[18,19,20],[21,22,23],[0,9,21],[3,10,18],[6,11,15],[1,4,7],[16,19,22],[8,12,17],[5,13,20],[2,14,23]]
 export const points=[[0,0],[3,0],[6,0],[1,1],[3,1],[5,1],[2,2],[3,2],[4,2],[0,3],[1,3],[2,3],[4,3],[5,3],[6,3],[2,4],[3,4],[4,4],[1,5],[3,5],[5,5],[0,6],[3,6],[6,6]]
 const neighbors=(a:number,b:number)=>mills.some(m=>Math.abs(m.indexOf(a)-m.indexOf(b))===1&&m.includes(a)&&m.includes(b))
-export type State={game:Game,hitStay:HitState|null,treasureIsland:IslandState|null,piggyBank:PiggyBank|null,doubtBet:DoubtState|null,equationTower:EquationTower|null,coopPuzzle:Relay|null,gradation:Gradation|null,bigSmall:BigSmallState|null,auctionBingo:BingoState|null,tripleDice:DiceState|null,hiddenWord:HiddenState|null,unknown:UnknownState|null,flags:FlagsState|null,threeRow:ThreeRowState|null,timeHold:TimeHold|null,equationHighLow:EquationState|null,seats:string[],board:string[],blindCovers:(BlindCover|null)[]|null,turn:number,capture:boolean,placed:number[],winner:string|null,done:boolean,round:number,deadline:number,window:number,bids:Record<string,number>,scores:number[],credits:number[],last:number[]|null,plies:number,quiet:number,history:Record<string,number>,publicMoves:number[],hands:Record<string,Card[]>,seed:number,paths:Record<string,number[]>,knightBestPaths:Record<string,number[]>,tour:number[],size:TourSize,closed:boolean,reached:Record<string,number>,reveal:{round:number,winner:string|null}|null,puzzleStage:'study'|'answer',spent:number[],opened:number,mancala:Mancala|null,bagh:Bagh|null,secret:Secret|null,grass:Grass|null,divine:Divine|null,equations:Equations|null,codeLock:CodeLock|null,pyramid:Pyramid|null,fragments:Fragments|null,spot:Spot|null,scale:Scale|null,fence:Fence|null,tower:Tower|null,piece:Piece|null,memoryPoker:MemoryPoker|null,memoryDuel:MemoryDuelState|null,wallGo:WallGo|null,wallGo2:WallGo2|null,montage:Montage|null,heavy13:Heavy13|null,colorLink:ColorLink|null,symmetry:Readonly<Record<string,SymmetryBoard>>|null}
+export type State={game:Game,gemMarket:GemMarketState|null,zoo:ZooState|null,sigilDeduction:SigilState|null,halloweenMonster:MonsterMatch|null,crookedCops:CopsState|null,virusGame:VirusState|null,rulesRace:Race|null,chamberUnlock:ChamberState|null,hiddenWell:Well|null,questionTruth:TruthState|null,mysteryMarket:MarketState|null,eitherOr:EitherState|null,sniperHoldem:SniperState|null,prisonPuzzle:Prison|null,cardJanggi:JanggiState|null,dicePoker:PokerState|null,secretVault:Vault|null,hitStay:HitState|null,treasureIsland:IslandState|null,piggyBank:PiggyBank|null,doubtBet:DoubtState|null,equationTower:EquationTower|null,coopPuzzle:Relay|null,gradation:Gradation|null,bigSmall:BigSmallState|null,auctionBingo:BingoState|null,tripleDice:DiceState|null,hiddenWord:HiddenState|null,unknown:UnknownState|null,flags:FlagsState|null,threeRow:ThreeRowState|null,timeHold:TimeHold|null,equationHighLow:EquationState|null,seats:string[],board:string[],blindCovers:(BlindCover|null)[]|null,turn:number,capture:boolean,placed:number[],winner:string|null,done:boolean,round:number,deadline:number,window:number,bids:Record<string,number>,scores:number[],credits:number[],last:number[]|null,plies:number,quiet:number,history:Record<string,number>,publicMoves:number[],hands:Record<string,Card[]>,seed:number,paths:Record<string,number[]>,knightBestPaths:Record<string,number[]>,tour:number[],size:TourSize,closed:boolean,reached:Record<string,number>,reveal:{round:number,winner:string|null}|null,puzzleStage:'study'|'answer',spent:number[],opened:number,mancala:Mancala|null,bagh:Bagh|null,secret:Secret|null,grass:Grass|null,divine:Divine|null,equations:Equations|null,codeLock:CodeLock|null,pyramid:Pyramid|null,fragments:Fragments|null,spot:Spot|null,scale:Scale|null,fence:Fence|null,tower:Tower|null,piece:Piece|null,memoryPoker:MemoryPoker|null,memoryDuel:MemoryDuelState|null,wallGo:WallGo|null,wallGo2:WallGo2|null,montage:Montage|null,heavy13:Heavy13|null,colorLink:ColorLink|null,symmetry:Readonly<Record<string,SymmetryBoard>>|null}
 type BoardAction=number|{from:number,to:number}
 export type Action=BoardAction|string
 export const blindCoverIds=[0,1,2,3,4,5,6] as const
@@ -106,11 +140,11 @@ export function blindCoverAction(cell:number,cover:BlindCover){
  if(!Number.isInteger(cell)||cell<0||cell>=blindCellCount||!blindCoverIds.includes(cover))throw new RangeError('Invalid Blind Gomoku cell or cover.')
  return blindCoverBase+cell*blindCoverIds.length+cover
 }
-export const isDuel=(g:Game)=>g==='blind'||g==='morris'||g==='point'||g==='bagh'||g==='equations'||g==='wallGo'||g==='colorLink'||g==='bigSmall'
-export const minSeats=(g:Game,solo=false)=>g==='piggyBank'?(solo?piggyRules.practiceSeats:piggyRules.min):g==='treasureIsland'||g==='montage'||g==='equationTower'?(solo?1:2):g==='knight'||g==='divine'||g==='codeLock'||g==='pyramid'||g==='fragments'||g==='spot'||g==='scale'||g==='fence'||g==='tower'||g==='piece'||g==='memoryPoker'||g==='symmetry'||g==='flags'||g==='coopPuzzle'||isPuzzle(g)?1:g==='remove'||g==='secret'||g==='threeRow'||g==='hiddenWord'?3:2
-export const simultaneous=(g:Game)=>!isDuel(g)&&g!=='mancala'&&g!=='piece'&&g!=='coopPuzzle'&&g!=='montage'&&g!=='heavy13'&&g!=='threeRow'&&g!=='wallGo2'&&g!=='equationHighLow'&&g!=='doubtBet'&&g!=='hitStay'&&g!=='piggyBank'&&!isGrass(g)
-export function start(game:Game,seats:string[],window:number,now:number,options:{hitShoes?:HitState['shoes'],seed?:number,islandIndex?:(upper:number)=>number,size?:TourSize,closed?:boolean,divineSide?:DivineSide,divineHard?:boolean,solo?:boolean,fragmentStrict?:boolean,fragmentCount?:FragmentCount,fragmentStudyMs?:number,fragmentRecallMs?:number,memoryPokerPeek?:boolean,memoryDuelDeal?:MemoryDuelDeal,holdAuction?:boolean,symmetryAxis?:SymmetryAxis,flagsMode?:FlagsMode,coopReflect?:boolean,gradationMarked?:boolean,diceDeal?:DiceState['deal'],equationDeals?:EquationState['decks'],hiddenIndex?:(upper:number)=>number,unknownIndex?:(upper:number)=>number,doubtDeals?:DoubtState['deals'],equationTowerMode?:EquationTowerMode}={}):State{
- if(new Set(seats).size!==seats.length||seats.length<minSeats(game,options.solo)||seats.length>(game==='hitStay'?hitRules.maxSeats:game==='piggyBank'?(options.solo?piggyRules.practiceSeats:piggyRules.max):game==='doubtBet'?doubtMaxSeats:game==='unknown'?unknownMaxSeats:game==='wallGo2'?3:game==='threeRow'?4:game==='heavy13'?7:game==='mancala'||game==='tripleDice'||game==='equationHighLow'||game==='equationTower'?8:game==='grass1'?12:16)||(isDuel(game)&&seats.length!==2))throw Error('Invalid seats')
+export const isDuel=(g:Game)=>g==='blind'||g==='morris'||g==='point'||g==='bagh'||g==='equations'||g==='wallGo'||g==='colorLink'||g==='bigSmall'||g==='cardJanggi'||g==='questionTruth'
+export const minSeats=(g:Game,solo=false)=>g==='gemMarket'?gemRules.min:g==='zoo'?3:g==='sigilDeduction'?sigilRules.min:g==='halloweenMonster'?monsterRules.min:g==='crookedCops'?copsMin:g==='virusGame'?(solo?virusRules.practice:virusRules.min):g==='rulesRace'?raceRules.min:g==='chamberUnlock'||g==='hiddenWell'?1:g==='eitherOr'?4:g==='prisonPuzzle'?1:g==='piggyBank'?(solo?piggyRules.practiceSeats:piggyRules.min):g==='treasureIsland'||g==='montage'||g==='equationTower'?(solo?1:2):g==='knight'||g==='divine'||g==='codeLock'||g==='pyramid'||g==='fragments'||g==='spot'||g==='scale'||g==='fence'||g==='tower'||g==='piece'||g==='memoryPoker'||g==='symmetry'||g==='flags'||g==='coopPuzzle'||g==='secretVault'||isPuzzle(g)?1:g==='remove'||g==='secret'||g==='threeRow'||g==='hiddenWord'?3:2
+export const simultaneous=(g:Game)=>g!=='gemMarket'&&g!=='virusGame'&&g!=='rulesRace'&&g!=='eitherOr'&&!isDuel(g)&&g!=='mancala'&&g!=='piece'&&g!=='coopPuzzle'&&g!=='montage'&&g!=='heavy13'&&g!=='threeRow'&&g!=='wallGo2'&&g!=='equationHighLow'&&g!=='doubtBet'&&g!=='hitStay'&&g!=='piggyBank'&&g!=='sniperHoldem'&&!isGrass(g)
+export function start(game:Game,seats:string[],window:number,now:number,options:{gemIndex?:(upper:number)=>number,zooIndex?:(upper:number)=>number,sigilDeal?:SigilState['deal'],virusIndex?:(bound:number)=>number,wellCoop?:boolean,truthIndex?:(upper:number)=>number,eitherDeckIndex?:(n:number)=>number,sniperDeal?:SniperState['deal'],prisonSize?:PrisonSize,prisonReflect?:boolean,prisonCoop?:boolean,pokerDeal?:PokerState['deal'],hitShoes?:HitState['shoes'],seed?:number,islandIndex?:(upper:number)=>number,size?:TourSize,closed?:boolean,divineSide?:DivineSide,divineHard?:boolean,solo?:boolean,fragmentStrict?:boolean,fragmentCount?:FragmentCount,fragmentStudyMs?:number,fragmentRecallMs?:number,memoryPokerPeek?:boolean,memoryDuelDeal?:MemoryDuelDeal,holdAuction?:boolean,symmetryAxis?:SymmetryAxis,flagsMode?:FlagsMode,coopReflect?:boolean,gradationMarked?:boolean,diceDeal?:DiceState['deal'],equationDeals?:EquationState['decks'],hiddenIndex?:(upper:number)=>number,unknownIndex?:(upper:number)=>number,doubtDeals?:DoubtState['deals'],equationTowerMode?:EquationTowerMode}={}):State{
+ if(new Set(seats).size!==seats.length||seats.length<minSeats(game,options.solo)||seats.length>(game==='gemMarket'?(options.solo?gemRules.solo:gemRules.max):game==='zoo'?(options.solo?3:zooMaxSeats):game==='virusGame'?(options.solo?virusRules.practice:virusRules.max):game==='rulesRace'?raceRules.max:game==='chamberUnlock'?chamberRules.max:game==='sniperHoldem'?sniperRules.max:game==='dicePoker'?pokerRules.maxSeats:game==='hitStay'?hitRules.maxSeats:game==='piggyBank'?(options.solo?piggyRules.practiceSeats:piggyRules.max):game==='doubtBet'?doubtMaxSeats:game==='unknown'?unknownMaxSeats:game==='wallGo2'?3:game==='threeRow'?4:game==='heavy13'?7:game==='mancala'||game==='tripleDice'||game==='equationHighLow'||game==='equationTower'?8:game==='grass1'?12:16)||(isDuel(game)&&seats.length!==2))throw Error('Invalid seats')
  const {size=5,closed=false,seed=31337}=options
  const symmetry=game==='symmetry'?startSymmetryBoards(seats,seed,now,options.symmetryAxis):null
  const tour=game==='knight'?tourRoute(size,closed,seed):[]
@@ -119,8 +153,15 @@ export function start(game:Game,seats:string[],window:number,now:number,options:
  const hands=game==='remove'?Object.fromEntries(deal(seats.length,seed).map((cards,i)=>[seats[i],cards])):{}
  const timeHold=game==='auction'&&options.holdAuction?timeHoldStart(seats,now):null
  const heavy13=game==='heavy13'?heavy13Start(seats,now,{lockMs:window,actionMs:window,marker:(seed>>>0)%seats.length}):null
+ const secretVault=game==='secretVault'?vaultStart(seats,seed,now):null
+ const prisonPuzzle=game==='prisonPuzzle'?prisonStart(seats,seed,now,{size:options.prisonSize,reflect:options.prisonReflect,coop:options.prisonCoop}):null
+ const hiddenWell=game==='hiddenWell'?wellStart(seats,seed,now,options.wellCoop):null
+ const sigilDeduction=game==='sigilDeduction'?sigilStart(seats,seed,now,window,options.sigilDeal):null
+ const halloweenMonster=game==='halloweenMonster'?monsterStart(seats,seed,now):null
  const coopPuzzle=game==='coopPuzzle'?relayStart(seats,seed,now,options.coopReflect):null
  const gradation=game==='gradation'?gradationStart(seats,seed,now,window,options.gradationMarked):null
+ const mysteryMarket=game==='mysteryMarket'?marketStart(seats,now,window,seed):null
+ const crookedCops=game==='crookedCops'?copsStart(seats,now,window,seed):null
  const auctionBingo=game==='auctionBingo'?bingoStart(seats,now,window):null
  const tripleDice=game==='tripleDice'?diceStart(seats,now,window,seed,options.diceDeal):null
  const unknown=game==='unknown'?unknownStart(seats,seed,now,window,options.unknownIndex):null
@@ -129,13 +170,25 @@ export function start(game:Game,seats:string[],window:number,now:number,options:
  const hiddenWord=game==='hiddenWord'?hiddenStart(seats,seed,now,window,options.hiddenIndex):null
  const flags=game==='flags'?flagsStart(seats,seed,now,options.flagsMode):null
  const threeRow=game==='threeRow'?createThreeRow(seats,now,seed,window):null
+ const truthIndex=game==='questionTruth'?(options.truthIndex??seededTruthIndex(seed)):null
+ const questionTruth=truthIndex?truthStart(seats,now,[dealTruth(truthIndex),dealTruth(truthIndex)]):null
  const bigSmall=game==='bigSmall'?bigSmallStart(seats,seed):null
  const equationHighLow=game==='equationHighLow'?highLowStart(seats,seed,now,window,options.equationDeals):null
  const doubtBet=game==='doubtBet'?doubtStart(seats,seed,now,window,options.doubtDeals):null
+ const chamberUnlock=game==='chamberUnlock'?chamberStart(seats,seed,now):null
+ const sniperHoldem=game==='sniperHoldem'?sniperStart(seats,seed,now,window,options.sniperDeal):null
+ const dicePoker=game==='dicePoker'?pokerStart(seats,seed,now,window,options.pokerDeal):null
  const hitStay=game==='hitStay'?hitStart(seats,seed,now,window,options.hitShoes):null
+ const rulesRace=game==='rulesRace'?raceStart(seats,seed,now):null
  const treasureIsland=game==='treasureIsland'?islandOpen(seats,seed,now,window,options.islandIndex):null
- const result:State={hitStay,treasureIsland,piggyBank,equationTower,doubtBet,equationHighLow,coopPuzzle,gradation,bigSmall,auctionBingo,tripleDice,hiddenWord,unknown,flags,threeRow,symmetry,colorLink:game==='colorLink'?colorLinkStart(seats,now,window):null,heavy13,timeHold,montage:game==='montage'?montageStart(seats,seed,now,options.solo?'practice':'match'):null,wallGo:game==='wallGo'?wallGoStart(seats):null,wallGo2:game==='wallGo2'?wallGo2Start(seats):null,memoryDuel,memoryPoker:game==='memoryPoker'&&!memoryDuel?memoryPokerStart(seed,seats,now,options.memoryPokerPeek):null,piece:game==='piece'?pieceStart(seed):null,tower:game==='tower'?towerStart(seed,seats.length):null,fence:game==='fence'?fenceStart(seed,seats):null,scale:game==='scale'?scaleStart(seed):null,spot:game==='spot'?spotStart(seed,seats):null,fragments:game==='fragments'?fragmentStart(seed,options.fragmentStrict??false,options.fragmentCount??12,options.fragmentRecallMs):null,pyramid:game==='pyramid'?pyramidStart(seed,1):null,codeLock:game==='codeLock'?codeStart(seats.length,seed,options.solo??false):null,equations:game==='equations'?equationStart():null,divine:game==='divine'?divineInit(options.divineSide??7,seed,options.divineHard??false,seats):null,grass:isGrass(game)?grassStart(game,seats.length,seed):null,bagh:game==='bagh'?baghInit():null,secret:game==='secret'?initSecret(seats.length,seed):null,mancala:game==='mancala'?makeMancala(seats.length):null,game,seats,blindCovers:game==='blind'?Array(blindCellCount).fill(null):null,board:Array(game==='blind'?blindCellCount:game==='morris'?24:game==='point'?169:0).fill(''),turn:0,capture:false,placed:[0,0],winner:null,done:false,round:1,deadline:memoryDuel?.deadline??now+(game==='memoryPoker'?memoryPokerStudy:game==='hex'?30000:game==='fragments'?(options.fragmentStudyMs??45_000):game==='spot'?spotWindow:game==='scale'?scaleWindow:game==='fence'?fenceTime:game==='tower'?towerTime:game==='piece'?pieceTime:game==='symmetry'?symmetryTime:window),window,puzzleStage:game==='hex'?'study':'answer',opened:now,spent:seats.map(()=>0),bids:{},scores:seats.map(()=>game==='remove'?5*720720:game==='knight'?720720:0),credits:seats.map(()=>60000),last:null,plies:0,quiet:0,history:{},publicMoves:[],hands,seed,paths:Object.fromEntries(seats.map(id=>[id,tour.slice(0,1)])),knightBestPaths:game==='knight'?Object.fromEntries(seats.map(id=>[id,tour.slice(0,1)])):{},tour,size,closed,reached:isPuzzle(game)?{}:Object.fromEntries(seats.map(id=>[id,now])),reveal:null}
- return hitStay?syncHitStay(result,hitStay):treasureIsland?syncIsland(result,treasureIsland):piggyBank?syncPiggy(result,piggyBank):equationTower?syncEquationTower(result,equationTower):doubtBet?syncDoubt(result,doubtBet):unknown?syncUnknown(result,unknown):equationHighLow?syncHighLow(result,equationHighLow):coopPuzzle?syncRelay(result,coopPuzzle):gradation?syncGradation(result,gradation):bigSmall?syncBigSmall(result,bigSmall):auctionBingo?syncBingo(result,auctionBingo):tripleDice?syncDice(result,tripleDice):hiddenWord?syncHiddenWord(result,hiddenWord):flags?syncFlags(result,flags):threeRow?syncThreeRow(result,threeRow):result
+ const eitherOr=game==='eitherOr'?eitherStart(seats,seed,now,window,options.eitherDeckIndex):null
+ let seedForRoles=seed
+ const virusGame=game==='virusGame'?virusStart(seats,now,window,options.virusIndex??(n=>{
+  seedForRoles=(Math.imul(seedForRoles,1664525)+1013904223)>>>0
+  return Math.floor(seedForRoles/2**32*n)
+ })):null
+ const result:State={gemMarket:null,zoo:null,sigilDeduction,halloweenMonster,crookedCops,virusGame,rulesRace,chamberUnlock,hiddenWell,questionTruth,mysteryMarket,eitherOr,sniperHoldem,prisonPuzzle,cardJanggi:null,dicePoker,secretVault,hitStay,treasureIsland,piggyBank,equationTower,doubtBet,equationHighLow,coopPuzzle,gradation,bigSmall,auctionBingo,tripleDice,hiddenWord,unknown,flags,threeRow,symmetry,colorLink:game==='colorLink'?colorLinkStart(seats,now,window):null,heavy13,timeHold,montage:game==='montage'?montageStart(seats,seed,now,options.solo?'practice':'match'):null,wallGo:game==='wallGo'?wallGoStart(seats):null,wallGo2:game==='wallGo2'?wallGo2Start(seats):null,memoryDuel,memoryPoker:game==='memoryPoker'&&!memoryDuel?memoryPokerStart(seed,seats,now,options.memoryPokerPeek):null,piece:game==='piece'?pieceStart(seed):null,tower:game==='tower'?towerStart(seed,seats.length):null,fence:game==='fence'?fenceStart(seed,seats):null,scale:game==='scale'?scaleStart(seed):null,spot:game==='spot'?spotStart(seed,seats):null,fragments:game==='fragments'?fragmentStart(seed,options.fragmentStrict??false,options.fragmentCount??12,options.fragmentRecallMs):null,pyramid:game==='pyramid'?pyramidStart(seed,1):null,codeLock:game==='codeLock'?codeStart(seats.length,seed,options.solo??false):null,equations:game==='equations'?equationStart():null,divine:game==='divine'?divineInit(options.divineSide??7,seed,options.divineHard??false,seats):null,grass:isGrass(game)?grassStart(game,seats.length,seed):null,bagh:game==='bagh'?baghInit():null,secret:game==='secret'?initSecret(seats.length,seed):null,mancala:game==='mancala'?makeMancala(seats.length):null,game,seats,blindCovers:game==='blind'?Array(blindCellCount).fill(null):null,board:Array(game==='blind'?blindCellCount:game==='morris'?24:game==='point'?169:0).fill(''),turn:0,capture:false,placed:[0,0],winner:null,done:false,round:1,deadline:memoryDuel?.deadline??now+(game==='memoryPoker'?memoryPokerStudy:game==='hex'?30000:game==='fragments'?(options.fragmentStudyMs??45_000):game==='spot'?spotWindow:game==='scale'?scaleWindow:game==='fence'?fenceTime:game==='tower'?towerTime:game==='piece'?pieceTime:game==='symmetry'?symmetryTime:window),window,puzzleStage:game==='hex'?'study':'answer',opened:now,spent:seats.map(()=>0),bids:{},scores:seats.map(()=>game==='remove'?5*720720:game==='knight'?720720:0),credits:seats.map(()=>60000),last:null,plies:0,quiet:0,history:{},publicMoves:[],hands,seed,paths:Object.fromEntries(seats.map(id=>[id,tour.slice(0,1)])),knightBestPaths:game==='knight'?Object.fromEntries(seats.map(id=>[id,tour.slice(0,1)])):{},tour,size,closed,reached:isPuzzle(game)?{}:Object.fromEntries(seats.map(id=>[id,now])),reveal:null}
+ return game==='gemMarket'?syncGemMarket(result,gemStart(seats,window,now,seed,options.gemIndex)):game==='zoo'?syncZoo(result,zooStart(seats,seed,now,window,options.zooIndex)):sigilDeduction?syncSigil(result,sigilDeduction):halloweenMonster?syncMonster(result,halloweenMonster):crookedCops?syncCops(result,crookedCops):virusGame?syncVirus(result,virusGame):rulesRace?syncRace(result,rulesRace):chamberUnlock?syncChamberUnlock(result,chamberUnlock):hiddenWell?syncWell(result,hiddenWell):questionTruth?syncTruth(result,questionTruth):mysteryMarket?syncMarket(result,mysteryMarket):sniperHoldem?syncSniper(result,sniperHoldem):prisonPuzzle?syncPrison(result,prisonPuzzle):game==='cardJanggi'?syncJanggi(result,janggiStart(seats,now,seed)):dicePoker?syncDicePoker(result,dicePoker):secretVault?syncSecretVault(result,secretVault):eitherOr?syncEither(result,eitherOr):hitStay?syncHitStay(result,hitStay):treasureIsland?syncIsland(result,treasureIsland):piggyBank?syncPiggy(result,piggyBank):equationTower?syncEquationTower(result,equationTower):doubtBet?syncDoubt(result,doubtBet):unknown?syncUnknown(result,unknown):equationHighLow?syncHighLow(result,equationHighLow):coopPuzzle?syncRelay(result,coopPuzzle):gradation?syncGradation(result,gradation):bigSmall?syncBigSmall(result,bigSmall):auctionBingo?syncBingo(result,auctionBingo):tripleDice?syncDice(result,tripleDice):hiddenWord?syncHiddenWord(result,hiddenWord):flags?syncFlags(result,flags):threeRow?syncThreeRow(result,threeRow):result
 }
 export function schedule(ids:string[]):string[][] {
  const ring=[...ids]; if(ring.length%2)ring.push('')
@@ -151,7 +204,7 @@ const complete=(g:State,winner:string|null)=>({...g,winner,done:true})
 const own=(g:State,seat:string)=>g.board.reduce<number[]>((ls,v,i)=>v===seat?[...ls,i]:ls,[])
 function legal(g:State,seat:string):BoardAction[]{
  if(g.done)return []
- if(g.hitStay||g.treasureIsland||g.piggyBank||g.equationTower||g.doubtBet||g.equationHighLow||g.coopPuzzle||g.gradation||g.bigSmall||g.auctionBingo||g.tripleDice||g.hiddenWord||g.unknown||g.flags||g.threeRow||g.grass||g.divine||g.equations||g.codeLock||g.pyramid||g.fragments||g.spot||g.scale||g.fence||g.tower||g.piece||g.memoryPoker||g.memoryDuel||g.wallGo||g.wallGo2||g.montage||g.heavy13||g.colorLink||g.symmetry)return []
+ if(g.gemMarket||g.zoo||g.sigilDeduction||g.halloweenMonster||g.crookedCops||g.virusGame||g.rulesRace||g.chamberUnlock||g.hiddenWell||g.questionTruth||g.mysteryMarket||g.eitherOr||g.sniperHoldem||g.prisonPuzzle||g.cardJanggi||g.dicePoker||g.secretVault||g.hitStay||g.treasureIsland||g.piggyBank||g.equationTower||g.doubtBet||g.equationHighLow||g.coopPuzzle||g.gradation||g.bigSmall||g.auctionBingo||g.tripleDice||g.hiddenWord||g.unknown||g.flags||g.threeRow||g.grass||g.divine||g.equations||g.codeLock||g.pyramid||g.fragments||g.spot||g.scale||g.fence||g.tower||g.piece||g.memoryPoker||g.memoryDuel||g.wallGo||g.wallGo2||g.montage||g.heavy13||g.colorLink||g.symmetry)return []
  if(g.bagh)return g.seats[g.turn]===seat?baghActions(g.bagh,g.turn):[]
  if(g.mancala){
   if(g.seats[g.turn]!==seat)return []
@@ -326,6 +379,14 @@ export function playHeavy13(g:State,seat:string,action:unknown,now:number):State
  const next=g.heavy13&&heavy13Action(g.heavy13,seat,action,now)
  return next?syncHeavy13(g,next):null
 }
+function syncJanggi(g:State,cardJanggi:JanggiState):State{
+ return {...g,cardJanggi,round:cardJanggi.round,turn:cardJanggi.turn??cardJanggi.starter,
+  deadline:cardJanggi.deadline??0,done:cardJanggi.phase==='finished',winner:cardJanggi.winner,scores:cardJanggi.score.map(n=>n*720720)}
+}
+export function playCardJanggi(g:State,seat:string,action:JanggiAction,now:number):State|null{
+ const next=g.cardJanggi&&janggiAct(g.cardJanggi,seat,action,now)
+ return next?syncJanggi(g,next):null
+}
 function syncColorLink(g:State,colorLink:ColorLink):State{
  return colorLink===g.colorLink?g:{...g,colorLink,round:colorLink.round,turn:colorLink.actor===g.seats[1]?1:0,
   deadline:colorLink.deadline??0,done:colorLink.phase==='finished',winner:colorLink.winner,scores:colorLink.score.map(n=>n*720720)}
@@ -354,6 +415,42 @@ function settleSymmetry(g:State):State{
   return (result.solved?result.placed:result.partial)*720720
  })},winner)
 }
+function syncSecretVault(g:State,p:Vault):State{
+ return {...g,secretVault:p,deadline:p.deadline,done:p.phase==='finished',scores:g.seats.map(()=>0)}
+}
+export function playSecretVault(g:State,seat:string,a:VaultAction,now:number){
+ const next=g.secretVault&&vaultStep(g.secretVault,seat,a,now)
+ return next?syncSecretVault(g,next):null
+}
+function syncPrison(g:State,p:Prison):State{
+ const standing=p.results?.[0],shared=p.coop||p.results?.[1]?.rank===1
+ const winner=standing?.cells&&!shared&&g.seats.length>1?standing.seat:null
+ return {...g,prisonPuzzle:p,deadline:p.deadline,done:p.done,winner,
+  scores:g.seats.map(seat=>(p.results?.find(row=>row.seat===seat)?.cells??0)*720720)}
+}
+export function playPrisonPuzzle(g:State,seat:string,action:PrisonAction,now:number){
+ const next=g.prisonPuzzle&&prisonPlay(g.prisonPuzzle,seat,action,now)
+ return next?syncPrison(g,next):null
+}
+function syncWell(g:State,p:Well):State{
+ const top=p.results?.[0]
+ const winner=top?.stages&&!p.coop&&g.seats.length>1&&p.results?.[1]?.rank!==1?top.seat:null
+ return {...g,hiddenWell:p,deadline:p.opened+wellRules.durationMs,done:!!p.results,winner,
+  scores:g.seats.map(seat=>(p.results?.find(row=>row.seat===seat)?.stages??0)*720720)}
+}
+export function playHiddenWell(g:State,seat:string,action:WellAction,now:number){
+ const next=g.hiddenWell&&wellPlay(g.hiddenWell,seat,action,now)
+ return next?syncWell(g,next):null
+}
+function syncMonster(g:State,p:MonsterMatch):State{
+ const leaders=p.results?.filter(r=>r.rank===1)??[]
+ return {...g,halloweenMonster:p,deadline:p.deadline??g.deadline,round:p.round,done:p.phase==='done',winner:leaders.length===1?leaders[0].seat:null,
+  scores:g.seats.map((seat,i)=>(p.results?.find(r=>r.seat===seat)?.score??p.points[i])*720720)}
+}
+export function playHalloweenMonster(g:State,seat:string,action:MonsterAction,now:number){
+ const next=g.halloweenMonster&&monsterAct(g.halloweenMonster,seat,action,now)
+ return next?syncMonster(g,next):null
+}
 function syncRelay(g:State,p:Relay):State{
  return {...g,coopPuzzle:p,round:p.turns+1,turn:p.turns%g.seats.length,deadline:p.deadline,done:p.reason!==null,scores:g.seats.map(()=>relayFilled(p)*720720)}
 }
@@ -378,6 +475,27 @@ export function playTripleDice(g:State,seat:string,positions:number[],prediction
  const next=g.tripleDice&&diceLock(g.tripleDice,seat,positions,prediction,now)
  return next?syncDice(g,next):null
 }
+function syncMarket(g:State,mysteryMarket:MarketState):State{
+ if(mysteryMarket===g.mysteryMarket)return g
+ const results=mysteryMarket.results,leaders=results?.filter(r=>r.rank===1)??[]
+ return {...g,mysteryMarket,round:mysteryMarket.round,deadline:mysteryMarket.deadline??g.deadline,
+  done:mysteryMarket.phase==='done',winner:leaders.length===1?leaders[0].seat:null,
+  scores:results?g.seats.map(seat=>results.find(r=>r.seat===seat)!.worth*720720):g.scores}
+}
+export function playMysteryMarket(g:State,seat:string,action:MarketAction,now:number):State|null{
+ const next=g.mysteryMarket&&marketApply(g.mysteryMarket,seat,action,now)
+ return next?syncMarket(g,next):null
+}
+function syncCops(g:State,crookedCops:CopsState):State{
+ if(crookedCops===g.crookedCops)return g
+ const results=crookedCops.results,leaders=results?.filter(r=>r.rank===1)??[]
+ return {...g,crookedCops,round:crookedCops.round,deadline:crookedCops.deadline,done:crookedCops.phase==='done',
+  winner:leaders.length===1?leaders[0].id:null,scores:results?g.seats.map(id=>results.find(r=>r.id===id)!.score*720720):g.scores}
+}
+export function playCrookedCops(g:State,id:string,action:CopsAction,now:number):State|null{
+ const next=g.crookedCops&&copsApply(g.crookedCops,id,action,now)
+ return next?syncCops(g,next):null
+}
 function syncBingo(g:State,auctionBingo:BingoState):State{
  if(auctionBingo===g.auctionBingo)return g
  const results=auctionBingo.results
@@ -395,6 +513,16 @@ function syncUnknown(g:State,race:UnknownState):State{
 export function playUnknown(g:State,seat:string,action:UnknownMove,now:number):State|null{
  const next=g.unknown&&unknownAct(g.unknown,seat,action,now)
  return next?syncUnknown(g,next):null
+}
+function syncGemMarket(g:State,gemMarket:GemMarketState):State{
+ const done=gemMarket.phase==='finished'
+ const turn=gemMarket.phase==='trade'?gemMarket.order[gemMarket.pass?g.seats.length-1-gemMarket.turn:gemMarket.turn]:gemMarket.leader
+ return {...g,gemMarket,round:gemMarket.round,turn,deadline:gemMarket.deadline??0,done,winner:gemMarket.final?.[0].seat??null,
+  scores:g.seats.map((seat,i)=>(done?gemMarket.final?.find(row=>row.seat===seat)?.total??0:gemMarket.scores[i])*720720)}
+}
+export function playGemMarket(g:State,seat:string,action:GemAction,now:number):State|null{
+ const next=g.gemMarket&&gemAct(g.gemMarket,seat,action,now)
+ return next?syncGemMarket(g,next):null
 }
 function syncPiggy(g:State,piggy:PiggyBank):State{
  const result=piggyView(piggy)
@@ -443,6 +571,33 @@ export function playThreeRow(g:State,seat:string,action:ThreeRowAction,now:numbe
  const result=g.threeRow&&applyThreeRow(g.threeRow,seat,action,now)
  return result?syncThreeRow(g,result):null
 }
+function syncVirus(g:State,virusGame:VirusState):State{
+ const done=virusGame.phase==='done',scores=virusScores(virusGame)
+ const top=Math.max(...scores),leaders=virusGame.seats.filter((_,i)=>scores[i]===top)
+ return {...g,virusGame,round:virusGame.round,done,deadline:virusGame.deadline??virusGame.opened,opened:virusGame.opened,
+  scores:g.seats.map(seat=>scores[virusGame.seats.indexOf(seat)]*720720),winner:done&&leaders.length===1?leaders[0]:null}
+}
+export function playVirus(g:State,seat:string,action:VirusAction,now:number):State|null{
+ const next=g.virusGame&&virusAct(g.virusGame,seat,action,now)
+ return next?syncVirus(g,next):null
+}
+function syncRace(g:State,rulesRace:Race):State{
+ const v=raceView(rulesRace)
+ return {...g,rulesRace,round:v.lap,turn:v.actor?v.seats.indexOf(v.actor):0,deadline:v.deadline??0,
+  done:v.phase==='done',winner:v.ranks?.[0]??null,scores:g.seats.map((_,i)=>v.riders[i].pos*720720)}
+}
+export function playRulesRace(g:State,seat:string,action:RaceAction,now:number):State|null{
+ const next=g.rulesRace&&raceAct(g.rulesRace,seat,action,now)
+ return next?syncRace(g,next):null
+}
+function syncTruth(g:State,questionTruth:TruthState):State{
+ return {...g,questionTruth,round:questionTruth.round,turn:questionTruth.actor??0,deadline:questionTruth.deadline??0,
+  done:questionTruth.phase==='finished',winner:questionTruth.winner,scores:g.seats.map(seat=>questionTruth.winner===seat?720720:0)}
+}
+export function playQuestionTruth(g:State,seat:string,action:TruthAction,now:number):State|null{
+ const next=g.questionTruth&&truthApply(g.questionTruth,seat,action,now)
+ return next?syncTruth(g,next):null
+}
 function syncBigSmall(g:State,bigSmall:BigSmallState):State{
  const v=bigSmallView(bigSmall)
  const actor=v.phase==='predict'?v.bettor:v.duelist
@@ -482,6 +637,82 @@ export function playEquationHighLow(g:State,seat:string,action:EquationAction,no
  const next=g.equationHighLow&&highLowStep(g.equationHighLow,seat,action,now)
  return next?syncHighLow(g,next):null
 }
+function syncDicePoker(g:State,dicePoker:PokerState):State{
+ const done=dicePoker.phase.kind==='finished'
+ const leaders=done?g.seats.filter((_,i)=>dicePoker.chips[i]===Math.max(...dicePoker.chips)):[]
+ return {...g,dicePoker,round:dicePoker.round,turn:dicePoker.opener,done,
+  deadline:'deadline' in dicePoker.phase?dicePoker.phase.deadline:g.deadline,
+  winner:leaders.length===1&&dicePoker.end!=='clock'?leaders[0]:null,
+  scores:dicePoker.chips.map(chips=>chips*720720)}
+}
+export function playDicePoker(g:State,seat:string,action:PokerAction,now:number):State|null{
+ const next=g.dicePoker&&pokerApply(g.dicePoker,seat,action,now)
+ return next?syncDicePoker(g,next):null
+}
+export function closeDicePoker(g:State){
+ return g.dicePoker?syncDicePoker(g,pokerClose(g.dicePoker)):g
+}
+function syncSniper(g:State,sniperHoldem:SniperState):State{
+ const phase=sniperHoldem.phase,done=phase.kind==='finished'
+ const leaders=done?g.seats.filter((_,i)=>sniperHoldem.stacks[i]===Math.max(...sniperHoldem.stacks)):[]
+ return {...g,sniperHoldem,round:sniperHoldem.round,turn:'actor' in phase?phase.actor:sniperHoldem.opener,done,
+  deadline:'deadline' in phase?phase.deadline:g.deadline,winner:leaders.length===1&&sniperHoldem.end!=='clock'?leaders[0]:null,
+  scores:sniperHoldem.stacks.map(chips=>chips*720720)}
+}
+export function playSniper(g:State,seat:string,action:SniperAction,now:number):State|null{
+ const next=g.sniperHoldem&&sniperApply(g.sniperHoldem,seat,action,now)
+ return next?syncSniper(g,next):null
+}
+export function closeSniper(g:State){
+ return g.sniperHoldem?syncSniper(g,sniperClose(g.sniperHoldem)):g
+}
+function syncEither(g:State,eitherOr:EitherState):State{
+ const done=eitherOr.phase==='done'
+ return {...g,eitherOr,round:eitherOr.choice,done,deadline:eitherOr.deadline??eitherOr.opened,opened:eitherOr.opened,
+  scores:eitherOr.points.map(p=>p*720720),winner:done?eitherOr.seats[eitherOr.run!.order[0]]:null}
+}
+export function playEitherOr(g:State,seat:string,action:EitherAction,now:number):State|null{
+ const next=g.eitherOr&&eitherApply(g.eitherOr,seat,action,now)
+ return next?syncEither(g,next):null
+}
+function syncChamberUnlock(g:State,chamberUnlock:ChamberState):State{
+ const done=chamberDone(chamberUnlock)
+ const ranks=done?chamberStandings(chamberUnlock):[]
+ const winners=ranks.filter(row=>row.rank===1)
+ return {...g,chamberUnlock,done,winner:winners.length===1?winners[0].id:null,
+  scores:g.seats.map(id=>ranks.some(row=>row.id===id&&row.opened)?720720:0)}
+}
+export function playChamberUnlock(g:State,seat:string,action:ChamberAction,now:number):State|null{
+ const next=g.chamberUnlock&&chamberApply(g.chamberUnlock,seat,action,now)
+ return next?syncChamberUnlock(g,next):null
+}
+export function closeChamberUnlock(g:State){
+ return g.chamberUnlock?syncChamberUnlock(g,chamberClose(g.chamberUnlock)):g
+}
+function syncSigil(g:State,sigilDeduction:SigilState):State{
+ const phase=sigilDeduction.phase,done=phase.kind==='finished'
+ const ranks=done?sigilStandings(sigilDeduction):[]
+ const winners=ranks.filter(row=>row.rank===1)
+ return {...g,sigilDeduction,done,round:sigilDeduction.round,turn:sigilDeduction.opener,
+  deadline:'deadline' in phase?phase.deadline:g.deadline,
+  winner:winners.length===1&&sigilDeduction.end==='rounds'?winners[0].id:null,
+  scores:sigilDeduction.influence.map(n=>n*720720)}
+}
+export function playSigil(g:State,seat:string,action:SigilAction,now:number):State|null{
+ const next=g.sigilDeduction&&sigilApply(g.sigilDeduction,seat,action,now)
+ return next?syncSigil(g,next):null
+}
+export function closeSigil(g:State){
+ return g.sigilDeduction?syncSigil(g,sigilClose(g.sigilDeduction)):g
+}
+function syncZoo(g:State,zoo:ZooState):State{
+ return zoo===g.zoo?g:{...g,zoo,round:zoo.round,deadline:zoo.deadline??0,done:zoo.phase==='finished',winner:zoo.winner,
+  scores:g.seats.map(seat=>(zoo.results?.find(result=>result.seat===seat)?.score??0)*720720)}
+}
+export function playZoo(g:State,seat:string,action:ZooAction,now:number):State|null{
+ const next=g.zoo&&zooAct(g.zoo,seat,action,now)
+ return next?syncZoo(g,next):null
+}
 function syncHitStay(g:State,hitStay:HitState):State{
  const phase=hitStay.phase,done=phase.kind==='finished'
  const leaders=done?g.seats.filter((_,i)=>hitStay.chips[i]===Math.max(...hitStay.chips)):[]
@@ -494,6 +725,21 @@ export function playHitStay(g:State,seat:string,action:HitAction,now:number):Sta
  return next?syncHitStay(g,next):null
 }
 export function timeout(g:State,now:number):State {
+ if(g.gemMarket){const next=gemTick(g.gemMarket,now);return next?syncGemMarket(g,next):g}
+ if(g.zoo)return syncZoo(g,zooTick(g.zoo,now))
+ if(g.sigilDeduction){const next=sigilTick(g.sigilDeduction,now);return next===g.sigilDeduction?g:syncSigil(g,next)}
+ if(g.halloweenMonster){const next=monsterTick(g.halloweenMonster,now);return next===g.halloweenMonster?g:syncMonster(g,next)}
+ if(g.secretVault){const next=vaultTick(g.secretVault,now);return next===g.secretVault?g:syncSecretVault(g,next)}
+ if(g.dicePoker){const next=pokerTick(g.dicePoker,now);return next===g.dicePoker?g:syncDicePoker(g,next)}
+ if(g.cardJanggi){const next=janggiTick(g.cardJanggi,now);return next===g.cardJanggi?g:syncJanggi(g,next)}
+ if(g.prisonPuzzle){const next=prisonTick(g.prisonPuzzle,now);return next===g.prisonPuzzle?g:syncPrison(g,next)}
+ if(g.sniperHoldem){const next=sniperTick(g.sniperHoldem,now);return next===g.sniperHoldem?g:syncSniper(g,next)}
+ if(g.eitherOr){const next=eitherTick(g.eitherOr,now);return next===g.eitherOr?g:syncEither(g,next)}
+ if(g.virusGame){const next=virusTick(g.virusGame,now);return next===g.virusGame?g:syncVirus(g,next)}
+ if(g.rulesRace){const next=raceTick(g.rulesRace,now);return next===g.rulesRace?g:syncRace(g,next)}
+ if(g.questionTruth){const next=truthTick(g.questionTruth,now);return next===g.questionTruth?g:syncTruth(g,next)}
+ if(g.hiddenWell){const next=wellTick(g.hiddenWell,now);return next===g.hiddenWell?g:syncWell(g,next)}
+ if(g.chamberUnlock){const next=chamberTick(g.chamberUnlock,now);return next===g.chamberUnlock?g:syncChamberUnlock(g,next)}
  if(g.hitStay){const next=hitTick(g.hitStay,now);return next===g.hitStay?g:syncHitStay(g,next)}
  if(g.treasureIsland){const next=islandTick(g.treasureIsland,now);return next===g.treasureIsland?g:syncIsland(g,next)}
  if(g.doubtBet){const next=doubtTick(g.doubtBet,now);return next===g.doubtBet?g:syncDoubt(g,next)}
@@ -501,6 +747,8 @@ export function timeout(g:State,now:number):State {
  if(g.coopPuzzle){const next=relayTick(g.coopPuzzle,now);return next!==g.coopPuzzle?syncRelay(g,next):g}
  if(g.gradation){const next=gradationTick(g.gradation,now);return next===g.gradation?g:syncGradation(g,next)}
  if(g.bigSmall)return g
+ if(g.mysteryMarket)return syncMarket(g,marketAdvance(g.mysteryMarket,now))
+ if(g.crookedCops)return syncCops(g,copsAdvance(g.crookedCops,now))
  if(g.auctionBingo)return syncBingo(g,bingoAdvance(g.auctionBingo,now))
  if(g.tripleDice){const next=diceTick(g.tripleDice,now);return next!==g.tripleDice?syncDice(g,next):g}
  if(g.unknown){const next=unknownTick(g.unknown,now);return next===g.unknown?g:syncUnknown(g,next)}
@@ -553,7 +801,7 @@ export function timeout(g:State,now:number):State {
 }
 export function move(old:State,seat:string,a:Action,now:number,expectedMemoryDeal?:number):State|null{
  const idx=old.seats.indexOf(seat)
- if(idx<0||old.done||old.hitStay||old.treasureIsland||old.piggyBank||old.equationTower||old.doubtBet||old.equationHighLow||old.coopPuzzle||old.bigSmall||old.timeHold||old.montage||old.heavy13||old.colorLink||old.threeRow||old.flags||old.gradation||old.auctionBingo||old.tripleDice||old.hiddenWord||old.unknown)return null
+ if(idx<0||old.done||old.gemMarket||old.zoo||old.sigilDeduction||old.halloweenMonster||old.crookedCops||old.virusGame||old.rulesRace||old.chamberUnlock||old.hiddenWell||old.questionTruth||old.mysteryMarket||old.eitherOr||old.sniperHoldem||old.prisonPuzzle||old.cardJanggi||old.dicePoker||old.secretVault||old.hitStay||old.treasureIsland||old.piggyBank||old.equationTower||old.doubtBet||old.equationHighLow||old.coopPuzzle||old.bigSmall||old.timeHold||old.montage||old.heavy13||old.colorLink||old.threeRow||old.flags||old.gradation||old.auctionBingo||old.tripleDice||old.hiddenWord||old.unknown)return null
  if(old.symmetry){
   if(typeof a!=='number')return null
   const board=symmetryStep(old.symmetry[seat],a,now)
@@ -756,7 +1004,7 @@ export function move(old:State,seat:string,a:Action,now:number,expectedMemoryDea
  if(inMill(g.board,i)&&own(g,g.seats[1-g.turn]).length){g.capture=true;return g}
  return next(g)
 }
-export function view(g:State,seat:string,now=g.timeHold?.lastHostAt??g.memoryDuel?.openedAt??0){
+export function view(g:State,seat:string,now=g.timeHold?.lastHostAt??g.memoryDuel?.openedAt??0,host=false){
  const p=isPuzzle(g.game)?makePuzzle(g.game,g.seed,g.round):null
  const puzzle=p?{...p,values:g.game==='hex'&&g.puzzleStage==='answer'?[]:p.values,target:g.game==='cubes'||g.puzzleStage==='study'?null:p.target,stage:g.puzzleStage}:null
  const scores=isPuzzle(g.game)?g.scores.map((v,i)=>v-(g.reached[g.seats[i]]===1?720720:0)):g.scores
@@ -766,13 +1014,14 @@ export function view(g:State,seat:string,now=g.timeHold?.lastHostAt??g.memoryDue
  const knightElapsedMs=knightResultPath?.length===g.size*g.size?Math.max(0,g.reached[seat]-g.opened):undefined
  const flagView=g.flags?flagsView(g.flags,seat):null
  if(flagView?.phase==='study'&&flagView.deadline!==null&&now>=flagView.deadline)flagView.study=[]
- return {hitStay:g.hitStay?hitView(g.hitStay,seat):null,treasureIsland:g.treasureIsland?islandView(g.treasureIsland,seat):null,piggyBank:g.piggyBank?piggyView(g.piggyBank,seat):null,equationTower:g.equationTower?equationTowerView(g.equationTower,seat):null,doubtBet:g.doubtBet?doubtView(g.doubtBet,seat):null,equationHighLow:g.equationHighLow?highLowView(g.equationHighLow,seat):null,coopPuzzle:g.coopPuzzle,gradation:g.gradation?gradationView(g.gradation,seat):null,bigSmall:g.bigSmall?bigSmallView(g.bigSmall,seat):null,auctionBingo:g.auctionBingo?bingoView(g.auctionBingo,seat):null,tripleDice:g.tripleDice?diceView(g.tripleDice,seat):null,hiddenWord:g.hiddenWord?hiddenView(g.hiddenWord,seat):null,unknown:g.unknown?unknownView(g.unknown,seat):null,flags:flagView,threeRow:g.threeRow?threeRowView(g.threeRow,seat):null,symmetry,...(knightResultPath===undefined?{}:{knightResultPath}),...(knightElapsedMs===undefined?{}:{knightElapsedMs}),colorLink:g.colorLink?colorLinkView(g.colorLink):null,heavy13:g.heavy13?{...heavy13View(g.heavy13,seat),slot:heavy13Slot(g.heavy13)}:null,timeHold:g.timeHold?timeHoldView(g.timeHold,seat,now):null,puzzle,montage:g.montage?montageView(g.montage,seat):null,wallGo:g.wallGo?wallGoView(g.wallGo):null,wallGo2:g.wallGo2?wallGo2View(g.wallGo2,seat):null,memoryDuel:g.memoryDuel?memoryDuelView(g.memoryDuel,seat,now):null,memoryPoker:g.memoryPoker?memoryPokerView(g.memoryPoker,seat):null,piece:g.piece?pieceView(g.piece):null,tower:g.tower?towerView(g.tower,g.done):null,fence:g.fence?fenceView(g.fence,seat,g.done):null,scale:g.scale?scaleView(g.scale,g.done):null,spot:g.spot?spotView(g.spot,seat,g.done):null,fragments:g.fragments?fragmentView(g.fragments,g.round,g.done,now>=g.deadline):null,pyramid:g.pyramid?pyramidView(g.pyramid,seat):null,codeLock:g.codeLock?codeView(g.codeLock,g.seats.indexOf(seat),g.done):null,equations:g.equations?equationView(g.equations,g.seats.indexOf(seat)):null,divine:g.divine?divineView(g.divine,seat):null,grass:g.grass,bagh:g.bagh,secret:g.secret?secretView(g.secret,g.seats.indexOf(seat),g.done):null,mancala:g.mancala,game:g.game,seats:g.seats,board:g.board.map(v=>g.game==='blind'&&!g.done&&v?'?':v),blindCovers:g.blindCovers?.slice()??null,turn:g.seats[g.turn],capture:g.capture,done:g.done,winner:g.winner,round:g.round,deadline:g.hitStay?(g.hitStay.phase.kind==='turn'?g.hitStay.phase.deadline:null):g.unknown?g.unknown.end?null:g.unknown.deadline:g.auctionBingo?g.auctionBingo.deadline:g.gradation?g.gradation.deadline:g.heavy13?g.heavy13.deadline:g.montage?g.montage.nextAt:!g.timeHold&&(simultaneous(g.game)||g.game==='piece'||(g.wallGo||g.wallGo2)&&!g.done)?g.deadline:null,mine:g.timeHold?null:g.bids[seat]??null,submitted:g.timeHold?0:Object.keys(g.bids).length,credits:g.timeHold?[]:g.credits,scores:scores.map(s=>s/720720),last:g.timeHold?null:g.last,legal:legal(g,seat),hand:g.game==='remove'&&!g.done?g.hands[seat]??[]:[],path:g.game==='knight'?g.paths[seat]??[]:[],size:g.size,closed:g.closed,reveal:g.reveal}
+ const hiddenWell=g.hiddenWell?wellView(g.hiddenWell,seat):null
+  return {gemMarket:g.gemMarket?gemView(g.gemMarket,seat):null,zoo:g.zoo?zooView(g.zoo,seat):null,sigilDeduction:g.sigilDeduction?sigilView(g.sigilDeduction,seat,host):null,halloweenMonster:g.halloweenMonster?monsterView(g.halloweenMonster,seat):null,crookedCops:g.crookedCops?copsView(g.crookedCops,seat):null,virusGame:g.virusGame?virusView(g.virusGame,seat):null,rulesRace:g.rulesRace?raceView(g.rulesRace,seat):null,chamberUnlock:g.chamberUnlock?chamberView(g.chamberUnlock,seat):null,hiddenWell,questionTruth:g.questionTruth?truthView(g.questionTruth,seat):null,mysteryMarket:g.mysteryMarket?marketView(g.mysteryMarket,seat):null,eitherOr:g.eitherOr?eitherView(g.eitherOr,seat,now):null,sniperHoldem:g.sniperHoldem?sniperView(g.sniperHoldem,seat,host):null,prisonPuzzle:g.prisonPuzzle?prisonView(g.prisonPuzzle,seat):null,cardJanggi:g.cardJanggi?janggiView(g.cardJanggi,seat):null,dicePoker:g.dicePoker?pokerView(g.dicePoker,seat,host):null,secretVault:g.secretVault?vaultView(g.secretVault,seat):null,hitStay:g.hitStay?hitView(g.hitStay,seat):null,treasureIsland:g.treasureIsland?islandView(g.treasureIsland,seat):null,piggyBank:g.piggyBank?piggyView(g.piggyBank,seat):null,equationTower:g.equationTower?equationTowerView(g.equationTower,seat):null,doubtBet:g.doubtBet?doubtView(g.doubtBet,seat):null,equationHighLow:g.equationHighLow?highLowView(g.equationHighLow,seat):null,coopPuzzle:g.coopPuzzle,gradation:g.gradation?gradationView(g.gradation,seat):null,bigSmall:g.bigSmall?bigSmallView(g.bigSmall,seat):null,auctionBingo:g.auctionBingo?bingoView(g.auctionBingo,seat):null,tripleDice:g.tripleDice?diceView(g.tripleDice,seat):null,hiddenWord:g.hiddenWord?hiddenView(g.hiddenWord,seat):null,unknown:g.unknown?unknownView(g.unknown,seat):null,flags:flagView,threeRow:g.threeRow?threeRowView(g.threeRow,seat):null,symmetry,...(knightResultPath===undefined?{}:{knightResultPath}),...(knightElapsedMs===undefined?{}:{knightElapsedMs}),colorLink:g.colorLink?colorLinkView(g.colorLink):null,heavy13:g.heavy13?{...heavy13View(g.heavy13,seat),slot:heavy13Slot(g.heavy13)}:null,timeHold:g.timeHold?timeHoldView(g.timeHold,seat,now):null,puzzle,montage:g.montage?montageView(g.montage,seat):null,wallGo:g.wallGo?wallGoView(g.wallGo):null,wallGo2:g.wallGo2?wallGo2View(g.wallGo2,seat):null,memoryDuel:g.memoryDuel?memoryDuelView(g.memoryDuel,seat,now):null,memoryPoker:g.memoryPoker?memoryPokerView(g.memoryPoker,seat):null,piece:g.piece?pieceView(g.piece):null,tower:g.tower?towerView(g.tower,g.done):null,fence:g.fence?fenceView(g.fence,seat,g.done):null,scale:g.scale?scaleView(g.scale,g.done):null,spot:g.spot?spotView(g.spot,seat,g.done):null,fragments:g.fragments?fragmentView(g.fragments,g.round,g.done,now>=g.deadline):null,pyramid:g.pyramid?pyramidView(g.pyramid,seat):null,codeLock:g.codeLock?codeView(g.codeLock,g.seats.indexOf(seat),g.done):null,equations:g.equations?equationView(g.equations,g.seats.indexOf(seat)):null,divine:g.divine?divineView(g.divine,seat):null,grass:g.grass,bagh:g.bagh,secret:g.secret?secretView(g.secret,g.seats.indexOf(seat),g.done):null,mancala:g.mancala,game:g.game,seats:g.seats,board:g.board.map(v=>g.game==='blind'&&!g.done&&v?'?':v),blindCovers:g.blindCovers?.slice()??null,turn:g.seats[g.turn],capture:g.capture,done:g.done,winner:g.winner,round:g.round,deadline:g.gemMarket?g.gemMarket.deadline:g.sigilDeduction?('deadline' in g.sigilDeduction.phase?g.sigilDeduction.phase.deadline:null):g.halloweenMonster?g.halloweenMonster.deadline:g.crookedCops?g.crookedCops.phase==='done'?null:g.crookedCops.deadline:g.rulesRace?g.rulesRace.deadline:g.secretVault?(g.done?null:g.deadline):g.hitStay?(g.hitStay.phase.kind==='turn'?g.hitStay.phase.deadline:null):g.unknown?g.unknown.end?null:g.unknown.deadline:g.auctionBingo?g.auctionBingo.deadline:g.gradation?g.gradation.deadline:g.heavy13?g.heavy13.deadline:g.montage?g.montage.nextAt:!g.timeHold&&(simultaneous(g.game)||g.game==='piece'||(g.wallGo||g.wallGo2)&&!g.done)?g.deadline:null,mine:g.timeHold?null:g.bids[seat]??null,submitted:g.timeHold?0:Object.keys(g.bids).length,credits:g.timeHold?[]:g.credits,scores:scores.map(s=>s/720720),last:g.timeHold?null:g.last,legal:legal(g,seat),hand:g.game==='remove'&&!g.done?g.hands[seat]??[]:[],path:g.game==='knight'?g.paths[seat]??[]:[],size:g.size,closed:g.closed,reveal:g.reveal}
 }
 export type GameView=ReturnType<typeof view>
 /** Uses the current seat's view, public move order, and a dedicated policy seed.
  * The policy never receives the seed used to deal hidden information. */
 export function botAction(v:GameView,seat:string,observed:number[]=[],seed=0,level:BotLevel='normal',rejected?:ReadonlySet<number>):Action|undefined{
- if(v.done||v.hitStay||v.treasureIsland||v.doubtBet||v.equationHighLow||v.coopPuzzle||v.gradation||v.bigSmall||v.auctionBingo||v.tripleDice||v.hiddenWord||v.unknown||v.flags||v.timeHold||v.montage||v.symmetry||v.threeRow||!v.seats.includes(seat))return
+ if(v.done||v.gemMarket||v.zoo||v.sigilDeduction||v.halloweenMonster||v.crookedCops||v.virusGame||v.rulesRace||v.chamberUnlock||v.questionTruth||v.mysteryMarket||v.eitherOr||v.dicePoker||v.sniperHoldem||v.hitStay||v.treasureIsland||v.doubtBet||v.equationHighLow||v.coopPuzzle||v.gradation||v.bigSmall||v.auctionBingo||v.tripleDice||v.hiddenWord||v.unknown||v.flags||v.timeHold||v.montage||v.symmetry||v.threeRow||!v.seats.includes(seat))return
  if(v.heavy13)return heavy13Bot(v.heavy13,seed,level)
  if(v.wallGo2)return wallGo2Bot(v.wallGo2,seat,seed,level)
  if(v.wallGo)return wallGoBot(v.wallGo,seat,seed,level,rejected)
@@ -875,7 +1124,7 @@ function normalBotAction(v:GameView,seat:string,observed:number[],seed:number):A
   }
   return [...v.legal].sort((a,b)=>weight(b)-weight(a))[0]
  }
- if(v.game==='knight'||v.game==='divine'||v.game==='codeLock'||v.game==='pyramid'||v.game==='fragments'||v.game==='spot'||v.game==='scale'||v.game==='fence'||v.game==='tower'||v.game==='piece'||v.game==='memoryPoker'||isPuzzle(v.game))return
+ if(v.game==='hiddenWell'||v.game==='prisonPuzzle'||v.game==='secretVault'||v.game==='knight'||v.game==='divine'||v.game==='codeLock'||v.game==='pyramid'||v.game==='fragments'||v.game==='spot'||v.game==='scale'||v.game==='fence'||v.game==='tower'||v.game==='piece'||v.game==='memoryPoker'||isPuzzle(v.game))return
  if(v.game==='auction'){
   if(v.mine!==null||v.done)return
   const balance=v.credits[v.seats.indexOf(seat)]??0

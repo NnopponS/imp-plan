@@ -4,7 +4,10 @@ import {startMatch} from './start-match'
 
 test.use({launchOptions:{args:['--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--renderer-process-limit=2']}})
 const tableObjects:Record<string,string>={
- treasureIsland:'[data-island-map]',hitStay:'[data-hit-card=face]',piggyBank:'.piggy-rack .piggy-figure',equationTower:'[data-equation-block="0"]',doubtBet:'.db-card-art',unknown:'[data-unknown-mosaic]',coopPuzzle:'.relay-grid',fragments:'.gallery-scene svg',secret:'[data-pact=secret]',tower:'.tower-game',
+ gemMarket:'.gem-ring',
+ zoo:'[data-zoo-grid]',
+ virusGame:'.virus-ring',rulesRace:'.rr-emblem svg',chamberUnlock:'.unlock-fragment',hiddenWell:'.well-scene',questionTruth:'.qt-line',mysteryMarket:'.mk-spark',eitherOr:'.either-options',prisonPuzzle:'.prison-glass',secretVault:'.vault-scene',
+ sigilDeduction:'.sigil-folio',halloweenMonster:'.monster-lanes',crookedCops:'.cc-map',sniperHoldem:'[data-sniper-card=face]',cardJanggi:'[data-janggi-grid]',dicePoker:'[data-poker-face]',treasureIsland:'[data-island-map]',hitStay:'[data-hit-card=face]',piggyBank:'.piggy-rack .piggy-figure',equationTower:'[data-equation-block="0"]',doubtBet:'.db-card-art',unknown:'[data-unknown-mosaic]',coopPuzzle:'.relay-grid',fragments:'.gallery-scene svg',secret:'[data-pact=secret]',tower:'.tower-game',
  scale:'.scale-stage',grass1:'.grass-grid',montage:'.montage-board',equationHighLow:'.eh-rack',threeRow:'.tr-bench',
  blind:'.chamber-grid',morris:'.morris-surface',hex:'.hex-instrument',remove:'.remove-one',
  auction:'.sealed-dial',tripleDice:'.td-board',mancala:'[data-mancala-bowl]',wallGo:'.wall-go',
@@ -16,15 +19,18 @@ const tableObjects:Record<string,string>={
 }
 
 for(const season of [1,2,3]){
- test('Season '+season+' previews the same painted game objects used at its live tables',async({page},info)=>{
-  test.setTimeout(175_000)
+ const games=catalog.filter(r=>r.season===season&&r.game)
+ const batchSize=5
+ for(let offset=0;offset<games.length;offset+=batchSize){
+  const batch=games.slice(offset,offset+batchSize)
+  test('Season '+season+' previews match live table art: '+batch.map(row=>row.title).join(', '),async({page},info)=>{
+  test.setTimeout(85_000)
   await page.setViewportSize({width:390,height:844})
   await page.emulateMedia({reducedMotion:'reduce'})
-  const games=catalog.filter(r=>r.season===season&&r.game)
-  for(const row of games)await test.step(row.title,async()=>{
+  await page.goto('./season/'+season+'/')
+  for(const [index,row] of batch.entries())await test.step(row.title,async()=>{
    const game=row.game!,object=tableObjects[game]
    expect(object).toBeTruthy()
-   await page.goto('./season/'+season+'/')
    const card=page.locator('#practice-gallery-'+game).locator('xpath=ancestor::article')
    await card.locator('.game-cover-hit').click()
    const preview=page.locator('[data-real-table-preview="'+game+'"]')
@@ -49,6 +55,8 @@ for(const season of [1,2,3]){
    expect(actualAppearance,game+' must have the same painted object and ink').toEqual(appearance)
    if(['mancala','codeLock','coopPuzzle'].includes(game))await live.screenshot({path:info.outputPath(game+'-played.png')})
    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(390)
+   if(index<batch.length-1)await page.getByRole('button',{name:'Leave room',exact:true}).click()
   })
- })
+  })
+ }
 }

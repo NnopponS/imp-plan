@@ -18,14 +18,14 @@ type Transition={frame:LocalFrame;error:string|null}
 const sameDeviceGuest='local-player-two'
 const staleMove='Wait for the current player to reveal their board.'
 
-export function createHotSeat(game:HotSeatGame,names:readonly [string,string],clock=()=>Date.now()){
+export function createHotSeat(game:HotSeatGame,names:readonly [string,string],clock=()=>Date.now(),firstAppearance?:number){
  if(!Object.hasOwn(hotSeatGames,game))throw Error('That game is not available on one device.')
  const [first,second]=names.map(nickname)
  if(!first||!second)throw Error('Use player names of 1–24 visible characters.')
  if(first.toLocaleLowerCase()===second.toLocaleLowerCase())throw Error('Choose two different names.')
 
  let pausedAt:number|undefined=clock(),pausedDuration=0
- const host=new Host(first,()=>(pausedAt??clock())-pausedDuration)
+ const host=new Host(first,()=>(pausedAt??clock())-pausedDuration,false,firstAppearance,'same-device')
  const send=(connection:string,command:Command)=>host.command(connection,id(),host.rev,command)
  const setup=send('host',{kind:'config',settings:{...defaults,game,capacity:2}})
  if(setup)throw Error(setup)

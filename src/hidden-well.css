@@ -1,0 +1,73 @@
+.hidden-well{--wh-ink:#fae6bf;--wh-muted:#d5c9b2;--wh-edge:#806b60;--wh-pond:#142a34;min-width:0;color:var(--wh-ink);background:#162732;border:1px solid #977d65;border-radius:.65rem;overflow:hidden;text-align:left}
+.well-head{display:flex;justify-content:space-between;align-items:center;gap:.65rem;padding:.84rem clamp(.56rem,3vw,1.2rem);background:linear-gradient(115deg,#274450,#182832 70%);border-bottom:1px solid var(--wh-edge)}
+.well-head .well-kicker,.well-plate figcaption{font:700 .65rem/1.24 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.15em;color:#edc38e;margin:0 0 .29rem}
+.well-head .match-countdown{margin:0;font-size:.84rem;flex:none}
+.hidden-well h2,.hidden-well h3{font-family:Georgia,serif;font-weight:500;color:var(--wh-ink);line-height:1.12;margin:0}
+.hidden-well h2{font-size:clamp(1.25rem,4vw,2rem)}
+.hidden-well h3{font-size:1.36rem}
+.well-stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;gap:.2rem;margin:0;padding:.42rem clamp(.4rem,2vw,.75rem);border-bottom:1px solid #53656b;background:#182630}
+.well-stages li{display:flex;gap:.34rem;align-items:center;justify-content:center;padding:.25rem .1rem;border:1px solid transparent;border-radius:.22rem;color:var(--wh-muted);font-size:.73rem;white-space:nowrap}
+.well-stages b{border:1px solid;color:#d9bb92;border-radius:100%;display:inline-grid;place-items:center;width:1.25rem;height:1.25rem;font-size:.66rem;flex:none}
+.well-stages li[aria-current=step]{color:#fff1ce;border-color:#91714b;background:#4b3a34}
+.well-stages li[data-cleared=true] b{background:#285e5c;color:#e5e6bc}
+.well-desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);align-items:start;gap:.75rem;padding:.85rem}
+.well-scene,.well-control{min-width:0}
+.well-plate{margin:0 0 .48rem;position:relative;border:1px solid #907557;border-radius:.35rem;overflow:hidden;background:#162a34}
+.well-plate img{display:block;aspect-ratio:16/9;width:100%;height:auto}
+.well-plate figcaption{position:absolute;bottom:0;left:0;width:100%;padding:.36rem .48rem;margin:0;background:#162229ec;font-size:.61rem}
+.match .hidden-well button:not(.primary):not(.cell){min-width:0;min-height:44px;background:#29414a;color:var(--wh-ink);border:1px solid #9a8061;border-radius:.3rem;box-shadow:none;white-space:normal}
+.match .hidden-well button:focus-visible,.match .hidden-well input:focus-visible{outline:2px solid #f4c691;outline-offset:2px}
+.match .hidden-well button:not(.primary):not(.cell):hover:not(:disabled):not([aria-disabled=true]){background:#3d565a;color:#fff2d8;border-color:#f3c591}
+.match .hidden-well button:disabled{opacity:.54}
+.well-objects,.well-glyphs,.well-draft,.well-gauges{display:grid;gap:.32rem}
+.well-objects,.well-gauges{grid-template-columns:repeat(2,minmax(0,1fr))}
+.well-glyphs,.well-draft{grid-template-columns:repeat(4,minmax(0,1fr))}
+.match .hidden-well .well-objects button:not(.primary):not(.cell){display:flex;gap:.34rem;align-items:center;justify-content:flex-start;padding:.25rem .36rem;text-align:left;font-size:.74rem;line-height:1.2}
+.well-objects button b,.well-objects svg,.well-glyphs svg{color:#f0ce8c}
+.well-objects svg,.well-glyphs svg{width:1.33rem;height:1.33rem;flex:none}
+.match .hidden-well .well-objects [data-inspected=true]:not(.primary):not(.cell){background:#315653;opacity:1}
+.well-control{display:grid;gap:.42rem;padding:.62rem;background:#203943;border:1px solid #7a7165;border-radius:.4rem}
+.well-notes{margin:0;padding:0;list-style:none;display:grid;gap:.25rem}
+.well-notes li{padding:.35rem .46rem;background:#efddb8;border-left:3px solid #a47649;color:#3b2720;font-size:.82rem;line-height:1.28;border-radius:.16rem}
+.well-help,.well-stroke,.well-finish p{font-size:.81rem;line-height:1.34;color:var(--wh-muted);margin:0}
+.well-help:empty,.well-notes:empty{display:none}
+.well-draft span{min-height:28px;display:grid;place-items:center;overflow-wrap:anywhere;padding:.15rem;background:#172932;color:#f2d9aa;border:1px solid #8a7354;border-radius:.2rem;font-size:.7rem}
+.match .hidden-well .well-glyphs button:not(.primary):not(.cell){padding:.23rem .05rem;display:grid;justify-items:center;align-content:center;gap:.13rem;font-size:.66rem}
+.well-actions,.well-hint,.well-turn{display:flex;align-items:center;gap:.3rem;flex-wrap:wrap}
+.match .hidden-well .well-actions button,.match .hidden-well .well-hint button,.match .hidden-well .well-turn button{padding:.25rem .49rem;font-size:.76rem}
+.match .hidden-well .well-primary:not(.primary):not(.cell){color:#2c2420;background:#edbd82;border-color:#f5cc9b;font-weight:750;line-height:1.15}
+.match .hidden-well .well-primary:not(.primary):not(.cell):hover:not(:disabled):not([aria-disabled=true]){color:#251a10;background:#ffdda6}
+.well-hint{padding-top:.32rem;border-top:1px solid #716c64}
+.well-hint small,.well-finish small{color:#e0c99e;font-size:.7rem}
+.well-hint p{flex:1 0 100%;color:var(--wh-ink);margin:0;font-size:.78rem;padding:.33rem .4rem;border-left:2px solid #edbd82;background:#192d37}
+.match .hidden-well .well-gauges input{min-width:0;min-height:44px;width:100%;background:#152a34;color:var(--wh-ink);border:1px solid #9e8666;font-size:1.03rem}
+.well-gauges label{font-size:.8rem;color:var(--wh-ink)}
+.well-chart{position:relative;aspect-ratio:1;width:min(100%,350px);margin:.1rem auto;background:radial-gradient(at 55% 30%,#2d515e,#182936 80%);border:1px solid #7f8a84;border-radius:.4rem}
+.well-chart svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.canal-mark{--canal:#a8c9bb}
+.canal-1{--canal:#e5b78e}.canal-2{--canal:#d4c2f6}
+.canal-mark path{stroke:var(--canal);opacity:.4}
+.canal-mark circle{fill:#273540;stroke:var(--canal)}
+.canal-mark text{fill:var(--canal)}
+.canal-mark[data-traced=true] path{stroke:#ffcd7f;stroke-width:5;opacity:1}
+.match .hidden-well .well-chart button:not(.primary):not(.cell){position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);min-height:0;width:clamp(29px,10%,37px);aspect-ratio:1;border-radius:50%;padding:0;font-size:.69rem;opacity:1;z-index:1}
+.match .hidden-well .well-chart button[data-on-path=true]:not(.primary):not(.cell){background:#574b3a;color:#ffe1a5;border-color:#edbc7c}
+.match .hidden-well .well-chart button[data-exit]:not(.primary):not(.cell){box-shadow:0 0 0 2px #c3b294}
+.match .hidden-well .well-chart button:not(.primary):not(.cell):not(:disabled){outline:1px dashed #f0cd99;outline-offset:2px}
+.well-stroke{text-align:center;padding:.37rem 0 .2rem}
+.well-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:.36rem .65rem;color:#ebdab7;font-size:.72rem}
+.well-directions{font-size:.75rem}
+.well-directions ul{margin:.3rem 0;max-height:8rem;overflow:auto}
+.well-finish{display:flex;align-items:center;gap:.68rem;min-height:140px;padding:.95rem max(.7rem,3vw);background:radial-gradient(at 15% 30%,#345464,#182f3b 70%)}
+.well-finish svg{width:clamp(56px,20vw,84px);height:auto;flex:none}
+.well-finish p{margin:.35rem 0 .45rem}
+.well-turn,.well-standing{margin:.1rem .75rem .72rem;padding:.38rem .48rem;border:1px solid #8a7760;border-radius:.28rem;background:#253b45;font-size:.8rem}
+.well-turn span[role=timer]{margin-left:auto;font-variant-numeric:tabular-nums}
+.well-standing ol{list-style:none;margin:.36rem 0 0;padding:0}
+.well-standing li{display:flex;justify-content:space-between;gap:.3rem;flex-wrap:wrap;padding:.25rem 0;border-top:1px solid #786b59}
+@media(max-width:635px){
+ .well-desk{grid-template-columns:minmax(0,1fr);gap:.48rem;padding:.51rem}
+ .well-head .match-countdown{font-size:.72rem;padding:.28rem .37rem}
+ .well-head .match-countdown span{display:none}
+ .well-stages li{font-size:.67rem;gap:.25rem}
+}

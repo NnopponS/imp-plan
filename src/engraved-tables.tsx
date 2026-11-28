@@ -4,12 +4,13 @@ import './engraved-tables.css'
 
 type Material='lacquer'|'brass'|'felt'|'oak'|'ink'|'vellum'
 export const tableMaterial={
- blind:'lacquer',point:'lacquer',morris:'lacquer',bagh:'lacquer',mancala:'lacquer',wallGo:'lacquer',wallGo2:'lacquer',
- hitStay:'lacquer',doubtBet:'brass',gradation:'brass',scale:'brass',auction:'brass',codeLock:'brass',heavy13:'brass',fence:'brass',tripleDice:'brass',auctionBingo:'brass',equationHighLow:'brass',
- coopPuzzle:'oak',threeRow:'oak',memoryPoker:'felt',remove:'felt',secret:'felt',
+ crookedCops:'brass',virusGame:'oak',
+ hiddenWell:'lacquer',chamberUnlock:'brass',mysteryMarket:'brass',eitherOr:'brass',blind:'lacquer',point:'lacquer',morris:'lacquer',bagh:'lacquer',mancala:'lacquer',wallGo:'lacquer',wallGo2:'lacquer',cardJanggi:'oak',
+ sniperHoldem:'lacquer',dicePoker:'lacquer',hitStay:'lacquer',doubtBet:'brass',gradation:'brass',scale:'brass',auction:'brass',codeLock:'brass',heavy13:'brass',fence:'brass',tripleDice:'brass',auctionBingo:'brass',equationHighLow:'brass',
+ gemMarket:'brass',zoo:'felt',coopPuzzle:'oak',threeRow:'oak',memoryPoker:'felt',remove:'felt',secret:'felt',
  grass1:'oak',grass3:'oak',piece:'oak',tower:'oak',pyramid:'oak',
- bigSmall:'ink',flags:'ink',symmetry:'ink',colorLink:'ink',hex:'ink',knight:'ink',cubes:'ink',rectangles:'ink',exile:'ink',equations:'ink',
- treasureIsland:'vellum',montage:'vellum',divine:'vellum',fragments:'vellum',spot:'vellum',hiddenWord:'ink',unknown:'lacquer',equationTower:'brass',piggyBank:'brass',
+ rulesRace:'oak',questionTruth:'ink',bigSmall:'ink',flags:'ink',symmetry:'ink',colorLink:'ink',hex:'ink',knight:'ink',cubes:'ink',rectangles:'ink',exile:'ink',equations:'ink',
+ prisonPuzzle:'lacquer',secretVault:'lacquer',sigilDeduction:'brass',halloweenMonster:'felt',treasureIsland:'vellum',montage:'vellum',divine:'vellum',fragments:'vellum',spot:'vellum',hiddenWord:'ink',unknown:'lacquer',equationTower:'brass',piggyBank:'brass',
 } as const satisfies Record<Game,Material>
 
 export function TableMakersMark({game}:{game:Game}){

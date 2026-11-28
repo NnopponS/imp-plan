@@ -55,6 +55,15 @@ describe('optional match time limit',()=>{
   }
  })
 
+ it('does not publish Gem Black Market cards or a valuation on a capped match',()=>{
+  const {h,read,send,setNow}=practice('gemMarket',{limit:60})
+  expect(send({kind:'start'})).toBeNull()
+  expect(read().game?.gemMarket).toBeTruthy()
+  setNow(70_000)
+  expect(h.tick()).toBe(true)
+  expect(read().game).toMatchObject({done:true,winner:null,gemMarket:null})
+ })
+
  it('closes before accepting an exact-boundary move and never unveils unfinished blind stones',()=>{
   const {h,read,send,setNow}=practice('blind',{limit:60})
   expect(send({kind:'start'})).toBeNull()

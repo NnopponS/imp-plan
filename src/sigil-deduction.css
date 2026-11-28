@@ -1,0 +1,80 @@
+.sigil-table,.sigil-lesson{--sd-ink:#f6edd4;--sd-gold:#ead6a8;--sd-mist:#c4dbe4;--sd-blue:#182538;--sd-line:#66879c;color:var(--sd-ink)}
+.sigil-table{max-inline-size:990px;margin-inline:auto;padding:clamp(6px,1.7vw,16px);border:1px solid #6a869a;border-radius:8px;background:#1b2639;text-align:start}
+.sigil-mast,.sigil-progress{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.sigil-mast{padding:6px 4px 10px;border-bottom:1px solid #748ea4}
+.sigil-mast p,.sigil-label,.sigil-round small,.sigil-ledger header small,.sigil-final small{margin:0;color:var(--sd-gold);font-size:.67rem;line-height:1.35;letter-spacing:.11em;text-transform:uppercase;font-weight:700}
+.sigil-mast h2{margin:3px 0 0;color:var(--sd-ink);font:500 clamp(1.35rem,4vw,2.55rem)/1.06 Georgia,serif}
+.sigil-round{display:grid;white-space:nowrap;text-align:right;justify-items:end}
+.sigil-round strong{color:#f2e1b7;font:500 1.45rem Georgia,serif}
+.sigil-round sup{font:650 .7rem system-ui;color:var(--sd-mist)}
+.sigil-progress{min-height:44px;padding:5px 0}
+.sigil-progress ol{display:flex;align-items:center;gap:clamp(6px,2vw,18px);list-style:none;margin:0;padding:0;color:var(--sd-mist);font-size:.72rem}
+.sigil-progress li{display:flex;align-items:center;gap:4px;white-space:nowrap}
+.sigil-progress li span{display:grid;place-items:center;inline-size:20px;block-size:20px;border-radius:50%;border:1px solid #7e98ac;font-size:.65rem}
+.sigil-progress li[aria-current]{color:#f5ddb0;font-weight:720}
+.sigil-progress li[aria-current] span{background:#e3cb99;color:#283145;border-color:#e3cb99}
+.sigil-clock{min-inline-size:40px;padding:3px 4px;border:1px solid #7e9aaa;border-radius:4px;text-align:center;white-space:nowrap;font:700 .76rem system-ui;font-variant-numeric:tabular-nums}
+.sigil-clock[data-urgent]{background:#714c45;color:#ffe8c4;border-color:#eeccae}
+.sigil-main-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(164px,24%);gap:8px;align-items:start}
+.sigil-workbench,.sigil-ledger{min-width:0}
+.sigil-frame{position:relative;isolation:isolate;display:grid;justify-items:center;gap:8px;padding:clamp(10px,2.7vw,22px);border-radius:8px;border:1px solid #799db4;background:radial-gradient(ellipse at 50% 30%,#435d74,#293d56 66%,#1a283d 100%);box-shadow:inset 0 0 21px #162235}
+.sigil-frame::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background:repeating-linear-gradient(135deg,#b0ccd624 0 1px,transparent 1px 8px);opacity:.56}
+.sigil-corners{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);z-index:-1;opacity:.59;pointer-events:none}
+.sigil-grid{width:min(100%,592px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(4px,1vw,9px)}
+.sigil-table button.sigil-folio{
+ min-width:0;min-height:44px;border:1px solid #9ab3b7;border-radius:4px;padding:3px 1px;display:grid;justify-items:center;gap:0;
+ background:var(--sd-cell,#2c4058)!important;color:var(--sd-gold)!important;box-shadow:inset 0 0 0 2px #101e3248;opacity:1
+}
+.sigil-folio small,.sigil-folio span{color:inherit;font:650 .65rem system-ui}
+.sigil-folio small{letter-spacing:.075em}
+.sigil-folio span{opacity:.86;font-size:.57rem}
+.sigil-glyph{display:block;width:clamp(27px,7vw,52px);height:auto;color:#dcc896}
+.sigil-table button.sigil-folio[aria-pressed="true"]{--sd-cell:#55616b;border-color:#ffdb9a;outline:2px solid #f6d794;outline-offset:0}
+.sigil-table button.sigil-folio[data-glyph="crest"]{--sd-cell:#426463;border-color:#adc6b7;color:#f3e8be!important}
+.sigil-table button.sigil-folio[data-glyph="echo"]{--sd-cell:#635064;border-color:#d1b0c8;color:#f5e3d4!important}
+.sigil-glyph[data-glyph-art="crest"]{color:#e6dba1}
+.sigil-glyph[data-glyph-art="echo"]{color:#f0c8d6}
+.sigil-table button.sigil-folio[data-sigil-note]{border-style:dashed}
+.sigil-table button.sigil-folio:focus-visible{outline:2px solid #ffe8bc;outline-offset:1px}
+.sigil-console,.sigil-ledger,.sigil-evidence,.sigil-final{border:1px solid #6a879c;border-radius:6px;background:#243349;overflow:hidden}
+.sigil-console{padding:8px;margin-top:7px;display:grid;gap:5px}
+.sigil-console p:not(.sigil-label),.sigil-wait{color:var(--sd-mist);margin:0;font-size:.79rem;line-height:1.38;text-wrap:pretty}
+.sigil-console p.sigil-selection{color:#ffdda5;font-size:.72rem}
+.sigil-tools,.sigil-actions{display:flex;flex-wrap:wrap;gap:4px}
+.sigil-table :is(.sigil-tools button,button.sigil-primary,button.sigil-secondary){min-height:44px;padding:4px 8px;border:1px solid #9aafbe;border-radius:4px;font:700 .78rem/1.17 system-ui;box-shadow:none}
+.sigil-tools button{display:grid;gap:1px;justify-items:start;background:#33465f;color:var(--sd-ink)}
+.sigil-tools button[aria-pressed="true"]{outline:1px solid #e6c696;border-color:#e6c696}
+.sigil-tools button small{font-size:.62rem;color:inherit}
+.sigil-table button.sigil-primary{background:#e8d1a0;color:#263145}
+.sigil-table button.sigil-secondary{background:#334962;color:#f4e6c8}
+.sigil-next{display:block;width:100%;margin-top:8px}
+.sigil-wait{padding:6px 4px}
+.sigil-ledger header,.sigil-evidence h3{padding:7px 8px;background:#2f425a;border-bottom:1px solid #718aa0}
+.sigil-ledger header{display:grid;gap:3px}
+.sigil-ledger header span,.sigil-priority{color:var(--sd-mist);font-size:.69rem}
+.sigil-ledger ul,.sigil-evidence ul{list-style:none;padding:0;margin:0}
+.sigil-ledger li,.sigil-evidence li{padding:5px 7px;border-bottom:1px solid #47617c;display:grid;gap:5px;align-items:center;min-width:0;overflow-wrap:anywhere;font-size:.78rem}
+.sigil-ledger li{grid-template-columns:auto minmax(0,1fr) auto}
+.sigil-evidence li{grid-template-columns:minmax(30px,0.5fr) minmax(0,1.5fr)}
+.sigil-ledger li[data-you]{background:#3a4d60}
+.sigil-ledger li>span{color:#e8ca92;font:700 .64rem system-ui}
+.sigil-ledger li small,.sigil-evidence li span{color:var(--sd-mist);font-size:.73rem}
+.sigil-ledger li small b{color:var(--sd-gold)}
+.sigil-priority{padding:6px 7px}
+.sigil-evidence{margin-top:8px}
+.sigil-evidence h3{margin:0;color:var(--sd-ink);font:500 1.05rem Georgia,serif}
+.sigil-final{margin:0 0 8px;padding:8px;text-align:center;display:grid;gap:2px}
+.sigil-final strong{color:#f5ddb1;font:500 1.46rem Georgia,serif}
+.sigil-lesson{width:min(100%,420px);margin:auto}
+.sigil-lesson .sigil-frame{padding:11px}
+.sigil-lesson .sigil-glyph{width:clamp(39px,14vw,65px)}
+.sigil-lesson-icons{display:flex;align-items:center;gap:8px;justify-content:center}
+.sigil-lesson b,.sigil-lesson strong,.sigil-lesson small{color:var(--sd-gold)}
+.sigil-lesson strong{font-size:.79rem}
+@media(max-width:690px){
+ .sigil-main-grid{grid-template-columns:minmax(0,1fr)}
+ .sigil-ledger header{display:flex;justify-content:space-between;align-items:center;gap:4px}
+ .sigil-ledger ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sigil-ledger li:nth-child(odd){border-inline-end:1px solid #47617c}
+}
+@media(max-width:350px){.sigil-mast p,.sigil-label,.sigil-ledger header small{font-size:.58rem}.sigil-grid{gap:4px}}

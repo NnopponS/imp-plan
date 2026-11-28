@@ -1,7 +1,11 @@
 # Execution ledger
 
-[Imp Plan on GitHub Pages](https://nnoppons.github.io/imp-plan/) is the public alpha. The source catalog in this revision has **47 of 64 playable** fan tables: Season 1 **12/18**, Season 2 **12/17**, and Season 3 **23/29**. The other **17** entries remain archive-only. [The previously verified source](https://github.com/NnopponS/imp-plan/commit/8b2fcbe62699f83d3729eead64c9a416edc4b1fe) had 44 playable titles. The entries below M0 are historical, not the current count. Neither broadcast accuracy nor connectivity across separate networks is guaranteed.
+[Imp Plan on GitHub Pages](https://nnoppons.github.io/imp-plan/) is the public alpha. This source revision implements **64 of 64 catalog entries**: Season 1 **18/18**, Season 2 **17/17**, Season 3 **29/29**. The [Pages workflow](https://github.com/NnopponS/imp-plan/actions/workflows/pages.yml) identifies the deployed revision. The older milestones below are historical. Source coverage is not proof of broadcast-rule fidelity or cross-network connectivity.
 
+
+### 64-title catalog completion
+
+The final 17 entries added distinct rules engines, playable tables, original assets, worked briefings and local practice. Each received a separate Chromium playthrough before full integration: solo paths or same-machine loopback sessions, depending on the table. The compact runs used phone-sized viewports. No new two-device or public WebRTC claim is made. Explicit line-by-line deviations and source limits are maintained in the [individual rule sheets](rules/); Dice Poker remains an unaired fan game, and Sigil Deduction is a fictional abstract adaptation.
 ## Treasure, a fixed-21 table and a prison memory game
 
 - **Treasure Island:** sealed arrow auctions and a 9×9 chart; draft private routes and interpret private dig clues. Practice alone or join a party of 2–16 seats.

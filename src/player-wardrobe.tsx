@@ -1,10 +1,12 @@
-import {useId,useState} from 'react'
+import {useId,useState,useSyncExternalStore} from 'react'
 import './player-wardrobe.css'
 
 import {appearanceCount,appearancePreset,cloaks,clasps,dyes,extras,lookToOutfit,masks,outfitToLook,type Clasp,type Cloak,type Dye,type Extra,type Mask,type Outfit} from './wardrobe-look'
 
 const storage='imp-plan-player-wardrobe-v1'
 let unsavedLook:number|null|undefined
+const lookListeners=new Set<()=>void>()
+function subscribeLook(listener:()=>void){lookListeners.add(listener);return ()=>{lookListeners.delete(listener)}}
 
 export function getPlayerLook():number|null{
  if(unsavedLook!==undefined)return unsavedLook
@@ -19,8 +21,9 @@ function saveLook(look:number|null){
   if(look===null)localStorage.removeItem(storage)
   else localStorage.setItem(storage,JSON.stringify(look))
   unsavedLook=undefined
+  lookListeners.forEach(listener=>listener())
   return true
- }catch{return false /* A denied/full store does not stop the current session's outfit. */}
+ }catch{lookListeners.forEach(listener=>listener());return false /* A denied/full store does not stop the current session's outfit. */}
 }
 const name=(choices:readonly (readonly [string,string])[],id:string)=>choices.find(([key])=>key===id)?.[1]??''
 
@@ -269,8 +272,8 @@ function OutfitChoices({drawer,outfit,choose}:{drawer:Drawer;outfit:Outfit;choos
  </fieldset>
 }
 
-export function PlayerWardrobe(){
- const [selected,setSelected]=useState(getPlayerLook)
+export function PlayerWardrobe({onDone}:{onDone?:()=>void}={}){
+ const selected=useSyncExternalStore(subscribeLook,getPlayerLook,()=>null)
  const [durable,setDurable]=useState(()=>unsavedLook===undefined)
  const [preview,setPreview]=useState(0)
  const [current,setCurrent]=useState<keyof Outfit>('mask')
@@ -279,17 +282,14 @@ export function PlayerWardrobe(){
  const drawer=drawers.find(item=>item[0]===current)??drawers[0]
  function choose(kind:keyof Outfit,value:Piece){
   const next=outfitToLook({...outfit,[kind]:value})
-  setSelected(next)
   setDurable(saveLook(next))
  }
  function surprise(){
   const next=(look+1+Math.floor(Math.random()*(appearanceCount-1)))%appearanceCount
-  setSelected(next)
   setDurable(saveLook(next))
  }
  function autoDeal(){
   setPreview(look)
-  setSelected(null)
   setDurable(saveLook(null))
  }
  return <section className="player-wardrobe" aria-labelledby={title}>
@@ -310,7 +310,7 @@ export function PlayerWardrobe(){
     <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="m4 6 6-3 6 3v8l-6 3-6-3Zm0 0 6 3 6-3m-6 3v8"/><path d="m7 11 .01 0m.99 2 .01 0m4-2 .01 0m1.99 1 .01 0"/></svg>Shuffle
    </button>
    <button type="button" onClick={autoDeal} aria-pressed={selected===null}>Auto-deal</button>
-   <a href="#play">Skip outfit <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></a>
+   {onDone?<button type="button" className="wardrobe-done" onClick={onDone}>Done</button>:<a href="#play">Skip outfit <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></a>}
   </footer>
  </section>
 }

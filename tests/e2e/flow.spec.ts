@@ -1,4 +1,4 @@
-import {startMatch} from './start-match'
+import {acceptRematch,startMatch} from './start-match'
 import {chooseGame} from '../lobby-controls'
 import {test,expect} from '@playwright/test'
 test('two isolated browser contexts play a duel, resume, and rematch',async({browser,baseURL})=>{
@@ -24,8 +24,10 @@ test('two isolated browser contexts play a duel, resume, and rematch',async({bro
  await g.reload()
  await expect(g.getByText('FAN MODE · Round 1 of 1')).toBeVisible()
  await h.getByRole('button',{name:'Row 1, column 5, open',exact:true}).click()
- await expect(g.getByText('Host wins')).toBeVisible()
+ await expect(g.getByRole('heading',{name:'Host wins',exact:true})).toBeVisible()
+ await expect(g.getByRole('article',{name:'Result card'}).getByText('Host wins',{exact:true})).toBeVisible()
  await h.getByRole('button',{name:'Rematch'}).click()
+ await acceptRematch(g)
  await expect(g.getByText('Your turn')).toBeVisible()
  h.once('dialog',d=>d.accept())
  await h.getByRole('button',{name:'Return to lobby'}).click()
@@ -50,6 +52,7 @@ test('mobile keyboard flow and two playable offline engines',async({page})=>{
   await expect(page.getByText('Sealed round '+i+' / 8')).toBeVisible()
   await page.getByRole('button',{name:'Pass'}).click()
  }
- await expect(page.getByText('Bot 1 wins')).toBeVisible()
+ await expect(page.getByRole('heading',{name:'Bot 1 wins',exact:true})).toBeVisible()
+ await expect(page.getByRole('article',{name:'Result card'}).getByText('Bot 1 wins',{exact:true})).toBeVisible()
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(390)
 })

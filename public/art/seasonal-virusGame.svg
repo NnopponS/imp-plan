@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" fill="none">
+ <defs><radialGradient id="table" cy=".42"><stop stop-color="#5b5340"/><stop offset="1" stop-color="#292820"/></radialGradient><radialGradient id="plate"><stop stop-color="#716248"/><stop offset="1" stop-color="#41382b"/></radialGradient>
+ <pattern id="grain" patternUnits="userSpaceOnUse" width="12" height="7"><path d="M0 0h12M0 4h12" stroke="#dec29c" opacity=".11"/></pattern>
+ <filter id="shadow"><feDropShadow dx="3" dy="9" stdDeviation="7" flood-color="#181511" flood-opacity=".6"/></filter></defs>
+ <path d="M0 0h960v540H0z" fill="url(#table)"/><path d="M0 0h960v540H0z" fill="url(#grain)"/>
+ <rect x="26" y="23" width="908" height="494" rx="12" stroke="#b18a5f" stroke-width="2"/><rect x="39" y="35" width="882" height="470" rx="9" stroke="#bc9c6d" opacity=".53"/>
+ <text x="64" y="74" fill="#e3bb86" font-family="Georgia" font-size="13" letter-spacing="4">SEASON I · COUNCIL</text>
+ <g filter="url(#shadow)"><ellipse cx="480" cy="226" rx="222" ry="171" fill="url(#plate)" stroke="#bb9767" stroke-width="3"/>
+ <ellipse cx="480" cy="226" rx="201" ry="150" fill="none" stroke="#c3a378" stroke-dasharray="3 7" stroke-width="2"/>
+ <ellipse cx="480" cy="226" rx="137" ry="113" fill="#37382e" stroke="#8f785b"/></g>
+ <g text-anchor="middle" font-family="Georgia" font-size="17" fill="#f5dfa7" stroke="#d2ad73">
+ <g transform="translate(480 76)"><circle r="21" fill="#675b42"/><text y="6" stroke="none">01</text></g>
+ <g transform="translate(581 96)"><g><animateTransform data-cover-at="0.15s" attributeName="transform" type="translate" begin="indefinite" fill="remove" dur="1.38s" keyTimes="0;.34;.77;1" values="0 0;0 -4;1 -4;0 0"/><circle r="19" fill="#675b42"/></g><text y="6" stroke="none">02</text></g>
+ <g transform="translate(654 151)"><circle r="19" fill="#675b42"/><text y="6" stroke="none">03</text></g>
+ <g transform="translate(681 226)"><circle r="19" fill="#675b42"/><text y="6" stroke="none">04</text></g>
+ <g transform="translate(654 301)"><circle r="19" fill="#675b42"/><text y="6" stroke="none">05</text></g>
+ <g transform="translate(581 356)"><circle r="19" fill="#675b42"/><text y="6" stroke="none">06</text></g>
+ <g transform="translate(480 376)"><circle r="19" fill="#675b42"/><text y="6" stroke="none">07</text></g>
+ <g transform="translate(379 356)"><circle r="19" fill="#675b42"/><text y="6" stroke="none">08</text></g>
+ <g transform="translate(306 301)"><circle r="19" fill="#675b42"/><text y="6" stroke="none">09</text></g>
+ <g transform="translate(279 226)"><circle r="19" fill="#675b42"/><text y="6" stroke="none">10</text></g>
+ <g transform="translate(306 151)"><circle r="19" fill="#675b42"/><text y="6" stroke="none">11</text></g>
+ <g transform="translate(379 96)"><circle r="19" fill="#675b42"/><text y="6" stroke="none">12</text></g>
+ </g>
+ <g filter="url(#shadow)">
+ <rect x="409" y="139" width="116" height="160" rx="8" transform="rotate(-12 455 217)" fill="#694e3b" stroke="#d6b680" stroke-width="2"/>
+ <rect x="451" y="146" width="103" height="146" rx="7" transform="rotate(15 511 217)" fill="#54604d" stroke="#e0c08b" stroke-width="2"/>
+ <path d="M481 186l34 29-34 29-34-29z" fill="#9ca88a" stroke="#e8ca9b"/><path d="M481 194l17 21-17 21-17-21z" fill="#3b483c"/></g>
+ <path d="M65 453h196m438 0h196" stroke="#9e805a"/>
+ <text x="480" y="454" text-anchor="middle" fill="#f9e0b2" font-family="Georgia" font-size="36" letter-spacing="6">THE VIRUS GAME</text>
+ <text x="480" y="481" text-anchor="middle" fill="#dfc294" font-family="Georgia" font-size="13" letter-spacing="4">HIDDEN ROLES · NUMBERED RING</text>
+</svg>

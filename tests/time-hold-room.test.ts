@@ -153,7 +153,13 @@ describe('Time Auction room mode',()=>{
    at(game(h,'host').nextAt!);expect(h.tick()).toBe(true)
   }
   expect(h.snapshot('host')).toMatchObject({seriesDone:true,game:{done:true,winner:null,timeHold:{phase:'finished',ranks:[[h.owner,h.snapshot('guest')!.you,h.snapshot('observer')!.you]]}}})
-  expect(cmd(h,'host',{kind:'next'})).toBeNull()
+  expect(cmd(h,'host',{kind:'rematch-request',match})).toBeNull()
+  const invitation=h.snapshot('guest')!.rematch
+  if(invitation?.status!=='pending')throw new Error('Missing rematch invitation')
+  const vote={kind:'rematch-vote',match,offer:invitation.offer,answer:'accept'} as const
+  expect(cmd(h,'guest',vote)).toBeNull()
+  expect(h.match).toBe(match)
+  expect(cmd(h,'observer',vote)).toBeNull()
   expect(h.match).not.toBe(match)
   expect(game(h,'host')).toMatchObject({phase:'arming',round:1,history:[]})
  })

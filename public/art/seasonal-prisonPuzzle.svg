@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+ <defs>
+  <radialGradient id="wall"><stop stop-color="#634841"/><stop offset=".75" stop-color="#2b2930"/><stop offset="1" stop-color="#191a20"/></radialGradient>
+  <linearGradient id="steel" x2="1" y2="1"><stop stop-color="#a08554"/><stop offset=".3" stop-color="#392d28"/><stop offset=".55" stop-color="#7c6748"/><stop offset="1" stop-color="#42322a"/></linearGradient>
+  <linearGradient id="amber" x2="1" y2="1"><stop stop-color="#f3ca76"/><stop offset="1" stop-color="#b66a42"/></linearGradient>
+  <linearGradient id="teal" x2="1" y2="1"><stop stop-color="#b1debe"/><stop offset="1" stop-color="#317773"/></linearGradient>
+  <linearGradient id="violet" x2="1" y2="1"><stop stop-color="#c1a5bf"/><stop offset="1" stop-color="#654a77"/></linearGradient>
+  <linearGradient id="red" x2="1" y2="1"><stop stop-color="#e49c78"/><stop offset="1" stop-color="#a74943"/></linearGradient>
+  <pattern id="brick" width="104" height="61" patternUnits="userSpaceOnUse"><path d="M0 0h104M0 30h104M0 61h104M52 30v31M10 0v30" fill="none" stroke="#917159" opacity=".14"/></pattern>
+  <pattern id="mesh" width="63" height="63" patternUnits="userSpaceOnUse"><path d="M0 0h63v63H0z" fill="none" stroke="#2a211f" stroke-width="2.4"/><path d="M3 14V3h13m32 57h12V48" fill="none" stroke="#fff1c0" stroke-width="1" opacity=".3"/><path d="M40 5 5 40m51-23L17 56" opacity=".15" stroke="#fff7d1"/><circle cx="30" cy="30" r="1.7" fill="#fff5d1" opacity=".42"/></pattern>
+  <g id="bold"><circle r="13" fill="#2c2927" stroke="#f1c487" stroke-width="1.4"/><circle r="10" fill="none" stroke="#c19565" stroke-dasharray="1 2"/><path d="M0-6 6 0 0 6-6 0Z" fill="#f1cf88"/></g>
+ </defs>
+ <path d="M0 0h960v540H0z" fill="url(#wall)"/><path d="M0 0h960v540H0z" fill="url(#brick)"/>
+ <path d="M0 467h960v73H0z" fill="#201a1c"/><path d="M0 477h960m-960 28h960" stroke="#93654c" opacity=".35"/><path d="M126 540l170-68m38 68 50-68m143 68-28-68m267 68-148-68" stroke="#93654c" opacity=".42"/>
+ <path d="M291 441V120l53-67 82-29h108l82 29 53 67v321z" fill="#17161c" stroke="#151419" stroke-width="23"/>
+ <path d="M296 435V124l53-64 81-29h100l81 29 53 64v311z" fill="url(#steel)" stroke="#a18a5f" stroke-width="2"/>
+ <path d="M310 422V133l49-60 74-28h94l74 28 49 60v289z" fill="#22242b" stroke="#d2b27a" stroke-opacity=".6"/>
+ <path d="M330 112 367 78h226l37 34z" fill="#3b352f" stroke="#987449"/><path d="m480 56 5 9 10 3-10 3-5 10-5-10-10-3 10-3z" fill="#dfba80"/>
+ <g transform="translate(322.5 96)" stroke="#2e292a" stroke-width="3">
+  <rect width="315" height="315" fill="#332b2c"/>
+  <path d="M0 0h126v63H63v63H0z" fill="url(#amber)"/>
+  <path d="M126 0h126v63h-63v63h-63zm-63 63h63v126H63v-63z" fill="url(#violet)"/>
+  <path d="M252 0h63v126H189V63h63Z" fill="url(#teal)"/>
+  <path d="M0 126h63v126H0zM126 126h63v126h-63z" fill="url(#red)"/>
+  <path d="M189 126h126v63h-63v63h-63Z" fill="url(#amber)"/>
+  <path d="M63 189h63v63h63v63H63zM252 189h63v126H189v-63h63z" fill="url(#teal)"/>
+  <path d="M0 252h63v63H0z" fill="url(#violet)"/>
+  <rect width="315" height="315" fill="url(#mesh)" stroke="#e4b579" stroke-width="2"/>
+  <use href="#bold" x="32" y="32"/><g><animateTransform data-cover-at="0.14s" attributeName="transform" type="translate" begin="indefinite" fill="remove" dur="1.67s" keyTimes="0;.36;.75;1" values="0 0;0 10;9 10;0 0"/><use href="#bold" x="159" y="94"/></g><use href="#bold" x="283" y="32"/>
+  <use href="#bold" x="95" y="159"/><use href="#bold" x="31" y="218"/><use href="#bold" x="158" y="220"/><use href="#bold" x="281" y="281"/>
+ </g>
+ <path d="M306 176h16m-16 139h16m316-139h17m-17 139h17" stroke="#e5ba7b" stroke-width="3"/>
+ <path d="M289 435h382l25 26H264z" fill="url(#steel)" stroke="#a48158"/>
+ <path d="M267 462h426" stroke="#e4b983" stroke-opacity=".7"/>
+ <path d="M99 117v274m63-274v274m62-274v274m514-274v274m63-274v274m62-274v274M84 174h154m-154 161h154m485-161h154m-154 161h154" stroke="#181820" stroke-width="8"/>
+ <path d="M101 116v278m61-278v278m62-278v278m515-278v278m62-278v278m62-278v278" stroke="#c19364" stroke-opacity=".28"/>
+ <path d="M25 48V25h38m834 0h38v23m0 444v23h-38m-834 0H25v-23" stroke="#b38e67" fill="none" stroke-width="2"/>
+</svg>

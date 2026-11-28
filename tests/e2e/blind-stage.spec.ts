@@ -1,5 +1,5 @@
 import {expect,test,type Page} from '@playwright/test'
-import {startMatch} from './start-match'
+import {acceptRematch,startMatch} from './start-match'
 
 const board=(p:Page)=>p.getByLabel('Blind Gomoku board',{exact:true})
 const stage=(p:Page)=>p.getByRole('region',{name:'Engraved Blind Gomoku table',exact:true})
@@ -67,6 +67,7 @@ test('engraved table completes a live private duel and only marks the winning li
    await guest.setViewportSize({width:390,height:840})
   }
   await stage(host).getByRole('button',{name:'Rematch'}).click()
+  await acceptRematch(guest)
   await expect(stage(guest).getByRole('heading',{name:'Your turn'})).toBeVisible()
   await expect(board(guest).locator('[data-winning], [data-side]')).toHaveCount(0)
  }finally{await Promise.allSettled([desktop.close(),mobile.close()])}

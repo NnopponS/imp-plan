@@ -1,0 +1,33 @@
+.result-card{
+ --result-ink:#fff1d6;--result-line:#93704d;--result-paper:#392a24;
+ position:relative;min-width:0;margin:0;padding:clamp(11px,2vw,20px);
+ color:var(--result-ink);background:var(--etch-ink) repeat,var(--result-paper);
+ border:1px solid var(--result-line);box-shadow:inset 0 0 0 3px #291f1b;
+}
+.result-card-body{display:grid;justify-items:start;gap:10px;min-width:0}
+.result-card-verdict{min-width:0;width:100%}
+.result-card .result-card-game{margin:0;color:#dcbc86;font-size:.72rem;font-weight:750;letter-spacing:.1em;text-transform:uppercase}
+.match .result-card .result-card-headline{color:var(--result-ink);margin:.15em 0 .34em;overflow-wrap:anywhere;font:normal clamp(1.65rem,5.2vw,2.65rem)/1.05 Georgia,serif}
+.result-card .result-card-scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7.25rem),1fr));gap:4px;list-style:none;margin:0;padding:0;width:100%}
+.result-card-scores li{display:flex;align-items:center;justify-content:space-between;gap:5px;min-width:0;padding:7px 8px;background:#2d211d;border-left:3px solid #76a7aa;font-size:.74rem;line-height:1.2}
+.result-card-scores li[data-side="1"]{border-left-color:#d58273}
+.result-card-scores li[data-side="2"]{border-left-color:#d5b16d}
+.result-card-scores [data-leading]{background:#4e3828}
+.result-card-scores span{overflow-wrap:anywhere}
+.result-card-scores strong{font-variant-numeric:tabular-nums;white-space:normal;text-align:right}
+.result-card .result-card-board{display:block;width:min(100%,260px);height:auto;justify-self:center;box-shadow:0 2px 6px #150f0c;border-radius:3px}
+.result-card .result-card-private{margin:0;color:#d4be9f;font-size:.78rem}
+.result-card-tools{display:flex;flex-wrap:wrap;align-items:stretch;gap:5px;margin-top:11px}
+.result-card-tools svg{width:17px;height:17px;flex:none}
+.result-card-tools .result-card-browse{display:inline-flex;min-height:44px;align-items:center;gap:5px;padding:4px 8px;color:#efd1a0;font-size:.81rem;text-underline-offset:3px}
+.result-card-tools .result-card-browse:focus-visible{outline:2px solid #ffe3ab;outline-offset:2px}
+.result-card .result-card-note,.result-card .result-card-status{display:block;color:#d6bea1;margin:4px 0 0;font-size:.73rem}
+.result-card .result-card-status:empty{margin:0}
+.result-card .result-card-copy{width:100%;background:#2e231d;color:#f5e4c4;border:1px solid #9c7449}
+.duel-verdict>.result-card{margin-top:8px}
+.room[data-playing] .match .match-record:has(>.result-card){display:block}
+.match-record>.result-card{margin-block:4px 8px}
+.room[data-playing] .match-record:has(>.result-card)>.match-record-actions{border-inline-start:0;border-block-start:1px solid #75553b;padding:8px 0 0}
+@media(min-width:840px){
+ .match-record .result-card-body:has(img){grid-template-columns:minmax(0,1fr) minmax(150px,260px);align-items:center;gap:20px}
+}

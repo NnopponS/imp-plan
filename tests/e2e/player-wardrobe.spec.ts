@@ -1,4 +1,5 @@
 import {expect,test,type Page} from '@playwright/test'
+import {piggyLoopbackStun} from './piggy-bank-loopback'
 import {startMatch} from './start-match'
 
 const storage='imp-plan-player-wardrobe-v1'
@@ -131,4 +132,56 @@ test('the expanded wardrobe shows independent dyes and accessories and carries t
   await host.getByRole('button',{name:'Leave room'}).tap()
   await expect(portrait(host)).toHaveAttribute('data-player-look',look)
  }finally{await Promise.all([hostCtx.close(),guestCtx.close()])}
+})
+
+test.use({launchOptions:{args:['--no-sandbox','--disable-dev-shm-usage','--allow-loopback-in-peer-connection','--disable-features=WebRtcHideLocalIpsWithMdns']}})
+test('invite guest can dress before joining and the host sees the exact outfit on the actual board',async({browser,baseURL},info)=>{
+ const hostContext=await browser.newContext({viewport:{width:1100,height:800},reducedMotion:'reduce'})
+ const guestContext=await browser.newContext({viewport:{width:320,height:650},hasTouch:true,reducedMotion:'reduce'})
+ const stun=process.env.REAL_WEBRTC==='1'?await piggyLoopbackStun():null
+ try{
+  if(stun)for(const context of [hostContext,guestContext])await context.route('**/*',route=>new URL(route.request().url()).hostname==='127.0.0.1'?route.continue():route.abort())
+  const host=await hostContext.newPage(),guest=await guestContext.newPage()
+  await host.goto(baseURL!,{waitUntil:'domcontentloaded'})
+  await stun?.configure(host)
+  await host.getByLabel('Nickname').fill('Ash')
+  await host.getByRole('button',{name:'Create party',exact:true}).click()
+  const room=host.getByTestId('room-code')
+  await expect(room).toHaveText(/^[A-Z2-9]{6}$/)
+  const code=(await room.textContent())!
+  await guest.goto(baseURL!+'#/join?room='+code,{waitUntil:'domcontentloaded'})
+  await stun?.configure(guest)
+  await guest.getByLabel('Nickname').fill('River')
+  await expect(guest.getByLabel('Invite code')).toHaveValue(code)
+  const dress=guest.getByRole('button',{name:/Dress your avatar/})
+  await dress.click()
+  const drawer=guest.getByRole('region',{name:'Player wardrobe'})
+  await expect(drawer).toBeVisible()
+  await drawer.scrollIntoViewIfNeeded()
+  await expect(drawer).toBeInViewport({ratio:.95})
+  expect((await drawer.boundingBox())!.width).toBeGreaterThanOrEqual(240)
+  expect(await drawer.locator('.wardrobe-options label').evaluateAll(labels=>labels.every(label=>label.getBoundingClientRect().right<=innerWidth&&label.getBoundingClientRect().width>=44))).toBe(true)
+  expect(await guest.evaluate(()=>document.documentElement.scrollWidth)).toBe(320)
+  await drawer.getByRole('radio',{name:'Fox mask'}).focus()
+  await guest.keyboard.press('Space')
+  await expect(drawer.getByRole('img',{name:/Your avatar: Fox mask/})).toBeVisible()
+  const look=await drawer.locator('.wardrobe-portrait').getAttribute('data-player-look')
+  expect(Number(look)).toBeGreaterThanOrEqual(27)
+  await drawer.screenshot({path:info.outputPath('invite-wardrobe-320.png'),animations:'disabled'})
+  await drawer.getByRole('button',{name:'Done',exact:true}).click()
+  await expect(dress).toBeFocused()
+  await expect(guest.getByLabel('Nickname')).toHaveValue('River')
+  await expect(guest.getByLabel('Invite code')).toHaveValue(code)
+  expect(await guest.evaluate(()=>document.documentElement.scrollWidth)).toBe(320)
+  await guest.getByRole('button',{name:'Join party',exact:true}).click()
+  await guest.getByRole('button',{name:'Ready up',exact:true}).click()
+  for(const page of [host,guest]){
+   await expect(page.locator('.party-seat').filter({hasText:'River'})).toHaveAttribute('data-seat-look',look!)
+  }
+  await host.getByRole('button',{name:'Start match',exact:true}).click()
+  await host.getByRole('button',{name:'Enter match',exact:true}).click()
+  for(const page of [host,guest]){
+   await expect(page.locator('.match-seat').filter({hasText:'River'}).locator('[data-player-look]')).toHaveAttribute('data-player-look',look!)
+  }
+ }finally{await Promise.allSettled([hostContext.close(),guestContext.close()]);stun?.close()}
 })

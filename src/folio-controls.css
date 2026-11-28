@@ -33,7 +33,7 @@
 .entry-ticket-form::before{inset:0;background:linear-gradient(132deg,#c59b6a,#8d694c 55%,#b28a60)}
 .entry-ticket-form::after{inset:1px;background:radial-gradient(ellipse at 30% 0,#4e3529 0,transparent 73%),#2d231e}
 .entry-ticket-form:is(:target,:focus-within)::before{background:#bb8f62}
-.entry-ticket-form>:is(h2,.join-line,.entry-tools,.practice-availability,.error){grid-column:1/-1}
+.entry-ticket-form>:is(h2,.join-line,.join-wardrobe,.entry-tools,.practice-availability,.error){grid-column:1/-1}
 .front-desk .entry-ticket-form>h2{display:flex;align-items:center;gap:8px}
 .entry-ticket-form>h2 .folio-mark{color:#e3bc81;width:20px;height:20px}
 .entry-nameplate,.entry-invite-tag{
@@ -42,7 +42,7 @@
 }
 .entry-ticket-form :is(.entry-nameplate,.entry-invite-tag)>label{grid-column:2;grid-row:1;margin:0;min-width:0;font-size:.78rem;line-height:1.25}
 .entry-ticket-form :is(.entry-nameplate,.entry-invite-tag)>svg{grid-column:1;grid-row:1;width:16px;height:16px}
-.front-desk .entry-ticket-form input:not([type=checkbox]){
+.front-desk .entry-ticket-form input:not([type=checkbox],[type=radio]){
  grid-column:1/-1;min-width:0;min-height:44px;margin:0;padding:6px 9px;border-radius:4px;
  background:#221812;color:#fff0d2;border:1px solid #9a7253;
 }

@@ -23,7 +23,8 @@ test('play four rectangle rounds on mobile and start a rematch',async({page})=>{
   await page.getByLabel('Rectangle count').fill(String(count))
   await page.getByRole('button',{name:'Lock answer'}).click()
  }
- await expect(page.getByText('4 correct')).toBeVisible()
+ await expect(page.getByRole('list',{name:'Score record'}).getByText('4 correct',{exact:true})).toBeVisible()
+ await expect(page.getByRole('list',{name:'Final scores'}).getByText('4 correct',{exact:true})).toBeVisible()
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(360)
  await page.getByRole('button',{name:'Rematch'}).click()
  await expect(page.getByText('Grid 1 / 4')).toBeVisible()
@@ -41,7 +42,8 @@ test('hex launches into a 19-tile study phase without a visible target',async({p
 })
 
 test('two players complete the three Exile grids with private answers including mobile',async({browser,baseURL})=>{
- const hctx=await browser.newContext(),vctx=await browser.newContext({viewport:{width:320,height:568},hasTouch:true})
+ test.setTimeout(90_000)
+ const hctx=await browser.newContext({reducedMotion:'reduce'}),vctx=await browser.newContext({viewport:{width:320,height:568},hasTouch:true,reducedMotion:'reduce'})
  try{
   const h=await hctx.newPage(),v=await vctx.newPage()
   await h.addInitScript(()=>{
@@ -54,7 +56,9 @@ test('two players complete the three Exile grids with private answers including 
   await h.goto(baseURL!+'season/3/')
   await h.getByLabel('Nickname').fill('Counter')
   await h.getByRole('button',{name:'Create party'}).click()
-  const invite=(await h.getByTestId('room-code').textContent())!
+  const code=h.getByTestId('room-code')
+  await expect(code).toHaveText(/^[A-Z2-9]{6}$/)
+  const invite=(await code.textContent())!
   await chooseGame(h,'exile')
   await v.goto(baseURL!+'#/join?room='+invite)
   await v.getByLabel('Nickname').fill('Guest')
@@ -97,7 +101,8 @@ test('two players complete the three Exile grids with private answers including 
    await v.getByLabel('Rectangle count').fill(String(count))
    await v.getByRole('button',{name:'Lock answer'}).click()
   }
-  await expect(v.getByText('3 correct',{exact:true})).toHaveCount(2)
+  await expect(v.getByRole('list',{name:'Score record'}).getByText('3 correct',{exact:true})).toHaveCount(2)
+  await expect(v.getByRole('list',{name:'Final scores'}).getByText('3 correct',{exact:true})).toHaveCount(2)
   await expect(v.getByRole('heading',{name:'Counter wins'})).toBeVisible()
   expect(await v.evaluate(()=>document.documentElement.scrollWidth)).toBe(320)
  }finally{await hctx.close();await vctx.close()}
@@ -151,7 +156,9 @@ test('hex instrument veils values and only locks a contiguous three-tile line',a
  const values=(await tiles.allTextContents()).map(Number)
  expect(values.every(value=>Number.isInteger(value)&&value>=1&&value<=20)).toBe(true)
  await expect(bench.getByRole('timer',{name:'Time remaining'})).toBeVisible()
+ await page.clock.pauseAt(await page.evaluate(()=>Date.now())+150)
  await page.clock.fastForward(30_500)
+ await page.clock.runFor(240)
  await expect(bench.getByText('Target sum',{exact:false})).toBeVisible()
  await expect(bench.getByRole('button',{name:/value \d+/})).toHaveCount(0)
  expect(await tiles.allTextContents()).toEqual(Array.from('ABCDEFGHIJKLMNOPQRS'))
@@ -166,6 +173,10 @@ test('hex instrument veils values and only locks a contiguous three-tile line',a
  for(const i of line)await tiles.nth(i).click()
  await expect(lock).toBeEnabled()
  await lock.press('Enter')
+ const next=page.getByRole('dialog',{name:'Round 2',exact:true})
+ await expect(next).toBeVisible()
+ await page.clock.runFor(3_300)
+ await expect(next).toHaveCount(0)
  await expect(bench.getByText('1 correct',{exact:true})).toBeVisible()
 })
 

@@ -19,11 +19,11 @@ test('the hidden-word boot shell, cover, stage and actual play load from a fresh
   await expect.poll(()=>table.locator('img[src$="hidden-word-stage.svg"]').evaluate((img:HTMLImageElement)=>img.complete&&img.naturalWidth>0)).toBe(true)
   await table.getByRole('group',{name:'Private envelope'}).getByRole('button').first().click()
   await offline.clock.fastForward(950)
-  await expect(table).toHaveAttribute('data-word-phase','clue')
+  // A bot can be selected as the first setter and post a clue before we
+  // observe its brief private phase. If we're the setter, play that phase.
+  await expect(table).toHaveAttribute('data-word-phase',/^(clue|guess|review)$/)
   const clues=table.getByRole('group',{name:'Private clue options'})
   if(await clues.count())await clues.getByRole('button').first().click()
-  else await offline.clock.fastForward(950)
-  await expect(table).toHaveAttribute('data-word-phase','guess')
-  await expect(table).toContainText('95%')
+  await expect(table.getByRole('list',{name:'Public clues'})).toContainText('95%')
  }finally{await context.setOffline(false)}
 })

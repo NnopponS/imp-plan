@@ -43,6 +43,7 @@ test('Count the Cubes uses three angles and inspectable layers, accepts five ans
   await page.getByLabel('Cube count').fill(String(count))
   await page.getByRole('button',{name:'Lock answer'}).click()
  }
- await expect(page.getByText('5 correct')).toBeVisible()
+ await expect(page.getByRole('list',{name:'Score record'}).getByText('5 correct',{exact:true})).toBeVisible()
+ await expect(page.getByRole('region',{name:'Match record'}).getByRole('list',{name:'Final scores'})).toContainText('5 correct')
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(390)
 })

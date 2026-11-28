@@ -1,3 +1,5 @@
+import {RoundLineup} from './round-count-in'
+import {scenePlayers} from './round-scene'
 import {useEffect,useLayoutEffect,useRef,useState,type CSSProperties,type KeyboardEvent} from 'react'
 import {base} from './brand'
 import {montageRules,type MontageCommand} from './montage'
@@ -90,7 +92,10 @@ export function MontageBoard({snap,name,active,open,buzz,preview}:BoardProps){
    <div className="montage-trim" aria-hidden="true"><span/><span/><span/><span/></div>
    {frame?<figure data-montage-frame={frame.index} key={`${m.round}:${frame.index}`}>
     <img src={image(frame.portraitId)} width={80} height={96} fetchPriority="high" alt={montagePortraits[frame.portraitId].label}/>
-   </figure>:<div className="montage-aperture"><span aria-hidden="true">◇</span><p>{blank}</p></div>}
+   </figure>:<div className="montage-aperture"><span aria-hidden="true">◇</span>
+    {m.phase==='countdown'&&clock!==null?<b className="montage-opening-count" aria-hidden="true">{Math.ceil(clock/1000)||'◈'}</b>:<p>{blank}</p>}
+    {!preview&&(between||m.phase==='countdown')&&<RoundLineup seats={scenePlayers(snap,snap.game!.seats)} compact/>}
+   </div>}
    <span className="sr" role="status" aria-atomic="true">{frame?montagePortraits[frame.portraitId].label:''}</span>
    {clock!==null&&active&&<div className="montage-clock" role="timer" aria-label={m.phase==='countdown'?'Portrait countdown':'Portrait time remaining'}>
     <span aria-hidden="true" style={{'--timed':clock/duration} as CSSProperties}/><b>{Math.ceil(clock/1000)} s</b>

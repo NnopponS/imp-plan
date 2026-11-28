@@ -6,12 +6,16 @@ import {chooseGame} from '../lobby-controls'
 const stand=(loc:Locator,index:number)=>loc.locator('[data-equation-stand="'+('ABCD'[index])+'"]')
 const table=(page:Page)=>page.getByRole('region',{name:'Tower of Equations table'})
 async function state(board:Locator){
- const [height,value,serials]=await Promise.all([
-  board.locator('[data-equation-height]').getAttribute('data-equation-height'),
-  board.locator('[data-equation-target]').getAttribute('data-equation-target'),
-  board.locator('[data-equation-stand]').evaluateAll(nodes=>nodes.map(n=>(n.getAttribute('data-blocks')??'').split(',').filter(Boolean).map(Number))),
- ])
- return {target:{height:Number(height),value:Number(value)},stacks:serials}
+ await expect(board.locator('[data-equation-stand]')).toHaveCount(4)
+ const snapshot=await board.evaluate(el=>({
+  target:{
+   height:Number(el.querySelector('[data-equation-height]')?.getAttribute('data-equation-height')),
+   value:Number(el.querySelector('[data-equation-target]')?.getAttribute('data-equation-target')),
+  },
+  stacks:Array.from(el.querySelectorAll('[data-equation-stand]'),n=>(n.getAttribute('data-blocks')??'').split(',').filter(Boolean).map(Number)),
+ }))
+ expect(snapshot.stacks).toHaveLength(4)
+ return snapshot
 }
 async function place(board:Locator,move:TowerShift,touch=false){
  const hit=(x:Locator)=>touch?x.tap():x.click()
@@ -70,6 +74,9 @@ test('real 320px touch goes from the gallery through animated art and three solv
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320)
   await page.screenshot({path:info.outputPath('tower-320.png')})
   for(let round=1;round<=3;round++){
+   // “Open next target” starts a roster/count-in. Wait for the new live
+   // puzzle to mount instead of letting evaluateAll read an empty table.
+   await expect(board).toHaveAttribute('data-equation-tower','build')
    const puzzle=await state(board)
    const path=findTowerPath(puzzle.stacks,puzzle.target)!
    expect(path.length).toBeGreaterThan(0)

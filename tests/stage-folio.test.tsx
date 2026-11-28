@@ -14,7 +14,9 @@ describe('the stage-turn artwork contract',()=>{
    expect(art.src).toMatch(/\/art\/[^/]+\.svg$/)
    expect(existsSync('public/'+art.src.slice(base.length))).toBe(true)
    if(art.mobile)expect(existsSync('public/'+art.mobile.slice(base.length))).toBe(true)
-   expect(['main','mini','prize','prison','secret','final','exile']).toContain(art.venue)
+   if(game==='dicePoker')expect(art.venue).toBe('unaired')
+   else if(game==='chamberUnlock'||game==='prisonPuzzle')expect(art.venue).toBe('side')
+   else expect(['main','mini','prize','prison','secret','final','exile']).toContain(art.venue)
    sources.add(art.src)
   }
   expect(sources.size).toBe(Object.keys(titles).length)

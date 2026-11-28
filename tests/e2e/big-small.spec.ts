@@ -55,7 +55,7 @@ test('two connected browsers play through hidden steps, alternation, bankruptcy 
   }
   for(const page of [host,guest]){
    await expect(page.getByRole('heading',{name:'Ada wins',exact:true})).toBeVisible()
-   await expect(page.getByRole('region',{name:'Match record'})).toContainText('Victory · Ada')
+   await expect(page.getByRole('region',{name:'Match record'})).toContainText('Ada wins')
    await expect(board(page).locator('[data-bs-stack]').nth(1)).toContainText('0 chips')
   }
   expect(await guest.evaluate(()=>document.documentElement.scrollWidth)).toBe(320)

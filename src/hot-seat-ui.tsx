@@ -1,9 +1,11 @@
+import {getPlayerLook} from './player-wardrobe'
 import {useCallback,useEffect,useLayoutEffect,useRef,useState,type FormEvent} from 'react'
 import {ArenaTable,warmTable} from './arena-table'
 import {tutorials} from './engine'
 import {createHotSeat,hotSeatGames,type HotSeatGame,type LocalFrame} from './hot-seat'
 import {MatchInstruments,useBoardFocus} from './match-play'
 import './hot-seat.css'
+import {MatchRecord} from './match-record'
 
 const games=Object.keys(hotSeatGames) as HotSeatGame[]
 const descriptions:Record<HotSeatGame,string>={
@@ -36,7 +38,7 @@ function Table({frame,game,onMove,onNext,motionOff}:{frame:AtTable;game:HotSeatG
   {!done&&<MatchInstruments snap={snap} title={hotSeatGames[game]} active control={focus}/>}
   <div className="room-grid"><ArenaTable snap={snap} active nameOf={name} command={onMove} send={()=>false} practice={false}
    motionOff={motionOff} blindActions={done&&game==='blind'?{next:rematch}:undefined}>
-   {done&&game!=='blind'&&<button className="primary hot-seat-rematch" onClick={rematch.run} type="button">{rematch.label}</button>}
+   {done&&game!=='blind'&&<MatchRecord snap={snap} name={name} active onNext={rematch.run}/>}
    {!done&&<details className="match-rules"><summary>How to play</summary><p>{tutorials[game]}</p></details>}
   </ArenaTable></div>
  </section>
@@ -65,7 +67,7 @@ export function HotSeatPlay({onClose,motionOff}:{onClose:()=>void;motionOff:bool
  const start=(event:FormEvent<HTMLFormElement>)=>{
   event.preventDefault()
   try{
-   const session=createHotSeat(game,names)
+   const session=createHotSeat(game,names,undefined,getPlayerLook()??undefined)
    void warmTable(game)?.catch(()=>{})
    setMatch(session);setFrame(session.read());setError(null)
   }catch(problem){setError(problem instanceof Error?problem.message:'Could not start the local match.')}

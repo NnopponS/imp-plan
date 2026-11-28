@@ -1,9 +1,9 @@
 import {expect,test,type Browser,type Page} from '@playwright/test'
-import {chooseGame} from '../lobby-controls'
+import {chooseGame,chooseSetting} from '../lobby-controls'
 import type {Game} from '../../src/engine'
 import {startMatch} from './start-match'
 
-async function setup(browser:Browser,base:string,game:Game,names:string[]){
+async function setup(browser:Browser,base:string,game:Game,names:string[],configure?:(host:Page)=>Promise<void>){
  const contexts=await Promise.all(names.map((_,i)=>browser.newContext(i?{viewport:{width:320,height:720},isMobile:true,hasTouch:true,reducedMotion:'reduce'}:{viewport:{width:1280,height:900},reducedMotion:'reduce'})))
  const close=()=>Promise.all(contexts.map(c=>c.close()))
  try{
@@ -14,6 +14,7 @@ async function setup(browser:Browser,base:string,game:Game,names:string[]){
   await host.getByRole('button',{name:'Create party'}).click()
   const code=await host.getByTestId('room-code').textContent()
   await chooseGame(host,game)
+  await configure?.(host)
   for(const [i,guest] of guests.entries()){
    await guest.goto(base+'#/join?room='+code)
    await guest.getByLabel('Nickname').fill(names[i+1])
@@ -28,7 +29,8 @@ async function setup(browser:Browser,base:string,game:Game,names:string[]){
 const choice=(page:Page,group:string,label:string|RegExp)=>page.getByRole('radiogroup',{name:group,exact:true}).getByRole('radio',{name:label,exact:typeof label==='string'})
 
 test('Secret Number exchanges an illustrated ticket only after the invited seat agrees',async({browser,baseURL})=>{
- const {pages:[host,guest,observer],close}=await setup(browser,baseURL!,'secret',['Ari','Bee','Cam'])
+ test.setTimeout(120_000)
+ const {pages:[host,guest,observer],close}=await setup(browser,baseURL!,'secret',['Ari','Bee','Cam'],host=>chooseSetting(host,'Seconds per contact round','15'))
  try{
   const desk=host.getByRole('region',{name:'Contact desk'})
   await expect(desk.locator('select')).toHaveCount(0)
@@ -55,13 +57,13 @@ test('Secret Number exchanges an illustrated ticket only after the invited seat 
   await expect(observer.getByRole('region',{name:'Private notebook'}).getByRole('listitem')).toHaveCount(0)
   await expect(choice(host,'Ticket',/^Sum, 1 available$/)).toBeChecked()
   await expect(partner).toBeDisabled()
-  await host.clock.install()
+  // Use the supported short clock, not independent virtual browser clocks: the
+  // three live mock transports still need to send and receive real heartbeats.
   for(let round=2;round<=5;round++){
-   // Exercise the host's periodic timer as well as the actual phase transition.
-   await host.clock.runFor(91_000)
-   if(round===5)await expect(host.getByRole('region',{name:'Final guesses'})).toBeVisible()
-   else await expect(host.getByText('Contact '+round+' / 4',{exact:true})).toBeVisible()
+   if(round===5)await expect(host.getByRole('region',{name:'Final guesses'})).toBeVisible({timeout:24_000})
+   else await expect(host.getByText('Contact '+round+' / 4',{exact:true})).toBeVisible({timeout:24_000})
   }
+  await expect(observer.getByRole('region',{name:'Final guesses'}).getByLabel('Your number')).toHaveValue('')
   const guess=host.getByRole('region',{name:'Final guesses'})
   await expect(guess.locator('select')).toHaveCount(0)
   await guess.getByLabel('Your number').fill('30')
