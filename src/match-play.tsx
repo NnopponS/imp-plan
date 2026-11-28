@@ -59,9 +59,9 @@ export function useBoardFocus(match:string|undefined,finishedMatch:string|undefi
  }}
 }
 
-function MatchSeat({seat,you,watching,turn,teammate=false}:{seat:Seat;you:boolean;watching:boolean;turn:boolean;teammate?:boolean}){
+function MatchSeat({seat,you,watching,turn,featured=false,teammate=false}:{seat:Seat;you:boolean;watching:boolean;turn:boolean;featured?:boolean;teammate?:boolean}){
  const detail=watching?'Watching':!seat.online?'Offline':you?'You':seat.bot?'Bot':teammate?'Teammate':'Opponent'
- return <div className="match-seat" data-match-role={you?'self':'opponent'} data-turn-seat={turn||undefined}>
+ return <div className="match-seat" data-match-role={you?'self':'opponent'} data-turn-seat={turn||undefined} data-featured-seat={featured||undefined}>
   <div className="match-seat-character"><PlayerFigure look={seat.appearance??0}/></div>
   <div className="match-seat-copy">
    <strong title={seat.name}>{seat.name}</strong>
@@ -74,24 +74,18 @@ export function MatchInstruments({snap,title,active,control}:{snap:ActiveSnapsho
  const {game,you}=snap
  const byId=new Map(snap.seats.map(seat=>[seat.id,seat]))
  const self=byId.get(you)
- const rivals=game.seats.filter(id=>id!==you).map(id=>byId.get(id)).filter((seat):seat is Seat=>!!seat)
+ const cast=game.seats.map(id=>byId.get(id)).filter((seat):seat is Seat=>!!seat)
  const yourTeam=game.gradation?.teams.find(side=>side.includes(you))
  const turn=active?actingSeat(game):null
- const moving=turn?byId.get(turn):undefined
- const rail=useRef<HTMLDivElement>(null)
- useEffect(()=>{
-  const list=rail.current,actor=list?.querySelector('[data-turn-seat]')
-  if(!list||!actor)return
-  const {left,right}=actor.getBoundingClientRect()
-  const frame=list.getBoundingClientRect()
-  const offset=left<frame.left?left-frame.left:right>frame.right?right-frame.right:0
-  if(offset)list.scrollBy({left:offset,behavior:'instant'})
- },[turn,control.focused])
+ const moving=cast.find(seat=>seat.id===turn)
+ const lead=moving??self??cast[0]
+ const others=(self&&!game.seats.includes(you)?[self,...cast]:cast).filter(seat=>seat.id!==lead?.id)
+ const watching=(seat:Seat)=>seat.id===you&&!game.seats.includes(you)
  return <div className="match-instruments">
-  {!control.focused?<section className="match-seats" aria-label="At this table" data-crowded={rivals.length>2||undefined}>
-   {self&&<MatchSeat seat={self} you watching={!game.seats.includes(you)} turn={you===turn}/>}
-   {rivals.length>0&&<div className="match-opponents" ref={rail} role="group" aria-label={game.coopPuzzle?'Teammates':yourTeam&&game.seats.length>2?'Other seats':'Opponents'} tabIndex={rivals.length>1?0:undefined}>
-    {rivals.map(seat=><MatchSeat key={seat.id} seat={seat} you={false} watching={false} teammate={!!game.coopPuzzle||!!yourTeam?.includes(seat.id)} turn={seat.id===turn}/>)}
+  {!control.focused?<section className="match-seats" aria-label="At this table" data-crowded={others.length>2||undefined}>
+   {lead&&<MatchSeat key={lead.id} seat={lead} you={lead.id===you} watching={watching(lead)} turn={lead.id===turn} featured/>}
+   {others.length>0&&<div className="match-opponents" role="group" aria-label={others.some(seat=>seat.id===you)||yourTeam&&game.seats.length>2?'Other seats':game.coopPuzzle?'Teammates':'Opponents'} tabIndex={others.length>1?0:undefined}>
+    {others.map(seat=><MatchSeat key={seat.id} seat={seat} you={seat.id===you} watching={watching(seat)} teammate={!!game.coopPuzzle||!!yourTeam?.includes(seat.id)} turn={false}/>)}
    </div>}
    <span className="sr" role="status">{moving?moving.name+' to move.':''}</span>
   </section>:<div className="match-focus-title" aria-hidden="true"><small>BOARD VIEW</small><strong>{title}</strong></div>}
@@ -102,7 +96,7 @@ export function MatchInstruments({snap,title,active,control}:{snap:ActiveSnapsho
    </svg>
    <span>{control.focused?'Exit focus':'Board focus'}</span>
   </button>
-  {!control.focused&&rivals.length>2&&<small className="match-cast-count">{game.seats.length} seats <span aria-hidden="true">↔</span></small>}
+  {!control.focused&&others.length>2&&<small className="match-cast-count">{game.seats.length} seats <span aria-hidden="true">↔</span></small>}
   </div>
  </div>
 }

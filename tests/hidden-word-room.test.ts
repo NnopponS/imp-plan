@@ -74,7 +74,11 @@ test('solo starts with two practice bots, handles disconnected readers by time, 
  expect(host.rev).toBe(rev)
  expect(act('host',{kind:'choose',word:view().mine!.envelope[0]})).toBeNull()
  expect(view().phase).toBe('clue')
- for(let i=0;i<60&&view().phase!=='done';i++){
+ const seats=host.snapshot('host')!.seats.length
+ // Two rounds, up to three clue windows per setter, a clue/review and a
+ // separate decision for each reader. Allow both the actor and host tick.
+ const roomSteps=2*(seats+seats*3*(seats+1))*2
+ for(let i=0;i<roomSteps&&view().phase!=='done';i++){
   const v=view()
   if(v.phase==='choose'&&!v.mine!.locked)expect(act('host',{kind:'choose',word:v.mine!.envelope[0]})).toBeNull()
   else if(v.phase==='clue'&&v.mine!.isSetter)expect(act('host',{kind:'clue',word:v.mine!.clues[0].word})).toBeNull()
@@ -82,6 +86,7 @@ test('solo starts with two practice bots, handles disconnected readers by time, 
   else if(!go(700))deadline()
  }
  expect(view().history).toHaveLength(6)
+ expect(view().phase).toBe('done')
  expect(host.snapshot('host')!.seriesDone).toBe(true)
  const match=room()
  const prev=match.view().step

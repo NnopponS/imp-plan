@@ -8,6 +8,7 @@ const board=(p:Page)=>p.getByLabel('Blind Gomoku board',{exact:true})
 const cell=(p:Page,r:number,c:number,state='open')=>board(p).getByRole('button',{name:`Row ${r}, column ${c}, ${state}`,exact:true})
 const fit=(p:Page)=>p.evaluate(()=>document.documentElement.scrollWidth===innerWidth)
 const figure=(seat:ReturnType<Page['locator']>)=>seat.locator('svg[data-character-figure]')
+const featured=(page:Page)=>presence(page).locator('[data-featured-seat]')
 const capture=async(p:Page,name:string)=>{if(process.env.CAPTURE_MATCH_FOCUS==='1')await p.screenshot({path:`../.imp-match-focus-proof/match-focus-${name}.png`,animations:'disabled'})}
 
 test('320px gives real seats and larger table, with playable touch focus that can be exited',async({browser,baseURL})=>{
@@ -66,6 +67,7 @@ test('two actual peers see themselves and the opponent, and keyboard Focus does 
    await expect(figure(self)).toHaveCount(1)
    await expect(figure(other)).toHaveCount(1)
    await expect(presence(p).locator('[data-turn-seat]')).toContainText('Atlas')
+   await expect(figure(featured(p))).toHaveAttribute('data-player-look','550')
    await expect(presence(p).locator('[data-turn-seat]')).toContainText('To move')
   }
   const hostLook=await presence(host).locator('[data-match-role="self"] [data-player-look]').getAttribute('data-player-look')
@@ -78,11 +80,15 @@ test('two actual peers see themselves and the opponent, and keyboard Focus does 
   await cell(host,8,8).press('Enter')
   await expect(cell(guest,8,8,'veiled')).toBeVisible()
   await expect(presence(guest).locator('[data-turn-seat]')).toContainText('Ibis')
+  await expect(figure(featured(guest))).toHaveAttribute('data-player-look','571')
+  await expect(figure(featured(guest))).toHaveCSS('animation-name','none')
   await expect(presence(guest).locator('[data-turn-seat]')).toContainText('To move')
   await cell(host,8,9).press('Escape')
   await expect(focus(host)).toBeFocused()
   await cell(guest,9,8).click()
   await expect(cell(host,9,8,'veiled')).toBeVisible()
+  await expect(figure(featured(host))).toHaveAttribute('data-player-look','550')
+  await expect(figure(featured(guest))).toHaveAttribute('data-player-look','550')
   expect(await fit(host)).toBe(true);expect(await fit(guest)).toBe(true)
  }finally{await Promise.all([desk.close(),mobile.close()])}
 })
@@ -201,4 +207,30 @@ test('a remote Blind Gomoku win transfers the guest’s disappearing toggle to C
   await expect(exit(guest)).toHaveCount(0)
   await expect(guest.getByRole('region',{name:'Chamber record'})).toBeFocused()
  }finally{await Promise.all([home.close(),away.close()])}
+})
+
+test('the incoming full-body figure steps into the lead spot without moving the board',async({page})=>{
+ await page.setViewportSize({width:1280,height:820})
+ await page.goto('./')
+ await page.getByRole('button',{name:'Practice Blind Gomoku',exact:true}).click()
+ await startMatch(page)
+ await expect(featured(page)).toContainText('Player')
+ const playerLook=await figure(featured(page)).getAttribute('data-player-look')
+ const before=await board(page).boundingBox()
+ await page.evaluate(()=>{
+  const observed:string[]=[]
+  document.body.dataset.entrances=''
+  document.body.addEventListener('animationstart',event=>{
+   const target=event.target
+   if(event.animationName==='match-turn-entrance'&&target instanceof SVGElement){
+    observed.push(target.closest('[data-featured-seat]')?.querySelector('strong')?.textContent??'')
+    document.body.dataset.entrances=observed.join('|')
+   }
+  })
+ })
+ await cell(page,8,8).click()
+ await expect(page.locator('body')).toHaveAttribute('data-entrances',/^Bot 1(?:\|Player)?$/)
+ await expect(featured(page)).toContainText('Player')
+ await expect(figure(featured(page))).toHaveAttribute('data-player-look',playerLook!)
+ expect((await board(page).boundingBox())!.y).toBeCloseTo(before!.y,0)
 })

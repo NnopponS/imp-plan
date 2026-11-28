@@ -55,6 +55,15 @@ main.wrap.playing-arena[data-live-arena]{width:min(calc(100% - clamp(10px,2.4vw,
  border-color:#b88a58
 }
 .match-seat[data-turn-seat] .wardrobe-figure{transform:scale(1.075)}
+@keyframes match-turn-entrance{
+ from{translate:8px 0;opacity:.58;scale:.88}
+ to{translate:0 0;opacity:1;scale:1}
+}
+@media (prefers-reduced-motion:no-preference){
+ html:not([data-game-motion=off]) .match-seat[data-featured-seat][data-turn-seat] .wardrobe-figure{
+  animation:match-turn-entrance 260ms cubic-bezier(.2,.75,.25,1) both
+ }
+}
 .match-seat[data-turn-seat] small{color:#ffe5a4}
 .match-seat[data-turn-seat] small span{font-weight:800}
 .match-instrument-controls{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;flex:none}

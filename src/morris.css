@@ -23,6 +23,32 @@
  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
  background:linear-gradient(180deg,#21171db3,transparent 28%,transparent 76%,#241712ad)
 }
+.morris-actor{display:none;pointer-events:none}
+@media(min-width:970px) and (min-height:620px){
+ .room:not([data-board-focus]) .morris-actor{
+  display:grid;row-gap:5px;justify-items:center;position:absolute;inset-inline-start:2%;bottom:10%;
+  width:clamp(80px,13%,178px);z-index:0;
+ }
+ .morris-actor::before{
+  content:'';position:absolute;inset:-10% -25% -5%;z-index:-1;
+  background:radial-gradient(ellipse,#e5ae6670 0%,#ad77404d 35%,transparent 69%)
+ }
+ .morris-actor .wardrobe-figure{
+  height:clamp(112px,28vh,260px);width:100%;filter:drop-shadow(0 5px 3px #1d1414)
+ }
+ .morris-actor>span{
+  max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  padding:4px 10px;color:#ffe8b7;background:#302018;border:1px solid #bd8b53;
+  font:700 .9rem/1.2 Georgia,serif
+ }
+}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-game-motion=off]) .morris-actor{animation:morris-actor-entrance 320ms ease-out both}
+}
+@keyframes morris-actor-entrance{
+ from{transform:translateX(-9px);opacity:.45}
+ to{transform:translateX(0);opacity:1}
+}
 .morris-score{
  width:min(100%,520px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px
 }
