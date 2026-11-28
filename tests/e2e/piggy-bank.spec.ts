@@ -77,6 +77,9 @@ test('320px touch: gallery, same live objects, five swipe lessons, local bots an
     await board.getByRole('button',{name:'Claim count',exact:true}).tap()
    }else if(phase==='doubt'&&await board.getByRole('button',{name:'Let it pass',exact:true}).count()){
     await board.getByRole('button',{name:'Let it pass',exact:true}).tap()
+    // A vote can leave the table in the same phase. Give the host heartbeat
+    // room to publish the next snapshot rather than spending the loop on taps.
+    await page.clock.runFor(360)
    }else if(phase==='challenge'&&await board.getByRole('button',{name:'Skip challenge',exact:true}).count()){
     await board.getByRole('button',{name:'Skip challenge',exact:true}).tap()
    }else await page.clock.fastForward(6000)

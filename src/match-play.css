@@ -179,3 +179,38 @@ main.wrap.playing-arena[data-board-focus]{width:min(calc(100% - 8px),100rem);max
 }
 
 .room [data-board-result]:focus-visible{outline:2px solid #bd8545;outline-offset:2px}
+
+/* These tall instruments use an inline figure so the complete control surface fits. */
+@media(min-width:1000px) and (max-height:970px){
+ .room[data-game=hex] .match-seats{--figure-height:50px;--seat-width:106px}
+ .room[data-game=hex] .match-seat{
+  grid-template-columns:32px minmax(0,1fr);grid-template-rows:1fr;align-items:center;text-align:left
+ }
+ .room[data-game=hex] .match-seat-character{
+  align-self:stretch;padding:1px;border-bottom:0;border-right:1px solid #785a3d
+ }
+}
+@media(min-height:651px) and (max-height:800px) and (max-width:430px){
+ .room[data-game=memoryPoker]:has(.memory-duel) .match-seats,
+ .room[data-game=memoryPoker]:has(.memory-duel) .match-seats:not([data-crowded]):has(.match-opponents>div:only-child){
+  --figure-height:49px;--seat-width:83px
+ }
+ .room[data-game=memoryPoker]:has(.memory-duel) .match-seat{
+  grid-template-columns:27px minmax(0,1fr);grid-template-rows:1fr;align-items:center;text-align:left
+ }
+ .room[data-game=memoryPoker]:has(.memory-duel) .match-seat-character{
+  align-self:stretch;padding:1px;border-bottom:0;border-right:1px solid #785a3d
+ }
+}
+@media(min-width:431px) and (max-height:790px){
+ .room[data-game=memoryPoker]:has(.memory-duel) .match-seats:not([data-crowded]):has(.match-opponents>div:only-child){
+  --figure-height:52px;--seat-width:105px
+ }
+ .room[data-game=memoryPoker]:has(.memory-duel) .match-seat{
+  grid-template-columns:32px minmax(0,1fr);grid-template-rows:1fr;align-items:center;text-align:left
+ }
+ .room[data-game=memoryPoker]:has(.memory-duel) .match-seat-character{
+  align-self:stretch;padding:1px;border-bottom:0;border-right:1px solid #785a3d
+ }
+ .room .match .memory-duel .duel-grid .memory-card{height:63px}
+}

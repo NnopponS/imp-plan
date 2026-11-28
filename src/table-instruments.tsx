@@ -173,7 +173,6 @@ export function TableInstruments({snap,solo,readOnly,config}:{snap:Snapshot;solo
  return <section className="panel lobby party-settings table-instruments" aria-label="Table settings" data-read-only={readOnly||undefined}>
   <h2 className="party-setting-title">Table settings</h2>
   <div className="instrument-bank">
-   <MatchLimit key={s.game} seconds={s.matchLimitSeconds??0} readOnly={readOnly} config={config}/>
    {dualGame&&<Choices name={s.game==='divine'?'Square size':'Board size'} value={String(s.game==='divine'?s.divineSide??7:s.size??5)} readOnly={readOnly}
     choices={(s.game==='divine'?[3,5,7]:[5,6,8]).map(n=>({value:String(n),label:n+' × '+n,description:s.game==='divine'&&solo&&n===3?'Starter board':undefined,art:<GridMark side={n}/>}))}
     choose={value=>s.game==='divine'?config({divineSide:Number(value) as 3|5|7}):config({size:Number(value) as 5|6|8,closed:value==='5'?false:s.closed})}/>}
@@ -207,6 +206,7 @@ export function TableInstruments({snap,solo,readOnly,config}:{snap:Snapshot;solo
    {!noBots&&<Choices name="Bot difficulty" value={s.botLevel??'normal'} readOnly={readOnly} choose={v=>config({botLevel:v as 'easy'|'normal'|'hard'})}
     choices={[{value:'easy',label:'Easy',art:<Stones count={1}/>},{value:'normal',label:'Standard',art:<Stones count={2}/>},{value:'hard',label:'Hard',art:<Stones count={3}/>}]}/>}
    {switches.length>0&&<div className="instrument-latches">{switches.map(item=><Latch key={item.label} {...item} readOnly={readOnly||!!('disabled'in item&&item.disabled)}/>)}</div>}
+   <MatchLimit key={s.game} seconds={s.matchLimitSeconds??0} readOnly={readOnly} config={config}/>
   </div>
  </section>
 }
