@@ -82,6 +82,7 @@ test('320px practice uses the game shelf and graphical controls without a native
   await page.getByRole('button',{name:'Choose game',exact:true}).tap()
   await shelf.getByRole('searchbox').fill('Secret Code')
   await shelf.getByRole('button',{name:/^Secret Code/}).tap()
-  await expect(settings).toHaveCount(0)
+  await expect(settings.getByText('Match limit',{exact:true})).toBeVisible()
+  await expect(settings.getByText('No limit',{exact:true})).toBeVisible()
  }finally{await context.close()}
 })

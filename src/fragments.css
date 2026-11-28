@@ -21,3 +21,16 @@
 
 .room .match .fragments-game>p:not(.fragments-score),
 .room .match .fragments-game section :is(h3,p){color:#f2dfbb}
+
+.fragment-lesson{display:grid;justify-items:center;gap:.4rem;width:min(100%,19rem);min-width:0}
+.fragment-lesson .gallery-scene{width:min(100%,16rem);animation:fragment-cabinet-open .48s ease-out both}
+.fragment-lesson .fragment-recall{align-self:center;width:100%;padding:.72rem;color:#f2dfbb;background:#35241c;border:1px solid #ad875d;border-radius:.35rem}
+.fragment-lesson .fragment-recall :is(h3,p){margin:0}
+.fragment-lesson .fragment-recall .eyebrow{color:#dfb779;margin-bottom:.32rem}
+.fragment-lesson .fragment-recall h3{font:650 1.05rem/1.23 Georgia,serif}
+.fragment-lesson .fragments-answers button{opacity:1;color:#f7dfb4;background:#493226;border:1px solid #b49166;border-radius:3px;letter-spacing:.025em;pointer-events:none}
+.fragment-lesson .fragments-answers [data-example-correct]{color:#fff3cf;background:#36534b;border-color:#dfc589;animation:fragment-answer-seal .32s ease-out both}
+.fragment-correct-mark{margin-inline-start:.35em;color:#fbdea4}
+.fragment-lesson-point{font:600 .74rem system-ui,sans-serif;color:#f5d79a}
+@keyframes fragment-cabinet-open{from{clip-path:inset(0 47% 0 47% round 12px)}to{clip-path:inset(0 0 0 0 round 12px)}}
+@keyframes fragment-answer-seal{from{box-shadow:inset 0 0 0 3px #f0cb89}to{box-shadow:inset 0 0 0 1px #f0cb8955}}

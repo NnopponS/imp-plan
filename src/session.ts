@@ -117,9 +117,8 @@ export async function hostRoom(name:string,listener:Listener,options:ConnectOpti
    }
    info.seq=m.seq
    const before=h.rev,err=h.command(key,m.request,m.rev,m.command)
-   if((m.command.kind==='montage-buzz'||m.command.kind==='memory-lock')&&h.rev!==before){
-    // Either command may advance a public clock phase, even if rejected.
-    // Keep the error local; each snapshot still filters private selections.
+   if(h.rev!==before&&(err||m.command.kind==='montage-buzz'||m.command.kind==='memory-lock')){
+    // A rejected action can reach a public deadline before the next tick.
     if(err)rejected(err)
     update();return
    }
@@ -145,7 +144,8 @@ export async function hostRoom(name:string,listener:Listener,options:ConnectOpti
   const request=id(),before=h.rev,error=h.command('host',request,h.rev,c)??''
   if(c.kind==='time-hold'){
    if(error&&c.action==='hold')holdRejection=request
-   ownUpdate(c.action==='hold'?error:'')
+   const notice=c.action==='hold'?error:''
+   if(h.rev===before)ownUpdate(notice);else update(notice)
   }else if((c.kind==='memory-lock'||c.kind==='heavy-lock'||c.kind==='heavy-act'||c.kind==='three-row'||c.kind==='flags-lock'||c.kind==='gradation-lock'||c.kind==='dice-lock'||c.kind==='bingo-lock'||c.kind==='equation-high-low'||c.kind==='hidden-word')&&h.rev===before)ownUpdate(error)
   else update(error)
   return request

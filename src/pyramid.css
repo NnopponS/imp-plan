@@ -28,7 +28,7 @@
  position:absolute;z-index:-1;inset:.3rem 0 .38rem;margin-inline:auto;width:min(96%,20rem);height:calc(100% - .68rem);pointer-events:none;
 }
 .pyramid-row{display:flex;justify-content:center;gap:.08rem;width:100%;position:relative}
-.room .match .pyramid-row button:not(.primary){
+:is(.room .match,.pyramid-lesson) .pyramid-row button:not(.primary){
  position:relative;isolation:isolate;width:min(18%,3.8rem);min-width:0;aspect-ratio:1.15;min-height:44px;padding:.2rem;
  background:transparent;border:0;border-radius:4px;color:#30201e;
  box-shadow:none;font:800 clamp(1rem,3.25vw,1.3rem)/1 Georgia,serif;
@@ -41,12 +41,12 @@
 .stone-bevel{stroke:#f8dcb0;stroke-opacity:.86;stroke-width:1.35}
 .stone-incision{stroke:#6f5144;stroke-opacity:.72;stroke-width:1.25}
 .stone-support-mark{stroke:#74542f;stroke-width:1.6;opacity:0}
-.room .match .pyramid-row button:not(.primary):not(:disabled):hover,
-.room .match .pyramid-row button[data-support=true]:not(.primary){background:transparent;color:#39281c}
+:is(.room .match,.pyramid-lesson) .pyramid-row button:not(.primary):not(:disabled):hover,
+:is(.room .match,.pyramid-lesson) .pyramid-row button[data-support=true]:not(.primary){background:transparent;color:#39281c}
 .pyramid-row button:not(:disabled):hover .stone-front,
 .pyramid-row button[data-support=true] .stone-front{fill:#f6d99d;stroke:#f9dda6}
 .pyramid-row button[data-support=true] .stone-support-mark{opacity:1}
-.room .match .pyramid-row button[aria-pressed=true]:not(.primary){background:transparent;color:#fff7e5;box-shadow:none}
+:is(.room .match,.pyramid-lesson) .pyramid-row button[aria-pressed=true]:not(.primary){background:transparent;color:#fff7e5;box-shadow:none}
 .pyramid-row button[aria-pressed=true] .stone-front{fill:#784453;stroke:#f2ca86;stroke-width:2.5}
 .pyramid-row button[aria-pressed=true] .stone-incision{stroke:#ebc382}
 .pyramid-row small{position:absolute;inset:.15rem .2rem auto auto;color:#fff3ce;font:700 .68rem/1 ui-monospace,monospace}
@@ -91,3 +91,9 @@
  .room .match .pyramid-instrument button[aria-pressed=true],.room .match .pyramid-instrument button[aria-checked=true]{outline:2px solid Highlight;outline-offset:-3px}
  .room .match .pyramid-instrument button:focus-visible{outline:2px solid Highlight;outline-offset:2px}
 }
+
+.pyramid-lesson{display:grid;width:min(100%,18rem);gap:.35rem;min-width:0}
+.pyramid-lesson .pyramid-meter{justify-content:center}
+.pyramid-lesson .pyramid-row button:not(.primary){height:clamp(23px,7.3vw,39px);min-height:0;font-size:1rem;pointer-events:none;opacity:1}
+.pyramid-lesson .pyramid-expression{animation:pyramid-lesson-mark .31s ease-out both}
+@keyframes pyramid-lesson-mark{from{color:#e5a557;opacity:.56}to{color:#f8e1b6;opacity:1}}

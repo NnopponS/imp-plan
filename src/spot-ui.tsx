@@ -1,5 +1,5 @@
 import {useEffect,useState} from 'react'
-import {describeSpecimen,regionBox,regionName,type Specimen} from './spot'
+import {describeSpecimen,regionBox,regionName,spotDeal,type Specimen} from './spot'
 import type {Snapshot} from './room'
 import './spot.css'
 
@@ -11,8 +11,8 @@ const forms=[
  'M-6-19H6V-6H19V6H6V19H-6V6H-19V-6H-6Z',
  'M-20-14-8-5 0-17 8-5 20-14 15 13H-15Z'
 ]
-function Tray({cells,marks,select,enabled,label}:{cells:Specimen[],marks:Map<number,boolean>,select:(i:number)=>void,enabled:boolean,label:string}){
- return <figure className="spot-tray"><figcaption>{label}</figcaption><div className="spot-picture">
+function Tray({cells,marks,select,enabled,label,example=false}:{cells:Specimen[],marks:Map<number,boolean>,select:(i:number)=>void,enabled:boolean,label:string,example?:boolean}){
+ return <figure className="spot-tray"><figcaption className={example?'brief-visible-caption':undefined}>{label}</figcaption><div className="spot-picture">
   <svg viewBox="0 0 288 216" aria-hidden="true">
    <rect width="288" height="216" fill="#493d31"/>
    {cells.map((v,i)=>{
@@ -24,17 +24,29 @@ function Tray({cells,marks,select,enabled,label}:{cells:Specimen[],marks:Map<num
       <path d={forms[v.shape]} fill={ink[v.ink]} stroke="#302928" strokeWidth="1"/>
       <path d="M-7 5H7M-4 1H4 M-3-3H3" stroke="#fff0cd" strokeWidth="1.6" strokeLinecap="round" strokeDasharray={['','2 2','5 2','1 2'][v.ink]}/>
      </g>}
-     {marked!==undefined&&<><rect x={x+1} y={y+1} width={w-2} height={h-2} rx="6" stroke={marked?'#126150':'#a23823'} strokeWidth="3" fill="none"/>
-      <text x={x+53} y={y+57} fontSize="14" fontWeight="bold" textAnchor="middle" fill={marked?'#126150':'#9b3924'}>{marked?'✓':'×'}</text></>}
+     {marked!==undefined&&<g className="spot-mark"><rect x={x+1} y={y+1} width={w-2} height={h-2} rx="6" stroke={marked?'#126150':'#a23823'} strokeWidth="3" fill="none"/>
+      <text x={x+53} y={y+57} fontSize="14" fontWeight="bold" textAnchor="middle" fill={marked?'#126150':'#9b3924'}>{marked?'✓':'×'}</text></g>}
     </g>
    })}
   </svg>
-  {cells.map((_,i)=>{
+  {!example&&cells.map((_,i)=>{
    const [x,y,w,h]=regionBox(i)
    return <button key={i} type="button" data-region={regionName(i)} className="spot-area" tabIndex={-1} aria-hidden="true" disabled={!enabled||marks.has(i)} onClick={()=>select(i)}
     style={{left:x/288*100+'%',top:y/216*100+'%',width:w/288*100+'%',height:h/216*100+'%'}}/>
   })}
  </div></figure>
+}
+const referenceTray=spotDeal(31337).left.map((tile,i)=>i===11?{...tile,shape:1}:tile)
+const changedTray=referenceTray.map((tile,i)=>i===11?{...tile,shape:3}:tile)
+export function SpotLesson({step}:{step:number}){
+ const marks=new Map<number,boolean>(step===0?[]:step===1?[[11,true]]:[[11,true],[5,false]])
+ return <div className="spot-lesson" data-spot-lesson={step} role="img" aria-label={['Compare the corresponding compartments of the two trays.', 'C4 changes from a moon to a cross.', 'B2 did not change. A false mark costs five seconds.'][step]}>
+  <div className="spot-spread">
+   <Tray label="Tray I · Reference" cells={referenceTray} marks={marks} select={()=>{}} enabled={false} example/>
+   <Tray label="Tray II · Comparison" cells={changedTray} marks={marks} select={()=>{}} enabled={false} example/>
+  </div>
+  {step===2&&<p>False mark · −5 seconds</p>}
+ </div>
 }
 export function SpotBoard({snap,active,name,submit}:{snap:Snapshot,active:boolean,name:(id:string)=>string,submit:(a:number)=>void}){
  const g=snap.game!,p=g.spot!

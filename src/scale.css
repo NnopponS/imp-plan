@@ -186,3 +186,6 @@
  .scale-answer-reference small{font-size:.48rem}
  .scale-answer-footer .primary{font-size:.8rem}
 }
+
+.scale-lesson{width:min(100%,28rem);border:1px solid #b28b5c;background:#34271f;color:#ffe6af}
+.scale-lesson-reading{margin:0;padding:.45rem;text-align:center;font:650 .8rem system-ui,sans-serif}

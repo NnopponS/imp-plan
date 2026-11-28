@@ -77,11 +77,11 @@
  border-color:#946d50;box-shadow:0 2px 1px #261721
 }
 .room .match .memory-card:disabled{opacity:1;cursor:default}
-.room .match .memory-card.memory-up,.room .match .memory-card.memory-up:hover,.memory-revealed{
+.room .match .memory-card.memory-up,.room .match .memory-card.memory-up:hover,.memory-revealed,.memory-lesson .memory-up{
  background:linear-gradient(132deg,#fff4d5,#f1debb 56%,#ead2a6);
  border-color:#b68c5f;box-shadow:inset 0 0 0 1px #fff4d087,0 2px 1px #271822
 }
-.room .match .memory-card.memory-down{background:linear-gradient(133deg,#643444,#361d2a);color:#ffe0a0}
+.room .match .memory-card.memory-down,.memory-lesson .memory-down{background:linear-gradient(133deg,#643444,#361d2a);color:#ffe0a0}
 .room .match .memory-card.memory-down:hover:not(:disabled){background:#794352;color:#ffedbb;border-color:#e1b27b}
 .room .match .memory-card[aria-pressed=true]{
  background:#7c4a39;outline:2px solid #ffdb8d;outline-offset:0;z-index:1
@@ -198,3 +198,13 @@
  .duel-position{bottom:2px;left:2px}
 
 }
+
+.memory-lesson{width:min(100%,22rem);margin:0;gap:.3rem}
+.memory-lesson .memory-board{gap:clamp(3px,1.2vw,7px);padding:5px}
+.memory-lesson .memory-card{height:clamp(38px,10vw,53px);pointer-events:none}
+.memory-lesson .memory-corner{left:2px;top:2px;font-size:.66rem}
+.memory-lesson .memory-mirror{inset:auto 2px 2px auto}
+.memory-lesson [data-example-selected]{outline:2px solid #ffdb8d;z-index:1}
+.memory-lesson[data-memory-lesson="2"] .memory-up{animation:memory-example-reveal .38s ease-out both}
+.memory-example-hand{justify-self:center;color:#f7df9d;font:650 .8rem system-ui,sans-serif}
+@keyframes memory-example-reveal{from{transform:rotateY(70deg);opacity:.4}to{transform:none;opacity:1}}

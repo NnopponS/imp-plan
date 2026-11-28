@@ -15,7 +15,10 @@ test('the lesson keeps the board in place, animates the newly placed piece, and 
  const render=(step:number)=>renderToStaticMarkup(<PointLesson step={step}/>)
  for(const step of [0,1,2,3,4]){
   const html=render(step)
-  expect((html.match(/data-point-gridline=/g)??[]).length).toBe(28)
+  const etchedGrid=html.match(/class="point-grid-ink" d="([^"]+)"/)?.[1]
+  expect(etchedGrid?.match(/H500/g)).toHaveLength(13)
+  expect(etchedGrid?.match(/V500/g)).toHaveLength(13)
+  expect((html.match(/class="point-etched-stone"/g)??[]).length).toBe(pointLessonState(step).plies)
   expect((html.match(/data-point-new="true"/g)??[]).length).toBe(1)
   expect(html.includes('data-point-line')).toBe(step>0&&step<4)
  }

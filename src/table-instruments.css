@@ -109,3 +109,16 @@
 .instrument-seat-layout button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:.25rem;min-height:44px;padding:3px 5px}
 .instrument-seat-layout button svg{flex:none;width:22px;height:22px}
 .instrument-seat-layout button[aria-pressed=true]{color:#2a2019;background:#e6c587;border-color:#b9864e}
+
+.instrument.match-limit{grid-column:1/-1;padding:1px 0 6px}
+.match-limit summary{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;color:#efc890}
+.match-limit summary::before{content:"";width:6px;height:6px;border-right:1px solid;border-bottom:1px solid;transform:rotate(-45deg);margin-inline:3px}
+.match-limit[open] summary::before{transform:rotate(45deg)}
+.match-limit summary .instrument-name{margin:0}
+.match-limit summary strong{margin-inline-start:auto;font-size:.79rem;font-variant-numeric:tabular-nums}
+.match-limit p,.match-limit small{color:#dbc29f;font:.76rem/1.3 system-ui,sans-serif}
+.room .match-limit form{display:grid;gap:7px;max-width:330px}
+.match-limit-fields,.match-limit-actions{display:flex;align-items:center;gap:8px}
+.match-limit-fields label{display:grid;gap:3px;color:#f2dcbb;font-size:.78rem;min-width:0;flex:0 1 7rem}
+.room .match-limit-fields input{width:100%;min-width:0;min-height:44px;color:#feebc2;background:#33231b;border:1px solid #a27d54}
+.room .match-limit-actions button{min-height:44px;padding:.3rem .55rem;font-size:.78rem}

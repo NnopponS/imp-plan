@@ -5,7 +5,6 @@ import {magicSolution} from './divine'
 import {equationMarks} from './equations'
 import {orient} from './grass'
 import {clue} from './secret'
-import {rankPokerHand} from './memory-poker'
 import './archive-lessons.css'
 
 type Row=[title:string,caption:string,picture:ReactNode]
@@ -70,38 +69,10 @@ function equation(stage:number){
   {Array.from(stage===0?secretEq:guess).map((v,i)=>tile(21+i*35,61,v,35,38,stage===0?'paper':marks[i]==='exact'?'green':marks[i]==='present'?'gold':'red'))}
   {stage>0&&marks.map((m,i)=><g key={i}>{text(37+i*35,121,m==='exact'?'✓':m==='present'?'↔':'·',19)}</g>)}</>
 }
-function pyramid(stage:number){
- return <>{[7,3,2].map((v,i)=>tile([84,56,112][i],[29,80,80][i],v,42,40,stage===0?'paper':'gold'))}
-  <path d="m93 71-7 7m28-7 7 7" className="al-corners"/>
-  {stage===2&&<><circle cx="91" cy="72" r="9" fill={colors.green}/>{text(91,76,'+',14,'ink')}<circle cx="122" cy="72" r="9" fill={colors.green}/>{text(122,76,'+',14,'ink')}</>}{text(223,59,'TARGET',13,'muted')}{text(223,89,'12',32,'green')}{text(220,122,stage===0?'Choose a family':stage===1?'7   3   2':'(7 + 3) + 2',16)}</>
-}
-function fragments(stage:number){
- const exhibit=<><path d="M33 106H287" className="al-corners"/><path d="M73 88q0-13 9-17V55h16v16q8 5 8 17v13H73Z" fill={colors.green}/><path d="m148 99-13-20 13-20 14 20Z" fill={colors.gold}/><path d="M193 75h38v23h-38z M231 80q16-3 12 8-2 6-12 5" fill="none" stroke={colors.red} strokeWidth="3"/>{tablet(160,135,'ATLAS','paper',79)}</>
- return stage===0?exhibit:<><path d="M37 36H283V117H37Z" fill="#3e362c" stroke="#927554"/><path d="M42 41l231 68M278 41 47 109" stroke="#635342"/>{tablet(160,81,stage===1?'Which word?':'ATLAS',stage===1?'paper':'green',147)}{text(160,142,stage===1?'The exhibit is covered':'Correct recall',14)}</>
-}
-function specimen(x:number,right:boolean,marked:boolean){
- return <g transform={`translate(${x} 47)`}><rect width="113" height="75" fill="#46392c" stroke="#9b7b52"/><path d="M38 1v73m38-73v73" stroke="#836c4f"/><circle cx="19" cy="38" r="12" fill={colors.gold}/><path d="m57 23 12 15-12 15-12-15Z" fill={colors.green}/>
-  {right?<path d="M94 24v28m-14-14h28" stroke={colors.red} strokeWidth="7"/>:<circle cx="94" cy="38" r="12" fill={colors.red}/>}
-  {marked&&<rect x="78" y="11" width="32" height="53" className="al-mark"/>}</g>
-}
-function scale(stage:number){
- const tilt=stage===1?-8:0
- return <>{text(160,39,stage===0?'Known reference':stage===1?'One jade is lighter':'Two jade balance',17)}
-  <path d="M160 69v56m-22 3h44" className="al-corners"/><g transform={`rotate(${tilt} 160 73)`}><path d="M73 72h174m-168 0-14 35h30L79 72m162 0-15 35h31l-16-35" className="al-corners"/>{tile(68,83,'6',23,23,'gold')}{stage>0&&tile(232,84,'?',21,21,'green')}{stage===2&&tile(244,84,'?',21,21,'green')}</g>
-  {text(160,149,stage===2?'Jade = 3':stage===1?'Brass > jade':'Brass = 6',15,'gold')}</>
-}
 function word(stage:number){
  const words=['FOG','RAIN','WIND']
  return <>{words.map((v,i)=><g key={v}>{Array.from(v).map((letter,j)=>tile(78+i*59,26+j*30,stage===2||i===0&&(stage===1||j<2)?letter:'',33,30,stage===2?'green':'paper'))}</g>)}
   {stage===0&&tile(253,67,'G',34,33,'gold')}{stage===0&&text(270,116,'Tray',13)}</>
-}
-const hand=[8,9,10,11,12],pokerRank=rankPokerHand(hand)!.name
-const cards=[...hand,...Array.from({length:15},(_,i)=>i+13)]
-function poker(stage:number){
- const names=['2','3','4','5','6','7','8','9','10','J','Q','K','A'],suits=['♣','♦','♥','♠']
- return <>{cards.map((card,i)=>tile(23+(i%5)*38,30+Math.floor(i/5)*29,stage===0||stage===2&&i<5?names[card%13]+suits[Math.floor(card/13)]:String.fromCharCode(65+i),37,29,stage>0&&i<5?'green':'paper'))}
-  {stage>0&&cards.map((_,i)=>stage===2&&i<5?null:<path key={i} transform={`translate(${26+(i%5)*38} ${33+Math.floor(i/5)*29})`} d="m0 7 7-7m16 19 5-5" stroke="#89774f" fill="none"/>)}
-  {text(252,74,stage===0?'25 sec':stage===1?'Lock five':'Straight',16,'gold')}{text(252,99,stage===0?'Study':stage===1?'30 sec':pokerRank.split(' ')[1],16)}</>
 }
 export const extraLessons={
  rectangles:rectangles(false),exile:rectangles(true),
@@ -135,34 +106,9 @@ export const extraLessons={
   ['Read the lights','A check is an exact match; an arrow means elsewhere, and a dot means absent.',equation(1)],
   ['Find the exact equation','Use feedback to revise your next guess. Both seats get equal attempts.',equation(2)]
  ]),
- pyramid:lesson('Equation Pyramid',[
-  ['Choose three neighbours','Pick one tile with its two immediate children.',pyramid(0)],
-  ['Arrange the expression','Select those tiles in the order you want to calculate.',pyramid(1)],
-  ['Make the target','Choose two operators and a grouping. Here (7 + 3) + 2 makes 12.',pyramid(2)]
- ]),
- fragments:lesson('Fragments of Memory',[
-  ['Study the exhibit','Notice objects, positions and labels before the 45-second study ends.',fragments(0)],
-  ['Recall without peeking','When the exhibit disappears, answer the question on your turn.',fragments(1)],
-  ['Check the answer','The label was ATLAS. A correct answer adds to the team’s total.',fragments(2)]
- ]),
- spot:lesson('Spot the Difference',[
-  ['Compare the trays','Look at corresponding regions, not just the whole scene.',<>{specimen(30,false,false)}{specimen(177,true,false)}</>],
-  ['Mark the change','The rightmost symbol changes from a circle to a cross. Select its region once.',<>{specimen(30,false,true)}{specimen(177,true,true)}{text(160,147,'One difference found',16,'green')}</>],
-  ['Avoid false marks','The diamond is unchanged. A wrong mark costs five seconds.',<>{specimen(30,false,false)}{specimen(177,true,false)}<path d="m222 71 23 25m0-25-23 25" stroke={colors.red} strokeWidth="2"/>{text(160,147,'−5 seconds',16,'red')}</>]
- ]),
- scale:lesson('Scale Game',[
-  ['Start with brass','Use the known brass weight to measure four unknown minerals.',scale(0)],
-  ['Compare the pans','Here one jade is lighter than a brass weight of six.',scale(1)],
-  ['Deduce the weight','Two jade balance six: each jade weighs three. Lock the team answer after testing.',scale(2)]
- ]),
  tower:lesson('Word Tower',[
   ['Read down the column','Build different words from the given theme. This example uses Weather.',word(0)],
   ['Place letters','Add G under FO to make FOG. Up to two tile edits are allowed per turn.',word(1)],
   ['Finish every tower','Use all letters to make distinct valid words in every column.',word(2)]
  ]),
- memoryPoker:lesson('Memory Poker',[
-  ['Study the layout','Memorize the ranks and suits of 20 cards in 25 seconds.',poker(0)],
-  ['Lock five positions','After the cards turn over, choose five positions in 30 seconds.',poker(1)],
-  ['Reveal your hand','These five clubs make a straight flush. Poker rank decides the round; no betting.',poker(2)]
- ])
 } satisfies LessonMap

@@ -6,7 +6,7 @@ export type FragmentCount=typeof fragmentCounts[number]
 export type GalleryObject={item:typeof fragmentItems[number],tone:number}
 export type Gallery={objects:GalleryObject[],time:string,hour:number,minute:number,word:string}
 type Question={prompt:string,options:string[],answer:string}
-export type Fragments={deal:{scene:Gallery,questions:Question[]},study:boolean,strict:boolean,correct:number,last:boolean|null,passed:boolean|null}
+export type Fragments={deal:{scene:Gallery,questions:Question[]},study:boolean,strict:boolean,recallMs:number,correct:number,last:boolean|null,passed:boolean|null}
 export const fragmentNeed=(strict:boolean,count:number)=>strict?count:Math.ceil(count*5/6)
 
 export function fragmentDeal(seed:number,count:FragmentCount=12){
@@ -36,7 +36,7 @@ export function fragmentDeal(seed:number,count:FragmentCount=12){
  const varied=[...forced,...pools.map(p=>p.shift()!),...shuffle(pools.flat()).slice(0,count-6)]
  return {scene:{objects,time,hour,minute,word},questions:shuffle(varied)}
 }
-export const fragmentStart=(seed:number,strict:boolean,count:FragmentCount):Fragments=>({deal:fragmentDeal(seed,count),study:true,strict,correct:0,last:null,passed:null})
+export const fragmentStart=(seed:number,strict:boolean,count:FragmentCount,recallMs=20_000):Fragments=>({deal:fragmentDeal(seed,count),study:true,strict,recallMs,correct:0,last:null,passed:null})
 export function fragmentView(f:Fragments,round:number,done:boolean,expired:boolean){
  const question=f.study||done?null:f.deal.questions[round-1]
  return {scene:f.study&&!expired?f.deal.scene:null,question:question?{prompt:question.prompt,options:question.options}:null,

@@ -1,5 +1,5 @@
 import {useEffect,useId,useState} from 'react'
-import {fragmentColors,fragmentNeed,type Gallery,type GalleryObject} from './fragments'
+import {fragmentColors,fragmentDeal,fragmentNeed,type Gallery,type GalleryObject} from './fragments'
 import {artifactArt,artifactTones} from './fragments-art'
 import type {Snapshot} from './room'
 import './fragments.css'
@@ -83,6 +83,26 @@ function GalleryScene({scene,preview}:{scene:Gallery,preview:boolean}){
   {!preview&&<details><summary>Text version of exhibit</summary><p>Label: {scene.word}. Clock: {scene.time}.</p><ol>{shelfNames.map((name,r)=><li key={name}>{name} shelf, left to right: {scene.objects.slice(r*3,r*3+3).map(o=>fragmentColors[o.tone]+' '+o.item.toLowerCase()).join(', ')}.</li>)}</ol></details>}
  </figure>
 }
+type RecallCard={prompt:string;options:string[]}
+function FragmentRecall({question,turnLabel,enabled=false,submit,exampleAnswer}:{question:RecallCard;turnLabel:string;enabled?:boolean;submit?:(i:number)=>void;exampleAnswer?:string}){
+ return <section className="fragment-recall" aria-label="Recall question">
+  <p className="eyebrow">{turnLabel}</p><h3>{question.prompt}</h3>
+  <div className="fragments-answers">{question.options.map((option,i)=><button type="button" key={option} disabled={!enabled}
+   data-example-correct={exampleAnswer===option||undefined} onClick={()=>submit?.(i)}>
+   {option}{exampleAnswer===option&&<span className="fragment-correct-mark" aria-label="Correct">✓</span>}
+  </button>)}</div>
+ </section>
+}
+const studyExample=fragmentDeal(31337)
+const recallExample=studyExample.questions.find(q=>q.answer===studyExample.scene.word)!
+export function FragmentsLesson({step}:{step:number}){
+ return <div className="fragment-lesson" data-fragment-lesson={step}>
+  {step===0?<GalleryScene scene={studyExample.scene} preview/>:
+   <><FragmentRecall question={recallExample} turnLabel={step===1?'Example question':'Example answer'}
+    exampleAnswer={step===2?recallExample.answer:undefined}/>
+    {step===2&&<span className="fragment-lesson-point">+1 to the team</span>}</>}
+ </div>
+}
 export function FragmentsBoard({snap,active,preview=false,receivedAt,name,submit}:{snap:Snapshot,active:boolean,preview?:boolean,receivedAt?:number,name:(id:string)=>string,submit:(i:number)=>void}){
  const g=snap.game!, f=g.fragments!
  const [mountedAt]=useState(()=>performance.now())
@@ -96,7 +116,7 @@ export function FragmentsBoard({snap,active,preview=false,receivedAt,name,submit
   const conceal=f.scene?setTimeout(refresh,Math.max(0,Math.ceil(deadline-performance.now()))):undefined
   return()=>{clearInterval(id);clearTimeout(conceal)}
  },[preview,g.done,deadline,f.scene])
- const time=Math.max(0,Math.min(f.scene?45:20,Math.ceil(remaining/1000)))
+ const time=Math.max(0,Math.ceil(remaining/1000))
  const scene=preview||time>0?f.scene:null
  const myTurn=active&&g.turn===snap.you&&time>0
  const need=fragmentNeed(f.strict,f.total)
@@ -105,7 +125,7 @@ export function FragmentsBoard({snap,active,preview=false,receivedAt,name,submit
   {scene&&<>{!preview&&<p>Remember shelf positions, colors, the label and the clock.</p>}<GalleryScene scene={scene} preview={preview}/></>}
   {!scene&&<p className="fragments-score">Team: <strong>{f.correct} / {f.total}</strong> · {need} needed</p>}
   {f.last!==null&&!g.done&&<p role="status">{f.last?'Last answer: correct.':'Last question: no point.'}</p>}
-  {f.question&&<section aria-label="Recall question"><p className="eyebrow">{g.turn===snap.you?'YOUR TURN':name(g.turn)+'’S TURN'}</p><h3>{f.question.prompt}</h3><div className="fragments-answers">{f.question.options.map((o,i)=><button type="button" key={i} disabled={!myTurn} onClick={()=>submit(i)}>{o}</button>)}</div></section>}
+  {f.question&&<FragmentRecall question={f.question} turnLabel={g.turn===snap.you?'YOUR TURN':name(g.turn)+'’S TURN'} enabled={myTurn} submit={submit}/>}
   {g.done&&<p role="status">{f.passed?'The team remembered enough to clear the exhibit.':'The team did not reach the target.'}</p>}
  </div>
 }

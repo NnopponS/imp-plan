@@ -1,8 +1,9 @@
 import {symmetryAxes} from './symmetry'
-import {useId,useRef,type CSSProperties,type KeyboardEvent,type ReactNode} from 'react'
+import {useId,useRef,useState,type CSSProperties,type KeyboardEvent,type ReactNode} from 'react'
 import {fragmentCounts,type FragmentCount} from './fragments'
 import {episodePokerRoster,humanOnly,isHoldAuction,seatRules,seatCapacity,type Settings,type Snapshot} from './room'
 import './table-instruments.css'
+import {formatMatchTime,matchLimitMax,matchLimitMin} from './match-limit'
 
 type Instrument={value:string;label:string;face?:string;art?:ReactNode;unavailable?:string;description?:string}
 type Wire=(settings:Partial<Settings>)=>void
@@ -58,6 +59,28 @@ function Timer({name,caption,seconds,presets,readOnly,minutes=false,config}:{nam
  return <Choices name={name} caption={caption} value={String(seconds)} readOnly={readOnly} choose={n=>config({seconds:Number(n)})}
   dial={<Clock numeral={displayed(seconds)} unit={minutes&&seconds%60===0?'MIN':'SEC'} fraction={seconds/ordered.at(-1)!}/>}
   choices={ordered.map(n=>({value:String(n),label:displayed(n)+(minutes&&n%60===0?' minutes':' seconds'),face:displayed(n)+(minutes&&n%60===0?'m':'s')}))}/>
+}
+
+function MatchLimit({seconds,readOnly,config}:{seconds:number;readOnly:boolean;config:Wire}){
+ const [minutes,setMinutes]=useState(String(seconds?Math.floor(seconds/60):5))
+ const [remainder,setRemainder]=useState(String(seconds%60))
+ const total=Number(minutes)*60+Number(remainder)
+ const valid=/^\d+$/.test(minutes)&&/^\d+$/.test(remainder)&&Number(remainder)<60&&total>=matchLimitMin&&total<=matchLimitMax
+ return <details className="instrument match-limit">
+  <summary><span className="instrument-name">Match limit</span><strong>{seconds?formatMatchTime(seconds):'No limit'}</strong></summary>
+  <p>{readOnly?'Only the host can change this. ':''}Applies to the whole game (each leg in a league), separately from any round or turn clock. Reaching the limit ends unfinished play without a winner.</p>
+  {!readOnly&&<form onSubmit={event=>{event.preventDefault();if(valid)config({matchLimitSeconds:total})}}>
+   <div className="match-limit-fields">
+    <label>Minutes<input type="number" inputMode="numeric" required min={0} max={matchLimitMax/60} step={1} value={minutes} onChange={e=>setMinutes(e.target.value)}/></label>
+    <label>Seconds<input type="number" inputMode="numeric" required min={0} max={59} step={1} value={remainder} onChange={e=>setRemainder(e.target.value)}/></label>
+   </div>
+   <small>1:00–90:00 · A short limit can end later rounds early.</small>
+   <div className="match-limit-actions">
+    <button type="submit" disabled={!valid||total===seconds}>Apply match limit</button>
+    {seconds>0&&<button type="button" onClick={()=>config({matchLimitSeconds:0})}>Remove limit</button>}
+   </div>
+  </form>}
+ </details>
 }
 
 function GridMark({side}:{side:number}){
@@ -147,10 +170,10 @@ export function TableInstruments({snap,solo,readOnly,config}:{snap:Snapshot;solo
   ...(s.game==='memoryPoker'&&!episode?[{label:'Allow one-card peek (−1 point)',face:'One-card peek',mark:'peek' as const,checked:s.memoryPokerPeek??false,change:()=>config({memoryPokerPeek:!s.memoryPokerPeek})}]:[]),
   ...(!solo?[{label:'Lock new joins',face:'Lock room',mark:'lock' as const,checked:s.locked,change:()=>config({locked:!s.locked})}]:[]),
  ]
- if(solo&&!dualGame&&!gameTimer&&s.game!=='symmetry'&&s.game!=='flags'&&s.game!=='fragments'&&noBots&&!switches.length)return null
  return <section className="panel lobby party-settings table-instruments" aria-label="Table settings" data-read-only={readOnly||undefined}>
   <h2 className="party-setting-title">Table settings</h2>
   <div className="instrument-bank">
+   <MatchLimit key={s.game} seconds={s.matchLimitSeconds??0} readOnly={readOnly} config={config}/>
    {dualGame&&<Choices name={s.game==='divine'?'Square size':'Board size'} value={String(s.game==='divine'?s.divineSide??7:s.size??5)} readOnly={readOnly}
     choices={(s.game==='divine'?[3,5,7]:[5,6,8]).map(n=>({value:String(n),label:n+' × '+n,description:s.game==='divine'&&solo&&n===3?'Starter board':undefined,art:<GridMark side={n}/>}))}
     choose={value=>s.game==='divine'?config({divineSide:Number(value) as 3|5|7}):config({size:Number(value) as 5|6|8,closed:value==='5'?false:s.closed})}/>}
@@ -171,6 +194,8 @@ export function TableInstruments({snap,solo,readOnly,config}:{snap:Snapshot;solo
     caption={s.game==='hitStay'||s.game==='treasureIsland'?'Phase clock':s.game==='doubtBet'?'Turn clock':s.game==='colorLink'?'Link clock':s.game==='secret'?'Contact clock':s.game==='heavy13'?'Play clock':s.game==='wallGo'||s.game==='threeRow'||s.game==='unknown'?'Turn clock':s.game==='hiddenWord'?'Word clock':'Submission clock'}
     seconds={s.seconds} presets={(s.game==='doubtBet'||s.game==='colorLink'||(s.game==='tripleDice'||s.game==='auctionBingo'||s.game==='equationHighLow'))?[15,30,45,60,90]:s.game==='heavy13'?[15,25,45,60,90]:[10,15,25,45,60,90]} readOnly={readOnly} config={config}/>}
    {s.game==='fragments'&&<>
+    <Timer name="Exhibit study time" caption="Study clock" seconds={s.fragmentStudySeconds??45} presets={[20,30,45,60,90]} readOnly={readOnly} config={({seconds})=>config({fragmentStudySeconds:seconds})}/>
+    <Timer name="Seconds per recall question" caption="Recall clock" seconds={s.fragmentRecallSeconds??20} presets={[10,15,20,30,45,60]} readOnly={readOnly} config={({seconds})=>config({fragmentRecallSeconds:seconds})}/>
     <Choices name="Questions" value={String(s.fragmentCount??12)} readOnly={readOnly} choose={v=>config({fragmentCount:Number(v) as FragmentCount})}
      choices={fragmentCounts.map(n=>({value:String(n),label:n+' questions',face:String(n),art:<Pips count={n}/>}))}/>
     <Choices name="Memory mode" value={s.fragmentStrict?'strict':'casual'} readOnly={readOnly} choose={v=>config({fragmentStrict:v==='strict'})}

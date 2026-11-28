@@ -19,3 +19,8 @@
 .spot-list>div,.spot-results li{display:flex;align-items:center;justify-content:space-between;gap:.4rem;flex-wrap:wrap;padding:.45rem;background:#fbf4e7;border-radius:6px}
 .spot-list span{display:block;font-size:.8rem}
 .spot-results{display:grid;gap:.35rem;padding:0;list-style:none}
+
+.spot-lesson{width:min(100%,29rem);color:#fae4b8}
+.spot-lesson p{margin:.34rem 0 0;font:650 .78rem system-ui,sans-serif;text-align:center;color:#f3c093}
+.spot-lesson .spot-mark{animation:spot-lesson-mark .38s ease-out both}
+@keyframes spot-lesson-mark{from{opacity:.2}to{opacity:1}}

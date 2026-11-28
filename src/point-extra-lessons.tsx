@@ -1,4 +1,6 @@
 import {move,start,view} from './engine'
+import {PointStone} from './engraved-tables'
+import {PointPlate} from './point-table-art'
 import './point-lesson.css'
 
 const side=13
@@ -30,17 +32,15 @@ function counterPath(x:number,y:number,w:number){return `M${x+5} ${y}h${w-10}l5 
 export function PointLesson({step}:{step:number}){
  const n=index(step)
  const s=pointLessonState(n),total=view(s,'gold').scores[0],prev=n>0?view(pointLessonState(n-1),'gold').scores[0]:0,gained=total-prev
- const bound=first+side*stepSize
  return <svg className="point-lesson" viewBox="0 0 218 133" role="img" aria-label={`Point Gomoku 13 by 13 practice board. Gold total: ${total}. This move: +${gained}.`} data-point-lesson={n}>
   <rect className="point-lesson-paper" x="1" y="1" width="216" height="131" rx="2"/>
-  <rect className="point-lesson-field" x={first} y={first} width={side*stepSize} height={side*stepSize}/>
-  <g className="point-lesson-grid" aria-hidden="true">{Array.from({length:side+1},(_,i)=>first+i*stepSize).map(u=><g key={u}><line data-point-gridline="x" x1={u} y1={first} x2={u} y2={bound}/><line data-point-gridline="y" x1={first} y1={u} x2={bound} y2={u}/></g>)}</g>
+  <PointPlate inset={{x:first,y:first,side:side*stepSize}}/>
   {gained>0&&<line className="point-lesson-streak" data-point-line="true" x1={stride(3)} x2={stride(demoMoves[breakpoints[n]-1]%side)} y1={stride(7)} y2={stride(7)} aria-hidden="true"/>}
   {s.board.map((player,i)=>{
    if(!player)return null
    const x=stride(i%side),y=stride(Math.floor(i/side)),last=i===demoMoves[breakpoints[n]-1]
-   return <g key={i+(last?':new':'')} className="point-lesson-stone" data-point-side={player} data-point-new={last||undefined} aria-hidden="true">
-    <circle cx={x} cy={y} r="3.65"/>{player==='red'?<path d={`M${x-1.7} ${y}l1.7 -1.7 1.7 1.7 -1.7 1.7z`}/>:<path d={`M${x-1.5} ${y}h3m-1.5 -1.5v3`}/>}
+   return <g key={i+(last?':new':'')} transform={`translate(${x-4.5} ${y-4.5})`} aria-hidden="true">
+    <g className="point-lesson-stone" data-point-side={player} data-point-new={last||undefined}><PointStone side={player==='red'?1:0}/></g>
    </g>
   })}
   <g aria-hidden="true" className="point-lesson-counter">

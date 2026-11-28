@@ -1,0 +1,8 @@
+.match-countdown{
+ display:flex;align-items:center;gap:6px;width:max-content;max-width:100%;margin:0 0 .55rem auto;
+ color:#f8e7c6;background:#35251b;border:1px solid #aa8459;border-radius:4px;padding:.25rem .55rem;
+ font:.75rem/1.2 system-ui,sans-serif;
+}
+.match-countdown svg{width:1rem;height:1rem;flex:none;color:#edc48b}
+.match-countdown strong{font-variant-numeric:tabular-nums;min-width:4ch;text-align:end}
+.match-countdown[data-low]{background:#4e2a20;border-color:#c18465}

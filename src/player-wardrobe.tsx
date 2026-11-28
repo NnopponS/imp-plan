@@ -185,6 +185,49 @@ export function PlayerPortrait({look,label='Your avatar',className,decorative=fa
  </svg>
 }
 
+const cloakPalette={
+ garnet:['#6e3a3b','#513038','#8d4f4a','#c08267'],
+ forest:['#3e584c','#303f3d','#52705a','#98a578'],
+ midnight:['#3d4558','#303645','#535a70','#9e97a4'],
+} as const
+
+export function PlayerFigure({look}:{look:number}){
+ const crop=useId()+'-figure-crop'
+ const outfit=lookToOutfit(look)
+ const [base,shade,edge,stitch]=outfit.dye==='original'?cloakPalette[outfit.cloak]:dyeColors[outfit.dye]
+ return <svg className="wardrobe-figure" viewBox="22 12 136 317" aria-hidden="true" focusable="false"
+  data-character-figure="" data-player-look={appearancePreset(look)??0}>
+  <defs><clipPath id={crop}><path d="M22 12h136v129l-9 15-22 9H51l-20-9-9-15Z"/></clipPath></defs>
+  <ellipse cx="89" cy="316" rx="59" ry="8" fill="#221719" opacity=".82"/>
+  <g strokeLinejoin="round" strokeLinecap="round">
+   <path d="M44 126 30 153l2 72-11 63q28 18 65 12l16-22 10 21 48-11-15-60 5-79-17-23Z"
+    fill={shade} stroke="#241921" strokeWidth="2.6"/>
+   <path d="M37 212q26 57 1 81 21 3 41 3l22-25 12 25 32-6-11-38-2-74-86-8Z" fill={base}/>
+   <path d="M32 280q9-26 6-53m8 44 5-31m77-59 7 73 11 29m-7-12 5 11m-28-2 5 11M30 287q13 6 33 6" fill="none" stroke={stitch} strokeWidth="1.5"/>
+   <path d="M58 211q3 21 1 39l-3 51 27 1 8-66 9 62 24 2-2-59 1-31Z" fill="#433635" stroke="#251e21" strokeWidth="2.4"/>
+   <path d="M71 234l7 3-7 58m31-61 9 19 2 40m-51-20 12-8m31 10 12-7" fill="none" stroke="#907255" strokeWidth="1.45"/>
+   <g data-character-boots="">
+    <path d="m58 284 22 2 3 20-4 10-36 2-3-5 15-9Zm45 1 20-3 5 22 12 10-5 4-33-1-3-10Z" fill="#332724" stroke="#1e191c" strokeWidth="2.6"/>
+    <path d="m56 292 16 2m-17 5 16 1m-24 12 18-1m43-18 15-2m-13 8 14-1m-4 12 12 1" fill="none" stroke="#c39a69" strokeWidth="1.55"/>
+    <path d="m42 314 26-2 11-4m23 3 15 3 18 1" fill="none" stroke="#79604e" strokeWidth="1.6"/>
+   </g>
+   <path d="M45 140 69 146l17 29 12-9 18-22 23-4-9 47 7 29-26 32-21-16-21 18-22-29 11-33Z"
+    fill={edge} stroke="#312128" strokeWidth="2.4"/>
+   <path d="m56 170 6 20-8 29 14 25 22-17 20 16 21-26-7-30 7-27m-52 28 4 26m26-35-4 28" fill="none" stroke={stitch} strokeWidth="1.4"/>
+   <path d="M37 144q-10 8-14 26l7 50 12 13 11-8-10-16 8-32 8-26Zm106 0q11 8 14 25l-4 47-12 15-12-10 10-14-7-28-12-27Z"
+    fill={base} stroke="#302128" strokeWidth="2.4"/>
+   <path d="m29 219 14-8 4 11-15 8m108-17 12 7-6 9-13-9m-102-56 5-8m108 1 6 12" fill={edge} stroke={stitch} strokeWidth="1.3"/>
+   <path d="M58 190q32 9 67-2l3 9q-43 10-73 1Zm-13 34 4 6-4 9-7-3-7-9 9-7m107 3-1 10-10 5-6-10 5-8"
+    fill="#685041" stroke="#34252a" strokeWidth="1.65"/>
+   <path d="m89 194 7-3 6 4-2 7-10 1-5-4Z" fill="#b59565" stroke="#422b2a" strokeWidth="1.4"/>
+  </g>
+  <g clipPath={`url(#${crop})`}><g transform="translate(19 -5) scale(.8)">
+   <CloakArt kind={outfit.cloak} dye={outfit.dye}/><ExtraArt kind={outfit.extra}/>
+   <MaskArt kind={outfit.mask}/><ClaspArt kind={outfit.clasp}/>
+  </g></g>
+ </svg>
+}
+
 const drawers=[
  ['mask','Mask','Masks',masks],['cloak','Cloak','Cloak cuts',cloaks],['dye','Dye','Fabric dyes',dyes],
  ['clasp','Pin','Clasps',clasps],['extra','Extra','Accessories',extras],

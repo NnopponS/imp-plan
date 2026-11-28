@@ -93,8 +93,9 @@ export function PointScores({game,name,active}:{game:GameView,name:SeatName,acti
 export function LeagueStandings({snap,name}:{snap:Snapshot,name:SeatName}){
  if(snap.game?.game==='auction'||snap.fixtures.length<2||!snap.seriesDone)return null
  const scores=snap.seats.map(s=>({id:s.id,played:0,points:0}))
- for(const f of snap.fixtures)for(const s of scores)if(f.sides.includes(s.id)){s.played++;if(f.winner===s.id)s.points++;else if(!f.winner)s.points+=0.5}
+ for(const f of snap.fixtures)if(!f.expired)for(const s of scores)if(f.sides.includes(s.id)){s.played++;if(f.winner===s.id)s.points++;else if(!f.winner)s.points+=0.5}
  const rows=scores.filter(s=>s.played>0).map(s=>({...s,average:s.points/s.played})).sort((a,b)=>b.average-a.average)
+ if(rows.length===0)return null
  return <section className="league-ledger" aria-label="League standings"><h3>League standings</h3>
   <ol role="list">{rows.map(s=>{
    const rank=rows.findIndex(r=>r.average===s.average)+1
@@ -105,12 +106,13 @@ export function LeagueStandings({snap,name}:{snap:Snapshot,name:SeatName}){
 
 export function MatchRecord({snap,name,active,onExport,onReturn,onNext,folio}:{snap:Snapshot,name:SeatName,active:boolean,onExport:()=>void,onReturn?:()=>void,onNext?:()=>void;folio?:ReactNode}){
  if(!snap.game?.done)return null
- const {mark,label}=resultLabel(snap.game)
- const knight=knightPrintData(snap.game)
+ const expired=snap.matchClock?.expired
+ const {mark,label}=expired?{mark:'closed' as const,label:'Match time expired'}:resultLabel(snap.game)
+ const knight=expired?null:knightPrintData(snap.game)
  const repeat=onNext&&<button className="match-action primary" type="button" disabled={!active} onClick={onNext}><TableMark kind={snap.seriesDone?'rematch':'next'}/>{snap.seriesDone?'Rematch':'Next leg'}</button>
  return <section className={'match-record'+(knight?' knight-match-record':'')} aria-label="Match record" data-board-result tabIndex={-1}>
-  {knight?<><div className="match-record-imprint"><TableSeal kind={mark}/><h3>Match record{folio}</h3></div><KnightResultPrint result={knight}/></>:<div className="match-record-imprint"><TableSeal kind={mark}/><div><h3>Match record{folio}</h3><p>{label}{mark==='win'&&snap.game.winner?' · '+name(snap.game.winner):''}</p></div></div>}
-  {snap.game.symmetry?.results&&<section className="league-ledger" aria-label="Symmetrical Puzzle standings"><h4>Standings</h4>
+  {knight?<><div className="match-record-imprint"><TableSeal kind={mark}/><h3>Match record{folio}</h3></div><KnightResultPrint result={knight}/></>:<div className="match-record-imprint"><TableSeal kind={mark}/><div><h3>Match record{folio}</h3><p>{label}{mark==='win'&&snap.game.winner?' · '+name(snap.game.winner):''}</p>{expired&&<small>No winner or league points for this game.</small>}</div></div>}
+  {!expired&&snap.game.symmetry?.results&&<section className="league-ledger" aria-label="Symmetrical Puzzle standings"><h4>Standings</h4>
    <ol role="list">{snap.game.symmetry.results.map(({seat,rank,score})=><li key={seat}>
     <b className="league-rank"><span className="sr">Rank </span>{rank}</b><span>{name(seat)}</span>
     <strong>{score.solved?'Solved · '+symmetryTimeFormat.format((score.elapsedMs??0)/1000)+' s':score.partial+' matching '+(score.partial===1?'tile':'tiles')}</strong>
@@ -119,7 +121,7 @@ export function MatchRecord({snap,name,active,onExport,onReturn,onNext,folio}:{s
   <LeagueStandings snap={snap} name={name}/>
   <div className="match-record-actions">
    {knight&&<><KnightResultImageActions key={snap.match} result={knight}/>{repeat}</>}
-   <button className="match-action" type="button" onClick={onExport}><TableMark kind="export"/>Export result</button>
+   {!expired&&<button className="match-action" type="button" onClick={onExport}><TableMark kind="export"/>Export result</button>}
    {onReturn&&<ReturnToLobby active={active} onReturn={onReturn}/>}
    {!knight&&repeat}
   </div>

@@ -37,7 +37,7 @@ function panDrop(pan:Pan,angle:number){
  const rad=angle*Math.PI/180,dir=pan==='left'?-1:1
  return {left:(bearing+dir*arm*Math.cos(rad))/1120*100+'%',top:(axle+dir*arm*Math.sin(rad)+rope+17)/520*100+'%'}
 }
-function Balance({sign,reading,left,right,selected,editable,choose,draftLeft,draftRight}:{sign:number;reading:string;left:number[];right:number[];selected:Pan;editable:boolean;choose:(pan:Pan)=>void;draftLeft:number[];draftRight:number[]}){
+function Balance({sign,reading,left,right,selected,editable,choose,draftLeft,draftRight,example=false}:{sign:number;reading:string;left:number[];right:number[];selected:Pan;editable:boolean;choose:(pan:Pan)=>void;draftLeft:number[];draftRight:number[];example?:boolean}){
  const angle=sign*-8,metal=useId()
  return <div className="scale-stage" data-reading={reading} style={{'--scale-angle':angle+'deg','--scale-return':-angle+'deg'} as CSSProperties}>
   <svg className="scale-instrument" viewBox="0 0 1120 520" aria-hidden="true" focusable="false">
@@ -68,7 +68,7 @@ function Balance({sign,reading,left,right,selected,editable,choose,draftLeft,dra
    </g>
   </svg>
   <div className="scale-reading" aria-hidden="true">{reading==='unweighed'?'Not weighed':relation[sign+1]}</div>
-  {(['left','right'] as const).map(pan=>{
+  {!example&&(['left','right'] as const).map(pan=>{
    const count=total(pan==='left'?draftLeft:draftRight)
    const visibleCount=reading==='unweighed'?count:total(pan==='left'?left:right)
    return <button key={pan} type="button" className="scale-pan-target" style={panDrop(pan,angle)} aria-pressed={selected===pan}
@@ -76,6 +76,17 @@ function Balance({sign,reading,left,right,selected,editable,choose,draftLeft,dra
     <span>{caption(pan)} pan <b>{visibleCount}/6</b></span>
    </button>
   })}
+ </div>
+}
+
+const brassExample=[1,0,0,0,0]
+export function ScaleLesson({step}:{step:number}){
+ const sign=step===1?1:0
+ const reading=step===0?'unweighed':readingKeys[sign+1]
+ const jade=[0,step,0,0,0]
+ return <div className="scale-lesson" data-scale-lesson={step} role="img" aria-label={['A six-unit brass weight sets the reference.','One jade weighs less than the brass reference.','Two jade weights exactly balance the brass reference.'][step]}>
+  <Balance sign={sign} reading={reading} left={brassExample} right={jade} selected="left" editable={false} choose={()=>{}} draftLeft={brassExample} draftRight={jade} example/>
+  <p className="scale-lesson-reading">{step===0?'Brass = 6 units':step===1?'1 Jade weighs less than 6 units':'2 Jade = 6 units'}</p>
  </div>
 }
 

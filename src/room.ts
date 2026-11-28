@@ -9,6 +9,7 @@ import {hiddenBot,hiddenView} from './hidden-word'
 import {bigSmallBot} from './big-small'
 import {diceBands,diceBot,diceDeal,diceRounds,diceView,type Die} from './triple-dice'
 import {flagsWindow} from './flags'
+import {matchLimitMax,matchLimitMin,type MatchClock} from './match-limit'
 import {gradationBot,gradationView} from './gradation'
 import {playHitStay,playRelay,playGradation,playFlags} from './engine'
 import {botThreeRow,threeRowView} from './three-row'
@@ -38,7 +39,7 @@ export function nickname(value:string):string|null{
  const n=[...new Intl.Segmenter('en',{granularity:'grapheme'}).segment(s)].length
  return n>=1&&n<=24?s:null
 }
-const settings=z.strictObject({game:z.enum(['blind','morris','auction','point','remove','knight','hex','rectangles','mancala','cubes','bagh','secret','grass1','grass3','exile','divine','equations','codeLock','pyramid','fragments','spot','scale','fence','tower','piece','memoryPoker','wallGo','montage','heavy13','colorLink','symmetry','threeRow','flags','coopPuzzle','gradation','bigSmall','tripleDice','wallGo2','auctionBingo','equationHighLow','hiddenWord','unknown','doubtBet','equationTower','hitStay','treasureIsland','piggyBank']),seconds:z.number().int().min(10).max(900),size:z.union([z.literal(5),z.literal(6),z.literal(8)]).optional(),closed:z.boolean().optional(),divineSide:z.union([z.literal(3),z.literal(5),z.literal(7)]).optional(),divineHard:z.boolean().optional(),fragmentStrict:z.boolean().optional(),fragmentCount:z.union([z.literal(8),z.literal(12),z.literal(16),z.literal(24)]).optional(),capacity:z.number().int().min(1).max(16),locked:z.boolean(),botLevel:z.enum(botLevels).optional(),memoryPokerPeek:z.boolean().optional(),memoryPokerMode:z.enum(['fan','episode']).optional(),auctionMode:z.enum(['sealed','hold']).optional(),symmetryAxis:z.enum(symmetryAxes).optional(),coopReflect:z.boolean().optional(),gradationMarked:z.boolean().optional(),flagsMode:z.enum(['recall','names']).optional(),equationTowerMode:z.enum(equationTowerModes).optional()})
+const settings=z.strictObject({game:z.enum(['blind','morris','auction','point','remove','knight','hex','rectangles','mancala','cubes','bagh','secret','grass1','grass3','exile','divine','equations','codeLock','pyramid','fragments','spot','scale','fence','tower','piece','memoryPoker','wallGo','montage','heavy13','colorLink','symmetry','threeRow','flags','coopPuzzle','gradation','bigSmall','tripleDice','wallGo2','auctionBingo','equationHighLow','hiddenWord','unknown','doubtBet','equationTower','hitStay','treasureIsland','piggyBank']),seconds:z.number().int().min(10).max(900),matchLimitSeconds:z.union([z.literal(0),z.number().int().min(matchLimitMin).max(matchLimitMax)]).optional(),size:z.union([z.literal(5),z.literal(6),z.literal(8)]).optional(),closed:z.boolean().optional(),divineSide:z.union([z.literal(3),z.literal(5),z.literal(7)]).optional(),divineHard:z.boolean().optional(),fragmentStrict:z.boolean().optional(),fragmentStudySeconds:z.number().int().min(15).max(120).optional(),fragmentRecallSeconds:z.number().int().min(10).max(90).optional(),fragmentCount:z.union([z.literal(8),z.literal(12),z.literal(16),z.literal(24)]).optional(),capacity:z.number().int().min(1).max(16),locked:z.boolean(),botLevel:z.enum(botLevels).optional(),memoryPokerPeek:z.boolean().optional(),memoryPokerMode:z.enum(['fan','episode']).optional(),auctionMode:z.enum(['sealed','hold']).optional(),symmetryAxis:z.enum(symmetryAxes).optional(),coopReflect:z.boolean().optional(),gradationMarked:z.boolean().optional(),flagsMode:z.enum(['recall','names']).optional(),equationTowerMode:z.enum(equationTowerModes).optional()})
 const montageMatch=z.string().regex(/^[a-f0-9]{32}$/)
 const montageRound=z.number().int().min(1).max(montageRules.rounds)
 const heavyMatch=z.string().regex(/^[a-f0-9]{32}$/)
@@ -202,9 +203,9 @@ export function decode(raw:unknown){
 }
 export type Seat={id:string,name:string,ready:boolean,bot:boolean,online:boolean,appearance?:number}
 type PrivateSeat=Seat&{token:string,connection:string,appearance:number}
-type Fixture={sides:string[],winner:string|null}
+type Fixture={sides:string[],winner:string|null,expired?:true}
 type Chat={seat:string,name:string,text:string}
-export type Snapshot={you:string,host:string,epoch:string,match:string,rev:number,settings:Settings,seats:Seat[],game:GameView|null,fixture:number,count:number,fixtures:Fixture[],seriesDone:boolean,chat:Chat[],hostNow:number}
+export type Snapshot={you:string,host:string,epoch:string,match:string,rev:number,settings:Settings,seats:Seat[],game:GameView|null,fixture:number,count:number,fixtures:Fixture[],seriesDone:boolean,chat:Chat[],hostNow:number,matchClock?:MatchClock}
 export class Host{
  readonly epoch=id()
  readonly owner=id()
@@ -216,6 +217,7 @@ export class Host{
  fixture=0
  fixtures:Fixture[]=[]
  chat:Chat[]=[]
+ private matchClock:MatchClock|undefined
  private botDue=0
  private botSeed=0
  private secretBotRejected=new Map<string,Set<number>>()
@@ -255,15 +257,24 @@ export class Host{
  snapshot(connection:string):Snapshot|null{
   const u=this.seats.find(s=>s.connection===connection&&s.online)
   if(!u)return null
-  const hostNow=this.clock(), game=this.publishedHold??(this.game?.memoryDuel?timeout(this.game,hostNow):this.game)
-  const projected=game?view(game,u.id,hostNow):null
+  const hostNow=this.clock(), game=this.publishedHold??this.game
+  const clock=this.matchClock
+  const expired=!!(clock&&!this.game?.done&&(clock.expired||hostNow>=clock.deadline))
+  const sample=expired?Math.min(hostNow,clock!.deadline):hostNow
+  const visible=game?.memoryDuel&&!expired?timeout(game,sample):game
+  const projected=visible?view(visible,expired?'':u.id,sample):null
+  if(expired&&projected)Object.assign(projected,{done:true,winner:null,legal:[],deadline:null,
+   fragments:null,flags:null,memoryDuel:null,memoryPoker:null,puzzle:null,montage:null})
   const own=this.game?.timeHold
-  if(projected?.timeHold&&own&&own.round===projected.round){
+  if(!expired&&projected?.timeHold&&own&&own.round===projected.round){
    const mine=timeHoldView(own,u.id,hostNow).mine
    if(mine&&projected.timeHold.phase!=='live')mine.remainingTenths=null
    projected.timeHold.mine=mine
   }
-  return {you:u.id,host:this.owner,epoch:this.epoch,match:this.match,rev:this.rev,settings:this.settings,seats:this.seats.map(({id,name,ready,bot,online,appearance})=>({id,name,ready,bot,online,appearance})),game:projected,fixture:this.fixture,count:isDuel(this.settings.game)?this.fixtures.length:1,fixtures:this.fixtures.map(f=>({...f})),seriesDone:!!game?.done&&(!isDuel(this.settings.game)||this.fixture+1===this.fixtures.length),chat:this.chat,hostNow}
+  return {you:u.id,host:this.owner,epoch:this.epoch,match:this.match,rev:this.rev,settings:this.settings,seats:this.seats.map(({id,name,ready,bot,online,appearance})=>({id,name,ready,bot,online,appearance})),game:projected,fixture:this.fixture,count:isDuel(this.settings.game)?this.fixtures.length:1,
+   fixtures:this.fixtures.map((f,i)=>({...f,...(expired&&i===this.fixture?{expired:true}:null)})),
+   seriesDone:!!projected?.done&&(!isDuel(this.settings.game)||this.fixture+1===this.fixtures.length),chat:this.chat,hostNow,
+   ...(clock&&(expired||!projected?.done)?{matchClock:{...clock,expired}}:null)}
  }
  command(connection:string,request:string,rev:number,c:Command):string|null{
   const seat=this.seats.find(s=>s.connection===connection&&s.online)
@@ -272,7 +283,10 @@ export class Host{
   if(!prior){prior=new Map();this.requests.set(seat.id,prior)}
   if(prior.has(request))return prior.get(request)!
   const bingoPhase=this.game?.auctionBingo?.phase
-  const result=this.apply(seat,rev,c)
+  const before=this.rev
+  this.expireMatchClock(this.clock())
+  const result=this.matchClock?.expired&&c.kind!=='chat'&&c.kind!=='lobby'&&c.kind!=='next'?
+   'The match time limit has expired.':this.apply(seat,rev===before?this.rev:rev,c)
   prior.set(request,result)
   if(prior.size>128)prior.delete(prior.keys().next().value!)
   const privateGradation=c.kind==='gradation-lock'&&this.game?.gradation?.phase==='arrange'
@@ -436,7 +450,7 @@ export class Host{
    return 'The buzzer is closed.'
   }
   if(c.kind==='chat'){
-   if(this.game?.fragments?.strict&&!this.game.done)return 'Discussion is off during the strict challenge.'
+   if(this.game?.fragments?.strict&&!this.game.done&&!this.matchClock?.expired)return 'Discussion is off during the strict challenge.'
    const msg=c.text.trim()
    if(!msg||unsafe.test(msg))return 'Enter a plain-text message.'
    const now=this.clock()
@@ -483,11 +497,11 @@ export class Host{
   }
   if(s.id!==this.owner)return 'Only the host can do that.'
   if(c.kind==='lobby'){
-   this.game=null;this.publishedHold=null;this.holdUpdates.clear();this.fixtures=[];this.fixture=0;this.match='';for(const seat of this.seats)if(!seat.bot&&seat.id!==this.owner)seat.ready=false
+   this.game=null;this.publishedHold=null;this.matchClock=undefined;this.holdUpdates.clear();this.fixtures=[];this.fixture=0;this.match='';for(const seat of this.seats)if(!seat.bot&&seat.id!==this.owner)seat.ready=false
    return null
   }
   if(c.kind==='next'){
-   if(!(this.publishedHold??this.game)?.done)return 'Finish the current game first.'
+   if(!this.matchClock?.expired&&!(this.publishedHold??this.game)?.done)return 'Finish the current game first.'
    if(isDuel(this.settings.game)&&this.fixture+1<this.fixtures.length)this.fixture++
    else{
     if(this.seats.some(s=>!s.online))return 'A seat is offline. Return to the lobby to adjust the roster.'
@@ -559,12 +573,14 @@ export class Host{
  }
  private begin(){
   this.match=id()
+  const now=this.clock(), limit=this.settings.matchLimitSeconds
+  this.matchClock=limit?{deadline:now+limit*1000,expired:false}:undefined
   this.secretBotRejected.clear()
   const [gameSeed,botSeed]=crypto.getRandomValues(new Uint32Array(2))
   this.botSeed=botSeed
-  const {game,seconds,size,closed,equationTowerMode,divineSide,divineHard,fragmentStrict,fragmentCount,memoryPokerPeek,symmetryAxis,flagsMode,coopReflect,gradationMarked}=this.settings
+  const {game,seconds,size,closed,equationTowerMode,divineSide,divineHard,fragmentStrict,fragmentCount,fragmentStudySeconds,fragmentRecallSeconds,memoryPokerPeek,symmetryAxis,flagsMode,coopReflect,gradationMarked}=this.settings
   const seats=isDuel(game)?this.fixtures[this.fixture].sides:this.seats.map(s=>s.id)
-  this.setGame(start(game,seats,seconds*1000,this.clock(),{seed:gameSeed,hitShoes:game==='hitStay'?Array.from({length:hitRules.rounds},()=>hitDeck(seats.length,secureIndex)):undefined,islandIndex:game==='treasureIsland'?secureIndex:undefined,equationTowerMode,doubtDeals:game==='doubtBet'?Array.from({length:doubtRounds},()=>doubtDeck(secureIndex)):undefined,equationDeals:game==='equationHighLow'?Array.from({length:equationRounds},()=>equationDeck(secureIndex)):undefined,hiddenIndex:game==='hiddenWord'?secureIndex:undefined,unknownIndex:game==='unknown'?secureIndex:undefined,diceDeal:game==='tripleDice'?diceDeal(seats.length,()=>(secureIndex(6)+1) as Die):undefined,size,closed,divineSide,divineHard,fragmentStrict,fragmentCount,memoryPokerPeek,symmetryAxis,flagsMode,coopReflect,gradationMarked,memoryDuelDeal:isEpisodePoker(this.settings)?liveMemoryDeal():undefined,holdAuction:isHoldAuction(this.settings),solo:this.solo}))
+  this.setGame(start(game,seats,seconds*1000,now,{seed:gameSeed,hitShoes:game==='hitStay'?Array.from({length:hitRules.rounds},()=>hitDeck(seats.length,secureIndex)):undefined,islandIndex:game==='treasureIsland'?secureIndex:undefined,equationTowerMode,doubtDeals:game==='doubtBet'?Array.from({length:doubtRounds},()=>doubtDeck(secureIndex)):undefined,equationDeals:game==='equationHighLow'?Array.from({length:equationRounds},()=>equationDeck(secureIndex)):undefined,hiddenIndex:game==='hiddenWord'?secureIndex:undefined,unknownIndex:game==='unknown'?secureIndex:undefined,diceDeal:game==='tripleDice'?diceDeal(seats.length,()=>(secureIndex(6)+1) as Die):undefined,size,closed,divineSide,divineHard,fragmentStrict,fragmentCount,fragmentStudyMs:fragmentStudySeconds===undefined?undefined:fragmentStudySeconds*1000,fragmentRecallMs:fragmentRecallSeconds===undefined?undefined:fragmentRecallSeconds*1000,memoryPokerPeek,symmetryAxis,flagsMode,coopReflect,gradationMarked,memoryDuelDeal:isEpisodePoker(this.settings)?liveMemoryDeal():undefined,holdAuction:isHoldAuction(this.settings),solo:this.solo}))
   this.publishedHold=this.game?.timeHold?this.game:null
   this.holdUpdates.clear()
  }
@@ -604,12 +620,25 @@ export class Host{
   return hold.phase==='review'&&this.publishedHold?.timeHold?.phase!=='review'?hold:timeHoldAdvance(hold,now)
  }
  private forfeitHold(s:PrivateSeat){
+  const now=this.clock()
+  if(this.expireMatchClock(now)||this.matchClock?.expired)return
   const hold=this.game?.timeHold
-  if(hold&&(hold.phase==='arming'||hold.phase==='live'))this.setHold(timeHoldDisconnect(hold,s.id,this.clock()),s.id)
+  if(hold&&(hold.phase==='arming'||hold.phase==='live'))this.setHold(timeHoldDisconnect(hold,s.id,now),s.id)
+ }
+ private expireMatchClock(now:number){
+  if(!this.game||this.game.done||!this.matchClock||this.matchClock.expired||now<this.matchClock.deadline)return false
+  this.matchClock={...this.matchClock,expired:true}
+  const leg=this.fixtures[this.fixture]
+  if(leg)leg.expired=true
+  this.holdUpdates.clear()
+  this.rev++
+  return true
  }
  tick(){
   if(!this.game)return false
   const now=this.clock()
+  if(this.expireMatchClock(now))return true
+  if(this.matchClock?.expired)return false
   if(this.game.timeHold){
    const old=this.publishedHold?.timeHold
    if(!old||old.phase==='finished')return false

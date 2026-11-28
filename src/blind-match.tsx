@@ -72,9 +72,10 @@ type Props={
  onExport?:()=>void
  next?:{label:string,run:()=>void}
  extra?:ReactNode
+ clock?:ReactNode
  resultFolio?:ReactNode
 }
-export function BlindMatchStage({game:g,you,name,active,practice,leg,legs,submit,onReturn,onExport,next,extra,resultFolio}:Props){
+export function BlindMatchStage({game:g,you,name,active,practice,leg,legs,submit,onReturn,onExport,next,extra,resultFolio,clock}:Props){
  const [cover,setCover]=useState<BlindCover|null>(null)
  const [focus,setFocus]=useState(112)
  const [row,setRow]=useState(0),[column,setColumn]=useState(0)
@@ -107,6 +108,7 @@ export function BlindMatchStage({game:g,you,name,active,practice,leg,legs,submit
     </div>)}
    </div>}
   </header>
+  {clock}
   <div className="duel-layout">
    <div className="duel-board-column">
     <BoardViewport label="Blind Gomoku board"><div className="chamber-table">

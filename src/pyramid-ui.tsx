@@ -39,6 +39,24 @@ function PyramidMasonry(){
   <path fill="none" stroke="#c39d73" strokeOpacity=".36" d="m18 211 21-14m-18 22 29-20m-19 22 24-16m199-5 26 13m-18-16 22 10m-19-17 16 8m-54-63 13-8m-10 16 20-9m-187-3 13 6m-19 2 13 4"/>
  </svg>
 }
+function PyramidTiles({values,tiles,choose,worked=false}:{values:readonly number[];tiles:readonly number[];choose?:(i:number)=>void;worked?:boolean}){
+ const valid=(id:number)=>tiles.includes(id)||tiles.length<3&&pyramidChoices.some(t=>[...tiles,id].every(n=>t.includes(n)))
+ return <div className="pyramid-board" role="group" aria-label="Pyramid tiles"><PyramidMasonry/>{Array.from({length:5},(_,r)=><div className="pyramid-row" key={r}>{Array.from({length:r+1},(_,c)=>{
+  const i=r*(r+1)/2+c,order=tiles.indexOf(i),support=(!!choose||worked)&&tiles.length>0&&!tiles.includes(i)&&valid(i)
+  return <button type="button" key={c} data-value={values[i]} data-support={support||undefined} aria-label={`Row ${r+1} column ${c+1}: ${values[i]}`}
+   title={order>=0?'Selected in position '+(order+1):undefined} disabled={!choose||!valid(i)} aria-pressed={order>=0}
+   onClick={()=>choose?.(i)}><StoneFace index={i}/><span className="stone-value">{values[i]}</span>{order>=0&&<small aria-hidden="true">{order+1}</small>}</button>
+ })}</div>)}</div>
+}
+
+const exampleStones=[7,3,2,8,9,11,4,6,12,1,11,8,9,5,3]
+export function PyramidLesson({step}:{step:number}){
+ return <div className="pyramid-lesson" data-pyramid-lesson={step}>
+  <div className="pyramid-meter"><div className="pyramid-target">Example target <strong>12</strong></div></div>
+  <PyramidTiles values={exampleStones} tiles={step===0?[0]:[0,1,2]} worked/>
+  {step>0&&<output className="pyramid-expression" aria-label="Example expression">{step===1?'7   3   2':'(7 + 3) + 2 = 12'}</output>}
+ </div>
+}
 export function PyramidBoard({snap,active,name,submit}:{snap:Snapshot,active:boolean,name:(s:string)=>string,submit:(a:number)=>void}){
  const g=snap.game!,p=g.pyramid!
  const [tiles,setTiles]=useState<number[]>([]),[op1,set1]=useState(0),[op2,set2]=useState(0),[right,group]=useState(false)
@@ -47,7 +65,6 @@ export function PyramidBoard({snap,active,name,submit}:{snap:Snapshot,active:boo
  useEffect(()=>setOffset(snap.hostNow-Date.now()),[snap.hostNow])
  const time=Math.max(0,Math.min(45,Math.ceil(((g.deadline??now)-now-offset)/1000)))
  const enabled=active&&!p.locked&&!g.done&&time>0
- const valid=(id:number)=>tiles.includes(id)||tiles.length<3&&pyramidChoices.some(t=>[...tiles,id].every(n=>t.includes(n)))
  const code=packPyramid(tiles,op1,op2,right)
  const values=[0,1,2].map(i=>p.values[tiles[i]]??'□')
  const expr=right?`${values[0]} ${pyramidOps[op1]} (${values[1]} ${pyramidOps[op2]} ${values[2]})`:`(${values[0]} ${pyramidOps[op1]} ${values[1]}) ${pyramidOps[op2]} ${values[2]}`
@@ -60,12 +77,7 @@ export function PyramidBoard({snap,active,name,submit}:{snap:Snapshot,active:boo
   {!g.done&&<>
    <p className="pyramid-cue" role="status">{p.locked?'Answer locked. Waiting for the round to end.':'Pick a tile and its two lower neighbors in expression order.'}</p>
    <section className="pyramid-instrument" aria-label="Equation pyramid instrument">
-   <div className="pyramid-board" role="group" aria-label="Pyramid tiles"><PyramidMasonry/>{Array.from({length:5},(_,r)=><div className="pyramid-row" key={r}>{Array.from({length:r+1},(_,c)=>{
-    const i=r*(r+1)/2+c,order=tiles.indexOf(i),support=enabled&&tiles.length>0&&!tiles.includes(i)&&valid(i)
-    return <button type="button" key={c} data-value={p.values[i]} data-support={support||undefined} aria-label={`Row ${r+1} column ${c+1}: ${p.values[i]}`}
-      title={order>=0?'Selected in position '+(order+1):undefined} disabled={!enabled||!valid(i)} aria-pressed={order>=0}
-      onClick={()=>setTiles(v=>v.includes(i)?v.filter(k=>k!==i):[...v,i])}><StoneFace index={i}/><span className="stone-value">{p.values[i]}</span>{order>=0&&<small aria-hidden="true">{order+1}</small>}</button>
-   })}</div>)}</div>
+   <PyramidTiles values={p.values} tiles={tiles} choose={enabled?i=>setTiles(v=>v.includes(i)?v.filter(k=>k!==i):[...v,i]):undefined}/>
    <div className="pyramid-controls">
     <div className="pyramid-dial"><span aria-hidden="true">First operator</span>
      <InstrumentPicker label="First operator" className="pyramid-operators" options={opChoices} value={op1} select={set1} disabled={!enabled}/>

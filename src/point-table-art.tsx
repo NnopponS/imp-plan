@@ -42,8 +42,9 @@ const edgeTicks=Array.from({length:13},(_,i)=>{
 }).join('')
 
 /** Artwork is sized against the full 13 × 13 hit plane, not the border. */
-export function PointPlate(){
- return <svg className="point-plate" viewBox="0 0 520 520" aria-hidden="true" focusable="false">
+export function PointPlate({inset}:{inset?:{x:number;y:number;side:number}}={}){
+ return <svg className="point-plate" viewBox="0 0 520 520" x={inset?.x} y={inset?.y}
+  style={inset?{position:'static',width:inset.side,height:inset.side}:undefined} aria-hidden="true" focusable="false">
   <path fill="#6b442e" d="M7 1h505l7 7v503l-8 8H8l-7-7V8z"/>
   <path fill="#925d3b" d="M8 1h504l-7 8H15l-7 7-7-8z"/>
   <path fill="#4c2f23" d="M511 519H8l7-8h490l6-7 8 7z"/>

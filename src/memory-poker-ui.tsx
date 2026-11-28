@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState,type KeyboardEvent} from 'react'
-import {memoryPokerGrid,memoryPokerPeekAction,memoryPokerRounds,packMemoryPoker} from './memory-poker'
+import {memoryPokerGrid,memoryPokerPeekAction,memoryPokerRounds,packMemoryPoker,rankPokerHand} from './memory-poker'
 import type {Snapshot} from './room'
 import {base} from './brand'
 import './memory-poker.css'
@@ -68,6 +68,26 @@ export function Face({card}:{card:number}){
  </span>
 }
 
+function MemoryCardArt({card,position}:{card:number|null;position:number}){
+ return card===null?<MemoryBack label={String(position)}/>:<><Face card={card}/><span className="duel-position" aria-hidden="true">{position}</span></>
+}
+const exampleHand=[8,9,10,11,12]
+const exampleCards=[...exampleHand,...Array.from({length:15},(_,i)=>i+13)]
+export function MemoryPokerLesson({step}:{step:number}){
+ return <div className="memory-lesson memory-table memory-fan" data-memory-lesson={step}>
+  <div className="memory-cabinet"><div className="memory-board" role="group" aria-label="Example card layout">
+   {exampleCards.map((value,i)=>{
+    const selected=step===1&&i<exampleHand.length,card=step===0||step===2&&i<exampleHand.length?value:null
+    return <span key={i} className={'memory-card '+(card===null?'memory-down':'memory-up')} role="img"
+     aria-label={'Position '+(i+1)+': '+(card===null?'face down':cardName(card))+(selected?', selected':'')} data-example-selected={selected||undefined}>
+     <MemoryCardArt card={card} position={i+1}/>
+    </span>
+   })}
+  </div></div>
+  {step===2&&<strong className="memory-example-hand">{rankPokerHand(exampleHand)?.name}</strong>}
+ </div>
+}
+
 export function MemoryPokerBoard({snap,active,name,submit}:{snap:Snapshot;active:boolean;name:(id:string)=>string;submit:(action:number)=>void}){
  const poker=snap.game!.memoryPoker!
  const [selection,setSelection]=useState<number[]>([])
@@ -124,7 +144,7 @@ export function MemoryPokerBoard({snap,active,name,submit}:{snap:Snapshot;active
     className={'memory-card '+(card===null?'memory-down':'memory-up')}
     aria-label={'Position '+(i+1)+': '+(card===null?'face down':cardName(card))}
     aria-pressed={selecting?choices.includes(i):undefined} disabled={!interact} onClick={()=>choose(i)} onKeyDown={e=>step(i,e)}>
-    {card===null?<MemoryBack label={String(i+1)}/>:<><Face card={card}/><span className="duel-position" aria-hidden="true">{i+1}</span></>}
+    <MemoryCardArt card={card} position={i+1}/>
    </button>)}
   </div></div>}
   {selecting&&<div className="memory-actions">
