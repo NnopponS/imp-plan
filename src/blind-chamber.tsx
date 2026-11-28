@@ -33,7 +33,7 @@ export function CoverTray({choice,setChoice,disabled}:{choice:BlindCover|null;se
 
 function SceneArt({intro=false}:{intro?:boolean}){
  return <div className={'chamber-artwork'+(intro?' chamber-opening-art':'')}>
-  <img src={base+'art/secret-chamber.svg'} alt="An illustrated keeper and challenger sit across a marked game board in a candlelit stone chamber." width={1200} height={660} loading={intro?'eager':'lazy'} decoding="async"/>
+  <img src={base+'art/'+(intro?'secret-chamber.svg':'gomoku-empty-chamber.svg')} alt={intro?'An illustrated keeper and challenger sit across a marked game board in a candlelit stone chamber.':''} width={1200} height={660} loading={intro?'eager':'lazy'} decoding="async"/>
   <span className="chamber-shutter chamber-shutter-near" aria-hidden="true"/><span className="chamber-shutter chamber-shutter-far" aria-hidden="true"/>
  </div>
 }
@@ -48,6 +48,6 @@ export function ChamberEntrance(){
 export function ChamberScene({game,practice=false}:{game:GameView;practice?:boolean}){
  return <figure className="chamber-scene" data-revealed={game.done||undefined}>
   <SceneArt/>
-  <figcaption><span>{practice?'THE KEEPER':'SECRET CHAMBER'}</span><span>{game.done?'The stones have turned.':'Remember who placed each stone.'}</span></figcaption>
+  <figcaption><span>{practice?'SEALED STUDY':'SECRET CHAMBER'}</span><span>{game.done?'The stones have turned.':'Remember who placed each stone.'}</span></figcaption>
  </figure>
 }

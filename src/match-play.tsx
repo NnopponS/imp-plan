@@ -16,11 +16,12 @@ function actingSeat(game:GameView):string|null{
  if(game.heavy13)return game.heavy13.currentSeat
  if(game.threeRow)return game.threeRow.turn
  if(game.unknown)return game.unknown.turn
- if(game.piggyBank)return game.piggyBank.actor===null?null:game.seats[game.piggyBank.actor]??null
+ if(game.piggyBank)return game.piggyBank.phase==='doubt'||game.piggyBank.actor===null?null:game.seats[game.piggyBank.actor]??null
  if(game.equationTower)return game.equationTower.phase==='build'?game.equationTower.builder:null
  if(game.hiddenWord)return game.hiddenWord.phase==='clue'?game.hiddenWord.setter:null
  if(game.fragments)return game.fragments.question?game.turn:null
- return isDuel(game.game)||game.mancala||game.grass||game.piece||game.coopPuzzle||game.scale||game.tower?game.turn:null
+ if(game.grass)return game.grass.phase==='draft'?game.turn:null
+ return isDuel(game.game)||game.mancala||game.piece||game.coopPuzzle||game.scale||game.tower?game.turn:null
 }
 
 export function useBoardFocus(match:string|undefined,finishedMatch:string|undefined){

@@ -35,8 +35,9 @@ import {FolioTransition,stageFolio} from './stage-folio'
 import {LeagueStandings,MatchRecord,ReturnToLobby} from './match-record'
 import {MatchInstruments,useBoardFocus} from './match-play'
 import {useOfflinePractice} from './offline-practice'
-import {TableLoadBoundary} from './lazy-table'
+import {loadTable,TableLoadBoundary} from './lazy-table'
 import {ArenaTable,warmTable,loadTimeHold,loadHeavy13,loadThreeRow,loadRelay,loadGradation,loadBigSmall,loadTripleDice,loadFlags,loadSymmetry,loadColorLink} from './arena-table'
+const HotSeatPlay=lazy(()=>loadTable(()=>import('./hot-seat-ui')).then(module=>({default:module.HotSeatPlay})))
 const ThreeRowLesson=lazy(()=>loadThreeRow().then(m=>({default:m.ThreeRowLesson})))
 const RelayLesson=lazy(()=>loadRelay().then(m=>({default:m.RelayLesson})))
 const GradationLesson=lazy(()=>loadGradation().then(m=>({default:m.GradationLesson})))
@@ -59,6 +60,15 @@ function App(){
  const [code,setCode]=useState(cleanCode(startRoute.room))
  const [name,setName]=useState(()=>{try{const stored=JSON.parse(sessionStorage.getItem('arena-resume-'+startRoute.room)??'null');return typeof stored?.name==='string'?stored.name:''}catch{return ''}})
  const [room,setRoom]=useState('')
+ const [sameDevice,setSameDevice]=useState(false)
+ const sameDeviceOrigin=useRef<number|null>(null)
+ useLayoutEffect(()=>{
+  if(!sameDevice&&sameDeviceOrigin.current!==null){
+   document.getElementById('same-device-play')?.focus({preventScroll:true})
+   window.scrollTo({top:sameDeviceOrigin.current,behavior:'instant'})
+   sameDeviceOrigin.current=null
+  }
+ },[sameDevice])
  const [kind,setKind]=useState<'host'|'join'|'solo'|null>(null)
  const [state,setState]=useState<SessionState>({phase:'offline',snapshot:null,error:''})
  const feedback=useGameFeedback(state)
@@ -190,7 +200,9 @@ function App(){
  const count=(n:number)=>catalog.filter(x=>x.season===n).length
  const numberPlayable=(n:number)=>catalog.filter(x=>x.season===n&&x.game).length
  const seasonLibrary=page==='/join'?undefined:selected
- const isLanding=!kind&&!selected&&page!=='/join'
+ const isLanding=!sameDevice&&!kind&&!selected&&page!=='/join'
+ const openSameDevice=()=>{sameDeviceOrigin.current=window.scrollY;setSameDevice(true)}
+ const sameDeviceEntry=<button id="same-device-play" type="button" className="front-cta chapter-entry-link" onClick={openSameDevice}>Same-device play</button>
  const openCatalog=()=>document.getElementById('catalog')?.setAttribute('open','')
  const roomEntry=(
    <form id="room-entry" tabIndex={-1} className="panel entrance entry-ticket-form" onSubmit={e=>{e.preventDefault();connect(submitEntry)}}>
@@ -220,17 +232,17 @@ function App(){
   !snap?undefined:playing?(finished?'result':'match'):kind==='solo'?'practice':'party'
  const folio=scene.phase==='result'?null:<FolioTransition key={scene.key} scene={scene} motionOff={motionOff} suspend={!!briefing&&!playing}/>
  return <>
-  <PageTurn screen={turnScreen} motionOff={motionOff}/>
+  {!sameDevice&&<PageTurn screen={turnScreen} motionOff={motionOff}/>}
   {isLanding&&<CodexEntry motionOff={feedback.prefs.motion==='off'}/>}
   <header className={'bar'+(isLanding?' landing-bar':playing?' playing-bar':'')} data-board-focus={boardFocus.focused||undefined}><div className="wrap top">
-   <a className="brand" href={base} onClick={e=>{if(kind)e.preventDefault()}}><BrandSeal/><span>{brand}<small>Unofficial fan project</small></span></a>
-    {!kind&&<ChapterBookmarks selected={selected?.id}/>}
+   <a className="brand" href={base} onClick={e=>{if(kind||sameDevice)e.preventDefault()}}><BrandSeal/><span>{brand}<small>Unofficial fan project</small></span></a>
+    {!kind&&!sameDevice&&<ChapterBookmarks selected={selected?.id}/>}
    <span className="pill alpha-pill">Playable alpha</span>
   </div></header>
   <main className={'wrap'+(isLanding?' illustrated-landing':playing?' playing-arena':'')} data-live-arena={liveMatch||undefined} data-board-focus={boardFocus.focused||undefined}>
-  {!kind?<>{seasonLibrary?<section className="season-heading" aria-labelledby="season-title">
+  {sameDevice?<TableLoadBoundary title="Same-device play"><Suspense fallback={<p role="status">Opening the local table…</p>}><HotSeatPlay onClose={()=>setSameDevice(false)} motionOff={motionOff}/></Suspense></TableLoadBoundary>:!kind?<>{seasonLibrary?<section className="season-heading" aria-labelledby="season-title">
    <div><p className="eyebrow">Season {seasonLibrary.id} · {seasonLibrary.year}{folio}</p><h1 id="season-title">{seasonLibrary.title}</h1></div>
-   <a className="front-cta chapter-entry-link" href="#room-entry"><FolioMark kind="invite"/>Create or join a room</a>
+   <div className="front-actions"><a className="front-cta chapter-entry-link" href="#room-entry"><FolioMark kind="invite"/>Create or join a room</a>{sameDeviceEntry}</div>
   </section>:<section className={'front-desk'+(selected?' season-desk':'')+(page==='/join'?' invite-desk':'')+(isLanding?' painted-desk':'')}>
    {isLanding&&<LandingPainting/>}
    <div className="front-copy">
@@ -239,7 +251,7 @@ function App(){
     {!selected&&page==='/join'&&<span className="invite-folio-line" aria-hidden="true">{folio}</span>}
     <h1>{selected?selected.title:page==='/join'?'Join a game':'Imp Plan'}</h1>
     <p>{selected?numberPlayable(selected.id)+' playable games and '+count(selected.id)+' indexed challenges.':page==='/join'?'Enter a nickname and your friend’s room code.':'Strategy games inspired by The Devil’s Plan. Play solo or invite friends.'}</p>
-    {page!=='/join'&&<div className="front-actions"><a className="primary front-cta" href="#play"><LandingMark mark="table"/> Browse games</a><a className="front-cta" href="#room-entry"><LandingMark mark="door"/> Create or join a room</a></div>}
+    {page!=='/join'&&<div className="front-actions"><a className="primary front-cta" href="#play"><LandingMark mark="table"/> Browse games</a><a className="front-cta" href="#room-entry"><LandingMark mark="door"/> Create or join a room</a>{sameDeviceEntry}</div>}
    </div>
    {isLanding&&<div className="landing-table"><PlayerWardrobe/></div>}
    {roomEntry}

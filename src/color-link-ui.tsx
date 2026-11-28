@@ -1,6 +1,6 @@
 import {TableToolMark} from './engraved-tables'
 import {useEffect,useRef,useState,type KeyboardEvent} from 'react'
-import {linkAdjacent,linkCells,linkPairLimit,linkSide,type LinkPaths,type LinkView} from './color-link'
+import {linkAdjacent,linkCells,linkMinRouteCells,linkPairLimit,linkSide,type LinkPaths,type LinkView} from './color-link'
 import type {Command,Snapshot} from './room'
 import {InstrumentPicker} from './instrument-picker'
 import './color-link.css'
@@ -73,7 +73,7 @@ export function ColorLinkBoard({snap,name,active,receivedAt,submit}:{snap:Snapsh
  const routeComplete=(i:number)=>{
   const path=draft.paths[i]
   const ends=v.pairs[i]?.cells
-  return !!ends&&path.length>1&&ends.includes(path[0])&&ends.includes(path.at(-1)!)
+  return !!ends&&path.length>=linkMinRouteCells&&ends.includes(path[0])&&ends.includes(path.at(-1)!)
  }
  const completed=draft.paths.filter((_,i)=>routeComplete(i)).length
  const selected=draft.route===null?[]:draft.paths[draft.route]
@@ -84,7 +84,7 @@ export function ColorLinkBoard({snap,name,active,receivedAt,submit}:{snap:Snapsh
   const endpoint=terminals.get(c)
   if(endpoint!==undefined&&(endpoint!==draft.route||!selected.length))return true
   if(draft.route===null||selected.length===0||pathOwners.has(c)&&pathOwners.get(c)!==draft.route)return false
-  return selected.includes(c)||(!routeComplete(draft.route)&&linkAdjacent(selected.at(-1)!,c))
+  return selected.includes(c)||(!routeComplete(draft.route)&&linkAdjacent(selected.at(-1)!,c)&&(endpoint===undefined||selected.length+1>=linkMinRouteCells))
  }
  function pressCell(c:number){
   if(!eligible(c))return
@@ -102,7 +102,7 @@ export function ColorLinkBoard({snap,name,active,receivedAt,submit}:{snap:Snapsh
   if(route===null)return
   if(!selected.length){if(endpoint===route)writeRoute(route,[c]);return}
   if(selected.includes(c)){writeRoute(route,selected.slice(0,selected.indexOf(c)+1));return}
-  if(!routeComplete(route)&&linkAdjacent(selected.at(-1)!,c))writeRoute(route,[...selected,c])
+  if(!routeComplete(route)&&linkAdjacent(selected.at(-1)!,c)&&(endpoint===undefined||selected.length+1>=linkMinRouteCells))writeRoute(route,[...selected,c])
  }
  function gridKey(e:KeyboardEvent<HTMLButtonElement>,c:number){
   let next=c
@@ -123,12 +123,16 @@ export function ColorLinkBoard({snap,name,active,receivedAt,submit}:{snap:Snapsh
   submit(a)
  }
  const status=v.review?roundMessage(v.review,name):!active?'Connection interrupted.':seconds===0?'Time is up. Waiting for the table.':
-  v.phase==='race'?'Trace all six pairs on your board. Your rival cannot see your draft.':
-  v.phase==='respond'?(v.actor===me?'Your call. Can every pair still connect?':name(v.actor!)+' is deciding whether to challenge.'):
+  v.phase==='race'?'Connect each pair in 6+ cells.':
+  v.phase==='respond'?(v.actor===me?'Your call. Can each pair connect in 6+ cells?':name(v.actor!)+' is deciding whether to challenge.'):
   v.retry&&v.actor===me?'Search was inconclusive. Choose a different placement.':
-  v.actor===me?'Your turn. Choose two empty cells for pair '+letters[pair]+'.':name(v.actor!)+' is placing pair '+letters[pair]+'.'
+  v.actor===me?'Your turn. Pick two cells for '+letters[pair]+'.':name(v.actor!)+' is placing '+letters[pair]+'.'
  return <section className="color-link" aria-label="Color Link board" data-phase={v.phase} data-round={v.round}>
-  <div className="cl-mast"><span>ROUND {v.round} / 3</span><span>{pair} / {linkPairLimit} PAIRS</span>
+  <div className="cl-mast">
+   <div className="cl-duelists" role="group" aria-label="Round scores">{v.seats.map((id,i)=><div key={id} data-turn={v.actor===id||undefined}>
+    <span title={name(id)}>{name(id)}</span><strong aria-label={v.score[i]+' round wins'}>{v.score[i]}</strong>
+   </div>)}</div>
+   <span className="cl-round" aria-label={'Round '+v.round+' of 3'}>{v.round}/3</span>
    {seconds!==null&&<span className="cl-clock" role="timer" aria-label={v.phase==='review'?'Next round in':'Time remaining'} data-urgent={(v.phase!=='review'&&seconds<=5)||undefined}>{seconds} s</span>}
   </div>
   <p className="cl-status" role="status">{status}</p>
@@ -157,11 +161,8 @@ export function ColorLinkBoard({snap,name,active,receivedAt,submit}:{snap:Snapsh
    </div>
   </div>
   <div className="cl-tools">
-   <div className="cl-duelists" aria-label="Round scores">{v.seats.map((id,i)=><div key={id} data-turn={v.actor===id||undefined}>
-    <span>{name(id)}{id===me&&<small> · You</small>}</span><strong aria-label={v.score[i]+' round wins'}>{v.score[i]}</strong>
-   </div>)}</div>
    {v.phase==='place'&&v.actor===me&&<div className="cl-place">
-    <span>Pair {letters[pair]} {draft.placement.length===0?'· Select both ends':'· '+draft.placement.map(coordinate).join(' / ')}</span>
+    {draft.placement.length>0&&<span>{draft.placement.map(coordinate).join(' / ')}</span>}
     <button className="primary" type="button" disabled={!canPlace||draft.placement.length!==2} onClick={()=>send({type:'place',cells:[draft.placement[0],draft.placement[1]]})}>Place pair {letters[pair]}</button>
    </div>}
    {v.phase==='respond'&&v.actor===me&&<div className="cl-actions">
@@ -169,14 +170,14 @@ export function ColorLinkBoard({snap,name,active,receivedAt,submit}:{snap:Snapsh
     <button type="button" disabled={!canRespond} onClick={()=>send({type:'challenge'})}>Challenge</button>
    </div>}
    {v.phase==='race'&&<div className="cl-race">
-    <span>{completed} of 6 routes complete</span>
+    <span>{completed}/{linkPairLimit} routes complete</span>
     <InstrumentPicker className="cl-route-picks" label="Choose a route" value={draft.route??-1} disabled={!canRoute}
      options={v.pairs.map((p,i)=>({value:i,label:'Route '+letters[i]+(routeComplete(i)?' · Complete':''),
       className:'cl-tone-'+i,face:<RouteGlyph letter={letters[i]} path={draft.paths[i]} ends={p.cells} done={routeComplete(i)}/> }))}
      select={i=>writeRoute(i,draft.paths[i].length?draft.paths[i]:[v.pairs[i].cells[0]])}/>
     <div className="cl-actions">
-     <button type="button" disabled={!canRoute||selected.length<2} onClick={()=>writeRoute(draft.route!,selected.slice(0,-1))}><TableToolMark mark="return"/>Undo step</button>
-     <button type="button" disabled={!canRoute||selected.length===0} onClick={()=>writeRoute(draft.route!,[])}>Clear route</button>
+     <button type="button" aria-label="Undo step" title="Undo step" disabled={!canRoute||selected.length<2} onClick={()=>writeRoute(draft.route!,selected.slice(0,-1))}><TableToolMark mark="return"/></button>
+     <button type="button" aria-label="Clear route" title="Clear route" disabled={!canRoute||selected.length===0} onClick={()=>writeRoute(draft.route!,[])}><TableToolMark mark="rotate"/></button>
     </div>
     <button className="primary" type="button" disabled={!canRoute||completed!==linkPairLimit} onClick={()=>send({type:'proof',paths:draft.paths})}><TableToolMark mark="proof"/>Submit proof</button>
    </div>}
@@ -185,7 +186,7 @@ export function ColorLinkBoard({snap,name,active,receivedAt,submit}:{snap:Snapsh
 }
 
 export function ColorLinkLesson({step}:{step:number}){
- const routes:LinkPaths=[[0,6,12,13,14,8,2],[1,7],[25,26,27,33,34]]
+ const routes:LinkPaths=[[0,6,12,13,14,15,16,10,11],[1,7,8,9,3,4,5],[24,25,26,27,33,34]]
  return <figure className="cl-example" role="img" aria-label="Color Link rule example">
   <div className="cl-sample" aria-hidden="true">
    <Traces paths={step<2?[]:step<4?routes.slice(0,2):routes}/>
@@ -194,6 +195,6 @@ export function ColorLinkLesson({step}:{step:number}){
     return <span key={c} className={'cl-token cl-tone-'+i} style={{left:x/1.2+'%',top:y/1.2+'%'}}>{letters[i]}</span>
    }))}
   </div>
-  <figcaption>{['Place two ends of the same letter.','Accept the new pair or challenge the entire layout.','A bends around B. Each route has its own cells.','This board can be connected. A challenge here would fail.','On the sixth pair, both players trace their routes privately.','After each round, the starting player swaps.'][step]??'Make room for a route for every pair.'}</figcaption>
+  <figcaption>{['Place two ends of the same letter.','Accept the new pair or challenge the entire layout.','Use at least six cells, counting both ends. Do not share cells.','This board can be connected. A challenge here would fail.','On the sixth pair, both players trace their routes privately.','After each round, the starting player swaps.'][step]??'Make room for a route for every pair.'}</figcaption>
  </figure>
 }

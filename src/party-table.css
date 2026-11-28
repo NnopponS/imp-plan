@@ -16,7 +16,7 @@
 .party-table{min-width:0;--plate-accent:#b88956}
 .party-table[data-chapter="2"]{--plate-accent:#8cab96}
 .party-table[data-chapter="3"]{--plate-accent:#d1ad72}
-/* The selected cover is ambience only; the actual move is in Details. */
+/* The selected game gets the cover; the interactive tools sit together below it. */
 .party-cover{
  position:relative;isolation:isolate;min-width:0;overflow:hidden;aspect-ratio:2.46;
  background:#2a221d;border:1px solid var(--party-edge);box-shadow:0 4px 9px #140d0990;
@@ -24,27 +24,22 @@
 .party-cover::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px #e2b47a52,inset 0 -22px 40px #160e0960;pointer-events:none}
 .party-cover>.game-art{height:100%;min-height:0}
 .party-cover img{object-fit:cover;object-position:center 52%}
-.party-chapter{
- position:absolute;z-index:1;left:10px;top:10px;padding:4px 7px;
- border:1px solid var(--plate-accent);background:#261c17eb;color:#f9e5bf;
- font:750 .67rem/1.1 system-ui,sans-serif;letter-spacing:.12em;
-}
-.party-ident{display:flex;align-items:center;justify-content:space-between;gap:9px 13px;flex-wrap:wrap;margin-top:14px}
-.party-ident>div:first-child{min-width:0}
-.party-ident .eyebrow{margin:0 0 2px;font-size:.65rem}
+.party-ident{min-width:0;margin:11px 0 0}
+.party-ident .eyebrow{margin:0 0 2px;color:var(--plate-accent);font-size:.65rem}
 .room:is([data-party-lobby],[data-practice-lobby]) .party-ident h2{
  margin:0;padding:0;border:0;font:normal clamp(1.85rem,4.7vw,3.55rem)/1.02 Georgia,serif;letter-spacing:-.045em;overflow-wrap:anywhere;
 }
 .party-game-meta{margin:5px 0 0;color:var(--party-muted);font-size:.83rem}
 .party-pick-actions,.party-main-actions{display:flex;gap:7px;flex-wrap:wrap}
-.party-pick-actions button,.party-main-actions button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;font-size:.84rem}
+.party-pick-actions{margin-top:8px}
+.party-pick-actions button,.party-main-actions button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;font-size:.84rem}
 .party-pick-actions svg,.party-main-actions svg{flex:none;width:17px;height:17px;color:#f4cf95}
 .party-pick-actions .party-choose{border-color:#bc925c;background:#4a3325;color:#ffe5b9}
 .party-action-bar{
  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:7px 13px;
- margin:13px 0 0;padding:10px 0 1px;border-top:1px solid #8a684773;
+ margin:10px 0 0;padding:10px 0 1px;border-top:1px solid #8a684773;
 }
-.party-action-bar p{margin:0;font-size:.79rem;color:var(--party-muted)}
+.party-action-bar p{margin:0;font-size:.8rem;line-height:1.35;color:var(--party-muted)}
 .room:is([data-party-lobby],[data-practice-lobby]) .lobby .party-setting-title{font-size:1.36rem;padding-bottom:7px}
 .party-settings{grid-area:party-settings}
 .room[data-party-lobby] .party-roster,.room[data-party-lobby] .chat{--folio-ink:#30251f;padding:13px clamp(10px,1.6vw,18px)}
@@ -124,8 +119,16 @@
  .room[data-party-lobby] .room-leave{min-height:44px;padding:5px 8px;font-size:.77rem}
  .room[data-party-lobby]>.section-head h1{font-size:clamp(2rem,8.7vw,3.25rem)}
  .room[data-party-lobby] .invite{margin-bottom:10px}
- .party-cover{aspect-ratio:1.62}
- .party-ident{margin-top:9px}
+ .room[data-party-lobby]>.notice:empty{display:none}
+ .room[data-party-lobby] .party-table{
+  display:grid;grid-template-columns:clamp(92px,29%,158px) minmax(0,1fr);
+  align-items:center;gap:9px 12px;
+ }
+ .room[data-party-lobby] .party-cover{height:clamp(92px,22vw,126px);aspect-ratio:auto}
+ .room[data-party-lobby] .party-pick-actions{grid-column:1/-1;margin:0}
+ .room[data-party-lobby] .party-ident{margin:0}
+ .room[data-party-lobby] .party-action-bar{align-items:stretch;flex-direction:column;gap:6px}
+ .room[data-party-lobby] .party-main-actions>.primary{flex:1}
  .party-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:390px){
@@ -137,16 +140,20 @@
  .room[data-party-lobby] .invite>span,.room[data-party-lobby] .invite button{font-size:.78rem}
  .room[data-party-lobby] .invite button{padding:5px 8px}
  .room[data-party-lobby] .invite strong{font-size:.91rem;margin-left:2px;padding-inline:4px}
- .party-cover{aspect-ratio:1.78}
  .party-cover img{object-position:55% 52%}
- .party-chapter{left:5px;top:5px;padding:3px 4px;font-size:.55rem}
  .party-pick-actions button,.party-main-actions button{padding-inline:8px;font-size:.76rem}
  .party-chapters button{padding-inline:6px;min-height:42px}
  .party-card-caption{padding-inline:6px}
 }
 
 
-/* Practice keeps its original foreground placement and never looks like a metadata form. */
+@media(min-width:1024px){
+ .party-table{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:11px 14px}
+ .party-cover{grid-column:1/-1}
+ .party-ident,.party-pick-actions{margin:0}
+}
+
+/* Keep the practice setup within reach from a scrolled game card. */
 .room[data-practice-lobby]{padding-top:clamp(12px,2.8vw,30px)}
 .room[data-practice-lobby]>.section-head{align-items:center;gap:7px;margin-bottom:12px}
 .room[data-practice-lobby]>.section-head h1{font-size:clamp(2.2rem,5vw,3.85rem)}
@@ -158,15 +165,16 @@
  .room[data-practice-lobby] .room-leave{min-height:44px;padding:5px 8px;font-size:.74rem}
  .room[data-practice-lobby] .settings-gear{width:38px}
  .room[data-practice-lobby] .room-controls{gap:4px}
- .room[data-practice-lobby] .party-table{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:8px}
- .room[data-practice-lobby] .party-cover{aspect-ratio:1.08}
- .room[data-practice-lobby] .party-cover>.game-art{position:absolute;inset:0;width:100%;height:100%}
- .room[data-practice-lobby] .party-ident{margin:0;gap:5px}
+ .room[data-practice-lobby] .party-table{display:grid;grid-template-columns:clamp(88px,29%,134px) minmax(0,1fr);align-items:center;gap:8px 12px}
+ .room[data-practice-lobby] .party-cover{height:clamp(78px,22vw,110px)}
+ .room:is([data-party-lobby],[data-practice-lobby]) .party-ident{margin:0}
+ .room:is([data-party-lobby],[data-practice-lobby]) .party-cover{aspect-ratio:auto}
+ .room:is([data-party-lobby],[data-practice-lobby]) .party-cover>.game-art{position:absolute;inset:0;width:100%;height:100%}
+ .room:is([data-party-lobby],[data-practice-lobby]) .party-cover::after{border-width:10px}
+ .room:is([data-party-lobby],[data-practice-lobby]) .party-pick-actions{grid-column:1/-1;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin:0;gap:4px}
+ .room:is([data-party-lobby],[data-practice-lobby]) .party-pick-actions button{padding:4px;gap:3px;font-size:.75rem;line-height:1.15}
+ .room:is([data-party-lobby],[data-practice-lobby]) .party-pick-actions svg{width:14px;height:14px}
  .room[data-practice-lobby] .party-ident h2{font-size:clamp(1.32rem,6.1vw,1.8rem)}
- .room[data-practice-lobby] .party-game-meta{font-size:.69rem;line-height:1.25}
- .room[data-practice-lobby] .party-pick-actions{gap:3px}
- .room[data-practice-lobby] .party-pick-actions button{padding-inline:5px;font-size:.69rem}
- .room[data-practice-lobby] .party-pick-actions svg{width:13px;height:13px}
  .room[data-practice-lobby] .party-action-bar{margin-top:8px;padding-top:7px}
 }
 
@@ -186,9 +194,3 @@
  .room[data-practice-lobby] .room-controls{grid-area:room-controls;flex-wrap:nowrap}
  .room[data-practice-lobby] .table-instruments{margin-top:8px}
 }
-.party-cover .party-cover-preview {
- position:absolute;inset:auto 5px 5px auto;z-index:3;display:flex;align-items:center;gap:4px;
- min-height:44px;padding:0 8px;background:#2d201a;color:#ffdea4;border:1px solid #b38753;border-radius:4px;
- font-size:.76rem;
-}
-.party-cover .party-cover-preview:hover:not(:disabled){background:#583924;color:#fff0c7}

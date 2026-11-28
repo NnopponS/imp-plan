@@ -1,4 +1,4 @@
-/* A real playable table in the same engraved chamber as the gallery cover. */
+/* The sealed archive is backdrop only; all cards come from the live table. */
 .room[data-game=remove] .match{
  --paper:#2c201d;--ink:#f4e3c5;--sub:#d3b892;--line:#846448;
  color-scheme:dark;color:var(--ink);background:#261c18;

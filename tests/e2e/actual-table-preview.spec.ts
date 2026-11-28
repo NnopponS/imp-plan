@@ -33,7 +33,7 @@ test('a current table preview mirrors each selected episode variant without star
   const code=await host.getByTestId('room-code').textContent()
   await guest.goto(baseURL!+'#/join?room='+code);await guest.getByLabel('Nickname').fill('Preview guest')
   await guest.getByRole('button',{name:'Join party',exact:true}).tap()
-  const trigger=guest.getByRole('button',{name:'Preview the table',exact:true})
+  const trigger=guest.getByRole('button',{name:'Board preview',exact:true})
   await expect(trigger).toBeVisible()
   await chooseGame(host,'auction')
   await chooseSetting(host,'Time Auction mode','hold')

@@ -17,7 +17,7 @@ export const settingChoice=(page:Page,field:string,value:string)=>tableRadio(pag
  field==='Questions'?value+' questions':value+' seconds'))
 
 export async function chooseGame(page:Page,game:Game){
- const trigger=page.getByRole('button',{name:'Choose game',exact:true})
+ const trigger=page.getByRole('button',{name:'Change game',exact:true})
  await expect(trigger).toBeEnabled()
  await trigger.press('Enter')
  const shelf=page.getByRole('dialog',{name:'Choose a game'})

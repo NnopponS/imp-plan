@@ -2,7 +2,7 @@ import {test,expect} from '@playwright/test'
 import {startMatch} from './start-match'
 import {hexLines} from '../../src/puzzles'
 
-for(const viewport of [{width:320,height:568},{width:844,height:390},{width:1440,height:900}]){
+for(const viewport of [{width:320,height:568},{width:844,height:390},{width:768,height:1024},{width:1440,height:900}]){
  test(`illustrated Hexagon chamber keeps real tiles and the lock in reach at ${viewport.width} × ${viewport.height}`,async({browser,baseURL})=>{
   const context=await browser.newContext({viewport,hasTouch:viewport.width<900,reducedMotion:'reduce'})
   try{
@@ -18,6 +18,10 @@ for(const viewport of [{width:320,height:568},{width:844,height:390},{width:1440
    await expect(art).toBeVisible()
    await expect(art).toHaveAttribute('alt','')
    await expect.poll(()=>art.evaluate((image:HTMLImageElement)=>image.complete&&image.naturalWidth>0)).toBe(true)
+   const expectedArt=viewport.width<=600?'hex-workshop-portrait.svg':'hex-workshop.svg'
+   await expect.poll(()=>art.evaluate((image:HTMLImageElement)=>new URL(image.currentSrc).pathname.split('/').pop())).toBe(expectedArt)
+   await expect(stage.locator('svg[data-character-figure]')).toHaveCount(0)
+   await expect(page.locator('[data-featured-seat][data-turn-seat]')).toHaveCount(0)
    const tiles=stage.getByRole('group',{name:'Hexagon tiles'}).getByRole('button')
    await expect(tiles).toHaveCount(19)
    const values=(await tiles.allTextContents()).map(Number)

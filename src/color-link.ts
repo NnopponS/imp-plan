@@ -1,6 +1,7 @@
 export const linkSide=6
 export const linkCells=linkSide*linkSide
 export const linkPairLimit=6
+export const linkMinRouteCells=6
 const searchBudget=80_000, raceMs=90_000, reviewMs=4_500
 
 export type LinkPair=readonly [number,number]
@@ -15,6 +16,7 @@ export const linkCell=(n:unknown):n is number=>typeof n==='number'&&Number.isInt
 const distance=(a:number,b:number)=>Math.abs(a%linkSide-b%linkSide)+Math.abs(Math.floor(a/linkSide)-Math.floor(b/linkSide))
 export const linkAdjacent=(a:number,b:number)=>linkCell(a)&&linkCell(b)&&distance(a,b)===1
 const cells=Array.from({length:linkCells},(_,i)=>i)
+const strips=Array.from({length:linkSide*2},(_,line)=>cells.filter(n=>line<linkSide?Math.floor(n/linkSide)===line:n%linkSide===line-linkSide))
 const near=cells.map(a=>cells.filter(b=>linkAdjacent(a,b)))
 const toward=cells.map(target=>near.map(list=>[...list].sort((a,b)=>distance(a,target)-distance(b,target))))
 const rim=[
@@ -37,7 +39,7 @@ export function colorLinkProof(pairs:readonly LinkPair[],paths:unknown):paths is
  const used=new Set<number>(), endpoints=new Set(pairs.flat())
  for(let i=0;i<paths.length;i++){
   const path=paths[i]
-  if(!Array.isArray(path)||path.length<2||path.length>linkCells)return false
+  if(!Array.isArray(path)||path.length<linkMinRouteCells||path.length>linkCells)return false
   const [a,b]=pairs[i], start=path[0], end=path.at(-1)
   if(!(start===a&&end===b)&&!(start===b&&end===a))return false
   for(let j=0;j<path.length;j++){
@@ -81,6 +83,14 @@ export function colorLinkSolve(pairs:readonly LinkPair[],budget=searchBudget):Li
   }
  }
 
+ // Orthogonal paths on this checkerboard have fixed step parity. Bound
+ // each route's interior size without assuming it takes the shortest path.
+ const minSteps=(lower:number,required:number)=>{
+  if(lower===Infinity)return Infinity
+  const steps=Math.max(lower,required)
+  return steps+(steps-lower)%2
+ }
+ const interior=(steps:number)=>minSteps(steps,linkMinRouteCells-1)-1
  const occupied=new Uint8Array(linkCells)
  for(const n of pairs.flat())occupied[n]=1
  const answer:number[][]=[]
@@ -100,24 +110,25 @@ export function colorLinkSolve(pairs:readonly LinkPair[],budget=searchBudget):Li
   }
   return Infinity
  }
- function route(k:number,free:number):boolean{
+ function route(k:number,free:number,extra:number):boolean{
   if(k===order.length)return true
   let minimum=0
   for(let j=k;j<order.length;j++){
-   minimum+=shortest(...pairs[order[j]])-1
+   minimum+=interior(shortest(...pairs[order[j]]))
    if(minimum>free)return false
   }
   const i=order[k], [start,end]=pairs[i], path=[start]
   // While exploring this path, the other pairs need at least this many free cells.
-  const reserve=minimum-(shortest(start,end)-1)
+  const own=interior(shortest(start,end)), reserve=minimum-own
   function extend(at:number,left:number):boolean{
    if(remaining<=0)return false
    remaining--
    for(const next of toward[end][at]){
     if(next===end){
+     if(path.length+1<linkMinRouteCells)continue
      answer[i]=[...path,end]
-     if(route(k+1,left))return true
-    }else if(!occupied[next]&&left>reserve&&distance(next,end)-1<=left-1-reserve){
+     if(route(k+1,left,extra))return true
+    }else if(!occupied[next]&&left>reserve&&path.length+distance(next,end)-1<=own+extra&&minSteps(distance(next,end),linkMinRouteCells-path.length-1)-1<=left-1-reserve){
      occupied[next]=1;path.push(next)
      if(extend(next,left-1))return true
      path.pop();occupied[next]=0
@@ -128,7 +139,7 @@ export function colorLinkSolve(pairs:readonly LinkPair[],budget=searchBudget):Li
   }
   return extend(start,free)
  }
- const solved=route(0,linkCells-pairs.length*2)
+ const solved=[0,2,4,Infinity].some(extra=>remaining>0&&route(0,linkCells-pairs.length*2,extra))
  if(solved)return finish({status:'feasible',paths:freezeProof(answer)})
  return remaining<=0?unknown:finish(impossible)
 }
@@ -217,14 +228,14 @@ export function colorLinkBot(v:LinkView,seat:string,seed:number,level:Level):Lin
  const anchors=new Set(pairs.flat()), open=cells.filter(n=>!anchors.has(n))
  const inWitness=new Set(result.status==='feasible'?result.paths.flat():[])
  const rank=(n:number)=>(Math.imul(n+1,0x9e3779b9)^seed^Math.imul(v.step+1,0x85ebca6b))>>>0
- const candidates:LinkPair[]=open.flatMap(a=>near[a].filter(b=>b>a&&!anchors.has(b)).map(b=>[a,b] as const))
+ const candidates:LinkPair[]=open.flatMap(a=>open.filter(b=>b>a).map(b=>[a,b] as const))
  candidates.sort((p,q)=>{
   const edge=(n:number)=>near[n].length
   const score=(t:LinkPair)=>level==='hard'?edge(t[0])+edge(t[1]):0
-  return score(q)-score(p)||rank(p[0]*linkCells+p[1])-rank(q[0]*linkCells+q[1])
+  return Math.abs(distance(...p)-(linkMinRouteCells-1))-Math.abs(distance(...q)-(linkMinRouteCells-1))||score(q)-score(p)||rank(p[0]*linkCells+p[1])-rank(q[0]*linkCells+q[1])
  })
- const known=candidates.find(([a,b])=>result.status==='feasible'&&!inWitness.has(a)&&!inWitness.has(b))
- if(known)return {type:'place',cells:known}
+ const known=result.status==='feasible'?strips.find(path=>path.every(cell=>!anchors.has(cell)&&!inWitness.has(cell))):undefined
+ if(known)return {type:'place',cells:[known[0],known.at(-1)!]}
  // A blocked board is still legal to play on; the opposing player owns the call.
  // Keep fallback work smaller than one full adjudication.
  const alternative=candidates.slice(0,4).find(p=>colorLinkSolve([...pairs,p],2000).status==='feasible')

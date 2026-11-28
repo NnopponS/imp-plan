@@ -69,6 +69,7 @@ test('Hexagon briefing animates only the worked example and uses a true contiguo
  const brief=page.getByRole('dialog',{name:'Hexagon'})
  const shot=brief.locator('.hex-brief-shot')
  await expect(shot).toHaveAttribute('data-hex-step','study')
+ await expect(shot.locator('.hex-shot-art')).toHaveAttribute('src',/hex-workshop\.svg$/)
  const pieces=shot.locator('[data-hex-cell]')
  await expect(pieces).toHaveCount(19)
  const values=await pieces.locator('text').allTextContents()

@@ -65,7 +65,7 @@ export function RemoveOneBoard({snap,active,submit,name}:{snap:Snapshot;active:b
   </header>
   <div className="remove-workbench">
    <div className="remove-shared" data-reveal={reveal?.round}>
-    <img className="remove-table-art" src={base+'art/remove-live-chamber.svg'} width="1200" height="640" alt=""/>
+    <img className="remove-table-art" src={base+'art/remove-sealed-archive.svg'} width="1200" height="640" alt=""/>
     <div className="remove-public-label">{reveal?'Round '+reveal.round+' reveal':'Sealed table'}</div>
     <ul className="remove-seats" aria-label={reveal?'Public reveal, round '+reveal.round:'Sealed public table'} key={reveal?.round??0}>
      {game.seats.map((id,i)=>{

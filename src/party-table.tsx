@@ -96,21 +96,16 @@ export function PartyTable({game,settings,practice,variant,canChoose,online,moti
  const seats=min===max?String(min):min+'–'+max
  const people=variant==='episode'||variant==='hold'?seats+' humans':fixtureSize&&max>2?'2 per board · up to '+max+' in a tournament':seats+' players'
  return <section className="party-table" aria-label="Current table" data-party-game={game} data-chapter={row?.season}>
-  <div className="party-cover">
-   <GameArt mode={game} motionOff={motionOff}/>
-   <span className="party-chapter">{row?'SEASON '+row.season:'FAN TABLE'}</span>
-   <button className="party-cover-preview" type="button" aria-haspopup="dialog" aria-label="Preview the table" title="Preview the table" ref={tableTrigger} onClick={()=>setSample(true)}><CardMark kind="inspect"/><span>Preview</span></button>
+  <div className="party-cover" aria-hidden="true"><GameArt mode={game} motionOff={motionOff}/></div>
+  <div className="party-ident" aria-live="polite" aria-atomic="true">
+   <p className="eyebrow">{row?'SEASON '+row.season:'FAN TABLE'}</p>
+   <h2>{titles[game]}</h2>
+   {!practice&&<p className="party-game-meta">{variant==='hold'?'Hold & release':variant==='episode'?'Episode-style duel':row?.genre}<span aria-hidden="true"> · </span>{people}</p>}
   </div>
-  <div className="party-ident">
-   <div aria-live="polite" aria-atomic="true">
-    <p className="eyebrow">{practice?'PRACTICE TABLE':canChoose?'AT THE TABLE':'HOST’S PICK'}</p>
-    <h2>{titles[game]}</h2>
-    {!practice&&<p className="party-game-meta">{variant==='hold'?'Hold & release':variant==='episode'?'Episode-style duel':row?.genre}<span aria-hidden="true"> · </span>{people}</p>}
-   </div>
-   <div className="party-pick-actions">
-    {canChoose&&<button type="button" className="party-choose" aria-haspopup="dialog" ref={trigger} disabled={!online} onClick={()=>setOpen(true)}><PartyGlyph kind="cards"/> Choose game</button>}
-    <button type="button" aria-haspopup="dialog" onClick={preview}><PartyGlyph kind="eye"/> Details</button>
-   </div>
+  <div className="party-pick-actions" role="group" aria-label="Game tools">
+   <button type="button" aria-haspopup="dialog" ref={tableTrigger} onClick={()=>setSample(true)}><CardMark kind="inspect"/><span>Board preview</span></button>
+   <button type="button" aria-haspopup="dialog" onClick={e=>{e.currentTarget.focus({preventScroll:true});preview()}}><CardMark kind="rules"/><span>How to play</span></button>
+   {canChoose&&<button type="button" className="party-choose" aria-haspopup="dialog" ref={trigger} disabled={!online} onClick={()=>setOpen(true)}><PartyGlyph kind="cards"/><span>Change game</span></button>}
   </div>
   {sample&&<GameDetailsDialog compact game={game} settings={settings} party={!practice} motionOff={motionOff} source={row?.sources[0]} context={row&&<GameVenue entry={row}/>}
    illustration={variant==='hold'?<TimingStill/>:variant==='episode'?<MemoryDuelStill/>:undefined}
@@ -208,5 +203,9 @@ export function PartyRoster({snap,capacity,canRemove,online,remove}:{snap:Snapsh
 }
 
 export function PartyActionBar({note,children}:{note?:string;children:ReactNode}){
- return <div className="party-action-bar"><div className="party-main-actions">{children}</div>{note&&<p>{note}</p>}</div>
+ const status=useId()
+ return <div className="party-action-bar" role="group" aria-label="Match actions" aria-describedby={note?status:undefined}>
+  <div className="party-main-actions">{children}</div>
+  {note&&<p id={status} role="status" aria-atomic="true">{note}</p>}
+ </div>
 }

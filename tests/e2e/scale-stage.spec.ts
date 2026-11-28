@@ -2,7 +2,7 @@ import {expect,test} from '@playwright/test'
 import {startMatch} from './start-match'
 
 for(const [width,height] of [[320,690],[844,390],[1440,900]]){
- test(`the live brass scene drafts visibly without guessing weights at ${width} × ${height}`,async({page})=>{
+ test(`the assay workshop drafts visibly without guessing weights at ${width} × ${height}`,async({page},info)=>{
   await page.setViewportSize({width,height})
   await page.emulateMedia({reducedMotion:'reduce'})
   await page.goto('./season/1/')
@@ -11,7 +11,11 @@ for(const [width,height] of [[320,690],[844,390],[1440,900]]){
   const bench=page.getByRole('region',{name:'Scale Game bench'})
   const apparatus=bench.locator('.scale-stage')
   await expect(apparatus).toBeInViewport({ratio:.9})
-  await expect(apparatus.locator('.scale-chamber-art')).toHaveCount(1)
+  const backdrop=apparatus.locator('.scale-chamber-art')
+  await expect(backdrop).toHaveAttribute('href',/scale-assay-workshop\.svg$/)
+  const artwork=await page.request.get(await backdrop.evaluate(node=>new URL(node.getAttribute('href')!,location.href).href))
+  expect(artwork.ok()).toBe(true)
+  expect(artwork.headers()['content-type']).toContain('image/svg+xml')
   await expect(apparatus).toHaveAttribute('data-reading','unweighed')
   const left=bench.getByRole('button',{name:/^Left pan,/})
   const right=bench.getByRole('button',{name:/^Right pan,/})
@@ -33,5 +37,6 @@ for(const [width,height] of [[320,690],[844,390],[1440,900]]){
   await expect(bench.getByText('1 / 12 weighings')).toBeVisible()
   await expect(apparatus).toHaveAttribute('data-reading',/^(lighter|heavier|balanced)$/)
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width)
+  await bench.screenshot({path:info.outputPath('assay-workshop.png')})
  })
 }

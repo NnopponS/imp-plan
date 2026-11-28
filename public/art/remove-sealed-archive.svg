@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" role="img" aria-labelledby="title desc">
+ <title id="title">Remove One sealed archive</title>
+ <desc id="desc">Brass lamps illuminate a shut archive above an empty plum felt table with a scored gold border.</desc>
+ <defs>
+  <linearGradient id="wall" x2="0" y2="1">
+   <stop stop-color="#251c24"/><stop offset=".56" stop-color="#432b35"/><stop offset="1" stop-color="#251b22"/>
+  </linearGradient>
+  <linearGradient id="oak" x2="0" y2="1">
+   <stop stop-color="#8a583f"/><stop offset=".4" stop-color="#593b32"/><stop offset="1" stop-color="#291d24"/>
+  </linearGradient>
+  <linearGradient id="felt" x2="0" y2="1">
+   <stop stop-color="#60404c"/><stop offset=".76" stop-color="#3e2935"/><stop offset="1" stop-color="#2e222d"/>
+  </linearGradient>
+  <linearGradient id="bronze" x1="0" x2="1" y1="0" y2="1">
+   <stop stop-color="#765040"/><stop offset=".43" stop-color="#d49e68"/><stop offset="1" stop-color="#5b3a36"/>
+  </linearGradient>
+  <radialGradient id="heat">
+   <stop stop-color="#eeac63" stop-opacity=".51"/><stop offset=".5" stop-color="#be7651" stop-opacity=".19"/><stop offset="1" stop-color="#aa6254" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="shade" cy=".48" r=".73">
+   <stop offset=".46" stop-color="#1b131d" stop-opacity="0"/><stop offset="1" stop-color="#160e18" stop-opacity=".62"/>
+  </radialGradient>
+  <pattern id="scoring" width="14" height="14" patternUnits="userSpaceOnUse">
+   <path d="m0 11 7-2m-4 5 8-2m-5-7 7-2" fill="none" stroke="#e4aa83" stroke-opacity=".11" stroke-width=".75"/>
+  </pattern>
+  <pattern id="felt-weave" width="7" height="5" patternUnits="userSpaceOnUse">
+   <path d="m0 3 4-2m0 5 3-2" fill="none" stroke="#f0b5a0" stroke-opacity=".12" stroke-width=".6"/>
+  </pattern>
+  <g id="lamp" stroke-linejoin="round">
+   <ellipse cx="0" cy="0" rx="156" ry="148" fill="url(#heat)"/>
+   <path d="M-8 24v35h16V24m-30-33h44v29h-44z" fill="#422a2b" stroke="#9e6549" stroke-width="3"/>
+   <path d="M-25-11-13-27h26l12 16zm2 29h46l-8 9h-30z" fill="url(#bronze)" stroke="#44303a" stroke-width="2"/>
+   <path d="M-13-9h26v24h-26z" fill="#d49a65"/>
+   <path d="M-9 12c0-8 7-10 7-18 7 6 .5 9 8 11 2-5 2-6 4-8 1 5 3 11 1 15z" fill="#f7d296"/>
+   <path d="M-19-7v23m38-23v23m-23 15h8m0 23h-8" fill="none" stroke="#e1ae7d" stroke-width="1" opacity=".68"/>
+  </g>
+ </defs>
+ <path d="M0 0h1200v640H0z" fill="url(#wall)"/>
+ <path d="M0 12h1200v469H0z" fill="url(#scoring)"/>
+ <g fill="none" stroke-linejoin="round">
+  <path d="M0 83q605-3 1200 0M0 332q600-12 1200 0M0 360q573-13 1200 0" stroke="#1b1720" stroke-width="5"/>
+  <path d="M0 91q605-4 1200 0M0 340q600-11 1200 0M0 365q573-12 1200 0" stroke="#966348" stroke-opacity=".49" stroke-width="2"/>
+  <path d="M77 95v240M286 92v240m641-237v236m200-236v241" stroke="#181621" stroke-width="7"/>
+  <path d="M87 96v232m190-233v230m660-229v230m181-229v233" stroke="#c58c62" stroke-opacity=".32" stroke-width="2"/>
+ </g>
+ <path d="M345 329 350 168Q601 13 852 167l4 162z" fill="#1e191f" stroke="#17161d" stroke-width="6"/>
+ <path d="M367 313 369 175Q601 36 832 175l3 138z" fill="#43303b" stroke="#946b54" stroke-width="2"/>
+ <path d="M381 307V183Q601 55 819 186l2 121z" fill="url(#scoring)" stroke="#5f4551" stroke-width="3"/>
+ <path d="M600 129v174m-193-83q193-11 388 0m-382 23q188-10 377 0" stroke="#281d29" stroke-width="3" fill="none"/>
+ <path d="M600 153l52 44v48l-52 45-51-44v-49z" fill="#392630" stroke="url(#bronze)" stroke-width="3" stroke-linejoin="round"/>
+ <path d="m600 167 42 36v35l-42 38-41-38v-35z M583 220h34m-17-27v55" fill="none" stroke="#996b52" stroke-width="1.5" opacity=".8"/>
+ <path d="m577 220 23-20 23 20-23 20z" fill="none" stroke="#c69364" stroke-width="2"/>
+ <path d="M599 211h2l3 11-4 6-4-6z" fill="#c99e72"/>
+ <use href="#lamp" x="201" y="196"/><use href="#lamp" x="1001" y="196"/>
+ <path d="M0 397Q592 330 1200 397v243H0z" fill="url(#oak)" stroke="#2d2029" stroke-width="7"/>
+ <path d="M-32 455Q598 369 1232 455l-15 185H-16z" fill="url(#felt)" stroke="#2b2028" stroke-width="12"/>
+ <path d="M-24 454Q598 374 1223 454l-15 186H-9z" fill="url(#felt-weave)"/>
+ <path d="M-15 470Q598 390 1211 470m-1216 12q608-75 1211 0" fill="none" stroke="#d09765" stroke-width="2" stroke-opacity=".63"/>
+ <path d="M2 464Q592 388 1198 464" fill="none" stroke="#eed4a1" stroke-opacity=".48" stroke-dasharray="1.5 6" stroke-width="1.5"/>
+ <path d="M0 0h1200v640H0z" fill="url(#shade)"/>
+</svg>

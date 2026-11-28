@@ -94,10 +94,10 @@ async function main() {
   console.log('PASS: native peer, ICE and DTLS connected on both clients using a loopback STUN binding.');
   stage = 'checking guest game selection and preview';
   async function pick(title) {
-    await button(host,'Choose game').click();
+    await button(host,'Change game').click();
     const shelf = host.getByRole('dialog',{name:'Choose a game'});
     await shelf.getByRole('searchbox').fill(title);
-    await shelf.getByRole('button',{name:new RegExp('^' + title)}).click();
+    await shelf.locator('button[data-game-choice]').filter({has:host.getByText(title,{exact:true})}).click();
     await expect(shelf).toHaveCount(0);
     await expect(activeTable(guest)).toContainText(title);
   }
@@ -107,9 +107,9 @@ async function main() {
     assert.equal(errors.length,0);
     return;
   }
-  await pick('Balance Mancala'); await button(guest,'Details').tap();
+  await pick('Balance Mancala'); await button(guest,'How to play').tap();
   const details = guest.getByRole('dialog',{name:'Balance Mancala'});
-  await expect(details.locator('[data-game-preview="mancala"]')).toBeVisible();
+  await expect(details.getByRole('region',{name:'How to play'}).getByRole('img',{name:/Balance Mancala/})).toBeVisible();
   await button(guest,'Back to lobby').tap();
   console.log('PASS: selected gallery card and matching guest rules on separate clients.');
   stage = 'checking native Wall Go turn replication';

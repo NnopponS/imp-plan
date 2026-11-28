@@ -123,9 +123,8 @@ export function PuzzleBoard({snap,active,submit,name}:{snap:Snapshot,active:bool
  return <section className="puzzle-instrument" data-instrument={kind} data-closed={g.done} aria-label={label}>
   {hex&&!g.done?<div className="hex-stage" data-phase={study?'study':'recall'}>
    <picture className="hex-scene-picture" aria-hidden="true">
-    {/* From seasonal-hex.svg: the original keeper, masonry, lantern and table, never the painted tiles or target. */}
-    <source media="(max-width: 600px)" srcSet={base+'art/hex-live-portrait.webp'}/>
-    <img className="hex-chamber-art" src={base+'art/hex-live-landscape.webp'} alt="" decoding="async" draggable={false}/>
+    <source media="(max-width: 600px)" srcSet={base+'art/hex-workshop-portrait.svg'}/>
+    <img className="hex-chamber-art" src={base+'art/hex-workshop.svg'} alt="" decoding="async" draggable={false}/>
    </picture>
    {titleplate}{visual}{answerPanel}
   </div>:<>{titleplate}{!g.done&&<div className="puzzle-desk">

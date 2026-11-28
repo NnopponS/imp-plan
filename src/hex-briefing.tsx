@@ -40,7 +40,7 @@ export function HexLesson({step}:{step:number}){
  const frame=frames[step]
  return <section className="hex-brief-film" aria-label="Hexagon rule example">
   <div className="hex-brief-shot" data-hex-step={frame.key}>
-   <img src={base+'art/hex-live-landscape.webp'} className="hex-shot-art" width={1400} height={780} alt=""/>
+   <img src={base+'art/hex-workshop.svg'} className="hex-shot-art" width={1400} height={780} alt=""/>
    <div className="hex-brief-slate">
     <span>{step===0?'Study window':'Target sum'}</span>
     <strong>{step===0?<>30 <small>SEC</small></>:<b data-testid="hex-example-target">{target}</b>}</strong>

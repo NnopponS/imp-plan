@@ -14,7 +14,7 @@ test('Divine practice from a scrolled season card gives the lobby focus and rest
   await launch.tap()
   await expect(page.getByRole('heading',{name:'Practice lobby',exact:true})).toBeFocused({timeout:2500})
   expect(await page.evaluate(()=>window.scrollY)).toBe(0)
-  await expect(page.getByRole('button',{name:'Choose game',exact:true})).toBeInViewport({ratio:1})
+  await expect(page.getByRole('button',{name:'Change game',exact:true})).toBeInViewport({ratio:1})
   await expect(tableSetting(page,'Square size')).toBeInViewport({ratio:1})
   await page.getByRole('button',{name:'Leave room'}).tap()
   await expect(launch).toBeFocused()

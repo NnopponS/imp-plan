@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="520" viewBox="0 0 1120 520" role="img" aria-labelledby="title desc">
+ <title id="title">Scale Game assay workshop</title>
+ <desc id="desc">An empty assayer's workbench with a brass bearing, a recessed drafting case and drawers at each end.</desc>
+ <defs>
+  <linearGradient id="limewash" x2="0" y2="1">
+   <stop stop-color="#272823"/><stop offset=".52" stop-color="#514638"/><stop offset="1" stop-color="#292622"/>
+  </linearGradient>
+  <linearGradient id="wood" x2="0" y2="1">
+   <stop stop-color="#765440"/><stop offset=".14" stop-color="#6c4b3a"/><stop offset=".72" stop-color="#48332b"/><stop offset="1" stop-color="#2f2623"/>
+  </linearGradient>
+  <linearGradient id="scale-metal" x1="0" x2="1" y1="0" y2=".36">
+   <stop stop-color="#74503a"/><stop offset=".28" stop-color="#b88c58"/><stop offset=".58" stop-color="#d6ac6d"/><stop offset="1" stop-color="#835a3d"/>
+  </linearGradient>
+  <radialGradient id="lamp">
+   <stop stop-color="#f5cb84" stop-opacity=".43"/><stop offset=".55" stop-color="#c29158" stop-opacity=".17"/><stop offset="1" stop-color="#af8356" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="edge" cy=".43" r=".76">
+   <stop offset=".44" stop-color="#121514" stop-opacity="0"/><stop offset="1" stop-color="#171819" stop-opacity=".61"/>
+  </radialGradient>
+  <pattern id="plaster" width="86" height="63" patternUnits="userSpaceOnUse">
+   <path d="M4 9l21-2m9 13 7-2m9 20 20-4M3 54l13-2m48 8 13-3M72 15l13-3" fill="none" stroke="#f1c68c" stroke-opacity=".12" stroke-width=".8"/>
+   <path d="M9 35l13-3m14 16 11-2M7 17l10-3m13 43 13-2m19-24 15-3" fill="none" stroke="#1f231f" stroke-opacity=".32"/>
+  </pattern>
+  <pattern id="grain" width="282" height="31" patternUnits="userSpaceOnUse">
+   <path d="M1 12q68-8 127-4t154 1M11 23q72-5 104-1t142 1M84 28q51-3 82 0m14-10q40 3 73-2m-225 0 46-3" fill="none" stroke="#c4895e" stroke-opacity=".24"/>
+   <path d="M19 26l31-2m135-11 32 1m-87-9 44 1" fill="none" stroke="#221b1b" stroke-opacity=".35" stroke-width="1.2"/>
+  </pattern>
+  <g id="drawers" stroke-linejoin="round">
+   <path d="M0 0h124v143H0z" fill="#332b26" stroke="#24231d" stroke-width="5"/>
+   <path d="M6 5h112v42H6zm0 45h112v42H6zm0 45h112v42H6z" fill="#52605a" fill-opacity=".65" stroke="#8f7955" stroke-opacity=".57" stroke-width="1.2"/>
+   <path d="M9 11h106m-106 45h106m-106 45h106" stroke="#aba385" stroke-opacity=".31" fill="none"/>
+   <path d="M55 25h14m-14 45h14m-14 45h14" stroke="url(#scale-metal)" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+ </defs>
+ <path d="M0 0h1120v520H0z" fill="url(#limewash)"/>
+ <path d="M0 0h1120v406H0z" fill="url(#plaster)"/>
+ <path d="M0 61q560-8 1120 0M0 112h1120M0 337q560-9 1120 0" fill="none" stroke="#242520" stroke-width="6" opacity=".66"/>
+ <path d="M0 66q560-8 1120 0M0 116h1120M0 343q560-9 1120 0" fill="none" stroke="#a38a61" stroke-opacity=".38" stroke-width="2"/>
+ <path d="M327 335V91Q562 21 793 91v244z" fill="#30352c" stroke="#272722" stroke-width="6" stroke-linejoin="round"/>
+ <path d="M341 330V99Q562 38 779 99v231z" fill="#4a5043" stroke="#8d7c59" stroke-opacity=".61" stroke-width="2" stroke-linejoin="round"/>
+ <path d="M350 324V107Q562 50 770 107v217z" fill="url(#plaster)" stroke="#252a23" stroke-opacity=".68" stroke-width="4"/>
+ <path d="M355 288q204 17 410 0m-408 7q196 16 406 0" fill="none" stroke="#9e8d66" stroke-opacity=".39"/>
+ <path d="M145 331V124h130v207zm700 0V124h130v207z" fill="#302b26" stroke="#8f7557" stroke-opacity=".45" stroke-width="2"/>
+ <path d="M145 134h130m570 0h130M145 177h130m570 0h130" fill="none" stroke="#9d8560" stroke-opacity=".32"/>
+ <use href="#drawers" x="148" y="183"/><use href="#drawers" x="848" y="183"/>
+ <ellipse cx="561" cy="155" rx="391" ry="216" fill="url(#lamp)"/>
+ <path d="M0 388Q551 357 1120 388v132H0z" fill="url(#wood)" stroke="#292520" stroke-width="6"/>
+ <path d="M0 396Q551 363 1120 396v124H0z" fill="url(#grain)"/>
+ <path d="M0 423q561-31 1120 0m-1120 42q570-28 1120 0m-1120 39q561-25 1120 0" fill="none" stroke="#2c2421" stroke-width="3"/>
+ <path d="M0 427q560-29 1120 0m-1120 42q556-29 1120 0m-1120 39q561-24 1120 0" fill="none" stroke="#b4845d" stroke-opacity=".47"/>
+ <path d="M46 449l60-10 67 12-74 9zm922 6 62-11 41 10-47 11z" fill="#332b24" stroke="#a17b50" stroke-opacity=".57" stroke-width="2"/>
+ <path d="M59 449l48-8 48 10-53 6zm923 6 48-8 29 7-35 8z" fill="none" stroke="#c18f5e" stroke-opacity=".35"/>
+ <g id="fixed-brass-stand" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M465 439 633 436 694 488 442 498 426 478Z" fill="#2d232b" stroke="#241d26" stroke-width="4.7"/>
+  <path d="M469 431 625 429 675 471 441 482 430 465Z" fill="#9d714b" stroke="#4a3433" stroke-width="3"/>
+  <path d="M477 426 620 425 659 461 450 474 443 459Z" fill="url(#scale-metal)" stroke="#745034" stroke-width="2"/>
+  <path d="M469 450q106 11 172-4m-198 24q130-8 208-13" fill="none" stroke="#e3b576"/>
+  <path d="M518 431l18-28V231l-14-17 11-62 31-40 28 34 13 61-17 22V404l19 23Z" fill="#946845" stroke="#4a342f" stroke-width="3.3"/>
+  <path d="M542 402V219l-11-13 9-48 24-29 17 24 10 49-13 16V403l12 19-56 2Z" fill="url(#scale-metal)" stroke="#a37b52" stroke-width="1.8"/>
+  <path d="M556 245v149m11-151v149m-15-241 12-18 13 26m-29 226-5 23m30-24 5 26" fill="none" stroke="#edc782" stroke-width="1.45" opacity=".77"/>
+ </g>
+ <path d="M0 0h1120v520H0z" fill="url(#edge)"/>
+</svg>

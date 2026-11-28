@@ -1,4 +1,4 @@
-/* The playable instrument sits in the same painted chamber as its cover. */
+/* The workshop is static scenery; the beam and pans above it are live. */
 .room[data-game=scale] .match{
  --paper:#281e1b;--ink:#f6e6ca;--sub:#dcbea0;--line:#806044;
  color-scheme:dark;color:var(--ink);background:#241b18;

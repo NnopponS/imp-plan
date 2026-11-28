@@ -41,7 +41,7 @@ test('Wall Go commits on board edges by keyboard, touch and mouse without sharin
   await guest.goto(baseURL!+'#/join?room='+code)
   await guest.getByLabel('Nickname').fill('Mina')
   await guest.getByRole('button',{name:'Join party'}).click()
-  await guest.getByRole('button',{name:'Details',exact:true}).click()
+  await guest.getByRole('button',{name:'How to play',exact:true}).click()
   const preview=guest.getByRole('dialog')
   await expect(preview.getByText('FAN RULES',{exact:false})).toBeVisible()
   await expect(preview.getByRole('img',{name:'Wall Go rule example'})).toBeVisible()

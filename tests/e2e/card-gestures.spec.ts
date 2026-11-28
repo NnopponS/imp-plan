@@ -43,7 +43,7 @@ test.describe('card controls in a phone viewport',()=>{
   await page.goto('./')
   await page.getByLabel('Nickname').fill('Card tester')
   await page.getByRole('button',{name:'Create party',exact:true}).tap()
-  await page.getByRole('button',{name:'Choose game',exact:true}).tap()
+  await page.getByRole('button',{name:'Change game',exact:true}).tap()
   const picker=page.getByRole('dialog',{name:'Choose a game'})
   await picker.getByRole('searchbox').fill('Time Auction')
   const card=picker.locator('[data-game-choice="auction"]')

@@ -5,7 +5,7 @@ const table=(p:Page)=>p.getByRole('region',{name:'Remove One table'})
 const own=(p:Page)=>table(p).locator('.remove-hand')
 const pub=(p:Page)=>table(p).locator('.remove-seats')
 
-test('the etched table keeps live choices sealed and reveals the same public cards on both screens',async({browser,baseURL})=>{
+test('the sealed archive keeps choices private and reveals the same public cards on both screens',async({browser,baseURL})=>{
  const desktop=await browser.newContext(),phone=await browser.newContext({viewport:{width:320,height:690},hasTouch:true,isMobile:true,reducedMotion:'reduce'})
  try{
   const host=await desktop.newPage(),guest=await phone.newPage()
@@ -13,7 +13,7 @@ test('the etched table keeps live choices sealed and reveals the same public car
   await host.getByLabel('Nickname').fill('Ada')
   await host.getByRole('button',{name:'Create party'}).click()
   const code=(await host.getByTestId('room-code').textContent())!
-  await host.getByRole('button',{name:'Choose game'}).click()
+  await host.getByRole('button',{name:'Change game'}).click()
   await host.getByRole('searchbox',{name:'Find a game'}).fill('Remove One')
   await host.getByRole('button',{name:/^Remove One/}).click()
   await host.getByRole('button',{name:'Add bot'}).click()
@@ -24,7 +24,9 @@ test('the etched table keeps live choices sealed and reveals the same public car
   await startMatch(host)
   const discardFirst=(p:Page)=>own(p).getByRole('button',{name:/Discard \d+, card 1/})
   for(const p of [host,guest]){
-   await expect(table(p).locator('img.remove-table-art')).toHaveAttribute('src',/remove-live-chamber\.svg$/)
+   const backdrop=table(p).locator('img.remove-table-art')
+   await expect(backdrop).toHaveAttribute('src',/remove-sealed-archive\.svg$/)
+   await expect.poll(()=>backdrop.evaluate((image:HTMLImageElement)=>image.complete&&image.naturalWidth)).toBe(1200)
    await expect(own(p).locator('[data-private-value]')).toHaveCount(2)
    await expect(pub(p).locator('[data-face="back"]')).toHaveCount(3)
    await expect(pub(p).locator('[data-public-value]')).toHaveCount(0)

@@ -35,7 +35,7 @@ test('Color Link private duel hides drafts, races on six pairs and completes a r
    throw error
   })
   await expect(guest.getByRole('region',{name:'Current table'}).locator('.party-game-meta')).toHaveText('Spatial feasibility · 2 players')
-  await guest.getByRole('button',{name:'Details',exact:true}).click()
+  await guest.getByRole('button',{name:'How to play',exact:true}).click()
   await expect(guest.getByRole('dialog').getByRole('img',{name:'Color Link rule example'})).toBeVisible()
   await guest.getByRole('button',{name:'Back to lobby'}).click()
   await guest.getByRole('button',{name:'Ready up'}).click()
@@ -45,8 +45,8 @@ test('Color Link private duel hides drafts, races on six pairs and completes a r
   expect((await cell(guest,'A1').boundingBox())!.width).toBeGreaterThanOrEqual(44)
   await cell(host,'A1').focus()
   await host.keyboard.press('Enter')
-  await host.keyboard.press('ArrowRight')
-  await expect(cell(host,'B1')).toBeFocused()
+  for(let i=0;i<5;i++)await host.keyboard.press('ArrowRight')
+  await expect(cell(host,'F1')).toBeFocused()
   await host.keyboard.press('Enter')
   await expect(cell(guest,'A1')).toHaveAccessibleName('A1 · Open')
   await control(host,'Place pair A').press('Enter')
@@ -57,11 +57,13 @@ test('Color Link private duel hides drafts, races on six pairs and completes a r
    const reviewer=row%2===0?host:guest
    await expect(cell(placer,'A'+row)).toHaveAttribute('aria-disabled','false')
    await cell(placer,'A'+row).click()
-   await cell(placer,'B'+row).click()
+   await cell(placer,'F'+row).click()
    await control(placer,'Place pair '+'ABCDEF'[row-1]).click()
    await control(reviewer,'Accept').click()
   }
   await expect(board(guest)).toHaveAttribute('data-phase','race')
+  await expect(board(guest).getByRole('status')).toContainText('6+ cells')
+  await expect(control(host,'Submit proof')).toBeDisabled()
   await expect(board(host)).toHaveAttribute('data-phase','race')
   await cell(host,'A1').click()
   await cell(host,'A2').click() // another terminal cannot be used to extend A
@@ -76,20 +78,21 @@ test('Color Link private duel hides drafts, races on six pairs and completes a r
   await expect(radio(host,'A')).toBeFocused()
   await expect(radio(host,'A').locator('svg[data-link-route-glyph]')).toBeVisible()
   await cell(host,'B1').click()
-  await expect(cell(guest,'B1')).toHaveAccessibleName('B1 · Pair A endpoint')
+  for(const label of ['Undo step','Clear route'])expect((await control(host,label).boundingBox())!.width).toBeGreaterThanOrEqual(44)
+  await expect(control(host,'Undo step')).toBeEnabled()
+  await expect(cell(guest,'B1')).toHaveAccessibleName('B1 · Open')
   await expect(board(host).locator('[data-link-trace]')).toHaveCount(1)
   await expect(board(guest).locator('[data-link-trace]')).toHaveCount(0)
-  for(let row=2;row<=6;row++){
-   await cell(host,'A'+row).click();await cell(host,'B'+row).click()
-  }
+  for(const c of 'CDEF')await cell(host,c+'1').click()
+  for(let row=2;row<=6;row++)for(const c of 'ABCDEF')await cell(host,c+row).click()
   await control(host,'Submit proof').click()
   await expect(board(guest).getByRole('status')).toContainText('Ada submitted all six routes')
   await expect(board(guest).locator('[data-link-trace]')).toHaveCount(6)
   await expect(board(guest)).toHaveAttribute('data-round','2')
-  await cell(guest,'A1').tap();await cell(guest,'B1').tap()
+  await cell(guest,'A1').tap();await cell(guest,'F1').tap()
   await control(guest,'Place pair A').tap()
   await control(host,'Accept').click()
-  await cell(host,'A2').click();await cell(host,'B2').click()
+  await cell(host,'A2').click();await cell(host,'F2').click()
   await control(host,'Place pair B').click()
   await control(guest,'Challenge').tap()
   for(const p of [host,guest]){
@@ -103,17 +106,21 @@ test('Color Link private duel hides drafts, races on six pairs and completes a r
  }finally{await Promise.allSettled([desktop.close(),phone.close()])}
 })
 
-test('Color Link season practice works on mobile without a room',async({page,baseURL})=>{
+test('Color Link season practice works on mobile without a room',async({page,baseURL},info)=>{
  await page.setViewportSize({width:390,height:844})
  await page.goto(baseURL!+'season/3/',{waitUntil:'domcontentloaded'})
  await page.getByRole('button',{name:'Practice Color Link'}).click()
  await chooseSetting(page,'Bot difficulty','hard')
  await startMatch(page)
- await expect(board(page).getByText('Bot 1',{exact:true})).toBeVisible()
+ const scores=board(page).getByRole('group',{name:'Round scores'})
+ await expect(scores.getByText('Bot 1',{exact:true})).toBeVisible()
+ const scoreBox=(await scores.boundingBox())!,gridBox=(await board(page).getByRole('grid').boundingBox())!
+ expect(scoreBox.y+scoreBox.height).toBeLessThan(gridBox.y)
  await cell(page,'A1').click();await cell(page,'B1').click()
  await control(page,'Place pair A').click()
  await expect(board(page).getByRole('status')).toContainText('Your call')
  await expect(board(page).locator('[data-link-terminal="B"]')).toHaveCount(2)
+ await board(page).screenshot({path:info.outputPath('color-link-compact-mobile.png'),animations:'disabled'})
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(390)
 })
 

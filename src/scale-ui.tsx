@@ -42,7 +42,7 @@ function Balance({sign,reading,left,right,selected,editable,choose,draftLeft,dra
  return <div className="scale-stage" data-reading={reading} style={{'--scale-angle':angle+'deg','--scale-return':-angle+'deg'} as CSSProperties}>
   <svg className="scale-instrument" viewBox="0 0 1120 520" aria-hidden="true" focusable="false">
    <defs><linearGradient id={metal} x1="0" x2=".08" y1="0" y2="1"><stop stopColor="#f2d79b"/><stop offset=".47" stopColor="#bc8c53"/><stop offset="1" stopColor="#79503d"/></linearGradient></defs>
-   <image className="scale-chamber-art" href={base+'art/scale-live-chamber.svg'} width="1120" height="520"/>
+   <image className="scale-chamber-art" href={base+'art/scale-assay-workshop.svg'} width="1120" height="520"/>
    <g transform={`translate(${bearing} ${axle})`}>
     <g className="scale-beam">
      <path d="M-324-8-295-12-17-8 6-10 303-11 325-7 325 8 304 12 6 10-18 9-295 12-327 8Z" fill="#6b4839" stroke="#3b2629" strokeWidth="4"/>

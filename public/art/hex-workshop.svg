@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="780" viewBox="0 0 1400 780">
+<defs>
+ <linearGradient id="wall" x2=".85" y2="1"><stop stop-color="#1b2928"/><stop offset=".57" stop-color="#33403a"/><stop offset="1" stop-color="#32241d"/></linearGradient>
+ <linearGradient id="bronze" x2=".2" y2="1"><stop stop-color="#ae8254"/><stop offset=".28" stop-color="#695139"/><stop offset=".72" stop-color="#412e25"/><stop offset="1" stop-color="#211c19"/></linearGradient>
+ <linearGradient id="wood" x2=".47" y2="1"><stop stop-color="#71583d"/><stop offset=".46" stop-color="#4a392b"/><stop offset="1" stop-color="#261f1d"/></linearGradient>
+ <radialGradient id="light"><stop stop-color="#d69646" stop-opacity=".47"/><stop offset=".49" stop-color="#ba793e" stop-opacity=".24"/><stop offset="1" stop-color="#90633d" stop-opacity="0"/></radialGradient>
+ <radialGradient id="shade" r=".72"><stop offset=".57" stop-color="#100f14" stop-opacity="0"/><stop offset="1" stop-color="#130d12" stop-opacity=".88"/></radialGradient>
+ <pattern id="stone" width="274" height="128" patternUnits="userSpaceOnUse" patternTransform="skewX(-7)">
+  <path d="M0 2l102 1 172-1M0 65l131-2 143 2M117 2l-1 61M211 65l-1 63" fill="none" stroke="#141917" stroke-width="3"/>
+  <path d="M8 8l62 1m62-1 125-1M13 71l53-1m45 2 93-4m22 2 40-1m-145-59v43m94 23v43" fill="none" stroke="#967353" stroke-opacity=".23"/>
+  <path d="m32 26 27-4m25 22 12-2m37 54 32-3m61-53 21-3M58 115l20-3" fill="none" stroke="#b69565" stroke-opacity=".16"/>
+ </pattern>
+ <pattern id="grain" width="121" height="29" patternUnits="userSpaceOnUse" patternTransform="rotate(-3)">
+  <path d="M2 5q25-6 73-1m10 0 27 2M2 17q29 4 74-1m10-1 23 3m-65 4 23 1" fill="none" stroke="#ce9b6c" stroke-opacity=".27"/>
+ </pattern>
+ <path id="bolt" d="M-5-4 2-6l5 4-2 6-7 2-5-4z"/>
+ <path id="shelf" d="M0 0h278l-9 14H8z"/>
+</defs>
+<path fill="url(#wall)" d="M0 0h1400v780H0z"/>
+<path fill="url(#stone)" opacity=".73" d="M0 0h1400v653H0z"/>
+<path fill="#0d1719" fill-opacity=".59" stroke="#806446" stroke-width="8" d="M394 558V213L550 57h300l156 156v345z"/>
+<path fill="#303632" stroke="#1a211f" stroke-width="6" d="M414 559V221L559 76h282l145 145v338z"/>
+<path fill="url(#stone)" opacity=".45" d="M423 559V225L562 85h276l139 140v334z"/>
+<path d="M365 555V204L539 28h321l175 176v351m-604 0V226L565 98h270l134 128v328" fill="none" stroke="#bc9061" stroke-width="2" stroke-opacity=".47"/>
+<path d="M406 414h24m-26-92 27-1m27-186 19 16m65-98 11 22m305-21-7 22m106 63-17 17m47 168 26-2m-23 95 25-2" fill="none" stroke="#271f1a" stroke-width="4"/>
+<path fill="url(#light)" d="M419 106h576v504H419z"/>
+<g stroke-linejoin="round">
+ <path fill="url(#wood)" stroke="#161c1b" stroke-width="9" d="M55 184 340 159v290L48 473z"/>
+ <path fill="#222626" stroke="#96734e" stroke-width="2" d="m68 196 256-21v246L65 444z"/>
+ <path fill="url(#grain)" opacity=".81" d="m68 196 256-21v246L65 444z"/>
+ <use href="#shelf" transform="translate(64 264) skewY(-5)" fill="url(#bronze)" stroke="#211b1b" stroke-width="2"/>
+ <use href="#shelf" transform="translate(64 365) skewY(-5)" fill="url(#bronze)" stroke="#211b1b" stroke-width="2"/>
+ <path d="m102 248 18-36 7 2-10 33m48 1 4-35 38-3 3 33m-35-18 23-2m-21 10 21-2m26 13 19-38 6 3-18 34M90 357l22-43 8 2-15 39m37-4 5-38 45-4 4 37m21-43 58-4-3 38-55 4z" fill="#725f45" stroke="#b8925e" stroke-width="2"/>
+ <path d="m228 318 37-3m-35 13 21-2m-168 64 25 1 189-18m-197 36 49-3m104-7 45-4" fill="none" stroke="#b48e63" stroke-opacity=".67"/>
+</g>
+<g stroke-linejoin="round">
+ <path fill="#1c2524" stroke="#181b18" stroke-width="7" d="m1053 154 278 24 6 314-280-26z"/>
+ <path fill="url(#bronze)" stroke="#2f2720" stroke-width="3" d="m1066 167 253 23 5 286-255-24z"/>
+ <path fill="#242b27" stroke="#aa8356" stroke-width="2" d="m1090 191 202 17 3 246-201-18z"/>
+ <path fill="url(#stone)" opacity=".37" d="m1093 194 195 17 3 237-194-17z"/>
+ <path d="m1149 223 53-9 52 30 6 58-48 34-55-23-10-57z" fill="none" stroke="#ae8657" stroke-opacity=".54" stroke-width="2"/>
+ <path d="M1202 217l11 116m-64-104 104 70m-97 16 98-69m-125 108 130 12m-128 10 93 9m-93 12 116 11" fill="none" stroke="#d7a773" stroke-opacity=".29"/>
+ <g fill="#b48c5e" stroke="#2f2a21"><use href="#bolt" x="1080" y="182"/><use href="#bolt" x="1306" y="202"/><use href="#bolt" x="1080" y="440"/><use href="#bolt" x="1308" y="465"/></g>
+</g>
+<path fill="url(#wood)" stroke="#28211c" stroke-width="5" d="M0 579q376-39 707-34 360-5 693 29v206H0z"/>
+<path fill="url(#grain)" opacity=".42" d="M0 581q376-39 707-34 360-5 693 29v204H0z"/>
+<path d="M0 598q373-40 706-34 349-7 694 30M0 648q391-38 700-34 330-2 700 36M0 727q392-48 701-42 310-5 699 46" fill="none" stroke="#221c19" stroke-width="5"/>
+<path d="M0 606q373-38 706-34 349-4 694 31M22 658q346-39 660-32 358-4 682 34" fill="none" stroke="#d49c60" stroke-opacity=".37" stroke-width="2"/>
+<ellipse cx="963" cy="221" rx="182" ry="193" fill="url(#light)"/>
+<g transform="translate(962 219)" stroke-linejoin="round">
+ <path d="M-8-112v33l-8 8M8-112v33l8 8m-16-48v36" fill="none" stroke="#221c18" stroke-width="4"/>
+ <path d="m-23-65 13-13h20l13 13-6 8h-34zM-20 34h40l-8 15h-26z" fill="url(#bronze)" stroke="#3b2c24" stroke-width="3"/>
+ <path d="M-15-57h30l4 91h-38z" fill="#e4a761" fill-opacity=".24" stroke="#bc8a55" stroke-width="2"/>
+ <path d="M-9 31q-7-13 3-22 11-12 7-24 17 18 4 45z" fill="#edbd7d"/>
+ <path d="M-3 30q-4-9 6-16 6 8 0 16z" fill="#ffe2a5"/>
+ <path d="m-9-55-3 88m22-88 3 88" fill="none" stroke="#9a683f" stroke-width="2"/>
+</g>
+<path fill="url(#shade)" d="M0 0h1400v780H0z"/>
+</svg>

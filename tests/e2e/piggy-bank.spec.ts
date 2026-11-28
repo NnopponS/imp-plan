@@ -22,7 +22,7 @@ test('320px touch: gallery, same live objects, five swipe lessons, local bots an
   await expect.poll(()=>cover.evaluate((img:HTMLImageElement)=>img.complete&&img.naturalWidth>0)).toBe(true)
   await page.clock.install()
   await page.getByRole('button',{name:'Practice Piggy Bank',exact:true}).tap()
-  await page.getByRole('button',{name:'Preview the table',exact:true}).tap()
+  await page.getByRole('button',{name:'Board preview',exact:true}).tap()
   const preview=page.locator('[data-real-table-preview="piggyBank"]')
   await expect(preview.locator('[data-piggy-rack] .piggy-figure')).toHaveCount(4)
   const pigPath=await preview.locator('.piggy-ceramic').first().getAttribute('d')
