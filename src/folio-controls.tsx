@@ -1,9 +1,6 @@
 import {useRef,useState,type ReactNode} from 'react'
-import {seasons,seasonHref} from './brand'
-import {titles,type Game} from './engine'
-import {GameToken,GameVenue} from './game-identity'
-import {gameSearchKey} from './game-search'
-import {getGameVenue,type GameVenueKind} from './game-venues'
+import {base,seasons,seasonHref} from './brand'
+import type {GameVenueKind} from './game-venues'
 import './folio-controls.css'
 
 type Mark='search'|'folio'|'stacks'|'venue'|'play'|'archive'|'main'|'prize'|'prison'|'secret'|'exile'|'final'|'other'|'name'|'create'|'invite'|'join'|'settings'|'arrow'
@@ -43,7 +40,7 @@ export function ChapterBookmarks({selected}:{selected?:number}){
  return <nav className="topright season-nav chapter-bookmarks" aria-label="Seasons">{seasons.map(chapter=><a className="chapter-bookmark" href={seasonHref(chapter.id)} key={chapter.id} aria-label={'Season '+chapter.id} aria-current={selected===chapter.id?'page':undefined} data-chapter={chapter.id}><ChapterSeal season={chapter.id}/><span>{chapter.title}</span></a>)}</nav>
 }
 
-const venueBins:{id:Mark;name:string;groups:GameVenueKind[]}[]=[
+export const venueBins:{id:Mark;name:string;groups:GameVenueKind[]}[]=[
  {id:'main',name:'Main',groups:['main','mini']},
  {id:'prize',name:'Prize',groups:['prize']},
  {id:'prison',name:'Prison',groups:['prison']},
@@ -52,61 +49,36 @@ const venueBins:{id:Mark;name:string;groups:GameVenueKind[]}[]=[
  {id:'final',name:'Final',groups:['final']},
  {id:'other',name:'Other',groups:['side','unconfirmed','unaired']},
 ]
-type Scope='all'|'playable'|'archive'
-type ArchiveEntry=Parameters<typeof getGameVenue>[0]&{title:string;genre:string;game:string|null}
-export function useFolioFilters(){
- const [season,setSeason]=useState(0)
- const [query,setQuery]=useState('')
- const [shelf,setShelf]=useState<Scope>('all')
- const [venueId,setVenueId]=useState<string>()
- return {season,setSeason,query,setQuery,shelf,setShelf,venueId,setVenueId}
+type GalleryFilters={query:string;season:number;venue?:Mark}
+export function useGalleryFilters(){
+ return useState<GalleryFilters>({query:'',season:0})
 }
-type ArchiveProps={entries:ArchiveEntry[];selected?:number;onPractice:(game:Game,launcher:string)=>void;filters:ReturnType<typeof useFolioFilters>}
-export function ChallengeFolio({entries,selected,onPractice,filters}:ArchiveProps){
- const {season,setSeason,query,setQuery,shelf,setShelf,venueId,setVenueId}=filters
- const searchField=useRef<HTMLInputElement>(null)
- const chapter=selected??season
- const source=entries.filter(entry=>!selected||entry.season===selected)
- const needle=gameSearchKey(query)
- const venue=venueBins.find(bin=>bin.id===venueId)
- const rows=source.filter(entry=>{
-  if((chapter&&entry.season!==chapter)||(shelf==='playable'&&!entry.game)||(shelf==='archive'&&entry.game))return false
-  const context=getGameVenue(entry)
-  return (!venue||venue.groups.includes(context.kind))&&gameSearchKey([entry.title,entry.genre,entry.category,entry.id,context.label,context.caption].join(' ')).includes(needle)
- })
- function reset(){setSeason(0);setQuery('');setShelf('all');setVenueId(undefined);searchField.current?.focus()}
- return <details id="catalog" className="index library-index challenge-folio">
-  <summary><span><FolioMark kind="folio"/>Challenge index</span><small>{source.length} entries</small><span className="index-toggle" aria-hidden="true"/></summary>
-  <div className="challenge-controls">
-   <label className="archive-search"><span className="sr">Search challenge index</span><FolioMark kind="search"/><input ref={searchField} type="search" value={query} onChange={event=>setQuery(event.target.value)} placeholder="Find a game or mechanic"/></label>
-   <div className="archive-shelves" role="group" aria-label="Challenge type">
-    <button type="button" aria-pressed={shelf==='all'} onClick={()=>setShelf('all')}><FolioMark kind="stacks"/> All</button>
-    <button type="button" aria-label="Playable only" aria-pressed={shelf==='playable'} onClick={()=>setShelf('playable')}><FolioMark kind="play"/> Playable</button>
-    <button type="button" aria-label="Archive only" aria-pressed={shelf==='archive'} onClick={()=>setShelf('archive')}><FolioMark kind="archive"/> Archive</button>
-   </div>
-   {!selected&&<div className="archive-chapters" role="group" aria-label="Season filters">
-    <button type="button" aria-label="All seasons" aria-pressed={season===0} onClick={()=>setSeason(0)}><FolioMark kind="folio"/> All</button>
-    {seasons.map(chapter=><button type="button" key={chapter.id} aria-label={'Season '+chapter.id} aria-pressed={season===chapter.id} onClick={()=>setSeason(chapter.id)} data-chapter={chapter.id}><ChapterSeal season={chapter.id}/></button>)}
-   </div>}
-   <details className="archive-venue-controls">
-    <summary><span><FolioMark kind="venue"/> {venue?venue.name+' venue':'Filter by venue'}</span></summary>
-    <div className="archive-venues" role="group" aria-label="Venue filters">
-     {venueBins.map(bin=><button type="button" key={bin.id} data-bin={bin.id} aria-pressed={venueId===bin.id} onClick={()=>setVenueId(venueId===bin.id?undefined:bin.id)}><FolioMark kind={bin.id}/>{bin.name}</button>)}
-    </div>
-   </details>
+export function GalleryDiscovery({selected,filters,change,kinds}:{selected?:number;filters:GalleryFilters;change:(next:GalleryFilters)=>void;kinds:ReadonlySet<GameVenueKind>}){
+ const search=useRef<HTMLInputElement>(null)
+ const [open,setOpen]=useState(false)
+ const count=Number(!!filters.season)+Number(!!filters.venue)
+ const hasFilters=!!filters.query||count>0
+ return <div className="gallery-browser" role="search" aria-label="Game library">
+  <div className="gallery-search-row">
+   <label className="gallery-search-field">
+    <span className="sr">Find playable games</span><FolioMark kind="search"/>
+    <input ref={search} id="gallery-search" type="search" value={filters.query} onChange={event=>change({...filters,query:event.target.value})} placeholder="Search games" />
+   </label>
+   <button className="gallery-filters-toggle" type="button" aria-expanded={open} aria-controls="gallery-filters" onClick={()=>setOpen(value=>!value)}><FolioMark kind="venue"/><span>Filters</span>{count>0&&<small aria-label={count+' active'}>{count}</small>}</button>
+   <a className="gallery-guides" href={base+'games/'} aria-label="Game guides" title="Game guides"><FolioMark kind="folio"/><span>Game guides</span></a>
   </div>
-  <div className="archive-results"><span aria-live="polite">{rows.length} {rows.length===1?'entry':'entries'}</span>{(shelf!=='all'||season!==0||venueId||query)&&<button type="button" className="archive-reset" onClick={reset}>Clear filters</button>}</div>
-  <div className="directory folio-register">{rows.map(entry=>{
-   const game=entry.game&&Object.hasOwn(titles,entry.game)?entry.game as Game:undefined
-   const id='practice-index-'+entry.id
-   return <article key={entry.id} data-shelf={game?'playable':'archive'}>
-    <div className="register-seal">{game?<GameToken game={game}/>:<FolioMark kind="archive"/>}<span className="mono">{entry.id}</span></div>
-    <div className="register-copy"><strong>{entry.title}</strong><GameVenue entry={entry}/><small className="register-genre">{entry.genre}</small></div>
-    {game?<button type="button" className="catalog-practice" id={id} onClick={()=>onPractice(game,id)}><FolioMark kind="play"/>Practice <span className="sr">{titles[game]}</span></button>:<small className="catalog-unavailable">Not playable</small>}
-   </article>
-  })}</div>
-  {!rows.length&&<p className="index-note">No matching challenges.</p>}
- </details>
+  <div id="gallery-filters" className="gallery-filter-panel" hidden={!open}>
+   {!selected&&<div className="gallery-filter-group" role="group" aria-label="Season filters">
+    <button type="button" aria-pressed={filters.season===0} onClick={()=>change({...filters,season:0})}>All seasons</button>
+    {seasons.map(chapter=><button type="button" key={chapter.id} aria-pressed={filters.season===chapter.id} onClick={()=>change({...filters,season:chapter.id})}>Season {chapter.id}</button>)}
+   </div>}
+   <div className="gallery-filter-group" role="group" aria-label="Venue filters">
+    {venueBins.filter(bin=>bin.groups.some(kind=>kinds.has(kind))||filters.venue===bin.id).map(bin=>
+     <button type="button" key={bin.id} aria-pressed={filters.venue===bin.id} onClick={()=>change({...filters,venue:filters.venue===bin.id?undefined:bin.id})}><FolioMark kind={bin.id}/>{bin.name}</button>)}
+   </div>
+   {hasFilters&&<button type="button" className="gallery-clear-filters" onClick={()=>{change({query:'',season:0});search.current?.focus()}}>Clear filters</button>}
+  </div>
+ </div>
 }
 
 export function EntryNameplate({children}:{children:ReactNode}){

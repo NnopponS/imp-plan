@@ -11,7 +11,6 @@ import {hostRoom,joinRoom,practice,type SessionState,type ConnectOptions,type Se
 import catalog from './catalog.json'
 import {GalleryCard} from './gallery-card'
 import {gameSearchKey} from './game-search'
-import {GameVenue} from './game-identity'
 import {getGameVenue} from './game-venues'
 import {BrandSeal} from './brand-seal'
 import {CodexEntry} from './codex-entry'
@@ -30,7 +29,7 @@ import {ChapterArt,LandingMark,LandingPainting} from './landing-art'
 import './landing-art.css'
 import './room-stage.css'
 import './codex.css'
-import {ChapterBookmarks,ChallengeFolio,EntryNameplate,EntryInviteTag,FolioMark,useFolioFilters} from './folio-controls'
+import {ChapterBookmarks,GalleryDiscovery,EntryNameplate,EntryInviteTag,FolioMark,useGalleryFilters,venueBins} from './folio-controls'
 import {PartyActionBar,PartyGlyph,PartyMechanicPreview,PartyRoster,PartyTable} from './party-table'
 import {TableInstruments} from './table-instruments'
 import {FolioTransition,stageFolio} from './stage-folio'
@@ -81,8 +80,7 @@ function App(){
  const inviteInput=useRef<HTMLInputElement>(null)
  const [ice,setIce]=useState('')
  const selected=currentSeason()
- const [galleryQuery,setGalleryQuery]=useState('')
- const folioFilters=useFolioFilters()
+ const [galleryFilters,setGalleryFilters]=useGalleryFilters()
  const [briefing,setBriefing]=useState<'preview'|'start'|null>(null)
  const [chat,setChat]=useState('')
  const [joinWardrobe,setJoinWardrobe]=useState(false)
@@ -90,7 +88,7 @@ function App(){
  const [pendingEntry,setPendingEntry]=useState<'join'|'host'|null>(null)
  const [page,setPage]=useState(startRoute.page)
  const matchHeading=useRef<HTMLHeadingElement>(null)
- const practiceOrigin=useRef<{top:number,launcher:string,catalogOpen:boolean,entering:boolean}|null>(null)
+ const practiceOrigin=useRef<{top:number,launcher:string,entering:boolean}|null>(null)
  const sig=useRef(0)
  const didAuto=useRef(false)
  const session=useRef<Session|null>(null)
@@ -114,7 +112,6 @@ function App(){
    window.scrollTo(0,0)
   }else if(!kind){
    practiceOrigin.current=null
-   if(origin.catalogOpen)document.getElementById('catalog')?.setAttribute('open','')
    if(origin.launcher)document.getElementById(origin.launcher)?.focus({preventScroll:true})
    window.scrollTo(0,origin.top)
   }
@@ -139,7 +136,7 @@ function App(){
     options.iceServers=urls.map(urls=>({urls}))
    }
   }
-  if(type==='solo'&&!kind)practiceOrigin.current={top:window.scrollY,launcher,catalogOpen:!!document.getElementById('catalog')?.hasAttribute('open'),entering:true}
+  if(type==='solo'&&!kind)practiceOrigin.current={top:window.scrollY,launcher,entering:true}
   const attempt=++sig.current
   session.current?.close();session.current=null
   setJoinWardrobe(false);setPendingEntry(null);setNotice('');setInviteCopy(null);setKind(type);setState({phase:'connecting',snapshot:null,error:''});setRoom(type==='join'?code:'')
@@ -194,11 +191,16 @@ function App(){
  const command=(c:Command)=>{setNotice('');session.current?.send(c)}
  const host=snap?.host===snap?.you
  const nameOf=(id:string)=>snap?.seats.find(s=>s.id===id)?.name??'Unknown'
- const playable=games.filter(g=>!selected||catalog.some(c=>c.game===g&&c.season===selected.id))
- const galleryNeedle=gameSearchKey(galleryQuery)
- const shown=playable.filter(g=>{
-  const row=catalogGame.get(g),venue=row&&getGameVenue(row)
-  return gameSearchKey([titles[g],row?.title,row?.genre,row?.id,venue?.label,venue?.caption].join(' ')).includes(galleryNeedle)
+ const playable=games.filter(game=>!selected||catalogGame.get(game)?.season===selected.id)
+ const typed=gameSearchKey(galleryFilters.query).split(/\s+/).filter(Boolean)
+ const venueFilter=venueBins.find(bin=>bin.id===galleryFilters.venue)
+ const inSeason=playable.filter(game=>!galleryFilters.season||catalogGame.get(game)?.season===galleryFilters.season)
+ const venueKinds=new Set(inSeason.flatMap(game=>{const row=catalogGame.get(game);return row?[getGameVenue(row).kind]:[]}))
+ const shown=inSeason.filter(game=>{
+  const row=catalogGame.get(game),venue=row&&getGameVenue(row)
+  if(venueFilter&&(!venue||!venueFilter.groups.includes(venue.kind)))return false
+  const terms=gameSearchKey([titles[game],row?.title,row?.genre,row?.id,row?.category,venue?.label,venue?.caption].join(' '))
+  return typed.every(term=>terms.includes(term))
  })
  const choice=snap?.settings.game
  useEffect(()=>{if(choice)void warmTable(choice)?.catch(()=>{})},[choice])
@@ -220,13 +222,11 @@ function App(){
   episodePoker&&!episodeRoster?'Episode-style duel needs two connected humans.':botBlocked&&snap?.seats.some(s=>s.bot)?'Remove bots to play this game.':
   missingSeats?'Add '+missingSeats+' more '+(missingSeats===1?'player.':'players.'):snap?.seats.some(s=>!s.online)?'Wait for offline players to reconnect or remove their seats.':
   'Waiting for '+waitingSeats+' '+(waitingSeats===1?'player':'players')+' to ready up.'
- const count=(n:number)=>catalog.filter(x=>x.season===n).length
  const numberPlayable=(n:number)=>catalog.filter(x=>x.season===n&&x.game).length
  const seasonLibrary=page==='/join'?undefined:selected
  const isLanding=!sameDevice&&!kind&&!selected&&page!=='/join'
  const openSameDevice=()=>{sameDeviceOrigin.current=window.scrollY;setSameDevice(true)}
  const sameDeviceEntry=<button id="same-device-play" type="button" className="front-cta chapter-entry-link" onClick={openSameDevice}>Same-device play</button>
- const openCatalog=()=>document.getElementById('catalog')?.setAttribute('open','')
  const roomEntry=(
    <form id="room-entry" tabIndex={-1} className="panel entrance entry-ticket-form" onSubmit={e=>{e.preventDefault();connect(submitEntry)}}>
     <h2><FolioMark kind={page==='/join'?'invite':'create'}/>{page==='/join'?'Join a party':'Start or join a game'}</h2>
@@ -284,24 +284,20 @@ function App(){
     {isLanding&&<p className="eyebrow landing-kicker"><LandingMark mark="lantern"/> THE STRATEGY CHAMBERS{folio}</p>}
     {!selected&&page==='/join'&&<span className="invite-folio-line" aria-hidden="true">{folio}</span>}
     <h1>{selected?selected.title:page==='/join'?'Join a game':'Imp Plan'}</h1>
-    <p>{selected?numberPlayable(selected.id)+' playable games and '+count(selected.id)+' indexed challenges.':page==='/join'?'Enter a nickname and your friend’s room code.':'Strategy games inspired by The Devil’s Plan. Play solo or invite friends.'}</p>
+    <p>{selected?numberPlayable(selected.id)+' playable games.':page==='/join'?'Enter a nickname and your friend’s room code.':'Strategy games inspired by The Devil’s Plan. Play solo or invite friends.'}</p>
     {page!=='/join'&&<div className="front-actions"><a className="primary front-cta" href="#play"><LandingMark mark="table"/> Browse games</a><a className="front-cta" href="#room-entry"><LandingMark mark="door"/> Create or join a room</a>{sameDeviceEntry}</div>}
    </div>
    {isLanding&&<div className="landing-table"><PlayerWardrobe/></div>}
    {roomEntry}
   </section>}
-  {!selected&&<section className="season-directory"><div className="section-head"><div><h2><LandingMark mark="lantern"/> Browse by season</h2></div><p>{catalog.length} indexed challenges</p></div><div className="season-cards">{seasons.map(x=><a key={x.id} className={'season-card '+x.tone} href={seasonHref(x.id)}>{isLanding&&<ChapterArt season={x.id}/>}<span className="season-sigil" aria-hidden="true">{x.roman}</span><div><p className="eyebrow">SEASON {x.id}</p><h3>{x.title}</h3><small>{numberPlayable(x.id)} playable · {count(x.id)} indexed</small></div><span className="season-arrow" aria-hidden="true"><LandingMark mark="arrow"/></span></a>)}</div></section>}
-  <section className={'featured'+(seasonLibrary?' season-gallery':'')} id="play"><div className="section-head"><h2>{isLanding&&<LandingMark mark="table"/>}{selected?'Play this season':'Pick a game'}</h2><div className="gallery-reel-actions"><p>{playable.length} playable{!seasonLibrary&&(playable.length===1?' fan adaptation':' fan adaptations')}</p><button className="preview-reel-control" type="button" onClick={feedback.toggleMotion}>{motionOff?'Play previews':'Pause previews'}</button></div></div>
-  <div className="gallery-tools library-tools">
-   <label className="sr" htmlFor="gallery-search">Find playable games</label>{isLanding&&<LandingMark className="collection-search" mark="search"/>}<input id="gallery-search" type="search" value={galleryQuery} onChange={e=>setGalleryQuery(e.target.value)} placeholder="Find a game" />
-   <a href="#catalog" onClick={openCatalog}><FolioMark kind="folio"/>Challenge index</a>
-   <a href={base+'games/'}>Game guides</a>
-  </div>
-  {shown.length===0&&<p role="status" className="gallery-empty">No playable games match this search.</p>}
+  {!selected&&<section className="season-directory"><div className="section-head"><div><h2><LandingMark mark="lantern"/> Browse by season</h2></div><p>{games.length} playable games</p></div><div className="season-cards">{seasons.map(x=><a key={x.id} className={'season-card '+x.tone} href={seasonHref(x.id)}>{isLanding&&<ChapterArt season={x.id}/>}<span className="season-sigil" aria-hidden="true">{x.roman}</span><div><p className="eyebrow">SEASON {x.id}</p><h3>{x.title}</h3><small>{numberPlayable(x.id)} playable</small></div><span className="season-arrow" aria-hidden="true"><LandingMark mark="arrow"/></span></a>)}</div></section>}
+  <section className={'featured'+(seasonLibrary?' season-gallery':'')} id="play"><div className="section-head"><h2>{isLanding&&<LandingMark mark="table"/>}{selected?'Play this season':'Pick a game'}</h2><div className="gallery-reel-actions"><p aria-live="polite">{shown.length===playable.length?playable.length+' playable':shown.length+' of '+playable.length}</p><button className="preview-reel-control" type="button" onClick={feedback.toggleMotion}>{motionOff?'Play previews':'Pause previews'}</button></div></div>
+  <GalleryDiscovery selected={selected?.id} filters={galleryFilters} change={setGalleryFilters} kinds={venueKinds}/>
+  {shown.length===0&&<p role="status" className="gallery-empty">No games match.</p>}
   <div className="cards">{shown.map(g=><GalleryCard key={g} game={g} entry={catalogGame.get(g)} motionOff={motionOff} practice={launcher=>connect('solo',g,launcher)}/>)}</div>
   </section>
   {seasonLibrary&&<div className="front-desk season-room">{roomEntry}</div>}
-  <ChallengeFolio entries={catalog} selected={selected?.id} filters={folioFilters} onPractice={(game,launcher)=>connect('solo',game,launcher)}/></>
+  </>
   :<section className="room" inert={!!countIn} data-party-lobby={partyLobby||undefined} data-practice-lobby={practiceLobby||undefined} data-playing={playing||undefined} data-live-match={liveMatch||undefined} data-board-focus={boardFocus.focused||undefined} data-game={snap?.game?.game} data-layout={snap?.game?.game==='blind'?'chamber':undefined}>
    <div className="section-head"><div><p className="eyebrow">{kind==='solo'?'OFFLINE PRACTICE':'PRIVATE PARTY'}{folio}</p><h1 ref={matchHeading} tabIndex={snap?.game||kind==='solo'?-1:undefined}>{snap?.game?titles[snap.game.game]:kind==='solo'?'Practice lobby':'Party room'}</h1></div><div className="room-controls"><GameFeedbackControls feedback={feedback}/><button className="room-leave" onClick={leave}>{snap?.game?.game==='blind'&&<ChamberGlyph icon="exit"/>}Leave room</button></div></div>
    {room&&!liveMatch&&<div className="invite">{partyLobby&&<PartyGlyph kind="invite"/>}<span>Invite code <strong data-testid="room-code">{room}</strong></span>{snap&&<button onClick={()=>{void copyInvite()}}>Copy invite</button>}
