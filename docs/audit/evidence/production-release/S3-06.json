@@ -1,0 +1,126 @@
+{
+  "id": "S3-06",
+  "game": "mysteryMarket",
+  "title": "Mystery Stock Market",
+  "build": "production",
+  "seed": 20261129,
+  "clock": "Playwright controlled; accelerated ten-minute match cap",
+  "mode": "accountless local practice",
+  "network": "external requests blocked; no room created",
+  "fullGameWin": "not tested by this sweep; see separately mapped game-specific tests",
+  "status": "passed",
+  "screens": [
+    "docs/audit/evidence/production-release/S3-06-action.png"
+  ],
+  "steps": [
+    {
+      "type": "click",
+      "label": "Browse games"
+    },
+    {
+      "type": "change",
+      "label": "",
+      "value": "Mystery Stock Market"
+    },
+    {
+      "type": "click",
+      "label": "Practice Mystery Stock Market"
+    },
+    {
+      "type": "click",
+      "label": "Match limitNo limit"
+    },
+    {
+      "type": "change",
+      "label": "",
+      "value": "10"
+    },
+    {
+      "type": "click",
+      "label": "Apply match limit"
+    },
+    {
+      "type": "click",
+      "label": "Start match"
+    },
+    {
+      "type": "keydown",
+      "label": "Board focus",
+      "value": "Enter"
+    },
+    {
+      "type": "click",
+      "label": "Board focus"
+    },
+    {
+      "type": "keydown",
+      "label": "Exit focus",
+      "value": "Escape"
+    },
+    {
+      "type": "click",
+      "label": "Buy one A"
+    },
+    {
+      "type": "click",
+      "label": "Seal ticket"
+    },
+    {
+      "type": "click",
+      "label": "Rematch"
+    },
+    {
+      "type": "click",
+      "label": "Leave room"
+    }
+  ],
+  "layout": [
+    {
+      "width": 320,
+      "height": 568,
+      "documentWidth": 320,
+      "viewport": 320,
+      "tableWidth": 310,
+      "tableScrollWidth": 308
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "documentWidth": 568,
+      "viewport": 568,
+      "tableWidth": 554,
+      "tableScrollWidth": 552
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "documentWidth": 768,
+      "viewport": 768,
+      "tableWidth": 750,
+      "tableScrollWidth": 748
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "documentWidth": 1440,
+      "viewport": 1440,
+      "tableWidth": 1412,
+      "tableScrollWidth": 1410
+    }
+  ],
+  "setupText": "SEASON 3\n\nMystery Stock Market\nBoard preview\nHow to play\nChange game",
+  "seats": "Seats 2/16\nPlayer\nHost · Seat 1\nBot 1\nBot · Seat 2\n×",
+  "objective": "Swipe or drag right for the next page and left to go back. You can also use the arrow keys or choose a page mark.\nOpening the exchange…\nSwipe right\nFIELD GUIDE · 01 / 04\nRead the tape\n\nAll five stocks open at 10 chips. Compare the three-step sample, current signal and earlier closes with the possible rules in your notebook.",
+  "action": {
+    "accepted": "Bought one A and sealed the ticket; the clearing review shows one A owned.",
+    "nextPhase": "Trade advanced to review.",
+    "disallowed": "Sell one A is disabled before owning any A shares."
+  },
+  "afterAction": "Match time\n9:59\nPlayer\nBot 1\n· Bot\nTrade in secret\n\nTHE EXCHANGE / S3·06\n\nMarket cleared\nROUND 1 OF 8\n1\n2\n3\n4\n5\n6\n7\n8\n4s\nPUBLIC SIGNAL −1\nPrevious signal 0\nRule families open at round 4\nClearing ledger\nOPEN → CLOSE\nA\nAster Glass\nRule sealed\n10 → 13\nNet +5\n1 owned\n+1 filled\nB\nBrassworks\nRule sealed\n10 → 10\nNet 0\n0 owned\nNo fill\nC\nCinder Rail\nRule sealed\n10 → 10\nNet 0\n0 owned\nNo fill\nD\nDusk Loom\nRule sealed\n10 → 12\nNet +4\n0 owned\nNo fill\nE\nEcho Press\nRule sealed\n10 → 11\nNet +2\n0 owned\nNo fill\nPrivate portfolio\nONLY YOU\nCash\n90\nMarket value\n103\n\nTickets settled at opening prices. Closing quotes now value your holdings.\n\nMarket tape Sample + 1 live round\nRule notebook 10 possibilities\nFictional chips, listings and prices. Nothing has real-world value.\nHow to play\nReturn to lobby",
+  "terminal": "MATCH RECORD\nNo winner or league points for this game.\n\nMYSTERY STOCK MARKET\n\nMatch time expired\n\nNo public board snapshot for this game.\n\nShare result\nSave result image\nBrowse games\n(opens in a new tab)\nShared cards use seat numbers, not nicknames.\n\nReturn to lobby\nRematch",
+  "completedLegs": 1,
+  "rematch": "Fresh table visible; prior result removed",
+  "exit": "Returned to originating catalog control with keyboard focus",
+  "url": "http://127.0.0.1:4283/imp-plan/#play",
+  "errors": []
+}

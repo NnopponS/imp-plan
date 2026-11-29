@@ -1,0 +1,17 @@
+{
+  "build": "baseline",
+  "pilot": "S1-13",
+  "title": "Blind Gomoku",
+  "mode": "offline practice",
+  "input": "Keyboard board actions with locator-seeded focus; not a complete Tab-only navigation audit",
+  "restart": "Return to lobby and Start match again, not terminal Rematch",
+  "clocks": "Native start/study countdowns accelerated; no performance measurements in this case",
+  "status": "failed",
+  "failure": "Error: locator.click: Target crashed \nCall log:\n\u001b[2m  - waiting for getByRole('link', { name: 'Browse games', exact: true })\u001b[22m\n",
+  "screenshot": "docs/audit/evidence/returning-performance/returning-baseline-320x568-S1-13-failure.png",
+  "url": "http://127.0.0.1:4783/imp-plan/",
+  "errors": [],
+  "dialogs": [],
+  "screenshotCaptured": false,
+  "screenshotNote": "The screenshot field records the intended output path only. No image was captured after the renderer crash; this clarification was added during evidence review without changing the original observation."
+}

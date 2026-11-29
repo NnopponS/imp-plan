@@ -1,0 +1,62 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+ RUN  v3.2.4 /workspace/scratch/ca8658f78d55/imp-plan-independent-before
+
+ × docs/audit/evidence/independent/reviewer-probe.test.ts > independent review: all ordinary seats lose study faces at the deadline without a ticker 23ms
+   → expected [ 20, 20, 20 ] to deeply equal [ +0, +0, +0 ]
+ × docs/audit/evidence/independent/reviewer-probe.test.ts > independent review: the fix preserves private peek, sealed hands, reveal, fresh deal and completion 6ms
+   → expected 20 to be +0 // Object.is equality
+ ✓ docs/audit/evidence/independent/reviewer-probe.test.ts > independent review: every declared catalog row matches real Host party boundaries and practice start 241ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  docs/audit/evidence/independent/reviewer-probe.test.ts > independent review: all ordinary seats lose study faces at the deadline without a ticker
+AssertionError: expected [ 20, 20, 20 ] to deeply equal [ +0, +0, +0 ]
+
+- Expected
++ Received
+
+  [
+-   0,
+-   0,
+-   0,
++   20,
++   20,
++   20,
+  ]
+
+ ❯ docs/audit/evidence/independent/reviewer-probe.test.ts:32:17
+     30|   observations.push({at,faces,storedPhase:room.game!.memoryPoker!.phas…
+     31|   writeFileSync(`${output}/deadline-probe.json`,JSON.stringify(observa…
+     32|   expect(faces).toEqual(Array(3).fill(at<35_000?20:0))
+       |                 ^
+     33|   expect(room.game!.memoryPoker!.phase).toBe('study')
+     34|   expect(room.rev).toBe(rev)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  docs/audit/evidence/independent/reviewer-probe.test.ts > independent review: the fix preserves private peek, sealed hands, reveal, fresh deal and completion
+AssertionError: expected 20 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 20
+
+ ❯ docs/audit/evidence/independent/reviewer-probe.test.ts:77:29
+     75|    expect(faces('guest-a')).toBe(20)
+     76|    time(room.game!.memoryPoker!.deadline)
+     77|    expect(faces('guest-b')).toBe(0)
+       |                             ^
+     78|    expect(room.tick()).toBe(true)
+     79|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  09:38:29
+   Duration  1.42s (transform 670ms, setup 0ms, collect 915ms, tests 272ms, environment 0ms, prepare 65ms)
+

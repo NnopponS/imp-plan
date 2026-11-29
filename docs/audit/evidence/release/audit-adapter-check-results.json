@@ -1,0 +1,147 @@
+{
+  "config": {
+    "configFile": "/workspace/scratch/ca8658f78d55/imp-plan-release/playwright.audit.config.ts",
+    "rootDir": "/workspace/scratch/ca8658f78d55/imp-plan-release/tests/audit",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "line"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/workspace/scratch/ca8658f78d55/imp-plan-release/test-results-audit-adapter-check",
+        "repeatEach": 2,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/workspace/scratch/ca8658f78d55/imp-plan-release/tests/audit",
+        "testIgnore": [],
+        "testMatch": [
+          "catalog-journeys.spec.ts",
+          "player-guidance.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.56.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run preview -- --host 127.0.0.1 --port 4283 --strictPort",
+      "url": "http://127.0.0.1:4283/imp-plan/",
+      "reuseExistingServer": false
+    }
+  },
+  "suites": [
+    {
+      "title": "catalog-journeys.spec.ts",
+      "file": "catalog-journeys.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S2-01 Crooked Cops / Corrupt Police: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3374,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:31:14.408Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-51eda62948249f7164c5",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S2-01 Crooked Cops / Corrupt Police: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3538,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:31:18.365Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-d10820f57a01b7f2e28f",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-29T04:31:13.136Z",
+    "duration": 8893.32,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

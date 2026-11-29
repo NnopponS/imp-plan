@@ -1,0 +1,36 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> mind-arena@0.1.0 test:e2e
+> playwright test --grep plays all seven practice rounds|Season 2 practice has drawn artwork|Secret Code keeps its twelve cards|Color Link private duel hides drafts --output=test-results-recheck --reporter=line,json
+
+[1A[2K[2m[WebServer] [22m(node:32) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1A[2K[2m[WebServer] [22m(node:41) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1A[2K[2m[WebServer] [22mnpm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+[1A[2K[2m[WebServer] [22m(node:54) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 4 tests using 1 worker
+
+[1A[2K(node:73) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:73) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[1/4] tests/e2e/auction-bingo.spec.ts:23:1 › plays all seven practice rounds from the Season III gallery at 320 px
+[1A[2K[2/4] tests/e2e/big-small.spec.ts:107:1 › Season 2 practice has drawn artwork and the accountless bot completes both roles
+[1A[2K[3/4] tests/e2e/code-lock.spec.ts:129:1 › Secret Code keeps its twelve cards and four slots above the 640px fold
+[1A[2K[4/4] tests/e2e/color-link.spec.ts:20:1 › Color Link private duel hides drafts, races on six pairs and completes a rematch-ready series
+[1A[2K  4 passed (1.2m)
+
+> mind-arena@0.1.0 posttest:e2e
+> node -e "if(process.env.CI==='true')require('node:child_process').execSync('npm run test:e2e:offline',{stdio:'inherit'})"
+

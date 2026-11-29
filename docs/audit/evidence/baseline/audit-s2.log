@@ -1,0 +1,115 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[1A[2K[2m[WebServer] [22m(node:32) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1A[2K[2m[WebServer] [22mnpm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+[1A[2K[2m[WebServer] [22m(node:45) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 17 tests using 1 worker
+
+[1A[2K(node:64) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:64) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[1/17] tests/audit/catalog-journeys.spec.ts:29:3 › S2-01 Crooked Cops / Corrupt Police: production controls, timeout, rematch and exit
+[1A[2K[2/17] tests/audit/catalog-journeys.spec.ts:29:3 › S2-02 Remove One: production controls, timeout, rematch and exit
+[1A[2K[3/17] tests/audit/catalog-journeys.spec.ts:29:3 › S2-03 Unknown: production controls, timeout, rematch and exit
+[1A[2K[4/17] tests/audit/catalog-journeys.spec.ts:29:3 › S2-04 Time Auction: production controls, timeout, rematch and exit
+[1A[2K[5/17] tests/audit/catalog-journeys.spec.ts:29:3 › S2-05 Halloween Monster: production controls, timeout, rematch and exit
+[1A[2K[6/17] tests/audit/catalog-journeys.spec.ts:29:3 › S2-06 Sniper Hold'em: production controls, timeout, rematch and exit
+[1A[2K[7/17] tests/audit/catalog-journeys.spec.ts:29:3 › S2-07 Treasure Island: production controls, timeout, rematch and exit
+[1A[2K[8/17] tests/audit/catalog-journeys.spec.ts:29:3 › S2-08 Triple Dice: production controls, timeout, rematch and exit
+[1A[2K[9/17] tests/audit/catalog-journeys.spec.ts:29:3 › S2-09 Balance Mancala: production controls, timeout, rematch and exit
+[1A[2K[10/17] tests/audit/catalog-journeys.spec.ts:29:3 › S2-10 Wall Go: production controls, timeout, rematch and exit
+[1A[2K[11/17] tests/audit/catalog-journeys.spec.ts:29:3 › S2-11 Doubt and Bet: production controls, timeout, rematch and exit
+[1A[2K  1) tests/audit/catalog-journeys.spec.ts:29:3 › S2-11 Doubt and Bet: production controls, timeout, rematch and exit 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeFocused[2m([22m[2m)[22m failed
+
+    Locator:  getByRole('button', { name: 'Practice Doubt and Bet', exact: true })
+    Expected: focused
+    Received: undefined
+
+    Call log:
+    [2m  - Expect "toBeFocused" with timeout 5000ms[22m
+    [2m  - waiting for getByRole('button', { name: 'Practice Doubt and Bet', exact: true })[22m
+
+
+      106 |    log.rematch='Fresh table visible; prior result removed'
+      107 |    await page.getByRole('button',{name:'Leave room',exact:true}).click()
+    > 108 |    await expect(entryButton).toBeFocused()
+          |                              ^
+      109 |    log.exit='Returned to originating catalog control with keyboard focus'
+      110 |    expect(errors).toEqual([])
+      111 |    log.status=info.errors.length?'layout-failed':'passed'
+        at /workspace/scratch/ca8658f78d55/imp-plan/tests/audit/catalog-journeys.spec.ts:108:30
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-audit/catalog-journeys-S2-11-Dou-94959-ls-timeout-rematch-and-exit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-audit/catalog-journeys-S2-11-Dou-94959-ls-timeout-rematch-and-exit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[1A[2K(node:296) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:296) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[12/17] tests/audit/catalog-journeys.spec.ts:29:3 › S2-12 Equation Pyramid: production controls, timeout, rematch and exit
+[1A[2K[13/17] tests/audit/catalog-journeys.spec.ts:29:3 › S2-13 Big Small: production controls, timeout, rematch and exit
+[1A[2K[14/17] tests/audit/catalog-journeys.spec.ts:29:3 › S2-14 Bagh Chal: production controls, timeout, rematch and exit
+[1A[2K  2) tests/audit/catalog-journeys.spec.ts:29:3 › S2-14 Bagh Chal: production controls, timeout, rematch and exit 
+
+    TimeoutError: locator.tap: Timeout 8000ms exceeded.
+    Call log:
+    [2m  - waiting for getByRole('button', { name: 'Rematch', exact: true })[22m
+
+
+      100 |    log.terminal=(await page.getByRole('region',{name:'Match record',exact:true}).innerText()).slice(0,1800)
+      101 |    const rematch=page.getByRole('button',{name:'Rematch',exact:true})
+    > 102 |    await rematch.tap()
+          |                  ^
+      103 |    await page.clock.fastForward(3500)
+      104 |    await expect(table).toBeVisible()
+      105 |    await expect(page.getByRole('region',{name:'Match record',exact:true})).toHaveCount(0)
+        at /workspace/scratch/ca8658f78d55/imp-plan/tests/audit/catalog-journeys.spec.ts:102:18
+
+    Error Context: test-results-audit/catalog-journeys-S2-14-Bag-bbcd2-ls-timeout-rematch-and-exit/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-audit/catalog-journeys-S2-14-Bag-bbcd2-ls-timeout-rematch-and-exit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-audit/catalog-journeys-S2-14-Bag-bbcd2-ls-timeout-rematch-and-exit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[1A[2K(node:405) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:405) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[15/17] tests/audit/catalog-journeys.spec.ts:29:3 › S2-15 Question and Truth: production controls, timeout, rematch and exit
+[1A[2K[16/17] tests/audit/catalog-journeys.spec.ts:29:3 › S2-16 Knight's Tour: production controls, timeout, rematch and exit
+[1A[2K[17/17] tests/audit/catalog-journeys.spec.ts:29:3 › S2-17 Hidden Well / Secret Key Challenge: production controls, timeout, rematch and exit
+[1A[2K  2 failed
+    tests/audit/catalog-journeys.spec.ts:29:3 › S2-11 Doubt and Bet: production controls, timeout, rematch and exit 
+    tests/audit/catalog-journeys.spec.ts:29:3 › S2-14 Bagh Chal: production controls, timeout, rematch and exit 
+  15 passed (2.2m)

@@ -1,0 +1,126 @@
+{
+  "id": "S3-15",
+  "game": "equationTower",
+  "title": "Tower of Equations",
+  "build": "production",
+  "seed": 20261129,
+  "clock": "Playwright controlled; accelerated ten-minute match cap",
+  "mode": "accountless local practice",
+  "network": "external requests blocked; no room created",
+  "fullGameWin": "not tested by this sweep; see separately mapped game-specific tests",
+  "status": "passed",
+  "screens": [
+    "docs/audit/evidence/production-release/S3-15-action.png"
+  ],
+  "steps": [
+    {
+      "type": "click",
+      "label": "Browse games"
+    },
+    {
+      "type": "change",
+      "label": "",
+      "value": "Tower of Equations"
+    },
+    {
+      "type": "click",
+      "label": "Practice Tower of Equations"
+    },
+    {
+      "type": "click",
+      "label": "Match limitNo limit"
+    },
+    {
+      "type": "change",
+      "label": "",
+      "value": "10"
+    },
+    {
+      "type": "click",
+      "label": "Apply match limit"
+    },
+    {
+      "type": "click",
+      "label": "Start match"
+    },
+    {
+      "type": "keydown",
+      "label": "Board focus",
+      "value": "Enter"
+    },
+    {
+      "type": "click",
+      "label": "Board focus"
+    },
+    {
+      "type": "keydown",
+      "label": "Exit focus",
+      "value": "Escape"
+    },
+    {
+      "type": "click",
+      "label": "Lift from stand A: ×3, 7, 5"
+    },
+    {
+      "type": "click",
+      "label": "Place on stand B"
+    },
+    {
+      "type": "click",
+      "label": "Rematch"
+    },
+    {
+      "type": "click",
+      "label": "Leave room"
+    }
+  ],
+  "layout": [
+    {
+      "width": 320,
+      "height": 568,
+      "documentWidth": 320,
+      "viewport": 320,
+      "tableWidth": 310,
+      "tableScrollWidth": 308
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "documentWidth": 568,
+      "viewport": 568,
+      "tableWidth": 554,
+      "tableScrollWidth": 552
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "documentWidth": 768,
+      "viewport": 768,
+      "tableWidth": 750,
+      "tableScrollWidth": 748
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "documentWidth": 1440,
+      "viewport": 1440,
+      "tableWidth": 1412,
+      "tableScrollWidth": 1410
+    }
+  ],
+  "setupText": "SEASON 3\n\nTower of Equations\nBoard preview\nHow to play\nChange game",
+  "seats": "Seats 1/1\nPlayer\nHost · Seat 1",
+  "objective": "Swipe or drag right for the next page and left to go back. You can also use the arrow keys or choose a page mark.\nTarget 11\nFloors 3\n+2\n7\nA\n×2\nB\n5\n+5\n−4\nC\n×3\n÷3\nD\n\nFour brass stands\n\nSwipe right\nFIELD GUIDE · 01 / 04\nRead the brass plates\n\nThis target is 11, with exactly three floors.",
+  "action": {
+    "accepted": "Lifted the visible top block from stand A and committed it to another stand; the move counter is 1.",
+    "nextPhase": "Not tested by this first-action adapter.",
+    "disallowed": "Flip bundle is disabled for a single lifted block."
+  },
+  "afterAction": "Match time\n10:00\nBuild the equation\nTarget\n26\nFloors\n3\nWorkshop\n1/3\n\nStack the blocks\n1 / 18 moves\n\n5\n7\nA\n×2\n÷3\n×3\nB\n+2\n−4\nC\n+5\nD\n\nTap a stand to lift its top block.\n\nReset puzzle\nHow to play\nReturn to lobby",
+  "terminal": "MATCH RECORD\nNo winner or league points for this game.\n\nTOWER OF EQUATIONS\n\nMatch time expired\n\nNo public board snapshot for this game.\n\nShare result\nSave result image\nBrowse games\n(opens in a new tab)\nShared cards use seat numbers, not nicknames.\n\nReturn to lobby\nRematch",
+  "completedLegs": 1,
+  "rematch": "Fresh table visible; prior result removed",
+  "exit": "Returned to originating catalog control with keyboard focus",
+  "url": "http://127.0.0.1:4283/imp-plan/#play",
+  "errors": []
+}

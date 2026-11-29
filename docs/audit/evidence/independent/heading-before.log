@@ -1,0 +1,609 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:23] "GET /imp-plan/ HTTP/1.1" 200 -
+
+
+Running 4 tests using 1 worker
+
+[1A[2K(node:34) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:34) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[1/4] docs/audit/evidence/independent/heading-review.spec.ts:127:1 › independent whole-table solo Knight native timeout heading
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:24] "GET /imp-plan/ HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:24] "GET /imp-plan/assets/main-DfUuvTWM.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:24] "GET /imp-plan/art/landing-hero-mobile.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:24] "GET /imp-plan/assets/main-B2FvtFR_.css HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:24] "GET /imp-plan/art/seasonal-morris.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:24] "GET /imp-plan/art/secret-chamber.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:24] "GET /imp-plan/art/seasonal-auction.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:24] "GET /imp-plan/art/imp-plan-mark.svg HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:24] "GET /imp-plan/art/seasonal-point.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:24] "GET /imp-plan/art/landing-season-1.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:24] "GET /imp-plan/art/landing-season-2.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:24] "GET /imp-plan/art/landing-season-3.svg HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:24] "GET /imp-plan/art/seasonal-knight.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:24] "GET /imp-plan/art/seasonal-hex.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:24] "GET /imp-plan/art/seasonal-remove.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:24] "GET /imp-plan/art/seasonal-rectangles.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:24] "GET /imp-plan/art/seasonal-cubes.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:24] "GET /imp-plan/art/seasonal-exile.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:24] "GET /imp-plan/art/seasonal-virusGame.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:24] "GET /imp-plan/art/seasonal-coopPuzzle.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:24] "GET /imp-plan/art/seasonal-rulesRace.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:24] "GET /imp-plan/art/seasonal-fragments.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:24] "GET /imp-plan/art/seasonal-secret.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:24] "GET /imp-plan/art/seasonal-tower.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:24] "GET /imp-plan/art/seasonal-zoo.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:24] "GET /imp-plan/art/seasonal-scale.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:24] "GET /imp-plan/art/seasonal-grass1.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:24] "GET /imp-plan/art/montage-chamber.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:24] "GET /imp-plan/art/seasonal-equationHighLow.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:24] "GET /imp-plan/art/season-one-three-row.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:24] "GET /imp-plan/art/seasonal-prisonPuzzle.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:24] "GET /imp-plan/art/seasonal-dicePoker.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:24] "GET /imp-plan/art/seasonal-chamberUnlock.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:24] "GET /imp-plan/art/seasonal-crookedCops.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:24] "GET /imp-plan/art/seasonal-unknown.svg HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:24] "GET /imp-plan/art/seasonal-halloweenMonster.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:24] "GET /imp-plan/art/seasonal-sniperHoldem.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:24] "GET /imp-plan/art/seasonal-mancala.svg HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:24] "GET /imp-plan/art/seasonal-tripleDice.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:24] "GET /imp-plan/art/wall-go-chamber.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:24] "GET /imp-plan/art/seasonal-treasureIsland.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:24] "GET /imp-plan/art/seasonal-doubtBet.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:24] "GET /imp-plan/art/seasonal-bigSmall.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:24] "GET /imp-plan/art/seasonal-bagh.svg HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:24] "GET /imp-plan/art/seasonal-questionTruth.svg HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:24] "GET /imp-plan/art/seasonal-pyramid.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:25] "GET /imp-plan/art/landing-hero-mobile.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:25] "GET /imp-plan/art/imp-plan-mark.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:25] "GET /imp-plan/art/landing-season-1.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:25] "GET /imp-plan/art/landing-season-2.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:25] "GET /imp-plan/art/secret-chamber.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:25] "GET /imp-plan/art/landing-season-3.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:25] "GET /imp-plan/art/seasonal-morris.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:25] "GET /imp-plan/art/seasonal-auction.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:25] "GET /imp-plan/art/seasonal-point.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:25] "GET /imp-plan/art/seasonal-gemMarket.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:25] "GET /imp-plan/art/seasonal-zoo.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:25] "GET /imp-plan/art/seasonal-halloweenMonster.svg HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:25] "GET /imp-plan/art/seasonal-sigilDeduction.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:25] "GET /imp-plan/art/seasonal-crookedCops.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:25] "GET /imp-plan/art/seasonal-virusGame.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:25] "GET /imp-plan/art/seasonal-chamberUnlock.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:25] "GET /imp-plan/art/seasonal-rulesRace.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:25] "GET /imp-plan/art/seasonal-hiddenWell.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:25] "GET /imp-plan/art/seasonal-questionTruth.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:25] "GET /imp-plan/art/seasonal-mysteryMarket.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:25] "GET /imp-plan/art/seasonal-eitherOr.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:25] "GET /imp-plan/art/seasonal-knight.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:25] "GET /imp-plan/assets/season-two-ui-AvmQ6vv-.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:25] "GET /imp-plan/assets/season-two-ui-CTy0S3lp.css HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:25] "GET /imp-plan/art/seasonal-knight.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:26] "GET /imp-plan/art/imp-plan-mark.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:26] "GET /imp-plan/art/landing-hero-mobile.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:26] "GET /imp-plan/art/landing-season-1.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:26] "GET /imp-plan/art/landing-season-3.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:26] "GET /imp-plan/art/seasonal-knight.svg HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:26] "GET /imp-plan/art/landing-season-2.svg HTTP/1.1" 200 -
+
+[1A[2K[2/4] docs/audit/evidence/independent/heading-review.spec.ts:153:1 › independent whole-table solo Fence native timeout heading
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:26] "GET /imp-plan/ HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:26] "GET /imp-plan/assets/main-DfUuvTWM.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:26] "GET /imp-plan/art/seasonal-morris.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:26] "GET /imp-plan/art/landing-hero-mobile.svg HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:26] "GET /imp-plan/art/secret-chamber.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:26] "GET /imp-plan/art/seasonal-auction.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:26] "GET /imp-plan/assets/main-B2FvtFR_.css HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:26] "GET /imp-plan/art/seasonal-point.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:26] "GET /imp-plan/art/imp-plan-mark.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/landing-season-1.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/landing-season-2.svg HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/landing-season-3.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/seasonal-remove.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/seasonal-hex.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/seasonal-knight.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/seasonal-rectangles.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/seasonal-cubes.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/seasonal-exile.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/seasonal-virusGame.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/seasonal-coopPuzzle.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/seasonal-fragments.svg HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/seasonal-rulesRace.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/seasonal-secret.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/seasonal-tower.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/seasonal-scale.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/seasonal-zoo.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/season-one-three-row.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/seasonal-prisonPuzzle.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/seasonal-dicePoker.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/seasonal-grass1.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/seasonal-equationHighLow.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/montage-chamber.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/seasonal-chamberUnlock.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/seasonal-crookedCops.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/seasonal-unknown.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/seasonal-halloweenMonster.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/seasonal-sniperHoldem.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/seasonal-treasureIsland.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/seasonal-tripleDice.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/seasonal-mancala.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/wall-go-chamber.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/seasonal-doubtBet.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/seasonal-pyramid.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/seasonal-bigSmall.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/seasonal-bagh.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/seasonal-questionTruth.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/landing-hero-mobile.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/imp-plan-mark.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/secret-chamber.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/landing-season-1.svg HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/seasonal-auction.svg HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/landing-season-3.svg HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/landing-season-2.svg HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/seasonal-morris.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/seasonal-point.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/seasonal-gemMarket.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/seasonal-zoo.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/seasonal-halloweenMonster.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/seasonal-sigilDeduction.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/seasonal-crookedCops.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/seasonal-virusGame.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/seasonal-rulesRace.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/seasonal-chamberUnlock.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/seasonal-hiddenWell.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/seasonal-questionTruth.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/seasonal-mysteryMarket.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/seasonal-eitherOr.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/seasonal-fence.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/assets/fence-ui-DtWXNuOo.css HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/assets/fence-ui-DvPDCtaT.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:27] "GET /imp-plan/art/seasonal-fence.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:29] "GET /imp-plan/art/landing-hero-mobile.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:29] "GET /imp-plan/art/imp-plan-mark.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:29] "GET /imp-plan/art/landing-season-1.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:29] "GET /imp-plan/art/landing-season-2.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:29] "GET /imp-plan/art/landing-season-3.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:29] "GET /imp-plan/art/seasonal-fence.svg HTTP/1.1" 200 -
+
+[1A[2K[3/4] docs/audit/evidence/independent/heading-review.spec.ts:174:1 › independent whole-table completed solo Knight heading
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:29] "GET /imp-plan/ HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:29] "GET /imp-plan/assets/main-B2FvtFR_.css HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:29] "GET /imp-plan/assets/main-DfUuvTWM.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:29] "GET /imp-plan/art/secret-chamber.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:29] "GET /imp-plan/art/seasonal-point.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:29] "GET /imp-plan/art/seasonal-auction.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:29] "GET /imp-plan/art/seasonal-morris.svg HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:29] "GET /imp-plan/art/landing-hero-mobile.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:29] "GET /imp-plan/art/imp-plan-mark.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:29] "GET /imp-plan/art/landing-season-1.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:29] "GET /imp-plan/art/landing-season-3.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:29] "GET /imp-plan/art/landing-season-2.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:29] "GET /imp-plan/art/seasonal-remove.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:29] "GET /imp-plan/art/seasonal-knight.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:29] "GET /imp-plan/art/seasonal-hex.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:29] "GET /imp-plan/art/seasonal-cubes.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:29] "GET /imp-plan/art/seasonal-virusGame.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:29] "GET /imp-plan/art/seasonal-exile.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:29] "GET /imp-plan/art/seasonal-rectangles.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:29] "GET /imp-plan/art/seasonal-coopPuzzle.svg HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:29] "GET /imp-plan/art/seasonal-rulesRace.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:29] "GET /imp-plan/art/seasonal-tower.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:29] "GET /imp-plan/art/seasonal-scale.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:29] "GET /imp-plan/art/seasonal-zoo.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:29] "GET /imp-plan/art/seasonal-fragments.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:29] "GET /imp-plan/art/seasonal-secret.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:29] "GET /imp-plan/art/seasonal-grass1.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:29] "GET /imp-plan/art/seasonal-equationHighLow.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:29] "GET /imp-plan/art/season-one-three-row.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:29] "GET /imp-plan/art/montage-chamber.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:29] "GET /imp-plan/art/seasonal-crookedCops.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:29] "GET /imp-plan/art/seasonal-chamberUnlock.svg HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:29] "GET /imp-plan/art/seasonal-prisonPuzzle.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:29] "GET /imp-plan/art/seasonal-dicePoker.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:29] "GET /imp-plan/art/seasonal-unknown.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:29] "GET /imp-plan/art/seasonal-halloweenMonster.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:29] "GET /imp-plan/art/seasonal-sniperHoldem.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:29] "GET /imp-plan/art/seasonal-treasureIsland.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:29] "GET /imp-plan/art/seasonal-tripleDice.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:29] "GET /imp-plan/art/seasonal-mancala.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:29] "GET /imp-plan/art/wall-go-chamber.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:29] "GET /imp-plan/art/seasonal-doubtBet.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:29] "GET /imp-plan/art/seasonal-pyramid.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:29] "GET /imp-plan/art/seasonal-bagh.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:29] "GET /imp-plan/art/seasonal-bigSmall.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:29] "GET /imp-plan/art/seasonal-questionTruth.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:30] "GET /imp-plan/art/landing-hero-mobile.svg HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:30] "GET /imp-plan/art/imp-plan-mark.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:30] "GET /imp-plan/art/landing-season-1.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:30] "GET /imp-plan/art/landing-season-3.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:30] "GET /imp-plan/art/landing-season-2.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:30] "GET /imp-plan/art/secret-chamber.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:30] "GET /imp-plan/art/seasonal-morris.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:30] "GET /imp-plan/art/seasonal-auction.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:30] "GET /imp-plan/art/seasonal-sigilDeduction.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:30] "GET /imp-plan/art/seasonal-zoo.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:30] "GET /imp-plan/art/seasonal-halloweenMonster.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:30] "GET /imp-plan/art/seasonal-point.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:30] "GET /imp-plan/art/seasonal-gemMarket.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:30] "GET /imp-plan/art/seasonal-crookedCops.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:30] "GET /imp-plan/art/seasonal-virusGame.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:30] "GET /imp-plan/art/seasonal-rulesRace.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:30] "GET /imp-plan/art/seasonal-chamberUnlock.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:30] "GET /imp-plan/art/seasonal-hiddenWell.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:30] "GET /imp-plan/art/seasonal-questionTruth.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:30] "GET /imp-plan/art/seasonal-mysteryMarket.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:30] "GET /imp-plan/art/seasonal-eitherOr.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:30] "GET /imp-plan/art/seasonal-knight.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:30] "GET /imp-plan/assets/season-two-ui-AvmQ6vv-.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:30] "GET /imp-plan/assets/season-two-ui-CTy0S3lp.css HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:30] "GET /imp-plan/art/seasonal-knight.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:32] "GET /imp-plan/art/imp-plan-mark.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:32] "GET /imp-plan/art/landing-hero-mobile.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:32] "GET /imp-plan/art/landing-season-1.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:32] "GET /imp-plan/art/landing-season-2.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:32] "GET /imp-plan/art/landing-season-3.svg HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:32] "GET /imp-plan/art/seasonal-knight.svg HTTP/1.1" 200 -
+
+[1A[2K[4/4] docs/audit/evidence/independent/heading-review.spec.ts:227:1 › independent lesson marks after a pan and without a compatibility click
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/ HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/assets/main-B2FvtFR_.css HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/assets/main-DfUuvTWM.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/landing-hero-mobile.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/seasonal-morris.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/secret-chamber.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/seasonal-auction.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/seasonal-point.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/imp-plan-mark.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/landing-season-1.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/landing-season-2.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/seasonal-remove.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/landing-season-3.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/seasonal-knight.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/seasonal-virusGame.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/seasonal-rectangles.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/seasonal-exile.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/seasonal-hex.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/seasonal-coopPuzzle.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/seasonal-cubes.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/seasonal-rulesRace.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/seasonal-tower.svg HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/seasonal-zoo.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/seasonal-secret.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/seasonal-fragments.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/seasonal-scale.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/seasonal-grass1.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/montage-chamber.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/seasonal-equationHighLow.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/season-one-three-row.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/seasonal-dicePoker.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/seasonal-prisonPuzzle.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/seasonal-chamberUnlock.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/seasonal-crookedCops.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/seasonal-unknown.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/seasonal-halloweenMonster.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/seasonal-treasureIsland.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/seasonal-sniperHoldem.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/seasonal-tripleDice.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/seasonal-mancala.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/wall-go-chamber.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/seasonal-doubtBet.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/seasonal-pyramid.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/seasonal-bagh.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/seasonal-bigSmall.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/seasonal-questionTruth.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/landing-hero-mobile.svg HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/imp-plan-mark.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/landing-season-1.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/landing-season-2.svg HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/landing-season-3.svg HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/seasonal-morris.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/secret-chamber.svg HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/seasonal-sigilDeduction.svg HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/seasonal-auction.svg HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/seasonal-gemMarket.svg HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/seasonal-point.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/seasonal-zoo.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/seasonal-halloweenMonster.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/seasonal-crookedCops.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/seasonal-virusGame.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/seasonal-chamberUnlock.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/seasonal-hiddenWell.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/seasonal-rulesRace.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/seasonal-questionTruth.svg HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/seasonal-mysteryMarket.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/seasonal-eitherOr.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/seasonal-bagh.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/assets/season-expansion-ui-BYv89Lvg.css HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/assets/season-expansion-ui-Ciqn7oLV.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/assets/pact-tokens-DkCgK-aO.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/assets/pact-tokens-85R5uV2t.css HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:33] "GET /imp-plan/art/seasonal-bagh.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:36] "GET /imp-plan/art/landing-hero-mobile.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:36] "GET /imp-plan/art/imp-plan-mark.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:36] "GET /imp-plan/art/landing-season-2.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:36] "GET /imp-plan/art/landing-season-1.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:36] "GET /imp-plan/art/seasonal-bagh.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [29/Nov/2026 11:24:36] "GET /imp-plan/art/landing-season-3.svg HTTP/1.1" 200 -
+
+[1A[2K  4 passed (13.6s)

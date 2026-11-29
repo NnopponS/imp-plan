@@ -1,0 +1,121 @@
+{
+  "id": "S1-11",
+  "game": "equationHighLow",
+  "title": "Equation High-Low",
+  "build": "production",
+  "seed": 20261129,
+  "clock": "Playwright controlled; accelerated ten-minute match cap",
+  "mode": "accountless local practice",
+  "network": "external requests blocked; no room created",
+  "fullGameWin": "not tested by this sweep; see separately mapped game-specific tests",
+  "status": "passed",
+  "screens": [
+    "docs/audit/evidence/season1/S1-11-action.png"
+  ],
+  "steps": [
+    {
+      "type": "click",
+      "label": "Browse games"
+    },
+    {
+      "type": "change",
+      "label": "",
+      "value": "Equation High-Low"
+    },
+    {
+      "type": "click",
+      "label": "Practice Equation High-Low"
+    },
+    {
+      "type": "click",
+      "label": "Match limitNo limit"
+    },
+    {
+      "type": "change",
+      "label": "",
+      "value": "10"
+    },
+    {
+      "type": "click",
+      "label": "Apply match limit"
+    },
+    {
+      "type": "click",
+      "label": "Start match"
+    },
+    {
+      "type": "keydown",
+      "label": "Board focus",
+      "value": "Enter"
+    },
+    {
+      "type": "click",
+      "label": "Board focus"
+    },
+    {
+      "type": "keydown",
+      "label": "Exit focus",
+      "value": "Escape"
+    },
+    {
+      "type": "click",
+      "label": "Raise to 1"
+    },
+    {
+      "type": "click",
+      "label": "Rematch"
+    },
+    {
+      "type": "click",
+      "label": "Leave room"
+    }
+  ],
+  "layout": [
+    {
+      "width": 320,
+      "height": 568,
+      "documentWidth": 320,
+      "viewport": 320,
+      "tableWidth": 310,
+      "tableScrollWidth": 308
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "documentWidth": 568,
+      "viewport": 568,
+      "tableWidth": 554,
+      "tableScrollWidth": 552
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "documentWidth": 768,
+      "viewport": 768,
+      "tableWidth": 750,
+      "tableScrollWidth": 748
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "documentWidth": 1440,
+      "viewport": 1440,
+      "tableWidth": 1412,
+      "tableScrollWidth": 1410
+    }
+  ],
+  "setupText": "SEASON 1\n\nEquation High-Low\nBoard preview\nHow to play\nChange game",
+  "seats": "SEASON 1\n\nEquation High-Low\nBoard preview\nHow to play\nChange game",
+  "objective": "Swipe or drag right for the next page and left to go back. You can also use the arrow keys or choose a page mark.\nOpening the arithmetic salon…\nSwipe right\nFIELD GUIDE · 01 / 05\nCheck your private card\n\nPay one chip to enter the deal. See your own hidden face and two open faces at each seat.",
+  "action": {
+    "accepted": "Opening wager raised to one using the public action rail",
+    "nextPhase": "Own stack/pot contribution changed and play passed to the next actor",
+    "disallowed": "Wager controls disabled after submission while another player acts"
+  },
+  "afterAction": "Match time\n10:00\nPlay the two targets\nS1 / 11 · ARITHMETIC SALON\nOpening wager\n\nDeal 1 of 4 · 3 chips in pot\n\n45s\n01 · TWO OPEN NUMBERS\nBot 1 to act\nPRIVATE\n1\nSlate\n◇\n2\nGold\n◇\n7\nSlate\n◇\n✦\nSealed\n\nYour wager already matches. Current wager cap: 3.\n\nCheck\nRaise to 2\nRaise to 3\nFold\nOPEN INFORMATION\nTable ledger\nPlayer (you)\n10 chips\n✦\n2\n7\n2 in pot\nBot 1\n11 chips\n✦\n8\n4\n1 in pot\nDivision first · No real stakes\nFAN TABLE / 2–8 SEATS\nHow to play\nReturn to lobby",
+  "terminal": "MATCH RECORD\nNo winner or league points for this game.\n\nEQUATION HIGH-LOW\n\nMatch time expired\n\nNo public board snapshot for this game.\n\nShare result\nSave result image\nBrowse games\n(opens in a new tab)\nShared cards use seat numbers, not nicknames.\n\nReturn to lobby\nRematch",
+  "rematch": "Fresh table visible; prior result removed",
+  "exit": "Returned to originating catalog control with keyboard focus",
+  "url": "http://127.0.0.1:4483/imp-plan/#play",
+  "errors": []
+}

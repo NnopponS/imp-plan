@@ -1,0 +1,138 @@
+{
+  "config": {
+    "configFile": "/workspace/scratch/ca8658f78d55/imp-plan-release/playwright.config.ts",
+    "rootDir": "/workspace/scratch/ca8658f78d55/imp-plan-release/tests/e2e",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "line"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/workspace/scratch/ca8658f78d55/imp-plan-release/test-results-lesson-regression-red",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/workspace/scratch/ca8658f78d55/imp-plan-release/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.56.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "lesson-reader.spec.ts",
+      "file": "lesson-reader.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "lesson page marks accept deliberate touch when the compatibility click is omitted",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 6663,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('dialog').getByRole('heading', { name: 'Jump to capture' })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('heading', { name: 'Jump to capture' })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('dialog').getByRole('heading', { name: 'Jump to capture' })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('heading', { name: 'Jump to capture' })\u001b[22m\n\n    at /workspace/scratch/ca8658f78d55/imp-plan-release/tests/e2e/lesson-reader.spec.ts:66:70",
+                    "location": {
+                      "file": "/workspace/scratch/ca8658f78d55/imp-plan-release/tests/e2e/lesson-reader.spec.ts",
+                      "column": 70,
+                      "line": 66
+                    },
+                    "snippet": "  64 |   await dialog.screenshot({path:info.outputPath('lesson-mark-after-touch.png')})\n  65 |   await expect(dialog.locator('.brief-marks')).toHaveAttribute('data-test-clicks','0')\n> 66 |   await expect(dialog.getByRole('heading',{name:'Jump to capture'})).toBeVisible()\n     |                                                                      ^\n  67 |   const first=dialog.getByRole('button',{name:/^Go to lesson page 1:/})\n  68 |   await first.press('Enter')\n  69 |   await expect(dialog.getByRole('heading',{name:'Four corners'})).toBeVisible()"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/scratch/ca8658f78d55/imp-plan-release/tests/e2e/lesson-reader.spec.ts",
+                        "column": 70,
+                        "line": 66
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('dialog').getByRole('heading', { name: 'Jump to capture' })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('heading', { name: 'Jump to capture' })\u001b[22m\n\n\n  64 |   await dialog.screenshot({path:info.outputPath('lesson-mark-after-touch.png')})\n  65 |   await expect(dialog.locator('.brief-marks')).toHaveAttribute('data-test-clicks','0')\n> 66 |   await expect(dialog.getByRole('heading',{name:'Jump to capture'})).toBeVisible()\n     |                                                                      ^\n  67 |   const first=dialog.getByRole('button',{name:/^Go to lesson page 1:/})\n  68 |   await first.press('Enter')\n  69 |   await expect(dialog.getByRole('heading',{name:'Four corners'})).toBeVisible()\n    at /workspace/scratch/ca8658f78d55/imp-plan-release/tests/e2e/lesson-reader.spec.ts:66:70"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:21:24.781Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/workspace/scratch/ca8658f78d55/imp-plan-release/test-results-lesson-regression-red/lesson-reader-lesson-page--e9c0b-patibility-click-is-omitted/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/scratch/ca8658f78d55/imp-plan-release/tests/e2e/lesson-reader.spec.ts",
+                    "column": 70,
+                    "line": 66
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "f3aa1dfb6e1dd8a69e85-1e0a2d41e7fa14355b52",
+          "file": "lesson-reader.spec.ts",
+          "line": 108,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-29T04:21:22.568Z",
+    "duration": 9183.915,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

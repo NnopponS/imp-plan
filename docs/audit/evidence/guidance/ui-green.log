@@ -1,0 +1,26 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[1A[2K[2m[WebServer] [22m(node:32) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1A[2K[2m[WebServer] [22mnpm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+[1A[2K[2m[WebServer] [22m(node:45) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 5 tests using 1 worker
+
+[1A[2K(node:63) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:63) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[1/5] tests/audit/player-guidance.spec.ts:20:1 › practice rules explain the next step to the player who can start
+[1A[2K[2/5] tests/audit/player-guidance.spec.ts:59:1 › Color Link states the six-cell minimum before endpoint placement
+[1A[2K[3/5] tests/audit/player-guidance.spec.ts:108:1 › Loop Fence distinguishes its fixed puzzle clock from the optional match cap
+[1A[2K[4/5] tests/audit/player-guidance.spec.ts:145:3 › Knight’s Tour does not call an incomplete solo timeout a win
+[1A[2K[5/5] tests/audit/player-guidance.spec.ts:145:3 › Loop Fence Puzzle does not call an incomplete solo timeout a win
+[1A[2K  5 passed (17.3s)

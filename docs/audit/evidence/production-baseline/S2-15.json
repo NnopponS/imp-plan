@@ -1,0 +1,153 @@
+{
+  "id": "S2-15",
+  "game": "questionTruth",
+  "title": "Question and Truth",
+  "build": "production",
+  "seed": 20261129,
+  "clock": "Playwright controlled; accelerated ten-minute match cap",
+  "mode": "accountless local practice",
+  "network": "external requests blocked; no room created",
+  "fullGameWin": "not tested by this sweep; see separately mapped game-specific tests",
+  "status": "passed",
+  "screens": [
+    "docs/audit/evidence/production-baseline/S2-15-action.png"
+  ],
+  "steps": [
+    {
+      "type": "click",
+      "label": "Browse games"
+    },
+    {
+      "type": "change",
+      "label": "",
+      "value": "Question & Truth"
+    },
+    {
+      "type": "click",
+      "label": "Practice Question & Truth"
+    },
+    {
+      "type": "click",
+      "label": "Match limitNo limit"
+    },
+    {
+      "type": "change",
+      "label": "",
+      "value": "10"
+    },
+    {
+      "type": "click",
+      "label": "Apply match limit"
+    },
+    {
+      "type": "click",
+      "label": "Start match"
+    },
+    {
+      "type": "keydown",
+      "label": "Board focus",
+      "value": "Enter"
+    },
+    {
+      "type": "click",
+      "label": "Board focus"
+    },
+    {
+      "type": "keydown",
+      "label": "Exit focus",
+      "value": "Escape"
+    },
+    {
+      "type": "click",
+      "label": "Add A of Clubs"
+    },
+    {
+      "type": "click",
+      "label": "Add 2 of Clubs"
+    },
+    {
+      "type": "click",
+      "label": "Add 3 of Clubs"
+    },
+    {
+      "type": "click",
+      "label": "Add 4 of Clubs"
+    },
+    {
+      "type": "click",
+      "label": "Add 5 of Clubs"
+    },
+    {
+      "type": "click",
+      "label": "Add 6 of Clubs"
+    },
+    {
+      "type": "click",
+      "label": "Add 7 of Clubs"
+    },
+    {
+      "type": "click",
+      "label": "Add 8 of Clubs"
+    },
+    {
+      "type": "click",
+      "label": "Seal my line"
+    },
+    {
+      "type": "click",
+      "label": "Rematch"
+    },
+    {
+      "type": "click",
+      "label": "Leave room"
+    }
+  ],
+  "layout": [
+    {
+      "width": 320,
+      "height": 568,
+      "documentWidth": 320,
+      "viewport": 320,
+      "tableWidth": 310,
+      "tableScrollWidth": 308
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "documentWidth": 568,
+      "viewport": 568,
+      "tableWidth": 554,
+      "tableScrollWidth": 552
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "documentWidth": 768,
+      "viewport": 768,
+      "tableWidth": 750,
+      "tableScrollWidth": 748
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "documentWidth": 1440,
+      "viewport": 1440,
+      "tableWidth": 1412,
+      "tableScrollWidth": 1410
+    }
+  ],
+  "setupText": "SEASON 2\n\nQuestion & Truth\nBoard preview\nHow to play\nChange game",
+  "seats": "SEASON 2\n\nQuestion & Truth\nBoard preview\nHow to play\nChange game",
+  "objective": "Swipe or drag right for the next page and left to go back. You can also use the arrow keys or choose a page mark.\n01\nA\n♣\n02\n3\n♦\n03\n6\n♣\n04\n2\n♠\n05\nK\n♦\n06\n5\n♥\n07\nQ\n♠\n08\nQ\n♥\nSwipe right\nFIELD GUIDE · 01 / 04\nBuild a secret line\n\nChoose eight different cards. Keep each suit in ascending rank order within the row; other suits can interrupt. Ace is low.",
+  "action": {
+    "accepted": "Selected eight distinct cards and sealed private sequence",
+    "nextPhase": "Auction bid phase",
+    "disallowed": "Cannot seal an incomplete line"
+  },
+  "afterAction": "Match time\n9:54\n\nTHE SEALED VAULT · AUCTION 01 / 36\n\nThe sealed auction\n0:29\n\nBOT 1’S SEALED LINE\n\nBid locked\n01\n02\n03\n04\n05\n06\n07\n08\n10 fictional tokens in your reserve\nBot 1: more than 5 tokens\n\nChoose how many fictional tokens to spend.\n\n02 · LOCK A PRIVATE BID\n\nBoth bids are spent. Higher bid gets a move; ties go straight to the next auction. You each get +2 before the next bid.\n\n−\nBID\n+\nPass (0)\nUse all (10)\nSeal bid\nYour sealed line\nPrivate\nYour deduction pad\nPrivate\n\nEPISODE-INSPIRED FAN TABLE · FICTIONAL TOKENS ONLY\n\nHow to play\nReturn to lobby",
+  "terminal": "MATCH RECORD\nNo winner or league points for this game.\n\nQUESTION & TRUTH\n\nMatch time expired\n\nNo public board snapshot for this game.\n\nShare result\nSave result image\nBrowse games\n(opens in a new tab)\nShared cards use seat numbers, not nicknames.\n\nReturn to lobby\nRematch",
+  "rematch": "Fresh table visible; prior result removed",
+  "exit": "Returned to originating catalog control with keyboard focus",
+  "url": "http://127.0.0.1:4283/imp-plan/#play",
+  "errors": []
+}

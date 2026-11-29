@@ -1,0 +1,160 @@
+{
+  "id": "S2-12",
+  "game": "pyramid",
+  "title": "Equation Pyramid",
+  "build": "production",
+  "seed": 20261129,
+  "clock": "Playwright controlled; accelerated ten-minute match cap",
+  "mode": "accountless local practice",
+  "network": "external requests blocked; no room created",
+  "fullGameWin": "not tested by this sweep; see separately mapped game-specific tests",
+  "status": "passed",
+  "screens": [
+    "docs/audit/evidence/production-baseline/S2-12-action.png"
+  ],
+  "steps": [
+    {
+      "type": "click",
+      "label": "Browse games"
+    },
+    {
+      "type": "change",
+      "label": "",
+      "value": "Equation Pyramid"
+    },
+    {
+      "type": "click",
+      "label": "Practice Equation Pyramid"
+    },
+    {
+      "type": "click",
+      "label": "Match limitNo limit"
+    },
+    {
+      "type": "change",
+      "label": "",
+      "value": "10"
+    },
+    {
+      "type": "click",
+      "label": "Apply match limit"
+    },
+    {
+      "type": "click",
+      "label": "Start match"
+    },
+    {
+      "type": "keydown",
+      "label": "Board focus",
+      "value": "Enter"
+    },
+    {
+      "type": "click",
+      "label": "Board focus"
+    },
+    {
+      "type": "keydown",
+      "label": "Exit focus",
+      "value": "Escape"
+    },
+    {
+      "type": "keydown",
+      "label": "Row 2 column 2: 8",
+      "value": "Enter"
+    },
+    {
+      "type": "click",
+      "label": "Row 2 column 2: 8"
+    },
+    {
+      "type": "keydown",
+      "label": "Row 3 column 2: 10",
+      "value": "Enter"
+    },
+    {
+      "type": "click",
+      "label": "Row 3 column 2: 10"
+    },
+    {
+      "type": "keydown",
+      "label": "Row 3 column 3: 9",
+      "value": "Enter"
+    },
+    {
+      "type": "click",
+      "label": "Row 3 column 3: 9"
+    },
+    {
+      "type": "click",
+      "label": "Multiply"
+    },
+    {
+      "type": "click",
+      "label": "Subtract"
+    },
+    {
+      "type": "click",
+      "label": "Group last two tiles"
+    },
+    {
+      "type": "click",
+      "label": "Lock answer"
+    },
+    {
+      "type": "click",
+      "label": "Rematch"
+    },
+    {
+      "type": "click",
+      "label": "Leave room"
+    }
+  ],
+  "layout": [
+    {
+      "width": 320,
+      "height": 568,
+      "documentWidth": 320,
+      "viewport": 320,
+      "tableWidth": 310,
+      "tableScrollWidth": 308
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "documentWidth": 568,
+      "viewport": 568,
+      "tableWidth": 554,
+      "tableScrollWidth": 552
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "documentWidth": 768,
+      "viewport": 768,
+      "tableWidth": 750,
+      "tableScrollWidth": 748
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "documentWidth": 1440,
+      "viewport": 1440,
+      "tableWidth": 1412,
+      "tableScrollWidth": 1410
+    }
+  ],
+  "setupText": "SEASON 2\n\nEquation Pyramid\nBoard preview\nHow to play\nChange game",
+  "seats": "SEASON 2\n\nEquation Pyramid\nBoard preview\nHow to play\nChange game",
+  "objective": "Swipe or drag right for the next page and left to go back. You can also use the arrow keys or choose a page mark.\nPreparing the illustration…\nSwipe right\nFIELD GUIDE · 01 / 03\nChoose three neighbours\n\nPick one stone; the two stones directly below it light up.",
+  "action": {
+    "accepted": "Solved visible first pyramid using exhaustive arithmetic reasoning and normal controls",
+    "nextPhase": "Puzzle 2; first correct answer scored",
+    "disallowed": "Incomplete expression cannot be locked"
+  },
+  "afterAction": "Match time\n9:59\nFAN MODE\nPuzzle 2 / 8\nTarget\n18\n45 s\n\nPick a tile and its two lower neighbors in expression order.\n\n11\n4\n12\n9\n4\n7\n2\n5\n2\n12\n11\n7\n8\n12\n10\nFIRST OPERATOR\n+\n−\n×\n÷\nSECOND OPERATOR\n+\n−\n×\n÷\nGROUPING\nA\nB\nC\nA\nB\nC\n(□ + □) + □\nLock answer\nClear tiles\nPlayer: 2 pts\nLast puzzle: +2\nHow to play\nReturn to lobby",
+  "terminal": "MATCH RECORD\nNo winner or league points for this game.\n\nEQUATION PYRAMID\n\nMatch time expired\n\nNo public board snapshot for this game.\n\nShare result\nSave result image\nBrowse games\n(opens in a new tab)\nShared cards use seat numbers, not nicknames.\n\nReturn to lobby\nRematch",
+  "rematch": "Fresh table visible; prior result removed",
+  "exit": "Returned to originating catalog control with keyboard focus",
+  "url": "http://127.0.0.1:4283/imp-plan/#play",
+  "errors": []
+}

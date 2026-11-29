@@ -1,0 +1,129 @@
+{
+  "id": "S3-04",
+  "game": "grass3",
+  "title": "Lay the Grass",
+  "build": "production",
+  "seed": 20261129,
+  "clock": "Playwright controlled; accelerated ten-minute match cap",
+  "mode": "accountless local practice",
+  "network": "external requests blocked; no room created",
+  "fullGameWin": "not tested by this sweep; see separately mapped game-specific tests",
+  "status": "passed",
+  "screens": [
+    "docs/audit/evidence/season3/S3-04-action.png"
+  ],
+  "steps": [
+    {
+      "type": "click",
+      "label": "Browse games"
+    },
+    {
+      "type": "change",
+      "label": "",
+      "value": "Lay the Grass"
+    },
+    {
+      "type": "click",
+      "label": "Practice Lay the Grass"
+    },
+    {
+      "type": "click",
+      "label": "Match limitNo limit"
+    },
+    {
+      "type": "change",
+      "label": "",
+      "value": "10"
+    },
+    {
+      "type": "click",
+      "label": "Apply match limit"
+    },
+    {
+      "type": "click",
+      "label": "Start match"
+    },
+    {
+      "type": "keydown",
+      "label": "Board focus",
+      "value": "Enter"
+    },
+    {
+      "type": "click",
+      "label": "Board focus"
+    },
+    {
+      "type": "keydown",
+      "label": "Exit focus",
+      "value": "Escape"
+    },
+    {
+      "type": "click",
+      "label": "Ready to draft"
+    },
+    {
+      "type": "click",
+      "label": "Row 8, column 4"
+    },
+    {
+      "type": "click",
+      "label": "Place tile"
+    },
+    {
+      "type": "click",
+      "label": "Rematch"
+    },
+    {
+      "type": "click",
+      "label": "Leave room"
+    }
+  ],
+  "layout": [
+    {
+      "width": 320,
+      "height": 568,
+      "documentWidth": 320,
+      "viewport": 320,
+      "tableWidth": 310,
+      "tableScrollWidth": 308
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "documentWidth": 568,
+      "viewport": 568,
+      "tableWidth": 554,
+      "tableScrollWidth": 552
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "documentWidth": 768,
+      "viewport": 768,
+      "tableWidth": 750,
+      "tableScrollWidth": 748
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "documentWidth": 1440,
+      "viewport": 1440,
+      "tableWidth": 1412,
+      "tableScrollWidth": 1410
+    }
+  ],
+  "setupText": "SEASON 3\n\nLay the Grass\nBoard preview\nHow to play\nChange game",
+  "seats": "SEASON 3\n\nLay the Grass\nBoard preview\nHow to play\nChange game",
+  "objective": "Swipe or drag right for the next page and left to go back. You can also use the arrow keys or choose a page mark.\nDRAFT ORDER\nSeat A\nSeat B\n⇄\nSwipe right\nFIELD GUIDE · 01 / 03\nNegotiate the order\n\nSwap draft positions only if both seats agree, or keep your place.",
+  "action": {
+    "accepted": "Opened the draft, chose a legal adjacent anchor and committed Place tile; the player owns more plots.",
+    "nextPhase": "The draft phase was reached from Ready to draft.",
+    "disallowed": "Not tested by this first-action adapter."
+  },
+  "afterAction": "Match time\n9:59\nLay the Grass\nROUND 1 / 4\n\nBot 1 drafts next\n\nA\nB\nA\nA\nA\nA\nAvailable tiles\n+2\n+2\n+0\nStandings and order\nHow to play\nReturn to lobby",
+  "terminal": "MATCH RECORD\nNo winner or league points for this game.\n\nLAY THE GRASS\n\nMatch time expired\n\nNo public board snapshot for this game.\n\nShare result\nSave result image\nBrowse games\n(opens in a new tab)\nShared cards use seat numbers, not nicknames.\n\nReturn to lobby\nRematch",
+  "rematch": "Fresh table visible; prior result removed",
+  "exit": "Returned to originating catalog control with keyboard focus",
+  "url": "http://127.0.0.1:4383/imp-plan/#play",
+  "errors": []
+}

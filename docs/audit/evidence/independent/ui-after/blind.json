@@ -1,0 +1,25 @@
+{
+  "name": "Blind Gomoku practice guidance",
+  "stage": "after",
+  "viewport": "320×568 portrait; 568×320 landscape",
+  "steps": [
+    "Keyboard Tab reached Browse games after 5 tabs",
+    "Keyboard Tab reached  after 1 tabs",
+    "Keyboard Tab reached Practice Blind Gomoku after 3 tabs",
+    "Keyboard Tab reached How to play after 4 tabs",
+    "Keyboard Tab reached Back to lobby after 7 tabs",
+    "Keyboard Tab reached Start match after 2 tabs",
+    "Keyboard Tab reached Enter match after 6 tabs",
+    "Keyboard Tab reached Row 8, column 8, open after 5 tabs",
+    "Keyboard Enter placed a legal veiled stone: Row 8, column 8, open",
+    "Keyboard Tab reached Board focus after 8 tabs",
+    "Keyboard Board focus → landscape 568×320 → Escape restores Board focus",
+    "Keyboard Tab reached Leave room after 9 tabs",
+    "Keyboard Tab reached Start match after 6 tabs",
+    "Keyboard Tab reached Enter match after 6 tabs",
+    "Leave → focus restored → keyboard opened a second practice session"
+  ],
+  "observations": {
+    "rulesFooter": "Back to lobby to start when you’re ready."
+  }
+}

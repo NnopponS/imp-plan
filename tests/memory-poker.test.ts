@@ -1,4 +1,5 @@
 import {describe,expect,it} from 'vitest'
+import {Host} from '../src/room'
 import {
  memoryPokerAction,memoryPokerDeal,memoryPokerPeekAction,memoryPokerStart,memoryPokerTick,memoryPokerView,
  packMemoryPoker,rankPokerHand,
@@ -32,6 +33,20 @@ describe('standard five-card poker',()=>{
 })
 
 describe('Memory Poker fan game',()=>{
+ it('withholds study faces from room snapshots at the deadline before the host ticker runs',()=>{
+  let now=1_000
+  const room=new Host('Host',()=>now)
+  expect(room.command('host','fan-config',room.rev,{kind:'config',settings:{...room.settings,game:'memoryPoker',memoryPokerMode:'fan'}})).toBeNull()
+  expect(room.join('guest','Guest')).not.toBeNull()
+  expect(room.command('guest','ready',room.rev,{kind:'ready'})).toBeNull()
+  expect(room.command('host','start',room.rev,{kind:'start'})).toBeNull()
+  now=25_999
+  expect(room.snapshot('guest')!.game!.memoryPoker!.cards.filter(card=>card!==null)).toHaveLength(20)
+  now=26_000
+  expect(room.snapshot('guest')!.game!.memoryPoker!.cards).toEqual(Array(20).fill(null))
+  expect(room.snapshot('host')!.game!.memoryPoker!.cards).toEqual(Array(20).fill(null))
+  expect(room.game!.memoryPoker!.phase).toBe('study')
+ })
  it('uses reproducible 20-card layouts with unique faces and a fresh layout each round',()=>{
   for(const seed of [0,1,3000,0xffffffff]){
    const rounds=Array.from({length:4},(_,i)=>memoryPokerDeal(seed,i+1))
@@ -162,5 +177,27 @@ describe('Memory Poker fan game',()=>{
   expect(g.phase).toBe('finished')
   expect(g.winner).toBe('finishes')
   expect(g.scores).toEqual([0,2_882_880])
+ })
+ it('retains exact tied rank averages for sixteen humans across four complete rounds',()=>{
+  const seats=Array.from({length:16},(_,i)=>'p'+i)
+  let g=memoryPokerStart(19,seats,start)
+  for(let round=1;round<=4;round++){
+   g=memoryPokerTick(g,g.deadline)
+   for(const seat of seats)g=memoryPokerAction(g,seat,pick([0,1,2,3,4]),g.deadline-1)!
+   expect(memoryPokerView(g,'p15').results.at(-1)!.entries.map(e=>e.points)).toEqual(Array(16).fill(7.5))
+   g=memoryPokerTick(g,g.deadline)
+  }
+  expect(g.phase).toBe('finished')
+  expect(g.winner).toBeNull()
+  expect(memoryPokerView(g,'p0').scores).toEqual(Array(16).fill(30))
+  expect(memoryPokerAction(g,'p0',pick([0,1,2,3,4]),g.deadline+1)).toBeNull()
+ })
+ it('charges assistance even if the assisted player misses the hand deadline',()=>{
+  let g=memoryPokerTick(memoryPokerStart(19,['a','b'],start,true),start+25_000)
+  g=memoryPokerAction(g,'a',memoryPokerPeekAction(0)!,start+25_001)!
+  expect(memoryPokerView(g,'b').results).toEqual([])
+  g=memoryPokerTick(g,start+55_000)
+  expect(memoryPokerView(g,'a').results[0].entries[0]).toMatchObject({cards:[],hand:null,points:-1,peeked:true})
+  expect(memoryPokerView(g,'b').scores).toEqual([-1,0])
  })
 })

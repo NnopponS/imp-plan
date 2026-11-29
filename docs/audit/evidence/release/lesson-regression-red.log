@@ -1,0 +1,62 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> mind-arena@0.1.0 test:e2e
+> playwright test tests/e2e/lesson-reader.spec.ts --grep lesson page marks accept deliberate touch --workers=1 --retries=0 --trace=on --output=test-results-lesson-regression-red --reporter=line,json
+
+[1A[2K[2m[WebServer] [22m(node:32) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1A[2K[2m[WebServer] [22m(node:41) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1A[2K[2m[WebServer] [22mnpm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+[1A[2K[2m[WebServer] [22m(node:54) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 1 test using 1 worker
+
+[1A[2K(node:73) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:73) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[1/1] tests/e2e/lesson-reader.spec.ts:108:1 › lesson page marks accept deliberate touch when the compatibility click is omitted
+[1A[2K  1) tests/e2e/lesson-reader.spec.ts:108:1 › lesson page marks accept deliberate touch when the compatibility click is omitted 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m([22m[2m)[22m failed
+
+    Locator: getByRole('dialog').getByRole('heading', { name: 'Jump to capture' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+    [2m  - Expect "toBeVisible" with timeout 5000ms[22m
+    [2m  - waiting for getByRole('dialog').getByRole('heading', { name: 'Jump to capture' })[22m
+
+
+      64 |   await dialog.screenshot({path:info.outputPath('lesson-mark-after-touch.png')})
+      65 |   await expect(dialog.locator('.brief-marks')).toHaveAttribute('data-test-clicks','0')
+    > 66 |   await expect(dialog.getByRole('heading',{name:'Jump to capture'})).toBeVisible()
+         |                                                                      ^
+      67 |   const first=dialog.getByRole('button',{name:/^Go to lesson page 1:/})
+      68 |   await first.press('Enter')
+      69 |   await expect(dialog.getByRole('heading',{name:'Four corners'})).toBeVisible()
+        at /workspace/scratch/ca8658f78d55/imp-plan-release/tests/e2e/lesson-reader.spec.ts:66:70
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-lesson-regression-red/lesson-reader-lesson-page--e9c0b-patibility-click-is-omitted/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-lesson-regression-red/lesson-reader-lesson-page--e9c0b-patibility-click-is-omitted/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[1A[2K  1 failed
+    tests/e2e/lesson-reader.spec.ts:108:1 › lesson page marks accept deliberate touch when the compatibility click is omitted 

@@ -1,0 +1,54 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> mind-arena@0.1.0 test:e2e
+> playwright test --shard=1/3 --output=test-results-release-1 --reporter=line,json
+
+[1A[2K[2m[WebServer] [22m(node:32) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1A[2K[2m[WebServer] [22m(node:41) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1A[2K[2m[WebServer] [22mnpm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+[1A[2K[2m[WebServer] [22m(node:54) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 126 tests using 1 worker, shard 1 of 3
+
+[1A[2K(node:86) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:86) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[1/126] tests/e2e/actual-table-preview.spec.ts:5:52 › Balance Mancala previews its real opening artwork without entering a match
+[1A[2K  1) tests/e2e/actual-table-preview.spec.ts:5:52 › Balance Mancala previews its real opening artwork without entering a match 
+
+    Error: page.goto: Page crashed
+    Call log:
+    [2m  - navigating to "http://127.0.0.1:5173/imp-plan/", waiting until "load"[22m
+
+
+       7 |  await page.setViewportSize({width:390,height:844})
+       8 |  await page.emulateMedia({reducedMotion:'reduce'})
+    >  9 |  await page.goto('./')
+         |             ^
+      10 |  await page.locator('#play input[type=search]').fill(title)
+      11 |  await page.getByRole('button',{name:'Open '+title,exact:true}).click()
+      12 |  const details=page.getByRole('dialog',{name:title,exact:true})
+        at /workspace/scratch/ca8658f78d55/imp-plan-release/tests/e2e/actual-table-preview.spec.ts:9:13
+
+
+[1A[2K(node:171) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:171) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[2/126] tests/e2e/actual-table-preview.spec.ts:5:52 › Blind Gomoku previews its real opening artwork without entering a match

@@ -1,0 +1,121 @@
+{
+  "id": "S1-03",
+  "game": "rulesRace",
+  "title": "Rules Race",
+  "build": "production",
+  "seed": 20261129,
+  "clock": "Playwright controlled; accelerated ten-minute match cap",
+  "mode": "accountless local practice",
+  "network": "external requests blocked; no room created",
+  "fullGameWin": "not tested by this sweep; see separately mapped game-specific tests",
+  "status": "passed",
+  "screens": [
+    "docs/audit/evidence/season1/S1-03-action.png"
+  ],
+  "steps": [
+    {
+      "type": "click",
+      "label": "Browse games"
+    },
+    {
+      "type": "change",
+      "label": "",
+      "value": "Rules Race"
+    },
+    {
+      "type": "click",
+      "label": "Practice Rules Race"
+    },
+    {
+      "type": "click",
+      "label": "Match limitNo limit"
+    },
+    {
+      "type": "change",
+      "label": "",
+      "value": "10"
+    },
+    {
+      "type": "click",
+      "label": "Apply match limit"
+    },
+    {
+      "type": "click",
+      "label": "Start match"
+    },
+    {
+      "type": "keydown",
+      "label": "Board focus",
+      "value": "Enter"
+    },
+    {
+      "type": "click",
+      "label": "Board focus"
+    },
+    {
+      "type": "keydown",
+      "label": "Exit focus",
+      "value": "Escape"
+    },
+    {
+      "type": "click",
+      "label": "Seal my rule"
+    },
+    {
+      "type": "click",
+      "label": "Rematch"
+    },
+    {
+      "type": "click",
+      "label": "Leave room"
+    }
+  ],
+  "layout": [
+    {
+      "width": 320,
+      "height": 568,
+      "documentWidth": 320,
+      "viewport": 320,
+      "tableWidth": 310,
+      "tableScrollWidth": 308
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "documentWidth": 568,
+      "viewport": 568,
+      "tableWidth": 554,
+      "tableScrollWidth": 552
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "documentWidth": 768,
+      "viewport": 768,
+      "tableWidth": 750,
+      "tableScrollWidth": 748
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "documentWidth": 1440,
+      "viewport": 1440,
+      "tableWidth": 1412,
+      "tableScrollWidth": 1410
+    }
+  ],
+  "setupText": "SEASON 1\n\nRules Race\nBoard preview\nHow to play\nChange game",
+  "seats": "SEASON 1\n\nRules Race\nBoard preview\nHow to play\nChange game",
+  "objective": "Swipe or drag right for the next page and left to go back. You can also use the arrow keys or choose a page mark.\nRacer\nEvent\nBenefit\nSwipe right\nFIELD GUIDE · 01 / 04\nDraft the charter\n\nChoose a different racer, one event and one benefit. A private rule fires at most once each lap. Swap your rule only if both players agree.",
+  "action": {
+    "accepted": "Default valid private rule sealed: If another racer rolls 2, I advance 2.",
+    "nextPhase": "Player roster no longer drafting; table waits or opens the exchange",
+    "disallowed": "Sealed rule editor removed, preventing a second submission"
+  },
+  "afterAction": "Match time\n9:56\n\nTHE CHARTER CIRCUIT\n\nRule exchange\n17s\n\nYou have control.\n\n02 · PERSONAL RULE EXCHANGE\n\nOffer your rule for theirs. They can see your offer before choosing; nobody else sees the text.\n\nRacer\nBot 1\nBot 2\nOffer swap\nSkip exchange\nPUBLIC RULE\nStandard race\n\nNo extra public action. Personal rules still apply.\n\nYOUR PRIVATE RULE\nReady\n\nIf another racer rolls 2, I advance 2.\n\n◇\nPlayer · You\nSpace 0 · 1 ticket\n◆\nBot 1\nSpace 0 · 1 ticket\n▲\nBot 2\nSpace 0 · 1 ticket\n\nEPISODE-INSPIRED FAN RULES · NO REAL STAKES\n\nHow to play\nReturn to lobby",
+  "terminal": "MATCH RECORD\nNo winner or league points for this game.\n\nRULES RACE\n\nMatch time expired\n\nNo public board snapshot for this game.\n\nShare result\nSave result image\nBrowse games\n(opens in a new tab)\nShared cards use seat numbers, not nicknames.\n\nReturn to lobby\nRematch",
+  "rematch": "Fresh table visible; prior result removed",
+  "exit": "Returned to originating catalog control with keyboard focus",
+  "url": "http://127.0.0.1:4483/imp-plan/#play",
+  "errors": []
+}

@@ -1,0 +1,29 @@
+
+ RUN  v3.2.4 /workspace/scratch/ca8658f78d55/imp-plan-engine
+
+ ✓ tests/memory-poker.test.ts > standard five-card poker > ranks Straight flush, including its tiebreak order 11ms
+ ✓ tests/memory-poker.test.ts > standard five-card poker > ranks Four of a kind, including its tiebreak order 1ms
+ ✓ tests/memory-poker.test.ts > standard five-card poker > ranks Full house, including its tiebreak order 0ms
+ ✓ tests/memory-poker.test.ts > standard five-card poker > ranks Flush, including its tiebreak order 1ms
+ ✓ tests/memory-poker.test.ts > standard five-card poker > ranks Straight, including its tiebreak order 0ms
+ ✓ tests/memory-poker.test.ts > standard five-card poker > ranks Three of a kind, including its tiebreak order 0ms
+ ✓ tests/memory-poker.test.ts > standard five-card poker > ranks Two pair, including its tiebreak order 0ms
+ ✓ tests/memory-poker.test.ts > standard five-card poker > ranks One pair, including its tiebreak order 0ms
+ ✓ tests/memory-poker.test.ts > standard five-card poker > ranks High card, including its tiebreak order 0ms
+ ✓ tests/memory-poker.test.ts > standard five-card poker > rejects malformed hands instead of awarding ranks 0ms
+ ✓ tests/memory-poker.test.ts > Memory Poker fan game > withholds study faces from room snapshots at the deadline before the host ticker runs 28ms
+ ✓ tests/memory-poker.test.ts > Memory Poker fan game > uses reproducible 20-card layouts with unique faces and a fresh layout each round 4ms
+ ✓ tests/memory-poker.test.ts > Memory Poker fan game > requires one to sixteen unique occupied seats 1ms
+ ✓ tests/memory-poker.test.ts > Memory Poker fan game > shows study faces until the 25s boundary, then never sends unselected faces or seed 2ms
+ ✓ tests/memory-poker.test.ts > Memory Poker fan game > locks exactly five distinct in-range positions once; other seats may choose the same cards 1ms
+ ✓ tests/memory-poker.test.ts > Memory Poker fan game > shares rank credit across a three-way tie and does not reward a missing hand 1ms
+ ✓ tests/memory-poker.test.ts > Memory Poker fan game > uses kicker strength rather than seat order when assigning rank points 0ms
+ ✓ tests/memory-poker.test.ts > Memory Poker fan game > peek is off by default, at most one card privately when enabled, and charged once at reveal 1ms
+ ✓ tests/memory-poker.test.ts > Memory Poker fan game > advances reveal and all four rounds on the host clock, including after an inactive tab 1ms
+ ✓ tests/memory-poker.test.ts > Memory Poker fan game > records meaningful solo hand points and no fictitious opponent over four completed rounds 2ms
+ ✓ tests/memory-poker.test.ts > Memory Poker fan game > selects the unique cumulative winner, not seating order, after the fourth round 1ms
+
+ Test Files  1 passed (1)
+      Tests  21 passed (21)
+   Start at  09:29:33
+   Duration  2.75s (transform 1.74s, setup 0ms, collect 2.23s, tests 58ms, environment 0ms, prepare 85ms)

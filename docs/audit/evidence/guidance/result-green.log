@@ -1,0 +1,11 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+ RUN  v3.2.4 /workspace/scratch/ca8658f78d55/imp-plan-ui
+
+ ✓ tests/player-results.test.tsx (4 tests) 25ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  09:38:45
+   Duration  2.16s (transform 1.29s, setup 0ms, collect 1.87s, tests 25ms, environment 0ms, prepare 81ms)
+

@@ -213,6 +213,7 @@ export function TableInstruments({snap,solo,readOnly,config}:{snap:Snapshot;solo
     choices={[{value:'easy',label:'Easy',art:<Stones count={1}/>},{value:'normal',label:'Standard',art:<Stones count={2}/>},{value:'hard',label:'Hard',art:<Stones count={3}/>}]}/>}
    {switches.length>0&&<div className="instrument-latches">{switches.map(item=><Latch key={item.label} {...item} readOnly={readOnly||!!('disabled'in item&&item.disabled)}/>)}</div>}
    {s.game==='secretVault'&&<p className="instrument-caption">Shared 5-minute timer · 5 code attempts</p>}
+   {s.game==='fence'&&<p className="instrument-caption">Puzzle clock: 4 minutes · 5 × 5 board. Match limit is an optional extra cap.</p>}
    <MatchLimit key={s.game} seconds={s.matchLimitSeconds??0} readOnly={readOnly} config={config}/>
   </div>
  </section>

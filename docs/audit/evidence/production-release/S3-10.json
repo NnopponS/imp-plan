@@ -1,0 +1,122 @@
+{
+  "id": "S3-10",
+  "game": "hitStay",
+  "title": "Hit, Stay",
+  "build": "production",
+  "seed": 20261129,
+  "clock": "Playwright controlled; accelerated ten-minute match cap",
+  "mode": "accountless local practice",
+  "network": "external requests blocked; no room created",
+  "fullGameWin": "not tested by this sweep; see separately mapped game-specific tests",
+  "status": "passed",
+  "screens": [
+    "docs/audit/evidence/production-release/S3-10-action.png"
+  ],
+  "steps": [
+    {
+      "type": "click",
+      "label": "Browse games"
+    },
+    {
+      "type": "change",
+      "label": "",
+      "value": "Hit, Stay"
+    },
+    {
+      "type": "click",
+      "label": "Practice Hit, Stay"
+    },
+    {
+      "type": "click",
+      "label": "Match limitNo limit"
+    },
+    {
+      "type": "change",
+      "label": "",
+      "value": "10"
+    },
+    {
+      "type": "click",
+      "label": "Apply match limit"
+    },
+    {
+      "type": "click",
+      "label": "Start match"
+    },
+    {
+      "type": "keydown",
+      "label": "Board focus",
+      "value": "Enter"
+    },
+    {
+      "type": "click",
+      "label": "Board focus"
+    },
+    {
+      "type": "keydown",
+      "label": "Exit focus",
+      "value": "Escape"
+    },
+    {
+      "type": "click",
+      "label": "Stay"
+    },
+    {
+      "type": "click",
+      "label": "Rematch"
+    },
+    {
+      "type": "click",
+      "label": "Leave room"
+    }
+  ],
+  "layout": [
+    {
+      "width": 320,
+      "height": 568,
+      "documentWidth": 320,
+      "viewport": 320,
+      "tableWidth": 310,
+      "tableScrollWidth": 308
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "documentWidth": 568,
+      "viewport": 568,
+      "tableWidth": 554,
+      "tableScrollWidth": 552
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "documentWidth": 768,
+      "viewport": 768,
+      "tableWidth": 750,
+      "tableScrollWidth": 748
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "documentWidth": 1440,
+      "viewport": 1440,
+      "tableWidth": 1412,
+      "tableScrollWidth": 1410
+    }
+  ],
+  "setupText": "SEASON 3\n\nHit, Stay\nBoard preview\nHow to play\nChange game",
+  "seats": "Seats 2/2\nPlayer\nHost · Seat 1\nBot 1\nBot · Seat 2\n×",
+  "objective": "Swipe or drag right for the next page and left to go back. You can also use the arrow keys or choose a page mark.\n8\n8\n7\n7\nYOUR TOTAL\n15\n4 in pot\nSwipe right\nFIELD GUIDE · 01 / 04\nRead your own cards\n\nEveryone spends 2 fictional chips and receives two private cards. Start here with 15. The limit is 21.",
+  "action": {
+    "accepted": "Committed Stay; the settled hand and both revealed hands are visible.",
+    "nextPhase": "Turn advanced to hand review.",
+    "disallowed": "Not tested by this first-action adapter."
+  },
+  "afterAction": "Match time\n9:57\nPlayer\nBot 1\n· Bot\nPlay to 21\nPLAY CHIPS ONLY\nHand 1 / 8\n4 SETTLED\nHAND REVEALED\nBot 1 takes the pot\nHighest total at or below 21\nDeal next hand\nPlayer\n18\nchips\n10\n10\n4\n4\n14\nBot 1\n22\nchips\nA\nA\n9\n9\n20\nHow to play\nReturn to lobby",
+  "terminal": "MATCH RECORD\nNo winner or league points for this game.\n\nHIT, STAY\n\nMatch time expired\n\nNo public board snapshot for this game.\n\nShare result\nSave result image\nBrowse games\n(opens in a new tab)\nShared cards use seat numbers, not nicknames.\n\nReturn to lobby\nRematch",
+  "completedLegs": 1,
+  "rematch": "Fresh table visible; prior result removed",
+  "exit": "Returned to originating catalog control with keyboard focus",
+  "url": "http://127.0.0.1:4283/imp-plan/#play",
+  "errors": []
+}

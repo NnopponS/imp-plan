@@ -1,0 +1,525 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-11-29T02:34:30.826975+00:00",
+  "baseCommit": "dfe2c99c7f98fdbfbeb0646c6fbad4b46dfc7330",
+  "branch": "audit/engine-regressions-20261129",
+  "scope": {
+    "pilotIds": [
+      "S1-13",
+      "S1-14",
+      "S2-16",
+      "S3-20",
+      "S3-28",
+      "S3-05",
+      "S2-04"
+    ],
+    "extra": "All64 catalog seat declarations inspected against executed seatRules and current documentation.",
+    "sharedFilesNotEdited": [
+      "src/main.tsx",
+      "src/room.ts",
+      "shared styles"
+    ],
+    "potetoPStack": "Not found or executed by this agent; no claimed coverage."
+  },
+  "provenance": {
+    "broadcastVerified": false,
+    "sourceReview": "Checked-in fan rule sheets and audit notes were read. Episode URLs below are documentary leads copied from those sheets; this engine audit did not independently view licensed footage or verify their contents.",
+    "publicRoomsUsed": false,
+    "networkEvidence": "Pure reducers and real Host objects with local simulated connections only; no public signaling or cross-network test."
+  },
+  "findings": [
+    {
+      "id": "ENG-MEMORY-001",
+      "classification": "confirmed bug",
+      "area": "ordinary player projection",
+      "severity": "medium",
+      "status": "fixed with failing regression",
+      "summary": "Fan Memory Poker retransmitted twenty study faces at or after the study deadline when Host.tick had not yet advanced the phase.",
+      "expected": "Per S3-05, study faces are concealed when 25 seconds expire.",
+      "observedBefore": "A real Host started at1000; at25999 guest saw20 faces, and at26000 guest still saw20 faces without a tick. The expected null-array assertion failed.",
+      "rootCause": "memoryPokerView projected by stored phase alone; engine.view did not pass its host timestamp. Other timed memory views already considered the timestamp.",
+      "minimalFix": "Add optional projection timestamp to memoryPokerView, gate the study layout against the stored deadline, and forward the existing engine.view timestamp. Do not advance deals, clocks, or round pauses during projection.",
+      "changedProductionFiles": [
+        "src/memory-poker.ts",
+        "src/engine.ts"
+      ],
+      "regression": "tests/memory-poker.test.ts > Memory Poker fan game > withholds study faces from room snapshots at the deadline before the host ticker runs",
+      "redEvidence": "docs/audit/evidence/engine/memory-poker-expiry-red.log",
+      "greenEvidence": "docs/audit/evidence/engine/memory-poker-expiry-green.log",
+      "limitations": "This prevents new snapshot transmission after expiry; it cannot erase card data already legitimately transmitted during study."
+    },
+    {
+      "id": "DOC-SEATS-001",
+      "classification": "confirmed bug",
+      "area": "catalog/rule declarations",
+      "severity": "medium",
+      "status": "reported to lead; shared declarations unchanged",
+      "summary": "Four current room upper bounds disagree with catalog/rule text that still says1–16.",
+      "cases": [
+        {
+          "id": "S1-04",
+          "title": "Fragments of Memory",
+          "catalog": "1–16",
+          "party": [
+            2,
+            8
+          ],
+          "solo": 1
+        },
+        {
+          "id": "S1-06",
+          "title": "Word Tower",
+          "catalog": "1–16",
+          "party": [
+            2,
+            8
+          ],
+          "solo": 1
+        },
+        {
+          "id": "S1-08",
+          "title": "Scale Game",
+          "catalog": "1–16",
+          "party": [
+            2,
+            6
+          ],
+          "solo": 1
+        },
+        {
+          "id": "S3-17",
+          "title": "Piece Puzzle",
+          "catalog": "1–16",
+          "party": [
+            2,
+            4
+          ],
+          "solo": 1
+        }
+      ],
+      "qualification": "The pure reducer still has a generic sixteen-seat cap for these games; current public Host lobbies enforce lower sizes. PLAYER_COUNTS matches Host. Some existing older engine tests and rule assertions therefore describe reducer capacity rather than reachable lobbies.",
+      "evidence": "docs/audit/evidence/engine/seat-declarations.json"
+    },
+    {
+      "id": "DOC-SEATS-002",
+      "classification": "confirmed bug",
+      "area": "catalog metadata",
+      "severity": "low",
+      "status": "reported to lead; shared declarations unchanged",
+      "summary": "Crooked Cops S2-01 has no catalog counts field; current room range is6–16.",
+      "qualification": "No current catalog .counts rendering consumer was found; this is missing metadata rather than proof of a blank visible control.",
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md"
+      ]
+    },
+    {
+      "id": "DOC-AUDIT-001",
+      "classification": "confirmed bug",
+      "area": "audit documentation",
+      "severity": "low",
+      "status": "reported to lead; shared declarations unchanged",
+      "summary": "RULE_VERIFICATION still describes Blind neutral faces/human duels and Remaining17 planned, although current Blind supports seven covers/bots and all64 catalog entries have game implementations.",
+      "evidence": [
+        "docs/RULE_VERIFICATION.md",
+        "src/catalog.json",
+        "src/engine.ts",
+        "docs/PROGRESS.md"
+      ]
+    },
+    {
+      "id": "MODE-GRADATION-001",
+      "classification": "intentional fan adaptation",
+      "area": "meaningful participation",
+      "severity": "informational",
+      "status": "documented and unchanged",
+      "summary": "A sixteen-seat Gradation roster has only two allocators per round. At most ten different seats allocate in five normal rounds, or twelve with a tied sixth round.",
+      "consequence": "At least six of sixteen seats never allocate in regular play; at least four never allocate even with a tiebreak. Non-allocators share the team result and watch reveal.",
+      "evidence": [
+        "src/gradation.ts:allocator",
+        "src/gradation.ts:gradationTick",
+        "docs/rules/S3-16.md",
+        "docs/PLAYER_COUNTS.md"
+      ]
+    },
+    {
+      "id": "SOURCE-PILOT-001",
+      "classification": "unclear source",
+      "area": "broadcast parity",
+      "severity": "informational",
+      "status": "open",
+      "summary": "No complete original rulebook or reviewed licensed episode establishes full parity for these seven pilots. Existing partial/unverified labels must remain.",
+      "evidence": [
+        "docs/RULE_VERIFICATION.md",
+        "docs/BROADCAST_GAPS.md"
+      ]
+    },
+    {
+      "id": "MODE-KNIGHT-001",
+      "classification": "missing mode",
+      "area": "broadcast procedure",
+      "severity": "informational",
+      "status": "open; no rules changed",
+      "summary": "The independent-board Knight fan race does not implement the board-sequence procedure described only by a secondary lead in its rule sheet.",
+      "sourceUrl": "https://dabpop.co/posts/how-the-devils-plan-works",
+      "episode": "unverified",
+      "qualification": "The referenced description was not independently retrieved in this audit, so this is a documented mode gap, not verified broadcast evidence."
+    }
+  ],
+  "pilots": [
+    {
+      "id": "S1-13",
+      "game": "blind",
+      "title": "Blind Gomoku",
+      "ruleSheet": "docs/rules/S1-13.md",
+      "classification": "intentional fan adaptation",
+      "nativeSeats": 2,
+      "partyRoster": [
+        2,
+        4
+      ],
+      "practice": "one human + one bot",
+      "botLevelsTested": [
+        "easy",
+        "normal",
+        "hard"
+      ],
+      "rulesChecked": [
+        "legal empty placements; wrong turn and occupied cell rejection",
+        "horizontal/vertical/both diagonal wins; overlines permitted; no row wrapping",
+        "100-placement draw; terminal actions rejected",
+        "seven cover values and underlying-side redaction until ordinary result",
+        "native two-seat engine; larger rosters use balanced two-leg fixtures"
+      ],
+      "evidence": [
+        "tests/engine.test.ts",
+        "tests/blind-covers.test.ts",
+        "tests/hot-seat.test.ts",
+        "tests/host.test.ts",
+        "tests/match-clock.test.ts"
+      ],
+      "sourceLeads": [
+        {
+          "url": "https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s01e10&tv-show=the-devils-plan-2023",
+          "episode": "S1E10",
+          "status": "unverified unofficial transcript lead"
+        }
+      ],
+      "remaining": [
+        "Original stock, exact draw procedure, board size and show elimination are not verified.",
+        "No public-room, live-network, or exhaustive 3/4-seat league completion was performed by this audit."
+      ]
+    },
+    {
+      "id": "S1-14",
+      "game": "morris",
+      "title": "Nine Men's Morris",
+      "ruleSheet": "docs/rules/S1-14.md",
+      "classification": "intentional fan adaptation",
+      "nativeSeats": 2,
+      "partyRoster": [
+        2,
+        4
+      ],
+      "practice": "one human + one bot",
+      "botLevelsTested": [
+        "easy",
+        "normal",
+        "hard"
+      ],
+      "rulesChecked": [
+        "placing nine stones and capture on a mill",
+        "cannot capture a protected mill stone while an exposed opponent exists; may capture any when all are in mills",
+        "adjacent sliding with four stones; flying with three",
+        "fewer than three, immobility, third repetition, and fifty capture-free slides terminate",
+        "same-device mill capture retains the active player until capture completes"
+      ],
+      "evidence": [
+        "tests/engine.test.ts",
+        "tests/hot-seat.test.ts",
+        "tests/host.test.ts",
+        "tests/match-clock.test.ts"
+      ],
+      "sourceLeads": [
+        {
+          "url": "https://www.namu.moe/w/%EB%8D%B0%EB%B8%94%EC%8A%A4%20%ED%94%8C%EB%9E%9C%28%EC%8B%9C%EC%A6%8C%201%29/7%EC%9D%BC%EC%B0%A8",
+          "episode": "Season 1 competition day 7; exact episode/timecode unverified",
+          "status": "unverified fan guide lead"
+        }
+      ],
+      "remaining": [
+        "Original flying, repetition, draw, starting order and show end conditions remain unverified.",
+        "No all-leg browser league completion was performed by this audit."
+      ]
+    },
+    {
+      "id": "S2-16",
+      "game": "knight",
+      "title": "Knight's Tour",
+      "ruleSheet": "docs/rules/S2-16.md",
+      "classification": "intentional fan adaptation",
+      "nativeSeats": [
+        1,
+        16
+      ],
+      "partyRoster": [
+        2,
+        16
+      ],
+      "practice": "one human, no bots",
+      "botLevelsTested": [],
+      "botApplicability": "human-only puzzle; difficulty is not offered",
+      "rulesChecked": [
+        "validated 5x5 open, 6x6 open/closed and 8x8 open/closed routes complete",
+        "closed 5x5 rejected; illegal/repeated cells and root undo rejected",
+        "first full finish wins; terminal and exact-deadline actions rejected",
+        "timeout compares longest achieved path then earliest time; undo/replay retains earlier best time; exact equal best times draw",
+        "sixteen-seat private path projection; outsider receives no path or generation witness"
+      ],
+      "evidence": [
+        "tests/new-games.test.ts",
+        "tests/engine.test.ts",
+        "tests/host.test.ts",
+        "tests/match-clock.test.ts"
+      ],
+      "sourceLeads": [
+        {
+          "url": "https://quoridorgame.com/en/season/3/",
+          "episode": null,
+          "status": "unverified independent season-index lead"
+        },
+        {
+          "url": "https://dabpop.co/posts/how-the-devils-plan-works",
+          "episode": null,
+          "status": "unverified secondary board-sequence lead"
+        }
+      ],
+      "remaining": [
+        "Broadcast board sequence, timers and sequence end conditions not implemented/verified as the independent-board fan race.",
+        "Not every seed symmetry or every intermediate 3–15-person match was replayed."
+      ]
+    },
+    {
+      "id": "S3-20",
+      "game": "fence",
+      "title": "Loop Fence Puzzle",
+      "ruleSheet": "docs/rules/S3-20.md",
+      "classification": "intentional fan adaptation",
+      "nativeSeats": [
+        1,
+        16
+      ],
+      "partyRoster": [
+        2,
+        16
+      ],
+      "practice": "one human, no bots",
+      "botLevelsTested": [],
+      "botApplicability": "human-only puzzle; difficulty is not offered",
+      "rulesChecked": [
+        "all 24 authored clue patterns exhaustively certified as one connected solution within solver budget",
+        "wrong clue counts, forks and disconnected cycles rejected",
+        "crosses are notes, removable independently of lines; malformed edges rejected",
+        "private marks and solution redaction during play; solved seats lock",
+        "sixteen sequential solves rank by elapsed time; same-time solves share result; empty timeout has zero score and no winner"
+      ],
+      "evidence": [
+        "tests/fence.test.ts",
+        "tests/host.test.ts",
+        "tests/match-clock.test.ts"
+      ],
+      "sourceLeads": [
+        {
+          "url": "https://www.namu.moe/w/%EB%8D%B0%EB%B8%94%EC%8A%A4%20%ED%94%8C%EB%9E%9C%3A%20%EB%8D%B0%EB%93%9C%20%EC%96%B4%EA%B2%8C%EC%9D%B8/%EC%9C%A0%EB%B0%B0%EC%A7%80",
+          "episode": "Exile Zone; episode/timecode unverified",
+          "status": "unverified fan guide lead"
+        }
+      ],
+      "remaining": [
+        "Original clue packs, dimensions, time, scoring and exile return mechanics remain unverified.",
+        "No solo browser loop or intermediate 3–15-person full match was executed by this engine audit."
+      ]
+    },
+    {
+      "id": "S3-28",
+      "game": "colorLink",
+      "title": "Color Link",
+      "ruleSheet": "docs/rules/S3-28.md",
+      "classification": "intentional fan adaptation",
+      "nativeSeats": 2,
+      "partyRoster": [
+        2,
+        2
+      ],
+      "practice": "one human + one bot",
+      "botLevelsTested": [
+        "easy",
+        "normal",
+        "hard"
+      ],
+      "rulesChecked": [
+        "six-cell minimum including endpoints, legal detours, adjacency, disjointness and foreign-terminal exclusion",
+        "exact solver witness, provably crossed boundary terminals and budget exhaustion stay distinct",
+        "two-person roster only; invalid/stale placements, late commands and malformed proof wires rejected",
+        "challenge winner, automatic response challenge and placement timeout",
+        "six feasible pairs produce private proof race; impossible accepted layout charges earliest blocker",
+        "one inconclusive rollback then drawn round; three drawn rounds remain drawn; first-to-two/three-round scoring",
+        "all three difficulty policies produce deterministic legal complete matches using only public LinkView"
+      ],
+      "evidence": [
+        "tests/color-link.test.ts",
+        "tests/color-link-room.test.ts",
+        "tests/bot-levels.test.ts"
+      ],
+      "sourceLeads": [
+        {
+          "url": "https://transcripts.foreverdreaming.org/viewtopic.php?p=385991",
+          "episode": "S3E14, purported explanation lines 1402–1478 in checked-in notes",
+          "status": "unverified unofficial transcript lead"
+        },
+        {
+          "url": "https://quickinfo.kr/color-link-game/",
+          "episode": "S3 final",
+          "status": "unverified fan adaptation/recap lead"
+        }
+      ],
+      "remaining": [
+        "Six-pair empty-board challenge/race format deliberately differs from the reported 14-color single-token opening, placing-player proof and first-to-three format.",
+        "No licensed episode or timed browser proof-race measurement was performed."
+      ]
+    },
+    {
+      "id": "S3-05",
+      "game": "memoryPoker",
+      "title": "Memory Poker fan table",
+      "ruleSheet": "docs/rules/S3-05.md",
+      "classification": "intentional fan adaptation",
+      "nativeSeats": [
+        1,
+        16
+      ],
+      "partyRoster": [
+        2,
+        16
+      ],
+      "practice": "one human, no bots",
+      "botLevelsTested": [],
+      "botApplicability": "human-only puzzle; episode-style duel is a separate two-human option",
+      "rulesChecked": [
+        "20 distinct study cards, four fresh deals, 25s/30s/6s exact boundaries and sleeping-host advancement",
+        "five distinct canonical positions, private locks, immutable submission, spectators and malformed actions",
+        "all nine five-card categories, ace-low straight, kickers and suit-independent ties",
+        "solo category scores; party rank averages; sixteen-way 7.5-point tie per round / 30 points after four",
+        "one private assistance card, once per round, costs one point including a missed lock",
+        "new regression: ordinary host and guest snapshots suppress study cards at the deadline before a ticker runs"
+      ],
+      "evidence": [
+        "tests/memory-poker.test.ts",
+        "tests/memory-duel.test.ts",
+        "tests/memory-duel-room.test.ts",
+        "tests/host.test.ts",
+        "tests/match-clock.test.ts"
+      ],
+      "confirmedBug": "ENG-MEMORY-001",
+      "sourceLeads": [
+        {
+          "url": "https://www.subtitlecat.com/subs/1787/The.Devil%27s.Plan.S03E02.en.html",
+          "episode": "S3E2",
+          "status": "unverified unofficial captions lead"
+        }
+      ],
+      "remaining": [
+        "Fan table is not the reported 16-study-card/two-pick/three-community-card duel; that is a separate episode-inspired mode.",
+        "No new browser selection/reveal or reconnection test was run by this engine audit. Previously transmitted faces can still be retained by a modified client."
+      ]
+    },
+    {
+      "id": "S2-04",
+      "game": "auction",
+      "title": "Time Auction sealed bids",
+      "ruleSheet": "docs/rules/S2-04.md",
+      "classification": "intentional fan adaptation",
+      "nativeSeats": [
+        2,
+        16
+      ],
+      "partyRoster": [
+        2,
+        16
+      ],
+      "practice": "one human + 1–15 bots",
+      "botLevelsTested": [
+        "easy",
+        "normal",
+        "hard"
+      ],
+      "rulesChecked": [
+        "integer bids from zero through min(15s, remaining bank), one lock per round, exact-deadline rejection",
+        "current bids are private; prior reveal and credits public",
+        "all-pay deductions; highest positive bid splits reward exactly across up to sixteen; zero bids win nothing",
+        "eight-round result ordered by score then remaining time, exact tie draws",
+        "all three bot difficulties complete legal two- and sixteen-seat games without negative banks",
+        "ordinary Host simultaneous same-round commands reject stale prior-round replay"
+      ],
+      "evidence": [
+        "tests/engine.test.ts",
+        "tests/host.test.ts",
+        "tests/bot-levels.test.ts",
+        "tests/match-clock.test.ts"
+      ],
+      "sourceLeads": [
+        {
+          "url": "https://www.subtitlecat.com/subs/1738/The.Devil%27s.Plan.S02E04.en.html",
+          "episode": "S2E4, purported rules lines 1517–1612 in checked-in notes",
+          "status": "unverified unofficial captions lead"
+        }
+      ],
+      "remaining": [
+        "The sealed 60-second/eight-round/split-prize version is deliberate fan mode; hold/release is a separate browser adaptation.",
+        "Sealed engine can finish when all banks are empty; this outcome-preserving shortcut is not stated in the short eight-round tutorial and was not changed.",
+        "No public-room or live hold/release interaction was performed by this sealed-mode audit."
+      ]
+    }
+  ],
+  "seatAudit": "docs/audit/evidence/engine/seat-declarations.json",
+  "verification": {
+    "baseline": {
+      "command": "npm test -- --reporter=dot",
+      "files": 111,
+      "testsPassed": 649,
+      "testsFailed": 0,
+      "exitCode": 0,
+      "log": "docs/audit/evidence/engine/baseline-unit.log"
+    },
+    "finalUnits": {
+      "command": "npm test -- --reporter=dot",
+      "files": 111,
+      "testsPassed": 680,
+      "testsFailed": 0,
+      "exitCode": 0,
+      "log": "docs/audit/evidence/engine/final-unit.log"
+    },
+    "newDeterministicCases": 31,
+    "typecheck": {
+      "command": "npm run lint",
+      "status": "passed",
+      "log": "docs/audit/evidence/engine/final-typecheck.log",
+      "exitCode": 0
+    },
+    "targetedLogs": [
+      "docs/audit/evidence/engine/board-auction-cases.log",
+      "docs/audit/evidence/engine/puzzle-pilot-cases.log"
+    ],
+    "nonFatalWarnings": [
+      "npm reports the existing unknown environment http-proxy configuration; test and typecheck outcomes are recorded separately."
+    ],
+    "notExecuted": [
+      "No public rooms or live cross-network PeerJS session.",
+      "No independent licensed episode/timecode verification.",
+      "No new Playwright run in this worktree; lead owns full browser baseline and reference comparisons.",
+      "No exhaustive seed enumeration outside the24 authored Fence variants.",
+      "No replay of every intermediate3–15-seat complete match or all browser league legs."
+    ]
+  }
+}

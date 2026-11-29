@@ -35,7 +35,7 @@ function publicScores(g:GameView):Score[]{
 // view contains a revealed secret or player-specific transcript it won’t leak via a spread.
 export function resultPrint(g:GameView,label:string,expired=false):ResultPrint|null{
  if(!g.done)return null
- const winner=expired||!g.winner?-1:g.seats.indexOf(g.winner)
+ const winner=expired||g.seats.length<2||!g.winner?-1:g.seats.indexOf(g.winner)
  return {game:g.game,title:titles[g.game],label,winner,scores:expired?[]:publicScores(g),board:publicBoard(g)}
 }
 

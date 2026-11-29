@@ -1,0 +1,139 @@
+{
+  "id": "S2-10",
+  "game": "wallGo",
+  "title": "Wall Go",
+  "build": "production",
+  "seed": 20261129,
+  "clock": "Playwright controlled; accelerated ten-minute match cap",
+  "mode": "accountless local practice",
+  "network": "external requests blocked; no room created",
+  "fullGameWin": "not tested by this sweep; see separately mapped game-specific tests",
+  "status": "passed",
+  "screens": [
+    "docs/audit/evidence/production-baseline/S2-10-action.png"
+  ],
+  "steps": [
+    {
+      "type": "click",
+      "label": "Browse games"
+    },
+    {
+      "type": "change",
+      "label": "",
+      "value": "Wall Go"
+    },
+    {
+      "type": "click",
+      "label": "Practice Wall Go"
+    },
+    {
+      "type": "click",
+      "label": "Match limitNo limit"
+    },
+    {
+      "type": "change",
+      "label": "",
+      "value": "10"
+    },
+    {
+      "type": "click",
+      "label": "Apply match limit"
+    },
+    {
+      "type": "click",
+      "label": "Start match"
+    },
+    {
+      "type": "click",
+      "label": "F7"
+    },
+    {
+      "type": "keydown",
+      "label": "Board focus",
+      "value": "Enter"
+    },
+    {
+      "type": "click",
+      "label": "Board focus"
+    },
+    {
+      "type": "keydown",
+      "label": "Exit focus",
+      "value": "Escape"
+    },
+    {
+      "type": "keydown",
+      "label": "A1 · Player’s pawn · stay",
+      "value": "Enter"
+    },
+    {
+      "type": "click",
+      "label": "A1 · Player’s pawn · stay"
+    },
+    {
+      "type": "keydown",
+      "label": "East edge A1 to B1",
+      "value": "Enter"
+    },
+    {
+      "type": "click",
+      "label": "East edge A1 to B1"
+    },
+    {
+      "type": "click",
+      "label": "Rematch"
+    },
+    {
+      "type": "click",
+      "label": "Leave room"
+    }
+  ],
+  "layout": [
+    {
+      "width": 320,
+      "height": 568,
+      "documentWidth": 320,
+      "viewport": 320,
+      "tableWidth": 310,
+      "tableScrollWidth": 308
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "documentWidth": 568,
+      "viewport": 568,
+      "tableWidth": 554,
+      "tableScrollWidth": 552
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "documentWidth": 768,
+      "viewport": 768,
+      "tableWidth": 750,
+      "tableScrollWidth": 748
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "documentWidth": 1440,
+      "viewport": 1440,
+      "tableWidth": 1412,
+      "tableScrollWidth": 1410
+    }
+  ],
+  "setupText": "SEASON 2\n\nWall Go\nBoard preview\nHow to play\nChange game",
+  "seats": "SEASON 2\n\nWall Go\nBoard preview\nHow to play\nChange game",
+  "objective": "Swipe or drag right for the next page and left to go back. You can also use the arrow keys or choose a page mark.\nChoose a cell\n0, 1 or 2 steps\nSwipe right\nFIELD GUIDE · 01 / 03\nMove your pawn\n\nStay put or take up to two open steps without crossing the other pawn.",
+  "action": {
+    "accepted": "Stayed at A1 and placed its east wall using keyboard",
+    "nextPhase": "Placed wall is visible; bot turn follows",
+    "disallowed": "Not exercised in this production sweep; see mapped engine tests"
+  },
+  "afterAction": "Match time\n9:55\nFence the board\nTERRITORY DUEL / 7 × 7\nTurns 2 / 40\n25 s\nPlayer\nGold pawn · You\n0 cells\nBot 1\nCrimson pawn\n0 cells\n\nYour turn. Choose a marked cell or stay where you are, then place a wall on the board.\n\nA\nB\nC\nD\nE\nF\nG\n1\n2\n3\n4\n5\n6\n7\n\nEnter on a cell to select it. Tab to a marked edge and press Enter to place a wall and end your turn. Press Escape to clear the destination.\n\nHow to play\nReturn to lobby",
+  "terminal": "MATCH RECORD\nNo winner or league points for this game.\n\nWALL GO\n\nMatch time expired\n\nShare result\nSave result image\nBrowse games\n(opens in a new tab)\nShared cards use seat numbers, not nicknames.\n\nReturn to lobby\nRematch",
+  "rematch": "Fresh table visible; prior result removed",
+  "exit": "Returned to originating catalog control with keyboard focus",
+  "url": "http://127.0.0.1:4283/imp-plan/#play",
+  "errors": []
+}

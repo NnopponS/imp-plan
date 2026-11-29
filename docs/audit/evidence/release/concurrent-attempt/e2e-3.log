@@ -1,0 +1,166 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> mind-arena@0.1.0 test:e2e
+> playwright test --shard=3/3 --output=test-results-release-3 --reporter=line,json
+
+[1A[2K[2m[WebServer] [22m(node:32) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1A[2K[2m[WebServer] [22m(node:41) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1A[2K[2m[WebServer] [22mnpm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+[1A[2K[2m[WebServer] [22m(node:54) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 121 tests using 1 worker, shard 3 of 3
+
+[1A[2K(node:78) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:78) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[1/121] tests/e2e/card-janggi.spec.ts:44:1 › 320px touch: playable catalog card, readable lesson, private order and real bot reply
+[1A[2K  1) tests/e2e/card-janggi.spec.ts:44:1 › 320px touch: playable catalog card, readable lesson, private order and real bot reply 
+
+    Error: page.goto: Page crashed
+    Call log:
+    [2m  - navigating to "http://127.0.0.1:5373/imp-plan/season/3/", waiting until "load"[22m
+
+
+      35 |  try{
+      36 |   const page=await ctx.newPage()
+    > 37 |   await page.goto(baseURL!+'season/3/')
+         |              ^
+      38 |   const playable=page.getByRole('button',{name:'Practice Card Janggi',exact:true})
+      39 |   await expect(playable).toBeVisible()
+      40 |   const cover=page.locator('[data-preview-game=cardJanggi] img[data-arena-art]')
+        at /workspace/scratch/ca8658f78d55/imp-plan-release/tests/e2e/card-janggi.spec.ts:37:14
+
+
+[1A[2K(node:161) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:161) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[2/121] tests/e2e/card-janggi.spec.ts:121:1 › two clients: independent seals, public first cards, board sync, alternating starters and final 2–0
+[1A[2K  2) tests/e2e/card-janggi.spec.ts:121:1 › two clients: independent seals, public first cards, board sync, alternating starters and final 2–0 
+
+    Error: page.goto: Page crashed
+    Call log:
+    [2m  - navigating to "http://127.0.0.1:5373/imp-plan/", waiting until "load"[22m
+
+
+      87 |   }
+      88 |   const [host,guest]=await Promise.all(contexts.map(c=>c.newPage()))
+    > 89 |   await host.goto(baseURL!);await stun?.configure(host);await host.getByLabel('Nickname').fill('Ivory');await host.getByRole('button',{name:'Create party'}).click()
+         |              ^
+      90 |   const invite=await host.getByTestId('room-code').innerText()
+      91 |   await chooseGame(host,'cardJanggi')
+      92 |   await guest.goto(baseURL!+'#/join?room='+invite);await stun?.configure(guest);await guest.getByLabel('Nickname').fill('Cedar')
+        at /workspace/scratch/ca8658f78d55/imp-plan-release/tests/e2e/card-janggi.spec.ts:89:14
+
+
+[1A[2K(node:246) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:246) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[3/121] tests/e2e/chamber-unlock.spec.ts:34:1 › mobile gallery, actual fragment assembly, private number clues and unlock lead to separate Blind Gomoku practice
+[1A[2K  3) tests/e2e/chamber-unlock.spec.ts:34:1 › mobile gallery, actual fragment assembly, private number clues and unlock lead to separate Blind Gomoku practice 
+
+    Error: page.goto: Page crashed
+    Call log:
+    [2m  - navigating to "http://127.0.0.1:5373/imp-plan/season/1/", waiting until "load"[22m
+
+
+      20 |  try{
+      21 |   const page=await context.newPage()
+    > 22 |   await page.goto(baseURL!+'season/1/')
+         |              ^
+      23 |   const blindEntry=page.getByRole('article').filter({has:page.getByRole('heading',{name:'Blind Gomoku',exact:true})})
+      24 |   await expect(blindEntry.getByRole('button',{name:'Practice Blind Gomoku',exact:true})).toBeEnabled()
+      25 |   const card=page.getByRole('article').filter({has:page.getByRole('heading',{name:gameName,exact:true})})
+        at /workspace/scratch/ca8658f78d55/imp-plan-release/tests/e2e/chamber-unlock.spec.ts:22:14
+
+
+[1A[2K(node:326) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:326) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[4/121] tests/e2e/dice-poker.spec.ts:38:1 › season entry, mobile read-only preview and keyboard lesson into solo practice
+[1A[2K  4) tests/e2e/dice-poker.spec.ts:38:1 › season entry, mobile read-only preview and keyboard lesson into solo practice 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveCount[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator:  getByRole('region', { name: 'Dice Poker table', exact: true }).getByRole('group', { name: 'Your private dice', exact: true }).locator('[data-poker-face]')
+    Expected: [32m5[39m
+    Received: [31m0[39m
+
+    Call log:
+    [2m  - Expect "toHaveCount" with timeout 15000ms[22m
+    [2m  - waiting for getByRole('region', { name: 'Dice Poker table', exact: true }).getByRole('group', { name: 'Your private dice', exact: true }).locator('[data-poker-face]')[22m
+    [2m    7 × locator resolved to 0 elements[22m
+    [2m      - unexpected value "0"[22m
+
+
+      46 |   await page.screenshot({path:info.outputPath('dice-poker-guide-mobile.png')})
+      47 |   await page.getByRole('dialog').getByRole('button',{name:'Enter match',exact:true}).tap()
+    > 48 |   await expect(privateDice(page).locator('[data-poker-face]')).toHaveCount(5,{timeout:15_000})
+         |                                                                ^
+      49 |   const dice=privateDice(page).getByRole('button')
+      50 |   const before=await faceDice(page).evaluateAll(elements=>elements.map(el=>el.getAttribute('data-poker-face')))
+      51 |   await dice.nth(4).tap()
+        at /workspace/scratch/ca8658f78d55/imp-plan-release/tests/e2e/dice-poker.spec.ts:48:64
+
+
+[1A[2K(node:412) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:412) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[5/121] tests/e2e/dice-poker.spec.ts:141:1 › independent host and guest finish a private ten-round party through invite
+[1A[2K  5) tests/e2e/dice-poker.spec.ts:141:1 › independent host and guest finish a private ten-round party through invite 
+
+    Error: page.goto: Page crashed
+    Call log:
+    [2m  - navigating to "http://127.0.0.1:5373/imp-plan/", waiting until "load"[22m
+
+
+      87 |   }
+      88 |   const [host,guest]=await Promise.all(contexts.map(c=>c.newPage()))
+    > 89 |   await host.goto(baseURL!);await stun?.configure(host)
+         |              ^
+      90 |   await host.getByLabel('Nickname').fill('Ada')
+      91 |   await host.getByRole('button',{name:'Create party'}).click()
+      92 |   const code=(await host.getByTestId('room-code').textContent())!
+        at /workspace/scratch/ca8658f78d55/imp-plan-release/tests/e2e/dice-poker.spec.ts:89:14
+
+
+[1A[2K(node:495) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:495) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[6/121] tests/e2e/either-or.spec.ts:25:1 › 320px practice: ten decisions, real challenges, clock and final register

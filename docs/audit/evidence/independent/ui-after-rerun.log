@@ -1,0 +1,26 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[1A[2K[2m[WebServer] [22m(node:32) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1A[2K[2m[WebServer] [22mnpm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+[1A[2K[2m[WebServer] [22m(node:45) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 5 tests using 1 worker
+
+[1A[2K(node:63) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:63) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[1/5] docs/audit/evidence/independent/ui-review.spec.ts:131:1 › independent keyboard practice replay, first legal move, focus and repeat session
+[1A[2K[2/5] docs/audit/evidence/independent/ui-review.spec.ts:220:1 › independent Color Link reading and touch submission in short landscape
+[1A[2K[3/5] docs/audit/evidence/independent/ui-review.spec.ts:299:186 › independent Knight’s Tour native timeout, local share, rematch and exit
+[1A[2K[4/5] docs/audit/evidence/independent/ui-review.spec.ts:299:186 › independent Loop Fence Puzzle native timeout, local share, rematch and exit
+[1A[2K[5/5] docs/audit/evidence/independent/ui-review.spec.ts:377:1 › independent complete solo Knight tour retains a success result
+[1A[2K  5 passed (24.6s)

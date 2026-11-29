@@ -1,0 +1,122 @@
+[
+  {
+    "oldPath": "docs/audit/evidence/returning-performance/returning-baseline-320x568-S3-05.json",
+    "correctedPath": "docs/audit/evidence/returning-performance/returning-baseline-320x568-S3-28.json",
+    "title": "Color Link",
+    "oldId": "S3-05",
+    "correctId": "S3-28",
+    "change": "catalog metadata only; observed actions/results unchanged"
+  },
+  {
+    "oldPath": "docs/audit/evidence/returning-performance/returning-baseline-320x568-S3-20.json",
+    "correctedPath": "docs/audit/evidence/returning-performance/returning-baseline-320x568-S3-05.json",
+    "title": "Memory Poker",
+    "oldId": "S3-20",
+    "correctId": "S3-05",
+    "change": "catalog metadata only; observed actions/results unchanged"
+  },
+  {
+    "oldPath": "docs/audit/evidence/returning-performance/returning-baseline-320x568-S3-28.json",
+    "correctedPath": "docs/audit/evidence/returning-performance/returning-baseline-320x568-S3-20.json",
+    "title": "Loop Fence Puzzle",
+    "oldId": "S3-28",
+    "correctId": "S3-20",
+    "change": "catalog metadata only; observed actions/results unchanged"
+  },
+  {
+    "oldPath": "docs/audit/evidence/returning-performance/returning-baseline-568x320-S3-05.json",
+    "correctedPath": "docs/audit/evidence/returning-performance/returning-baseline-568x320-S3-28.json",
+    "title": "Color Link",
+    "oldId": "S3-05",
+    "correctId": "S3-28",
+    "change": "catalog metadata only; observed actions/results unchanged"
+  },
+  {
+    "oldPath": "docs/audit/evidence/returning-performance/returning-baseline-568x320-S3-20.json",
+    "correctedPath": "docs/audit/evidence/returning-performance/returning-baseline-568x320-S3-05.json",
+    "title": "Memory Poker",
+    "oldId": "S3-20",
+    "correctId": "S3-05",
+    "change": "catalog metadata only; observed actions/results unchanged"
+  },
+  {
+    "oldPath": "docs/audit/evidence/returning-performance/returning-baseline-568x320-S3-28.json",
+    "correctedPath": "docs/audit/evidence/returning-performance/returning-baseline-568x320-S3-20.json",
+    "title": "Loop Fence Puzzle",
+    "oldId": "S3-28",
+    "correctId": "S3-20",
+    "change": "catalog metadata only; observed actions/results unchanged"
+  },
+  {
+    "oldPath": "docs/audit/evidence/returning-performance/returning-fixed-320x568-S3-05.json",
+    "correctedPath": "docs/audit/evidence/returning-performance/returning-fixed-320x568-S3-28.json",
+    "title": "Color Link",
+    "oldId": "S3-05",
+    "correctId": "S3-28",
+    "change": "catalog metadata only; observed actions/results unchanged"
+  },
+  {
+    "oldPath": "docs/audit/evidence/returning-performance/returning-fixed-320x568-S3-20.json",
+    "correctedPath": "docs/audit/evidence/returning-performance/returning-fixed-320x568-S3-05.json",
+    "title": "Memory Poker",
+    "oldId": "S3-20",
+    "correctId": "S3-05",
+    "change": "catalog metadata only; observed actions/results unchanged"
+  },
+  {
+    "oldPath": "docs/audit/evidence/returning-performance/returning-fixed-320x568-S3-28.json",
+    "correctedPath": "docs/audit/evidence/returning-performance/returning-fixed-320x568-S3-20.json",
+    "title": "Loop Fence Puzzle",
+    "oldId": "S3-28",
+    "correctId": "S3-20",
+    "change": "catalog metadata only; observed actions/results unchanged"
+  },
+  {
+    "oldPath": "docs/audit/evidence/returning-performance/returning-fixed-568x320-S3-05.json",
+    "correctedPath": "docs/audit/evidence/returning-performance/returning-fixed-568x320-S3-28.json",
+    "title": "Color Link",
+    "oldId": "S3-05",
+    "correctId": "S3-28",
+    "change": "catalog metadata only; observed actions/results unchanged"
+  },
+  {
+    "oldPath": "docs/audit/evidence/returning-performance/returning-fixed-568x320-S3-20.json",
+    "correctedPath": "docs/audit/evidence/returning-performance/returning-fixed-568x320-S3-05.json",
+    "title": "Memory Poker",
+    "oldId": "S3-20",
+    "correctId": "S3-05",
+    "change": "catalog metadata only; observed actions/results unchanged"
+  },
+  {
+    "oldPath": "docs/audit/evidence/returning-performance/returning-fixed-568x320-S3-28.json",
+    "correctedPath": "docs/audit/evidence/returning-performance/returning-fixed-568x320-S3-20.json",
+    "title": "Loop Fence Puzzle",
+    "oldId": "S3-28",
+    "correctId": "S3-20",
+    "change": "catalog metadata only; observed actions/results unchanged"
+  },
+  {
+    "oldPath": "docs/audit/evidence/returning-performance/attempt-01-host-crashes/returning-baseline-320x568-S3-05.json",
+    "correctedPath": "docs/audit/evidence/returning-performance/attempt-01-host-crashes/returning-baseline-320x568-S3-28.json",
+    "title": "Color Link",
+    "oldId": "S3-05",
+    "correctId": "S3-28",
+    "change": "catalog metadata only; observed actions/results unchanged"
+  },
+  {
+    "oldPath": "docs/audit/evidence/returning-performance/attempt-01-host-crashes/returning-baseline-320x568-S3-20.json",
+    "correctedPath": "docs/audit/evidence/returning-performance/attempt-01-host-crashes/returning-baseline-320x568-S3-05.json",
+    "title": "Memory Poker",
+    "oldId": "S3-20",
+    "correctId": "S3-05",
+    "change": "catalog metadata only; observed actions/results unchanged"
+  },
+  {
+    "oldPath": "docs/audit/evidence/returning-performance/attempt-01-host-crashes/returning-baseline-320x568-S3-28.json",
+    "correctedPath": "docs/audit/evidence/returning-performance/attempt-01-host-crashes/returning-baseline-320x568-S3-20.json",
+    "title": "Loop Fence Puzzle",
+    "oldId": "S3-28",
+    "correctId": "S3-20",
+    "change": "catalog metadata only; observed actions/results unchanged"
+  }
+]

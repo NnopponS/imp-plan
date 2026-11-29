@@ -1,0 +1,1949 @@
+{
+  "diagnosticOnly": true,
+  "screenshotsEnabled": false,
+  "timingCaveat": "DOM snapshots and especially screenshots add latency. A passing instrumented run does not disprove the original timing hypothesis.",
+  "states": [
+    {
+      "label": "after-page-four-tap",
+      "at": 1963.1999999999534,
+      "url": "http://127.0.0.1:5173/imp-plan/season/2/",
+      "dialogOpen": true,
+      "step": "0",
+      "title": "Four corners",
+      "current": "Go to lesson page 1: Four corners",
+      "fourth": {
+        "label": "Go to lesson page 4: Jump to capture",
+        "current": null,
+        "rect": {
+          "x": 111,
+          "y": 573.828125,
+          "width": 28,
+          "height": 28
+        },
+        "centerHit": {
+          "tag": "I",
+          "class": null,
+          "button": "Go to lesson page 4: Jump to capture"
+        }
+      },
+      "scroll": {
+        "top": 0,
+        "left": 0,
+        "clientHeight": 580,
+        "scrollHeight": 580
+      },
+      "activeElement": "How to play",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1
+      }
+    },
+    {
+      "label": "at-failure",
+      "at": 6981,
+      "url": "http://127.0.0.1:5173/imp-plan/season/2/",
+      "dialogOpen": true,
+      "step": "0",
+      "title": "Four corners",
+      "current": "Go to lesson page 1: Four corners",
+      "fourth": {
+        "label": "Go to lesson page 4: Jump to capture",
+        "current": null,
+        "rect": {
+          "x": 111,
+          "y": 573.828125,
+          "width": 28,
+          "height": 28
+        },
+        "centerHit": {
+          "tag": "I",
+          "class": null,
+          "button": "Go to lesson page 4: Jump to capture"
+        }
+      },
+      "scroll": {
+        "top": 0,
+        "left": 0,
+        "clientHeight": 580,
+        "scrollHeight": 580
+      },
+      "activeElement": "How to play",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1
+      }
+    }
+  ],
+  "events": [
+    {
+      "at": 1251.8999999999069,
+      "type": "pointerdown",
+      "phase": "capture",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "image",
+      "targetClass": null,
+      "onPageDot": false,
+      "step": "0",
+      "pointerId": 2,
+      "pointerType": "touch",
+      "primary": true,
+      "x": 177,
+      "y": 395,
+      "buttonCode": 0,
+      "buttons": 1,
+      "detail": 0
+    },
+    {
+      "at": 1252.0999999998603,
+      "type": "pointerdown",
+      "phase": "bubble",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "image",
+      "targetClass": null,
+      "onPageDot": false,
+      "step": "0",
+      "pointerId": 2,
+      "pointerType": "touch",
+      "primary": true,
+      "x": 177,
+      "y": 395,
+      "buttonCode": 0,
+      "buttons": 1,
+      "detail": 0
+    },
+    {
+      "at": 1252.3000000000466,
+      "type": "touchstart",
+      "phase": "capture",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "image",
+      "targetClass": null,
+      "onPageDot": false,
+      "step": "0",
+      "touches": [
+        {
+          "id": 0,
+          "x": 177,
+          "y": 395
+        }
+      ]
+    },
+    {
+      "at": 1252.3999999999069,
+      "type": "touchstart",
+      "phase": "bubble",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "image",
+      "targetClass": null,
+      "onPageDot": false,
+      "step": "0",
+      "touches": [
+        {
+          "id": 0,
+          "x": 177,
+          "y": 395
+        }
+      ]
+    },
+    {
+      "at": 1283.6999999999534,
+      "type": "gotpointercapture",
+      "phase": "capture",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "DIV",
+      "targetClass": "brief-page",
+      "onPageDot": false,
+      "step": "0",
+      "pointerId": 2,
+      "pointerType": "touch",
+      "primary": true,
+      "x": 196,
+      "y": 395.79998779296875,
+      "buttonCode": -1,
+      "buttons": 1,
+      "detail": 0
+    },
+    {
+      "at": 1283.6999999999534,
+      "type": "gotpointercapture",
+      "phase": "bubble",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "DIV",
+      "targetClass": "brief-page",
+      "onPageDot": false,
+      "step": "0",
+      "pointerId": 2,
+      "pointerType": "touch",
+      "primary": true,
+      "x": 196,
+      "y": 395.79998779296875,
+      "buttonCode": -1,
+      "buttons": 1,
+      "detail": 0
+    },
+    {
+      "at": 1283.8000000000466,
+      "type": "pointermove",
+      "phase": "capture",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "DIV",
+      "targetClass": "brief-page",
+      "onPageDot": false,
+      "step": "0",
+      "pointerId": 2,
+      "pointerType": "touch",
+      "primary": true,
+      "x": 196,
+      "y": 395.79998779296875,
+      "buttonCode": -1,
+      "buttons": 1,
+      "detail": 0
+    },
+    {
+      "at": 1283.8999999999069,
+      "type": "pointermove",
+      "phase": "bubble",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "DIV",
+      "targetClass": "brief-page",
+      "onPageDot": false,
+      "step": "0",
+      "pointerId": 2,
+      "pointerType": "touch",
+      "primary": true,
+      "x": 196,
+      "y": 395.79998779296875,
+      "buttonCode": -1,
+      "buttons": 1,
+      "detail": 0
+    },
+    {
+      "at": 1283.8999999999069,
+      "type": "touchmove",
+      "phase": "capture",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "image",
+      "targetClass": null,
+      "onPageDot": false,
+      "step": "0",
+      "touches": [
+        {
+          "id": 0,
+          "x": 196,
+          "y": 395.79998779296875
+        }
+      ]
+    },
+    {
+      "at": 1283.8999999999069,
+      "type": "touchmove",
+      "phase": "bubble",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "image",
+      "targetClass": null,
+      "onPageDot": false,
+      "step": "0",
+      "touches": [
+        {
+          "id": 0,
+          "x": 196,
+          "y": 395.79998779296875
+        }
+      ]
+    },
+    {
+      "at": 1317,
+      "type": "pointermove",
+      "phase": "capture",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "DIV",
+      "targetClass": "brief-page",
+      "onPageDot": false,
+      "step": "0",
+      "pointerId": 2,
+      "pointerType": "touch",
+      "primary": true,
+      "x": 215,
+      "y": 396.6000061035156,
+      "buttonCode": -1,
+      "buttons": 1,
+      "detail": 0
+    },
+    {
+      "at": 1317,
+      "type": "pointermove",
+      "phase": "bubble",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "DIV",
+      "targetClass": "brief-page",
+      "onPageDot": false,
+      "step": "0",
+      "pointerId": 2,
+      "pointerType": "touch",
+      "primary": true,
+      "x": 215,
+      "y": 396.6000061035156,
+      "buttonCode": -1,
+      "buttons": 1,
+      "detail": 0
+    },
+    {
+      "at": 1317.0999999998603,
+      "type": "touchmove",
+      "phase": "capture",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "image",
+      "targetClass": null,
+      "onPageDot": false,
+      "step": "0",
+      "touches": [
+        {
+          "id": 0,
+          "x": 215,
+          "y": 396.6000061035156
+        }
+      ]
+    },
+    {
+      "at": 1317.1999999999534,
+      "type": "touchmove",
+      "phase": "bubble",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "image",
+      "targetClass": null,
+      "onPageDot": false,
+      "step": "0",
+      "touches": [
+        {
+          "id": 0,
+          "x": 215,
+          "y": 396.6000061035156
+        }
+      ]
+    },
+    {
+      "at": 1350.3000000000466,
+      "type": "pointermove",
+      "phase": "capture",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "DIV",
+      "targetClass": "brief-page",
+      "onPageDot": false,
+      "step": "0",
+      "pointerId": 2,
+      "pointerType": "touch",
+      "primary": true,
+      "x": 234,
+      "y": 397.3999938964844,
+      "buttonCode": -1,
+      "buttons": 1,
+      "detail": 0
+    },
+    {
+      "at": 1350.3999999999069,
+      "type": "pointermove",
+      "phase": "bubble",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "DIV",
+      "targetClass": "brief-page",
+      "onPageDot": false,
+      "step": "0",
+      "pointerId": 2,
+      "pointerType": "touch",
+      "primary": true,
+      "x": 234,
+      "y": 397.3999938964844,
+      "buttonCode": -1,
+      "buttons": 1,
+      "detail": 0
+    },
+    {
+      "at": 1350.3999999999069,
+      "type": "touchmove",
+      "phase": "capture",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "image",
+      "targetClass": null,
+      "onPageDot": false,
+      "step": "0",
+      "touches": [
+        {
+          "id": 0,
+          "x": 234,
+          "y": 397.3999938964844
+        }
+      ]
+    },
+    {
+      "at": 1350.5,
+      "type": "touchmove",
+      "phase": "bubble",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "image",
+      "targetClass": null,
+      "onPageDot": false,
+      "step": "0",
+      "touches": [
+        {
+          "id": 0,
+          "x": 234,
+          "y": 397.3999938964844
+        }
+      ]
+    },
+    {
+      "at": 1383.6999999999534,
+      "type": "pointermove",
+      "phase": "capture",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "DIV",
+      "targetClass": "brief-page",
+      "onPageDot": false,
+      "step": "0",
+      "pointerId": 2,
+      "pointerType": "touch",
+      "primary": true,
+      "x": 253,
+      "y": 398.20001220703125,
+      "buttonCode": -1,
+      "buttons": 1,
+      "detail": 0
+    },
+    {
+      "at": 1383.6999999999534,
+      "type": "pointermove",
+      "phase": "bubble",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "DIV",
+      "targetClass": "brief-page",
+      "onPageDot": false,
+      "step": "0",
+      "pointerId": 2,
+      "pointerType": "touch",
+      "primary": true,
+      "x": 253,
+      "y": 398.20001220703125,
+      "buttonCode": -1,
+      "buttons": 1,
+      "detail": 0
+    },
+    {
+      "at": 1383.6999999999534,
+      "type": "touchmove",
+      "phase": "capture",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "image",
+      "targetClass": null,
+      "onPageDot": false,
+      "step": "0",
+      "touches": [
+        {
+          "id": 0,
+          "x": 253,
+          "y": 398.20001220703125
+        }
+      ]
+    },
+    {
+      "at": 1383.6999999999534,
+      "type": "touchmove",
+      "phase": "bubble",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "image",
+      "targetClass": null,
+      "onPageDot": false,
+      "step": "0",
+      "touches": [
+        {
+          "id": 0,
+          "x": 253,
+          "y": 398.20001220703125
+        }
+      ]
+    },
+    {
+      "at": 1417,
+      "type": "pointermove",
+      "phase": "capture",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "DIV",
+      "targetClass": "brief-page",
+      "onPageDot": false,
+      "step": "0",
+      "pointerId": 2,
+      "pointerType": "touch",
+      "primary": true,
+      "x": 272,
+      "y": 399,
+      "buttonCode": -1,
+      "buttons": 1,
+      "detail": 0
+    },
+    {
+      "at": 1417,
+      "type": "pointermove",
+      "phase": "bubble",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "DIV",
+      "targetClass": "brief-page",
+      "onPageDot": false,
+      "step": "0",
+      "pointerId": 2,
+      "pointerType": "touch",
+      "primary": true,
+      "x": 272,
+      "y": 399,
+      "buttonCode": -1,
+      "buttons": 1,
+      "detail": 0
+    },
+    {
+      "at": 1417,
+      "type": "touchmove",
+      "phase": "capture",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "image",
+      "targetClass": null,
+      "onPageDot": false,
+      "step": "0",
+      "touches": [
+        {
+          "id": 0,
+          "x": 272,
+          "y": 399
+        }
+      ]
+    },
+    {
+      "at": 1417,
+      "type": "touchmove",
+      "phase": "bubble",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "image",
+      "targetClass": null,
+      "onPageDot": false,
+      "step": "0",
+      "touches": [
+        {
+          "id": 0,
+          "x": 272,
+          "y": 399
+        }
+      ]
+    },
+    {
+      "at": 1433.8999999999069,
+      "type": "pointerup",
+      "phase": "capture",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "DIV",
+      "targetClass": "brief-page",
+      "onPageDot": false,
+      "step": "0",
+      "pointerId": 2,
+      "pointerType": "touch",
+      "primary": true,
+      "x": 272,
+      "y": 399,
+      "buttonCode": 0,
+      "buttons": 0,
+      "detail": 0
+    },
+    {
+      "at": 1442.3999999999069,
+      "type": "pointerup",
+      "phase": "bubble",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "DIV",
+      "targetClass": "brief-page",
+      "onPageDot": false,
+      "step": "1",
+      "pointerId": 2,
+      "pointerType": "touch",
+      "primary": true,
+      "x": 272,
+      "y": 399,
+      "buttonCode": 0,
+      "buttons": 0,
+      "detail": 0
+    },
+    {
+      "at": 1442.3999999999069,
+      "type": "lostpointercapture",
+      "phase": "capture",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "DIV",
+      "targetClass": "brief-page",
+      "onPageDot": false,
+      "step": "1",
+      "pointerId": 2,
+      "pointerType": "touch",
+      "primary": true,
+      "x": 272,
+      "y": 399,
+      "buttonCode": 0,
+      "buttons": 0,
+      "detail": 0
+    },
+    {
+      "at": 1442.3999999999069,
+      "type": "lostpointercapture",
+      "phase": "bubble",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "DIV",
+      "targetClass": "brief-page",
+      "onPageDot": false,
+      "step": "1",
+      "pointerId": 2,
+      "pointerType": "touch",
+      "primary": true,
+      "x": 272,
+      "y": 399,
+      "buttonCode": 0,
+      "buttons": 0,
+      "detail": 0
+    },
+    {
+      "at": 1442.5,
+      "type": "touchend",
+      "phase": "capture",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "image",
+      "targetClass": null,
+      "onPageDot": false,
+      "step": "1",
+      "touches": [
+        {
+          "id": 0,
+          "x": 272,
+          "y": 399
+        }
+      ]
+    },
+    {
+      "at": 1442.5999999998603,
+      "type": "touchend",
+      "phase": "bubble",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "image",
+      "targetClass": null,
+      "onPageDot": false,
+      "step": "1",
+      "touches": [
+        {
+          "id": 0,
+          "x": 272,
+          "y": 399
+        }
+      ]
+    },
+    {
+      "at": 1471,
+      "type": "pointerdown",
+      "phase": "capture",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "image",
+      "targetClass": null,
+      "onPageDot": false,
+      "step": "1",
+      "pointerId": 3,
+      "pointerType": "touch",
+      "primary": true,
+      "x": 177,
+      "y": 395,
+      "buttonCode": 0,
+      "buttons": 1,
+      "detail": 0
+    },
+    {
+      "at": 1471.0999999998603,
+      "type": "pointerdown",
+      "phase": "bubble",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "image",
+      "targetClass": null,
+      "onPageDot": false,
+      "step": "1",
+      "pointerId": 3,
+      "pointerType": "touch",
+      "primary": true,
+      "x": 177,
+      "y": 395,
+      "buttonCode": 0,
+      "buttons": 1,
+      "detail": 0
+    },
+    {
+      "at": 1471.0999999998603,
+      "type": "touchstart",
+      "phase": "capture",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "image",
+      "targetClass": null,
+      "onPageDot": false,
+      "step": "1",
+      "touches": [
+        {
+          "id": 0,
+          "x": 177,
+          "y": 395
+        }
+      ]
+    },
+    {
+      "at": 1471.1999999999534,
+      "type": "touchstart",
+      "phase": "bubble",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "image",
+      "targetClass": null,
+      "onPageDot": false,
+      "step": "1",
+      "touches": [
+        {
+          "id": 0,
+          "x": 177,
+          "y": 395
+        }
+      ]
+    },
+    {
+      "at": 1500.5,
+      "type": "gotpointercapture",
+      "phase": "capture",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "DIV",
+      "targetClass": "brief-page",
+      "onPageDot": false,
+      "step": "1",
+      "pointerId": 3,
+      "pointerType": "touch",
+      "primary": true,
+      "x": 158,
+      "y": 395.79998779296875,
+      "buttonCode": -1,
+      "buttons": 1,
+      "detail": 0
+    },
+    {
+      "at": 1500.5,
+      "type": "gotpointercapture",
+      "phase": "bubble",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "DIV",
+      "targetClass": "brief-page",
+      "onPageDot": false,
+      "step": "1",
+      "pointerId": 3,
+      "pointerType": "touch",
+      "primary": true,
+      "x": 158,
+      "y": 395.79998779296875,
+      "buttonCode": -1,
+      "buttons": 1,
+      "detail": 0
+    },
+    {
+      "at": 1500.5,
+      "type": "pointermove",
+      "phase": "capture",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "DIV",
+      "targetClass": "brief-page",
+      "onPageDot": false,
+      "step": "1",
+      "pointerId": 3,
+      "pointerType": "touch",
+      "primary": true,
+      "x": 158,
+      "y": 395.79998779296875,
+      "buttonCode": -1,
+      "buttons": 1,
+      "detail": 0
+    },
+    {
+      "at": 1500.5,
+      "type": "pointermove",
+      "phase": "bubble",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "DIV",
+      "targetClass": "brief-page",
+      "onPageDot": false,
+      "step": "1",
+      "pointerId": 3,
+      "pointerType": "touch",
+      "primary": true,
+      "x": 158,
+      "y": 395.79998779296875,
+      "buttonCode": -1,
+      "buttons": 1,
+      "detail": 0
+    },
+    {
+      "at": 1500.5,
+      "type": "touchmove",
+      "phase": "capture",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "image",
+      "targetClass": null,
+      "onPageDot": false,
+      "step": "1",
+      "touches": [
+        {
+          "id": 0,
+          "x": 158,
+          "y": 395.79998779296875
+        }
+      ]
+    },
+    {
+      "at": 1500.5,
+      "type": "touchmove",
+      "phase": "bubble",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "image",
+      "targetClass": null,
+      "onPageDot": false,
+      "step": "1",
+      "touches": [
+        {
+          "id": 0,
+          "x": 158,
+          "y": 395.79998779296875
+        }
+      ]
+    },
+    {
+      "at": 1533.6999999999534,
+      "type": "pointermove",
+      "phase": "capture",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "DIV",
+      "targetClass": "brief-page",
+      "onPageDot": false,
+      "step": "1",
+      "pointerId": 3,
+      "pointerType": "touch",
+      "primary": true,
+      "x": 139,
+      "y": 396.6000061035156,
+      "buttonCode": -1,
+      "buttons": 1,
+      "detail": 0
+    },
+    {
+      "at": 1533.6999999999534,
+      "type": "pointermove",
+      "phase": "bubble",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "DIV",
+      "targetClass": "brief-page",
+      "onPageDot": false,
+      "step": "1",
+      "pointerId": 3,
+      "pointerType": "touch",
+      "primary": true,
+      "x": 139,
+      "y": 396.6000061035156,
+      "buttonCode": -1,
+      "buttons": 1,
+      "detail": 0
+    },
+    {
+      "at": 1533.6999999999534,
+      "type": "touchmove",
+      "phase": "capture",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "image",
+      "targetClass": null,
+      "onPageDot": false,
+      "step": "1",
+      "touches": [
+        {
+          "id": 0,
+          "x": 139,
+          "y": 396.6000061035156
+        }
+      ]
+    },
+    {
+      "at": 1533.8000000000466,
+      "type": "touchmove",
+      "phase": "bubble",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "image",
+      "targetClass": null,
+      "onPageDot": false,
+      "step": "1",
+      "touches": [
+        {
+          "id": 0,
+          "x": 139,
+          "y": 396.6000061035156
+        }
+      ]
+    },
+    {
+      "at": 1567,
+      "type": "pointermove",
+      "phase": "capture",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "DIV",
+      "targetClass": "brief-page",
+      "onPageDot": false,
+      "step": "1",
+      "pointerId": 3,
+      "pointerType": "touch",
+      "primary": true,
+      "x": 120,
+      "y": 397.3999938964844,
+      "buttonCode": -1,
+      "buttons": 1,
+      "detail": 0
+    },
+    {
+      "at": 1567,
+      "type": "pointermove",
+      "phase": "bubble",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "DIV",
+      "targetClass": "brief-page",
+      "onPageDot": false,
+      "step": "1",
+      "pointerId": 3,
+      "pointerType": "touch",
+      "primary": true,
+      "x": 120,
+      "y": 397.3999938964844,
+      "buttonCode": -1,
+      "buttons": 1,
+      "detail": 0
+    },
+    {
+      "at": 1567,
+      "type": "touchmove",
+      "phase": "capture",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "image",
+      "targetClass": null,
+      "onPageDot": false,
+      "step": "1",
+      "touches": [
+        {
+          "id": 0,
+          "x": 120,
+          "y": 397.3999938964844
+        }
+      ]
+    },
+    {
+      "at": 1567.0999999998603,
+      "type": "touchmove",
+      "phase": "bubble",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "image",
+      "targetClass": null,
+      "onPageDot": false,
+      "step": "1",
+      "touches": [
+        {
+          "id": 0,
+          "x": 120,
+          "y": 397.3999938964844
+        }
+      ]
+    },
+    {
+      "at": 1600.3000000000466,
+      "type": "pointermove",
+      "phase": "capture",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "DIV",
+      "targetClass": "brief-page",
+      "onPageDot": false,
+      "step": "1",
+      "pointerId": 3,
+      "pointerType": "touch",
+      "primary": true,
+      "x": 101,
+      "y": 398.20001220703125,
+      "buttonCode": -1,
+      "buttons": 1,
+      "detail": 0
+    },
+    {
+      "at": 1600.3000000000466,
+      "type": "pointermove",
+      "phase": "bubble",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "DIV",
+      "targetClass": "brief-page",
+      "onPageDot": false,
+      "step": "1",
+      "pointerId": 3,
+      "pointerType": "touch",
+      "primary": true,
+      "x": 101,
+      "y": 398.20001220703125,
+      "buttonCode": -1,
+      "buttons": 1,
+      "detail": 0
+    },
+    {
+      "at": 1600.3000000000466,
+      "type": "touchmove",
+      "phase": "capture",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "image",
+      "targetClass": null,
+      "onPageDot": false,
+      "step": "1",
+      "touches": [
+        {
+          "id": 0,
+          "x": 101,
+          "y": 398.20001220703125
+        }
+      ]
+    },
+    {
+      "at": 1600.3999999999069,
+      "type": "touchmove",
+      "phase": "bubble",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "image",
+      "targetClass": null,
+      "onPageDot": false,
+      "step": "1",
+      "touches": [
+        {
+          "id": 0,
+          "x": 101,
+          "y": 398.20001220703125
+        }
+      ]
+    },
+    {
+      "at": 1633.8000000000466,
+      "type": "pointermove",
+      "phase": "capture",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "DIV",
+      "targetClass": "brief-page",
+      "onPageDot": false,
+      "step": "1",
+      "pointerId": 3,
+      "pointerType": "touch",
+      "primary": true,
+      "x": 82,
+      "y": 399,
+      "buttonCode": -1,
+      "buttons": 1,
+      "detail": 0
+    },
+    {
+      "at": 1633.8000000000466,
+      "type": "pointermove",
+      "phase": "bubble",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "DIV",
+      "targetClass": "brief-page",
+      "onPageDot": false,
+      "step": "1",
+      "pointerId": 3,
+      "pointerType": "touch",
+      "primary": true,
+      "x": 82,
+      "y": 399,
+      "buttonCode": -1,
+      "buttons": 1,
+      "detail": 0
+    },
+    {
+      "at": 1633.8000000000466,
+      "type": "touchmove",
+      "phase": "capture",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "image",
+      "targetClass": null,
+      "onPageDot": false,
+      "step": "1",
+      "touches": [
+        {
+          "id": 0,
+          "x": 82,
+          "y": 399
+        }
+      ]
+    },
+    {
+      "at": 1633.8999999999069,
+      "type": "touchmove",
+      "phase": "bubble",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "image",
+      "targetClass": null,
+      "onPageDot": false,
+      "step": "1",
+      "touches": [
+        {
+          "id": 0,
+          "x": 82,
+          "y": 399
+        }
+      ]
+    },
+    {
+      "at": 1650.5,
+      "type": "pointerup",
+      "phase": "capture",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "DIV",
+      "targetClass": "brief-page",
+      "onPageDot": false,
+      "step": "1",
+      "pointerId": 3,
+      "pointerType": "touch",
+      "primary": true,
+      "x": 82,
+      "y": 399,
+      "buttonCode": 0,
+      "buttons": 0,
+      "detail": 0
+    },
+    {
+      "at": 1658.5,
+      "type": "pointerup",
+      "phase": "bubble",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "DIV",
+      "targetClass": "brief-page",
+      "onPageDot": false,
+      "step": "0",
+      "pointerId": 3,
+      "pointerType": "touch",
+      "primary": true,
+      "x": 82,
+      "y": 399,
+      "buttonCode": 0,
+      "buttons": 0,
+      "detail": 0
+    },
+    {
+      "at": 1658.5,
+      "type": "lostpointercapture",
+      "phase": "capture",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "DIV",
+      "targetClass": "brief-page",
+      "onPageDot": false,
+      "step": "0",
+      "pointerId": 3,
+      "pointerType": "touch",
+      "primary": true,
+      "x": 82,
+      "y": 399,
+      "buttonCode": 0,
+      "buttons": 0,
+      "detail": 0
+    },
+    {
+      "at": 1658.5,
+      "type": "lostpointercapture",
+      "phase": "bubble",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "DIV",
+      "targetClass": "brief-page",
+      "onPageDot": false,
+      "step": "0",
+      "pointerId": 3,
+      "pointerType": "touch",
+      "primary": true,
+      "x": 82,
+      "y": 399,
+      "buttonCode": 0,
+      "buttons": 0,
+      "detail": 0
+    },
+    {
+      "at": 1658.6999999999534,
+      "type": "touchend",
+      "phase": "capture",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "image",
+      "targetClass": null,
+      "onPageDot": false,
+      "step": "0",
+      "touches": [
+        {
+          "id": 0,
+          "x": 82,
+          "y": 399
+        }
+      ]
+    },
+    {
+      "at": 1658.6999999999534,
+      "type": "touchend",
+      "phase": "bubble",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "image",
+      "targetClass": null,
+      "onPageDot": false,
+      "step": "0",
+      "touches": [
+        {
+          "id": 0,
+          "x": 82,
+          "y": 399
+        }
+      ]
+    },
+    {
+      "at": 1687.6999999999534,
+      "type": "pointerdown",
+      "phase": "capture",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "image",
+      "targetClass": null,
+      "onPageDot": false,
+      "step": "0",
+      "pointerId": 4,
+      "pointerType": "touch",
+      "primary": true,
+      "x": 177,
+      "y": 395,
+      "buttonCode": 0,
+      "buttons": 1,
+      "detail": 0
+    },
+    {
+      "at": 1687.6999999999534,
+      "type": "pointerdown",
+      "phase": "bubble",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "image",
+      "targetClass": null,
+      "onPageDot": false,
+      "step": "0",
+      "pointerId": 4,
+      "pointerType": "touch",
+      "primary": true,
+      "x": 177,
+      "y": 395,
+      "buttonCode": 0,
+      "buttons": 1,
+      "detail": 0
+    },
+    {
+      "at": 1687.8000000000466,
+      "type": "touchstart",
+      "phase": "capture",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "image",
+      "targetClass": null,
+      "onPageDot": false,
+      "step": "0",
+      "touches": [
+        {
+          "id": 0,
+          "x": 177,
+          "y": 395
+        }
+      ]
+    },
+    {
+      "at": 1687.8000000000466,
+      "type": "touchstart",
+      "phase": "bubble",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "image",
+      "targetClass": null,
+      "onPageDot": false,
+      "step": "0",
+      "touches": [
+        {
+          "id": 0,
+          "x": 177,
+          "y": 395
+        }
+      ]
+    },
+    {
+      "at": 1717.1999999999534,
+      "type": "gotpointercapture",
+      "phase": "capture",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "DIV",
+      "targetClass": "brief-page",
+      "onPageDot": false,
+      "step": "0",
+      "pointerId": 4,
+      "pointerType": "touch",
+      "primary": true,
+      "x": 177.60000610351562,
+      "y": 379.3999938964844,
+      "buttonCode": -1,
+      "buttons": 1,
+      "detail": 0
+    },
+    {
+      "at": 1717.1999999999534,
+      "type": "gotpointercapture",
+      "phase": "bubble",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "DIV",
+      "targetClass": "brief-page",
+      "onPageDot": false,
+      "step": "0",
+      "pointerId": 4,
+      "pointerType": "touch",
+      "primary": true,
+      "x": 177.60000610351562,
+      "y": 379.3999938964844,
+      "buttonCode": -1,
+      "buttons": 1,
+      "detail": 0
+    },
+    {
+      "at": 1717.1999999999534,
+      "type": "pointermove",
+      "phase": "capture",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "DIV",
+      "targetClass": "brief-page",
+      "onPageDot": false,
+      "step": "0",
+      "pointerId": 4,
+      "pointerType": "touch",
+      "primary": true,
+      "x": 177.60000610351562,
+      "y": 379.3999938964844,
+      "buttonCode": -1,
+      "buttons": 1,
+      "detail": 0
+    },
+    {
+      "at": 1717.1999999999534,
+      "type": "pointermove",
+      "phase": "bubble",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "DIV",
+      "targetClass": "brief-page",
+      "onPageDot": false,
+      "step": "0",
+      "pointerId": 4,
+      "pointerType": "touch",
+      "primary": true,
+      "x": 177.60000610351562,
+      "y": 379.3999938964844,
+      "buttonCode": -1,
+      "buttons": 1,
+      "detail": 0
+    },
+    {
+      "at": 1717.3000000000466,
+      "type": "touchmove",
+      "phase": "capture",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "image",
+      "targetClass": null,
+      "onPageDot": false,
+      "step": "0",
+      "touches": [
+        {
+          "id": 0,
+          "x": 177.60000610351562,
+          "y": 379.3999938964844
+        }
+      ]
+    },
+    {
+      "at": 1717.3000000000466,
+      "type": "touchmove",
+      "phase": "bubble",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "image",
+      "targetClass": null,
+      "onPageDot": false,
+      "step": "0",
+      "touches": [
+        {
+          "id": 0,
+          "x": 177.60000610351562,
+          "y": 379.3999938964844
+        }
+      ]
+    },
+    {
+      "at": 1717.6999999999534,
+      "type": "pointercancel",
+      "phase": "capture",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "DIV",
+      "targetClass": "brief-page",
+      "onPageDot": false,
+      "step": "0",
+      "pointerId": 4,
+      "pointerType": "touch",
+      "primary": true,
+      "x": 0,
+      "y": 0,
+      "buttonCode": 0,
+      "buttons": 0,
+      "detail": 0
+    },
+    {
+      "at": 1717.8000000000466,
+      "type": "pointercancel",
+      "phase": "bubble",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "DIV",
+      "targetClass": "brief-page",
+      "onPageDot": false,
+      "step": "0",
+      "pointerId": 4,
+      "pointerType": "touch",
+      "primary": true,
+      "x": 0,
+      "y": 0,
+      "buttonCode": 0,
+      "buttons": 0,
+      "detail": 0
+    },
+    {
+      "at": 1717.8000000000466,
+      "type": "lostpointercapture",
+      "phase": "capture",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "DIV",
+      "targetClass": "brief-page",
+      "onPageDot": false,
+      "step": "0",
+      "pointerId": 4,
+      "pointerType": "touch",
+      "primary": true,
+      "x": 0,
+      "y": 0,
+      "buttonCode": 0,
+      "buttons": 0,
+      "detail": 0
+    },
+    {
+      "at": 1717.8000000000466,
+      "type": "lostpointercapture",
+      "phase": "bubble",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "DIV",
+      "targetClass": "brief-page",
+      "onPageDot": false,
+      "step": "0",
+      "pointerId": 4,
+      "pointerType": "touch",
+      "primary": true,
+      "x": 0,
+      "y": 0,
+      "buttonCode": 0,
+      "buttons": 0,
+      "detail": 0
+    },
+    {
+      "at": 1750.8999999999069,
+      "type": "touchmove",
+      "phase": "capture",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "image",
+      "targetClass": null,
+      "onPageDot": false,
+      "step": "0",
+      "touches": [
+        {
+          "id": 0,
+          "x": 178.1999969482422,
+          "y": 363.79998779296875
+        }
+      ]
+    },
+    {
+      "at": 1751.0999999998603,
+      "type": "touchmove",
+      "phase": "bubble",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "image",
+      "targetClass": null,
+      "onPageDot": false,
+      "step": "0",
+      "touches": [
+        {
+          "id": 0,
+          "x": 178.1999969482422,
+          "y": 363.79998779296875
+        }
+      ]
+    },
+    {
+      "at": 1817.3000000000466,
+      "type": "touchmove",
+      "phase": "capture",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "image",
+      "targetClass": null,
+      "onPageDot": false,
+      "step": "0",
+      "touches": [
+        {
+          "id": 0,
+          "x": 178.8000030517578,
+          "y": 348.20001220703125
+        }
+      ]
+    },
+    {
+      "at": 1817.3000000000466,
+      "type": "touchmove",
+      "phase": "bubble",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "image",
+      "targetClass": null,
+      "onPageDot": false,
+      "step": "0",
+      "touches": [
+        {
+          "id": 0,
+          "x": 178.8000030517578,
+          "y": 348.20001220703125
+        }
+      ]
+    },
+    {
+      "at": 1850.5999999998603,
+      "type": "touchmove",
+      "phase": "capture",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "image",
+      "targetClass": null,
+      "onPageDot": false,
+      "step": "0",
+      "touches": [
+        {
+          "id": 0,
+          "x": 179.39999389648438,
+          "y": 332.6000061035156
+        }
+      ]
+    },
+    {
+      "at": 1850.6999999999534,
+      "type": "touchmove",
+      "phase": "bubble",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "image",
+      "targetClass": null,
+      "onPageDot": false,
+      "step": "0",
+      "touches": [
+        {
+          "id": 0,
+          "x": 179.39999389648438,
+          "y": 332.6000061035156
+        }
+      ]
+    },
+    {
+      "at": 1883.8999999999069,
+      "type": "touchmove",
+      "phase": "capture",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "image",
+      "targetClass": null,
+      "onPageDot": false,
+      "step": "0",
+      "touches": [
+        {
+          "id": 0,
+          "x": 180,
+          "y": 317
+        }
+      ]
+    },
+    {
+      "at": 1884,
+      "type": "touchmove",
+      "phase": "bubble",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "image",
+      "targetClass": null,
+      "onPageDot": false,
+      "step": "0",
+      "touches": [
+        {
+          "id": 0,
+          "x": 180,
+          "y": 317
+        }
+      ]
+    },
+    {
+      "at": 1884.0999999998603,
+      "type": "touchend",
+      "phase": "capture",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "image",
+      "targetClass": null,
+      "onPageDot": false,
+      "step": "0",
+      "touches": [
+        {
+          "id": 0,
+          "x": 180,
+          "y": 317
+        }
+      ]
+    },
+    {
+      "at": 1884.0999999998603,
+      "type": "touchend",
+      "phase": "bubble",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "image",
+      "targetClass": null,
+      "onPageDot": false,
+      "step": "0",
+      "touches": [
+        {
+          "id": 0,
+          "x": 180,
+          "y": 317
+        }
+      ]
+    },
+    {
+      "at": 1951.3999999999069,
+      "type": "pointerdown",
+      "phase": "capture",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "I",
+      "targetClass": null,
+      "button": "Go to lesson page 4: Jump to capture",
+      "onPageDot": true,
+      "step": "0",
+      "pointerId": 5,
+      "pointerType": "touch",
+      "primary": true,
+      "x": 125,
+      "y": 587.8200073242188,
+      "buttonCode": 0,
+      "buttons": 1,
+      "detail": 0
+    },
+    {
+      "at": 1951.3999999999069,
+      "type": "pointerdown",
+      "phase": "bubble",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "I",
+      "targetClass": null,
+      "button": "Go to lesson page 4: Jump to capture",
+      "onPageDot": true,
+      "step": "0",
+      "pointerId": 5,
+      "pointerType": "touch",
+      "primary": true,
+      "x": 125,
+      "y": 587.8200073242188,
+      "buttonCode": 0,
+      "buttons": 1,
+      "detail": 0
+    },
+    {
+      "at": 1951.5,
+      "type": "touchstart",
+      "phase": "capture",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "I",
+      "targetClass": null,
+      "button": "Go to lesson page 4: Jump to capture",
+      "onPageDot": true,
+      "step": "0",
+      "touches": [
+        {
+          "id": 0,
+          "x": 125,
+          "y": 587.8200073242188
+        }
+      ]
+    },
+    {
+      "at": 1951.5999999998603,
+      "type": "touchstart",
+      "phase": "bubble",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "I",
+      "targetClass": null,
+      "button": "Go to lesson page 4: Jump to capture",
+      "onPageDot": true,
+      "step": "0",
+      "touches": [
+        {
+          "id": 0,
+          "x": 125,
+          "y": 587.8200073242188
+        }
+      ]
+    },
+    {
+      "at": 1951.5999999998603,
+      "type": "gotpointercapture",
+      "phase": "capture",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "I",
+      "targetClass": null,
+      "button": "Go to lesson page 4: Jump to capture",
+      "onPageDot": true,
+      "step": "0",
+      "pointerId": 5,
+      "pointerType": "touch",
+      "primary": true,
+      "x": 125,
+      "y": 587.8200073242188,
+      "buttonCode": 0,
+      "buttons": 0,
+      "detail": 0
+    },
+    {
+      "at": 1951.5999999998603,
+      "type": "gotpointercapture",
+      "phase": "bubble",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "I",
+      "targetClass": null,
+      "button": "Go to lesson page 4: Jump to capture",
+      "onPageDot": true,
+      "step": "0",
+      "pointerId": 5,
+      "pointerType": "touch",
+      "primary": true,
+      "x": 125,
+      "y": 587.8200073242188,
+      "buttonCode": 0,
+      "buttons": 0,
+      "detail": 0
+    },
+    {
+      "at": 1951.5999999998603,
+      "type": "pointerup",
+      "phase": "capture",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "I",
+      "targetClass": null,
+      "button": "Go to lesson page 4: Jump to capture",
+      "onPageDot": true,
+      "step": "0",
+      "pointerId": 5,
+      "pointerType": "touch",
+      "primary": true,
+      "x": 125,
+      "y": 587.8200073242188,
+      "buttonCode": 0,
+      "buttons": 0,
+      "detail": 0
+    },
+    {
+      "at": 1951.5999999998603,
+      "type": "pointerup",
+      "phase": "bubble",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "I",
+      "targetClass": null,
+      "button": "Go to lesson page 4: Jump to capture",
+      "onPageDot": true,
+      "step": "0",
+      "pointerId": 5,
+      "pointerType": "touch",
+      "primary": true,
+      "x": 125,
+      "y": 587.8200073242188,
+      "buttonCode": 0,
+      "buttons": 0,
+      "detail": 0
+    },
+    {
+      "at": 1951.5999999998603,
+      "type": "lostpointercapture",
+      "phase": "capture",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "I",
+      "targetClass": null,
+      "button": "Go to lesson page 4: Jump to capture",
+      "onPageDot": true,
+      "step": "0",
+      "pointerId": 5,
+      "pointerType": "touch",
+      "primary": true,
+      "x": 125,
+      "y": 587.8200073242188,
+      "buttonCode": 0,
+      "buttons": 0,
+      "detail": 0
+    },
+    {
+      "at": 1951.6999999999534,
+      "type": "lostpointercapture",
+      "phase": "bubble",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "I",
+      "targetClass": null,
+      "button": "Go to lesson page 4: Jump to capture",
+      "onPageDot": true,
+      "step": "0",
+      "pointerId": 5,
+      "pointerType": "touch",
+      "primary": true,
+      "x": 125,
+      "y": 587.8200073242188,
+      "buttonCode": 0,
+      "buttons": 0,
+      "detail": 0
+    },
+    {
+      "at": 1951.6999999999534,
+      "type": "touchend",
+      "phase": "capture",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "I",
+      "targetClass": null,
+      "button": "Go to lesson page 4: Jump to capture",
+      "onPageDot": true,
+      "step": "0",
+      "touches": [
+        {
+          "id": 0,
+          "x": 125,
+          "y": 587.8200073242188
+        }
+      ]
+    },
+    {
+      "at": 1951.6999999999534,
+      "type": "touchend",
+      "phase": "bubble",
+      "trusted": true,
+      "defaultPrevented": false,
+      "target": "I",
+      "targetClass": null,
+      "button": "Go to lesson page 4: Jump to capture",
+      "onPageDot": true,
+      "step": "0",
+      "touches": [
+        {
+          "id": 0,
+          "x": 125,
+          "y": 587.8200073242188
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "failure": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('dialog').getByRole('heading', { name: 'Jump to capture' })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').getByRole('heading', { name: 'Jump to capture' })\u001b[22m\n"
+}

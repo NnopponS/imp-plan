@@ -1,0 +1,132 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> mind-arena@0.1.0 test:e2e
+> playwright test tests/e2e/lesson-touch-probe.spec.ts --repeat-each=5 --workers=1 --retries=0 --trace=on --output=test-results-lesson-probe-minimal --reporter=line,json
+
+[1A[2K[2m[WebServer] [22m(node:33) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1A[2K[2m[WebServer] [22m(node:42) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1A[2K[2m[WebServer] [22mnpm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+[1A[2K[2m[WebServer] [22m(node:55) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 5 tests using 1 worker
+
+[1A[2K(node:73) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:73) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[1/5] tests/e2e/lesson-touch-probe.spec.ts:58:1 › diagnostic: exact Bagh touch sequence and page-four event delivery
+[1A[2K  1) tests/e2e/lesson-touch-probe.spec.ts:58:1 › diagnostic: exact Bagh touch sequence and page-four event delivery 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m([22m[2m)[22m failed
+
+    Locator: getByRole('dialog').getByRole('heading', { name: 'Jump to capture' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+    [2m  - Expect "toBeVisible" with timeout 5000ms[22m
+    [2m  - waiting for getByRole('dialog').getByRole('heading', { name: 'Jump to capture' })[22m
+
+
+      93 |   if(screenshots)await page.screenshot({path:info.outputPath('after-page-four-tap.png')})
+      94 |   // Retain the original assertion; do not replace the tap or force page state.
+    > 95 |   await expect(dialog.getByRole('heading',{name:'Jump to capture'})).toBeVisible()
+         |                                                                      ^
+      96 |   await expect(dialog.getByRole('button',{name:'Enter match'})).toBeInViewport({ratio:1})
+      97 |   if(screenshots)await dialog.screenshot({path:info.outputPath('bagh-mobile.png')})
+      98 |   await expect(dialog.getByRole('timer')).toHaveCount(0)
+        at /workspace/scratch/ca8658f78d55/imp-plan-release/tests/e2e/lesson-touch-probe.spec.ts:95:70
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-lesson-probe-minimal/lesson-touch-probe-diagnos-99e5c-nd-page-four-event-delivery/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-lesson-probe-minimal/lesson-touch-probe-diagnos-99e5c-nd-page-four-event-delivery/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[1A[2K(node:160) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:160) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[2/5] tests/e2e/lesson-touch-probe.spec.ts:58:1 › diagnostic: exact Bagh touch sequence and page-four event delivery
+[1A[2K(node:242) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:242) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[3/5] tests/e2e/lesson-touch-probe.spec.ts:58:1 › diagnostic: exact Bagh touch sequence and page-four event delivery
+[1A[2K(node:323) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:323) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[4/5] tests/e2e/lesson-touch-probe.spec.ts:58:1 › diagnostic: exact Bagh touch sequence and page-four event delivery
+[1A[2K(node:403) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:403) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[5/5] tests/e2e/lesson-touch-probe.spec.ts:58:1 › diagnostic: exact Bagh touch sequence and page-four event delivery
+[1A[2K  2) tests/e2e/lesson-touch-probe.spec.ts:58:1 › diagnostic: exact Bagh touch sequence and page-four event delivery 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m([22m[2m)[22m failed
+
+    Locator: getByRole('dialog').getByRole('heading', { name: 'Jump to capture' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+    [2m  - Expect "toBeVisible" with timeout 5000ms[22m
+    [2m  - waiting for getByRole('dialog').getByRole('heading', { name: 'Jump to capture' })[22m
+
+
+      93 |   if(screenshots)await page.screenshot({path:info.outputPath('after-page-four-tap.png')})
+      94 |   // Retain the original assertion; do not replace the tap or force page state.
+    > 95 |   await expect(dialog.getByRole('heading',{name:'Jump to capture'})).toBeVisible()
+         |                                                                      ^
+      96 |   await expect(dialog.getByRole('button',{name:'Enter match'})).toBeInViewport({ratio:1})
+      97 |   if(screenshots)await dialog.screenshot({path:info.outputPath('bagh-mobile.png')})
+      98 |   await expect(dialog.getByRole('timer')).toHaveCount(0)
+        at /workspace/scratch/ca8658f78d55/imp-plan-release/tests/e2e/lesson-touch-probe.spec.ts:95:70
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-lesson-probe-minimal/lesson-touch-probe-diagnos-99e5c-nd-page-four-event-delivery-repeat4/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-lesson-probe-minimal/lesson-touch-probe-diagnos-99e5c-nd-page-four-event-delivery-repeat4/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[1A[2K  2 failed
+    tests/e2e/lesson-touch-probe.spec.ts:58:1 › diagnostic: exact Bagh touch sequence and page-four event delivery 
+    tests/e2e/lesson-touch-probe.spec.ts:58:1 › diagnostic: exact Bagh touch sequence and page-four event delivery 
+  3 passed (27.0s)

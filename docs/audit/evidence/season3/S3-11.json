@@ -1,0 +1,133 @@
+{
+  "id": "S3-11",
+  "game": "heavy13",
+  "title": "Heavy 13",
+  "build": "production",
+  "seed": 20261129,
+  "clock": "Playwright controlled; accelerated ten-minute match cap",
+  "mode": "accountless local practice",
+  "network": "external requests blocked; no room created",
+  "fullGameWin": "not tested by this sweep; see separately mapped game-specific tests",
+  "status": "passed",
+  "screens": [
+    "docs/audit/evidence/season3/S3-11-action.png"
+  ],
+  "steps": [
+    {
+      "type": "click",
+      "label": "Browse games"
+    },
+    {
+      "type": "change",
+      "label": "",
+      "value": "Heavy 13"
+    },
+    {
+      "type": "click",
+      "label": "Practice Heavy 13"
+    },
+    {
+      "type": "click",
+      "label": "Match limitNo limit"
+    },
+    {
+      "type": "change",
+      "label": "",
+      "value": "10"
+    },
+    {
+      "type": "click",
+      "label": "Apply match limit"
+    },
+    {
+      "type": "click",
+      "label": "Start match"
+    },
+    {
+      "type": "keydown",
+      "label": "Board focus",
+      "value": "Enter"
+    },
+    {
+      "type": "click",
+      "label": "Board focus"
+    },
+    {
+      "type": "keydown",
+      "label": "Exit focus",
+      "value": "Escape"
+    },
+    {
+      "type": "click",
+      "label": "Number 6"
+    },
+    {
+      "type": "click",
+      "label": "Rainbow, 1 left"
+    },
+    {
+      "type": "click",
+      "label": "Lock pair privately"
+    },
+    {
+      "type": "click",
+      "label": "Place on Green"
+    },
+    {
+      "type": "click",
+      "label": "Rematch"
+    },
+    {
+      "type": "click",
+      "label": "Leave room"
+    }
+  ],
+  "layout": [
+    {
+      "width": 320,
+      "height": 568,
+      "documentWidth": 320,
+      "viewport": 320,
+      "tableWidth": 310,
+      "tableScrollWidth": 308
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "documentWidth": 568,
+      "viewport": 568,
+      "tableWidth": 554,
+      "tableScrollWidth": 552
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "documentWidth": 768,
+      "viewport": 768,
+      "tableWidth": 750,
+      "tableScrollWidth": 748
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "documentWidth": 1440,
+      "viewport": 1440,
+      "tableWidth": 1412,
+      "tableScrollWidth": 1410
+    }
+  ],
+  "setupText": "SEASON 3\n\nHeavy 13\nBoard preview\nHow to play\nChange game",
+  "seats": "SEASON 3\n\nHeavy 13\nBoard preview\nHow to play\nChange game",
+  "objective": "Swipe or drag right for the next page and left to go back. You can also use the arrow keys or choose a page mark.\nPreparing example…\nSwipe right\nFIELD GUIDE · 01 / 02\nLock a pair\n\nChoose one number and one color. Rainbow acts first and can use any stand.",
+  "action": {
+    "accepted": "Locked Number 6 with Rainbow and legally placed on Green.",
+    "nextPhase": "Round 2 is visible after placements.",
+    "disallowed": "Lock pair privately is disabled before number and color selection."
+  },
+  "afterAction": "Match time\n9:57\nBalance the three stands\nRound 2 / 14\nHand 1 of 2\n25 s\n\nChoose one number and one color.\n\n◆ Red\n0 / 13\nEmpty\n▲ Green\n9 / 13\n● Blue\n0 / 13\nEmpty\nYour private selection\nOnly you can see it until reveal\n\n01 · NUMBER\n\n02 · COLOR\n\n◆\nRed\n×2\n▲\nGreen\n×2\n●\nBlue\n×2\n✦\nRainbow\n×0\nLock pair privately\nPlayer\n0 penalties\nBot 1 ◈ Marker\n0 penalties\nHow to play\nReturn to lobby",
+  "terminal": "MATCH RECORD\nNo winner or league points for this game.\n\nHEAVY 13\n\nMatch time expired\n\nNo public board snapshot for this game.\n\nShare result\nSave result image\nBrowse games\n(opens in a new tab)\nShared cards use seat numbers, not nicknames.\n\nReturn to lobby\nRematch",
+  "rematch": "Fresh table visible; prior result removed",
+  "exit": "Returned to originating catalog control with keyboard focus",
+  "url": "http://127.0.0.1:4384/imp-plan/#play",
+  "errors": []
+}

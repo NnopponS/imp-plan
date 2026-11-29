@@ -1,0 +1,55 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[1A[2K[2m[WebServer] [22m(node:32) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1A[2K[2m[WebServer] [22mnpm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+[1A[2K[2m[WebServer] [22m(node:45) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 2 tests using 1 worker
+
+[1A[2K(node:63) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:63) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[1/2] tests/audit/catalog-journeys.spec.ts:29:3 › S2-04 Time Auction: production controls, timeout, rematch and exit
+[1A[2K[2/2] tests/audit/catalog-journeys.spec.ts:29:3 › S2-16 Knight's Tour: production controls, timeout, rematch and exit
+[1A[2K  1) tests/audit/catalog-journeys.spec.ts:29:3 › S2-16 Knight's Tour: production controls, timeout, rematch and exit 
+
+    Error: locator.fill: Error: strict mode violation: getByLabel('Minutes', { exact: true }) resolved to 2 elements:
+        1) <section data-dial="true" role="radiogroup" class="instrument" aria-labelledby="_r_8_">…</section> aka getByRole('radiogroup', { name: 'Minutes' })
+        2) <input min="0" max="90" step="1" value="5" required="" type="number" inputmode="numeric"/> aka getByRole('spinbutton', { name: 'Minutes' })
+
+    Call log:
+    [2m  - waiting for getByLabel('Minutes', { exact: true })[22m
+
+
+      62 |    log.seats=await page.locator('.party-roster').innerText().catch(()=>'See setup screenshot and mapped seat tests')
+      63 |    await page.getByText('Match limit',{exact:true}).click()
+    > 64 |    await page.getByLabel('Minutes',{exact:true}).fill('10')
+         |                                                  ^
+      65 |    await page.getByLabel('Seconds',{exact:true}).fill('0')
+      66 |    await page.getByRole('button',{name:'Apply match limit',exact:true}).click()
+      67 |    await page.getByRole('button',{name:'Start match',exact:true}).tap()
+        at /workspace/scratch/ca8658f78d55/imp-plan/tests/audit/catalog-journeys.spec.ts:64:50
+
+    Error Context: test-results-audit/catalog-journeys-S2-16-Kni-e89db-ls-timeout-rematch-and-exit/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-audit/catalog-journeys-S2-16-Kni-e89db-ls-timeout-rematch-and-exit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-audit/catalog-journeys-S2-16-Kni-e89db-ls-timeout-rematch-and-exit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[1A[2K  1 failed
+    tests/audit/catalog-journeys.spec.ts:29:3 › S2-16 Knight's Tour: production controls, timeout, rematch and exit 
+  1 passed (26.3s)

@@ -1,0 +1,2468 @@
+{
+  "config": {
+    "configFile": "/workspace/scratch/ca8658f78d55/imp-plan-release/playwright.audit.config.ts",
+    "rootDir": "/workspace/scratch/ca8658f78d55/imp-plan-release/tests/audit",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "line"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/workspace/scratch/ca8658f78d55/imp-plan-release/test-results-audit-release",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/workspace/scratch/ca8658f78d55/imp-plan-release/tests/audit",
+        "testIgnore": [],
+        "testMatch": [
+          "catalog-journeys.spec.ts",
+          "player-guidance.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.56.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run preview -- --host 127.0.0.1 --port 4283 --strictPort",
+      "url": "http://127.0.0.1:4283/imp-plan/",
+      "reuseExistingServer": false
+    }
+  },
+  "suites": [
+    {
+      "title": "catalog-journeys.spec.ts",
+      "file": "catalog-journeys.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S1-01 The Virus Game: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2430,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:27:02.237Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-3102196d339c3184da19",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S1-02 Cooperative Puzzle: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1972,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:27:04.805Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-022b36cfb08a94610d10",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S1-03 Rules Race: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1785,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:27:06.784Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-a5837de4a25cb823c83a",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S1-04 Fragments of Memory: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2049,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:27:08.579Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-65f0731c507fefa1af93",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S1-05 Secret Number: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1930,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:27:10.635Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-12458f56ba13bc81e96d",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S1-06 Word Tower: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1996,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:27:12.573Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-598978794cb168f794c4",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S1-07 Zoo: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2071,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:27:14.578Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-31dff4055491180dd135",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S1-08 Scale Game: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2328,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:27:16.663Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-4fb16ea633d0fd46a7d7",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S1-09 Laying Grass: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2276,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:27:19.004Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-621f87d4f398e6b70b82",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S1-10 Montage: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2386,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:27:21.296Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-c5b79c8af31bae934e31",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S1-11 Equation High-Low: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1989,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:27:23.692Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-f4d3481f93b75ee809db",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S1-12 Four-Player Three in a Row: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1969,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:27:25.687Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-1f129c31e96a289f6f5d",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S1-13 Blind Gomoku: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2273,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:27:27.663Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-67a659293d4f186f1b76",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S1-14 Nine Men's Morris: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2082,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:27:29.947Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-857f1bdb88d5edeea383",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S1-15 Hexagon: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2534,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:27:32.035Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-4a8bf49f7381448251b2",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S1-16 Dice Poker: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2133,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:27:34.577Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-843aedf4d399b81c3608",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S1-17 Prison Puzzle: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2074,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:27:36.718Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-850fa8a1d4d044447cc3",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S1-18 Piece / Secret Chamber Unlock: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2159,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:27:38.800Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-69e44600c9727042dc34",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S2-01 Crooked Cops / Corrupt Police: production controls, timeout, rematch and exit",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 10015,
+                  "error": {
+                    "message": "TimeoutError: locator.tap: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('region', { name: 'Crooked Cops table', exact: true }).getByRole('button', { name: 'Seal stay', exact: true })\u001b[22m\n",
+                    "stack": "TimeoutError: locator.tap: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('region', { name: 'Crooked Cops table', exact: true }).getByRole('button', { name: 'Seal stay', exact: true })\u001b[22m\n\n    at crookedCops (/workspace/scratch/ca8658f78d55/imp-plan-release/tests/audit/season2-actions.ts:14:80)\n    at /workspace/scratch/ca8658f78d55/imp-plan-release/tests/audit/catalog-journeys.spec.ts:97:15",
+                    "location": {
+                      "file": "/workspace/scratch/ca8658f78d55/imp-plan-release/tests/audit/season2-actions.ts",
+                      "column": 80,
+                      "line": 14
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mseason2-actions.ts:14\n\n  12 |   await t.getByRole('button',{name:'Open private dossier',exact:true}).tap()\n  13 |   const phase=await t.getAttribute('data-cops-phase')\n> 14 |   if(phase==='route')await t.getByRole('button',{name:'Seal stay',exact:true}).tap()\n     |                                                                                ^\n  15 |   else if(phase==='patrol')await t.getByRole('button',{name:'Attempt arrest here',exact:true}).tap()\n  16 |   else throw Error('Unexpected initial Cops phase: '+phase)\n  17 |   await p.clock.fastForward(1800)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/scratch/ca8658f78d55/imp-plan-release/tests/audit/season2-actions.ts",
+                        "column": 80,
+                        "line": 14
+                      },
+                      "message": "TimeoutError: locator.tap: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('region', { name: 'Crooked Cops table', exact: true }).getByRole('button', { name: 'Seal stay', exact: true })\u001b[22m\n\n\n   at season2-actions.ts:14\n\n  12 |   await t.getByRole('button',{name:'Open private dossier',exact:true}).tap()\n  13 |   const phase=await t.getAttribute('data-cops-phase')\n> 14 |   if(phase==='route')await t.getByRole('button',{name:'Seal stay',exact:true}).tap()\n     |                                                                                ^\n  15 |   else if(phase==='patrol')await t.getByRole('button',{name:'Attempt arrest here',exact:true}).tap()\n  16 |   else throw Error('Unexpected initial Cops phase: '+phase)\n  17 |   await p.clock.fastForward(1800)\n    at crookedCops (/workspace/scratch/ca8658f78d55/imp-plan-release/tests/audit/season2-actions.ts:14:80)\n    at /workspace/scratch/ca8658f78d55/imp-plan-release/tests/audit/catalog-journeys.spec.ts:97:15"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:27:40.969Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/scratch/ca8658f78d55/imp-plan-release/test-results-audit-release/catalog-journeys-S2-01-Cro-d595e-ls-timeout-rematch-and-exit/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/workspace/scratch/ca8658f78d55/imp-plan-release/test-results-audit-release/catalog-journeys-S2-01-Cro-d595e-ls-timeout-rematch-and-exit/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/scratch/ca8658f78d55/imp-plan-release/tests/audit/season2-actions.ts",
+                    "column": 80,
+                    "line": 14
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-51eda62948249f7164c5",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S2-02 Remove One: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2276,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:27:51.924Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-6de81ac78a12ea40a690",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S2-03 Unknown: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1848,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:27:54.329Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-72f55ba5a04cba872131",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S2-04 Time Auction: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1869,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:27:56.184Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-3b905878903949a19ce7",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S2-05 Halloween Monster: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2087,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:27:58.061Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-ec362603cc11b101834a",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S2-06 Sniper Hold'em: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2652,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:28:00.158Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-fcc159ba7cb676b9317e",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S2-07 Treasure Island: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14013,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:28:02.816Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-3ade3969362608d57442",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S2-08 Triple Dice: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2419,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:28:16.839Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-0bb258584c1144aa225f",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S2-09 Balance Mancala: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2551,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:28:19.270Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-c3a24341fca55ec791a9",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S2-10 Wall Go: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1974,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:28:21.831Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-dc5407b37ecd8e8ea648",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S2-11 Doubt and Bet: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2522,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:28:23.811Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-eeffdb86764166254824",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S2-12 Equation Pyramid: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1941,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:28:26.345Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-557c7f7a9d73882b36cf",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S2-13 Big Small: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1780,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:28:28.291Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-184dc35e35ab5270516f",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S2-14 Bagh Chal: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1959,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:28:30.082Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-4109ad9e20ea8e902ba4",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S2-15 Question and Truth: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2282,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:28:32.047Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-858ccc1d016bd07d4f9a",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S2-16 Knight's Tour: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2002,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:28:34.339Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-53f17bd16ae9d3445896",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S2-17 Hidden Well / Secret Key Challenge: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2223,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:28:36.350Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-893dbe818ff5367652dd",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S3-01 Either Or: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2305,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:28:38.584Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-239af4ec7b7477447d0b",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S3-02 Count the Cubes: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2402,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:28:40.899Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-361793295641350ecc25",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S3-03 Count the Rectangles: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2164,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:28:43.308Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-6474bc11ce088844d1b5",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S3-04 Lay the Grass: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3066,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:28:45.481Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-a7e1e5f028e40bf7b93e",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S3-05 Memory Poker: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2148,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:28:48.558Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-428c2a93e41820ad5baa",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S3-06 Mystery Stock Market: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1923,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:28:50.714Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-fa8af65e2743090ce12b",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S3-07 Gem Black Market: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1832,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:28:52.644Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-1a19171fa53901549e6a",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S3-08 Auction Bingo: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1787,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:28:54.483Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-868e6c2c2b0419dd0ffd",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S3-09 Hidden Word: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1828,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:28:56.277Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-f470687fc992eeb9a24f",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S3-10 Hit, Stay: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2685,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:28:58.111Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-5a5028f406aee3339309",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S3-11 Heavy 13: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4939,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:29:00.802Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-335f275038e3da2b8ae5",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S3-12 Sigil Deduction: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1824,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:29:05.748Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-5d1bc6b63a74edd0fabd",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S3-13 Piggy Bank: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1820,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:29:07.578Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-d8f059b52689b781be03",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S3-14 Wall Go II: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1674,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:29:09.406Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-871681813f366fa85f59",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S3-15 Tower of Equations: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1799,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:29:11.086Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-a41252d7d05188798e1a",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S3-16 Gradation: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1809,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:29:12.893Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-fc2af2a6eea6e9d87590",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S3-17 Piece Puzzle: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2031,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:29:14.710Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-099bafb126b9d1426e07",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S3-18 Spot the Difference: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1830,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:29:16.747Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-d87c40e430152ae4719e",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S3-19 Secret Code: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2044,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:29:18.583Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-221413ce148e7674512f",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S3-20 Loop Fence Puzzle: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1939,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:29:20.633Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-333ae0675336e6af765d",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S3-21 Symmetrical Puzzle: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1777,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:29:22.581Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-5c6654aa7d2ac0e927db",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S3-22 Flags Around the World: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2044,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:29:24.365Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-4c5a5d6eb68b70bbc2f0",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S3-23 Exile Rectangle Counting: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1993,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:29:26.415Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-ff477eac06685c320b96",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S3-24 Trial of God / Divine Test: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1852,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:29:28.414Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-95dbedc513889c47d819",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S3-25 Secret Vault: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1702,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:29:30.272Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-5beb3260403799c91d5c",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S3-26 Point Gomoku: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1916,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:29:31.980Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-d7ca4d2eb9339f05dbb8",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S3-27 Card Janggi: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2368,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:29:33.901Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-0f7020098dd61d9a2289",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S3-28 Color Link: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1775,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:29:36.275Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-1fec73ae84ccd49f10dd",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "S3-29 Equation Traffic Light / Equation Lights: production controls, timeout, rematch and exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1644,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:29:38.056Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-8d7b35b8e147568b480f",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "player-guidance.spec.ts",
+      "file": "player-guidance.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "practice rules explain the next step to the player who can start",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1052,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:29:39.720Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2b58fcf7d3fad1503e3a-d0ff8f090108a06d1753",
+          "file": "player-guidance.spec.ts",
+          "line": 20,
+          "column": 1
+        },
+        {
+          "title": "Color Link states the six-cell minimum before endpoint placement",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1516,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:29:40.779Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2b58fcf7d3fad1503e3a-dcec350d1d9e4db62b86",
+          "file": "player-guidance.spec.ts",
+          "line": 59,
+          "column": 1
+        },
+        {
+          "title": "Loop Fence distinguishes its fixed puzzle clock from the optional match cap",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1324,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:29:42.302Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2b58fcf7d3fad1503e3a-9f5ad8968ce83aac3dbc",
+          "file": "player-guidance.spec.ts",
+          "line": 108,
+          "column": 1
+        },
+        {
+          "title": "Knight’s Tour does not call an incomplete solo timeout a win",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1525,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:29:43.634Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2b58fcf7d3fad1503e3a-2fa3661bedec2813466f",
+          "file": "player-guidance.spec.ts",
+          "line": 145,
+          "column": 3
+        },
+        {
+          "title": "Loop Fence Puzzle does not call an incomplete solo timeout a win",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2466,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:29:45.174Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2b58fcf7d3fad1503e3a-af6cfdfa9d353cc0fc34",
+          "file": "player-guidance.spec.ts",
+          "line": 145,
+          "column": 3
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-29T04:27:00.844Z",
+    "duration": 166929.181,
+    "expected": 68,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

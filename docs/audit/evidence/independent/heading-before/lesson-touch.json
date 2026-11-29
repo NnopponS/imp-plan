@@ -1,0 +1,74 @@
+{
+  "name": "Bagh Chal lesson marks and playable entry",
+  "stage": "before",
+  "steps": [
+    "Homepage → Browse games → Bagh Chal practice → Start match → swipe right/left → vertical pan → ordinary page-four tap, with only passive event observation",
+    "Keyboard Enter returns to page one → deliberately cancel touchend default → ordinary tap on page three → compare selection with zero click events",
+    "A 48 px vertical drag from a page mark and a cancelled touch leave page one unchanged; keyboard End/Home still selects the last/first page",
+    "Enter match → accelerated count-in → one visible legal goat placement → bot reply → legal next placement available → Leave room restores practice-button focus"
+  ],
+  "observations": {
+    "passivePostPan": {
+      "method": "Trusted touch pan right, pan left, vertical pan, then ordinary page-four tap. Passive event listeners only; no forced click suppression.",
+      "selected": "Jump to capture",
+      "events": [
+        {
+          "type": "pointerdown",
+          "phase": "passive-post-pan",
+          "trusted": true,
+          "target": "Go to lesson page 4: Jump to capture",
+          "pointerType": "touch",
+          "x": 125,
+          "y": 371.82000732421875
+        },
+        {
+          "type": "pointerup",
+          "phase": "passive-post-pan",
+          "trusted": true,
+          "target": "Go to lesson page 4: Jump to capture",
+          "pointerType": "touch",
+          "x": 125,
+          "y": 371.82000732421875
+        },
+        {
+          "type": "click",
+          "phase": "passive-post-pan",
+          "trusted": true,
+          "target": "Go to lesson page 4: Jump to capture",
+          "pointerType": "touch",
+          "x": 125,
+          "y": 372
+        }
+      ],
+      "interpretation": "The unchanged before build may accept this individual tap; that does not disprove the independently recorded intermittent failure."
+    },
+    "deliberatelySuppressedClick": {
+      "method": "The test cancels touchend default on the page marks to suppress the compatibility click. Pointer input remains browser-generated. No component state is injected.",
+      "selected": "Four corners",
+      "events": [
+        {
+          "type": "pointerdown",
+          "phase": "deliberately-suppressed-click",
+          "trusted": true,
+          "target": "Go to lesson page 3: Step along a line",
+          "pointerType": "touch",
+          "x": 97,
+          "y": 371.82000732421875
+        },
+        {
+          "type": "pointerup",
+          "phase": "deliberately-suppressed-click",
+          "trusted": true,
+          "target": "Go to lesson page 3: Step along a line",
+          "pointerType": "touch",
+          "x": 97,
+          "y": 371.82000732421875
+        }
+      ],
+      "expected": "Page three is not selected because the before build requires a click."
+    },
+    "firstLegalControl": "Row 1, column 2, open",
+    "boardAfterBotReply": "You play goats. Place a goat on an open point.\n\nGoats to place\n19\nCaptures\n1/5",
+    "scope": "This case verifies tutorial input and entry through the next turn. It does not complete a Bagh Chal leg or series."
+  }
+}

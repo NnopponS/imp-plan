@@ -1,0 +1,41 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> mind-arena@0.1.0 test:e2e:offline
+> playwright test -c playwright.offline.config.ts --output=test-results-offline-release --reporter=line,json
+
+[1A[2K[2m[WebServer] [22m(node:32) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1A[2K[2m[WebServer] [22mnpm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+[1A[2K[2m[WebServer] [22m(node:45) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 16 tests using 1 worker
+
+[1A[2K(node:64) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:64) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[1/16] tests/offline/auction-bingo.spec.ts:3:1 › cached artwork, lesson and bid controls run from a fresh production offline tab
+[1A[2K[2/16] tests/offline/big-small.spec.ts:3:1 › Big Small season cover and bot practice remain playable from a saved offline build
+[1A[2K[3/16] tests/offline/codex-entry.spec.ts:2:1 › the first offline Home can show and dismiss its cached book opening
+[1A[2K[4/16] tests/offline/equation-high-low.spec.ts:3:1 › saved offline build opens the cover and plays Equation High-Low against a bot through payout
+[1A[2K[5/16] tests/offline/flags.spec.ts:3:1 › local flag images survive a new fully offline practice visit
+[1A[2K[6/16] tests/offline/gradation.spec.ts:3:1 › offline Season 3 visit opens the local cabinet, accepts a tray, and plays against a bot
+[1A[2K[7/16] tests/offline/hidden-word.spec.ts:3:1 › the hidden-word boot shell, cover, stage and actual play load from a fresh offline tab
+[1A[2K[8/16] tests/offline/hot-seat.spec.ts:2:1 › saved production files support two human local moves in a fresh offline season page
+[1A[2K[9/16] tests/offline/mystery-market.spec.ts:3:1 › cached market board, original art and ticket controls open offline in a fresh tab
+[1A[2K[10/16] tests/offline/practice.spec.ts:5:1 › a fresh Pages visit saves unvisited games and can be reopened offline
+[1A[2K[11/16] tests/offline/practice.spec.ts:110:1 › offline before saving games gives an in-place explanation if a lazy table cannot load
+[1A[2K[12/16] tests/offline/practice.spec.ts:150:1 › a corrupted portrait prevents readiness until a complete release can be saved
+[1A[2K[13/16] tests/offline/practice.spec.ts:199:1 › an active worker detects an evicted runtime asset offline and repairs its cache after reconnecting
+[1A[2K[14/16] tests/offline/triple-dice.spec.ts:3:1 › Triple Dice artwork and accountless practice survive a fresh production offline tab
+[1A[2K[15/16] tests/offline/update.spec.ts:15:1 › same-entry release update prefers fresh HTML, keeps old offline intact, and promotes after tab closure
+[1A[2K[16/16] tests/offline/wall-go2.spec.ts:3:1 › Wall Go II opens from cached mobile art and plays an accountless three-seat practice
+[1A[2K  16 passed (1.7m)

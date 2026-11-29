@@ -1,0 +1,62 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[1A[2K[2m[WebServer] [22m(node:32) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1A[2K[2m[WebServer] [22mnpm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+[1A[2K[2m[WebServer] [22m(node:45) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 4 tests using 1 worker
+
+[1A[2K(node:63) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:63) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[1/4] docs/audit/evidence/independent/ui-review.spec.ts:131:1 › independent keyboard practice replay, first legal move, focus and repeat session
+[1A[2K[2/4] docs/audit/evidence/independent/ui-review.spec.ts:220:1 › independent Color Link reading and touch submission in short landscape
+[1A[2K[3/4] docs/audit/evidence/independent/ui-review.spec.ts:299:186 › independent Knight’s Tour native timeout, local share, rematch and exit
+[1A[2K  1) docs/audit/evidence/independent/ui-review.spec.ts:299:186 › independent Knight’s Tour native timeout, local share, rematch and exit 
+
+    TimeoutError: locator.tap: Timeout 8000ms exceeded.
+    Call log:
+    [2m  - waiting for getByRole('button', { name: 'Undo', exact: true })[22m
+
+
+      159 |   await page.getByRole('button',{name:/, legal move$/}).first().tap()
+      160 |   await page.getByRole('button',{name:/, legal move$/}).first().tap()
+    > 161 |   await page.getByRole('button',{name:'Undo',exact:true}).tap()
+          |                                                           ^
+      162 |   log.observations.partialBoard=await page.locator('[data-rendered-table="knight"]').innerText()
+      163 |   log.steps.push('Two legal knight moves → Undo once; partial best/current path retained')
+      164 |  }else{
+        at /workspace/scratch/ca8658f78d55/imp-plan-independent-qa/docs/audit/evidence/independent/ui-review.spec.ts:161:59
+
+    Error Context: test-results-independent/ui-review-independent-Knig-48991-ocal-share-rematch-and-exit/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-independent/ui-review-independent-Knig-48991-ocal-share-rematch-and-exit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-independent/ui-review-independent-Knig-48991-ocal-share-rematch-and-exit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[1A[2K(node:171) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:171) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[4/4] docs/audit/evidence/independent/ui-review.spec.ts:299:186 › independent Loop Fence Puzzle native timeout, local share, rematch and exit
+[1A[2K  1 failed
+    docs/audit/evidence/independent/ui-review.spec.ts:299:186 › independent Knight’s Tour native timeout, local share, rematch and exit 
+  3 passed (24.5s)

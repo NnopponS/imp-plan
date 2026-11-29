@@ -1,6 +1,5 @@
 import type {ReactNode} from 'react'
 import {isDuel,type GameView} from './engine'
-import {isPuzzle} from './puzzles'
 import type {Snapshot} from './room'
 import './match-record.css'
 import {PointBowl} from './point-table-art'
@@ -31,6 +30,7 @@ function TableMark({kind}:{kind:RoundMark|ActionMark}){
 
 // Give existing turn captions a quiet marker without adding another row to the board.
 export function RoundHeading({game,you,active,children}:{game:GameView,you:string,active:boolean,children:ReactNode}){
+ if(game.done&&game.seats.length===1&&(game.game==='knight'||game.fence))return <h2>{resultLabel(game).label}</h2>
  const hasTurn=['point','morris','bagh','mancala'].includes(game.game)
  if(!hasTurn||game.done)return <h2>{children}</h2>
  const mark:RoundMark=!active?'paused':!game.seats.includes(you)?'watch':game.turn===you?'move':'wait'
@@ -54,6 +54,8 @@ function TableSeal({kind}:{kind:ResultMark}){
 }
 
 function resultLabel(g:GameView):{mark:ResultMark,label:string}{
+ if(g.game==='knight'&&g.seats.length===1)return knightPrintData(g)?.complete?{mark:'complete',label:'Tour complete'}:{mark:'closed',label:'Time expired · tour incomplete'}
+ if(g.fence&&g.seats.length===1)return g.fence.solved?{mark:'complete',label:'Loop solved'}:{mark:'closed',label:'Time expired · loop incomplete'}
  if(g.secretVault?.result){
   if(g.secretVault.result==='escaped')return {mark:'complete',label:'Vault opened'}
   return {mark:'closed',label:g.secretVault.result==='timeout'?'Vault closed · time expired':'Vault closed · no attempts left'}
@@ -102,7 +104,7 @@ function resultLabel(g:GameView):{mark:ResultMark,label:string}{
  const team=g.coopPuzzle?g.coopPuzzle.reason==='tiled':g.montage?g.montage.outcome==='cleared':g.scale?g.scale.score===5:g.tower?g.tower.score.passed:g.piece?g.piece.score.adjustedMs!==null:g.fragments?g.fragments.passed:null
  if(team!==null)return team?{mark:'complete',label:'Objective met'}:{mark:'closed',label:'Objective not met'}
  if(g.memoryDuel?.result?.kind==='void')return {mark:'closed',label:'No contest'}
- if(isPuzzle(g.game)&&g.seats.length===1)return {mark:'complete',label:'Practice recorded'}
+ if(g.seats.length===1)return {mark:'complete',label:'Practice recorded'}
  if(g.winner)return {mark:'win',label:'Victory'}
  if(isDuel(g.game))return {mark:'draw',label:'Draw'}
  if((g.heavy13?.leaders.length??0)>1||(g.timeHold?.ranks?.[0]?.length??0)>1)return {mark:'draw',label:'Shared lead'}

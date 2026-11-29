@@ -1,0 +1,34 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> mind-arena@0.1.0 test:e2e
+> playwright test tests/e2e/heavy-13.spec.ts tests/e2e/lesson-reader.spec.ts --grep private Heavy 13 keeps picks hidden|touch pages both ways without turning an ordinary vertical gesture into a page change --workers=1 --retries=0 --trace=on --output=test-results-release-recheck --reporter=line,json
+
+[1A[2K[2m[WebServer] [22m(node:32) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1A[2K[2m[WebServer] [22m(node:41) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1A[2K[2m[WebServer] [22mnpm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+[1A[2K[2m[WebServer] [22m(node:54) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 2 tests using 1 worker
+
+[1A[2K(node:73) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:73) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[1/2] tests/e2e/heavy-13.spec.ts:4:1 › private Heavy 13 keeps picks hidden, reverses a pass, counts old zero cubes, and continues across rounds
+[1A[2K[2/2] tests/e2e/lesson-reader.spec.ts:15:1 › touch pages both ways without turning an ordinary vertical gesture into a page change
+[1A[2K  2 passed (26.6s)
+
+> mind-arena@0.1.0 posttest:e2e
+> node -e "if(process.env.CI==='true')require('node:child_process').execSync('npm run test:e2e:offline',{stdio:'inherit'})"
+

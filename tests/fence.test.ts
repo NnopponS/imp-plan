@@ -47,3 +47,33 @@ test('private marks persist, crosses never play as a line, exact solve stops sea
  expect(g.winner).toBe('a')
  expect(view(g,'b').fence?.solution).toEqual(sol)
 })
+
+test('ranks all sixteen private fence solutions by completion time and locks each solved grid',()=>{
+ const seats=Array.from({length:16},(_,i)=>'p'+i)
+ let g=start('fence',seats,240_000,0,{seed:42})
+ const solution=g.fence!.deal.solution
+ for(const [index,seat] of seats.entries()){
+  expect(view(g,seat).fence!.marks).toEqual(Array(60).fill(0))
+  expect(view(g,seat).fence!.solution).toBeNull()
+  for(let edge=0;edge<solution.length;edge++)if(solution[edge])g=move(g,seat,edge*3+1,100+index)!
+  expect(move(g,seat,solution.indexOf(1)*3,200)).toBeNull()
+  if(index<15)expect(g.done).toBe(false)
+ }
+ expect(g).toMatchObject({done:true,winner:'p0'})
+ expect(view(g,'p15').fence!.results!.map(r=>r.elapsed)).toEqual(Array.from({length:16},(_,i)=>100+i))
+ expect(view(g,'outsider').fence!.marks).toEqual(Array(60).fill(0))
+})
+
+test('shares an exact fence tie, gives empty boards zero, and treats crosses only as removable notes',()=>{
+ let g=start('fence',['a','b'],240_000,0,{seed:3})
+ expect(move(g,'outsider',1,1)).toBeNull()
+ for(const code of [-1,1.5,180])expect(move(g,'a',code,1)).toBeNull()
+ g=move(g,'a',2,1)!
+ expect(view(g,'a').fence!.marks[0]).toBe(2)
+ expect(fenceCheck(g.fence!.players.a.marks,g.fence!.deal.clues).score).toBe(0)
+ g=move(g,'a',0,2)!
+ expect(timeout(g,g.deadline)).toMatchObject({winner:null,scores:[0,0]})
+ const solution=g.fence!.deal.solution
+ for(const seat of ['a','b'])for(let edge=0;edge<solution.length;edge++)if(solution[edge])g=move(g,seat,edge*3+1,100)!
+ expect(g).toMatchObject({done:true,winner:null})
+})

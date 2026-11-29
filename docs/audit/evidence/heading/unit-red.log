@@ -1,0 +1,69 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+ RUN  v3.2.4 /workspace/scratch/ca8658f78d55/imp-plan-heading
+
+ ❯ tests/player-results.test.tsx (4 tests | 3 failed) 32ms
+   × knight: an incomplete solo timeout is recorded without a competitive victory 24ms
+     → expected '<h2>Player wins</h2>' to be '<h2>Time expired · tour incomplete</h…' // Object.is equality
+   × fence: an incomplete solo timeout is recorded without a competitive victory 4ms
+     → expected '<h2>Player wins</h2>' to be '<h2>Time expired · loop incomplete</h…' // Object.is equality
+   × a completed solo tour keeps its success label without inventing an opponent 2ms
+     → expected '<h2>Player wins</h2>' to be '<h2>Tour complete</h2>' // Object.is equality
+   ✓ multiplayer ranking and winner wording remain intact 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/player-results.test.tsx > knight: an incomplete solo timeout is recorded without a competitive victory
+AssertionError: expected '<h2>Player wins</h2>' to be '<h2>Time expired · tour incomplete</h…' // Object.is equality
+
+Expected: "<h2>Time expired · tour incomplete</h2>"
+Received: "<h2>Player wins</h2>"
+
+ ❯ tests/player-results.test.tsx:27:19
+     25|   const label=game==='knight'?'Time expired · tour incomplete':'Time e…
+     26|   const heading=renderToStaticMarkup(<RoundHeading game={snapshot.game…
+     27|   expect(heading).toBe('<h2>'+label+'</h2>')
+       |                   ^
+     28|   const markup=renderToStaticMarkup(<MatchRecord snap={snapshot} name=…
+     29|   expect(markup).toContain(label)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/player-results.test.tsx > fence: an incomplete solo timeout is recorded without a competitive victory
+AssertionError: expected '<h2>Player wins</h2>' to be '<h2>Time expired · loop incomplete</h…' // Object.is equality
+
+Expected: "<h2>Time expired · loop incomplete</h2>"
+Received: "<h2>Player wins</h2>"
+
+ ❯ tests/player-results.test.tsx:27:19
+     25|   const label=game==='knight'?'Time expired · tour incomplete':'Time e…
+     26|   const heading=renderToStaticMarkup(<RoundHeading game={snapshot.game…
+     27|   expect(heading).toBe('<h2>'+label+'</h2>')
+       |                   ^
+     28|   const markup=renderToStaticMarkup(<MatchRecord snap={snapshot} name=…
+     29|   expect(markup).toContain(label)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/player-results.test.tsx > a completed solo tour keeps its success label without inventing an opponent
+AssertionError: expected '<h2>Player wins</h2>' to be '<h2>Tour complete</h2>' // Object.is equality
+
+Expected: "<h2>Tour complete</h2>"
+Received: "<h2>Player wins</h2>"
+
+ ❯ tests/player-results.test.tsx:43:110
+     41|  for(const [i,cell] of game.tour.slice(1).entries())game=move(game,'a'…
+     42|  const visible=view(game,'a')
+     43|  expect(renderToStaticMarkup(<RoundHeading game={visible} you="a" acti…
+       |                                                                                                              ^
+     44|  const print=resultPrint(visible,'Tour complete')!
+     45|  expect(print.winner).toBe(-1)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 1 passed (4)
+   Start at  10:10:00
+   Duration  1.60s (transform 827ms, setup 0ms, collect 1.21s, tests 32ms, environment 0ms, prepare 74ms)
+

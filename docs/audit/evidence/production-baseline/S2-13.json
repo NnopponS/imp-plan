@@ -1,0 +1,144 @@
+{
+  "id": "S2-13",
+  "game": "bigSmall",
+  "title": "Big Small",
+  "build": "production",
+  "seed": 20261129,
+  "clock": "Playwright controlled; accelerated ten-minute match cap",
+  "mode": "accountless local practice",
+  "network": "external requests blocked; no room created",
+  "fullGameWin": "not tested by this sweep; see separately mapped game-specific tests",
+  "status": "passed",
+  "screens": [
+    "docs/audit/evidence/production-baseline/S2-13-action.png"
+  ],
+  "steps": [
+    {
+      "type": "click",
+      "label": "Browse games"
+    },
+    {
+      "type": "change",
+      "label": "",
+      "value": "Big Small"
+    },
+    {
+      "type": "click",
+      "label": "Practice Big Small"
+    },
+    {
+      "type": "click",
+      "label": "Match limitNo limit"
+    },
+    {
+      "type": "change",
+      "label": "",
+      "value": "10"
+    },
+    {
+      "type": "click",
+      "label": "Apply match limit"
+    },
+    {
+      "type": "click",
+      "label": "Start match"
+    },
+    {
+      "type": "keydown",
+      "label": "Board focus",
+      "value": "Enter"
+    },
+    {
+      "type": "click",
+      "label": "Board focus"
+    },
+    {
+      "type": "keydown",
+      "label": "Exit focus",
+      "value": "Escape"
+    },
+    {
+      "type": "keydown",
+      "label": "Card 0",
+      "value": "Enter"
+    },
+    {
+      "type": "click",
+      "label": "Card 0"
+    },
+    {
+      "type": "keydown",
+      "label": "↓Small",
+      "value": "Enter"
+    },
+    {
+      "type": "click",
+      "label": "↓Small"
+    },
+    {
+      "type": "keydown",
+      "label": "Seal card",
+      "value": "Enter"
+    },
+    {
+      "type": "click",
+      "label": "Seal card"
+    },
+    {
+      "type": "click",
+      "label": "Rematch"
+    },
+    {
+      "type": "click",
+      "label": "Leave room"
+    }
+  ],
+  "layout": [
+    {
+      "width": 320,
+      "height": 568,
+      "documentWidth": 320,
+      "viewport": 320,
+      "tableWidth": 310,
+      "tableScrollWidth": 308
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "documentWidth": 568,
+      "viewport": 568,
+      "tableWidth": 554,
+      "tableScrollWidth": 552
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "documentWidth": 768,
+      "viewport": 768,
+      "tableWidth": 750,
+      "tableScrollWidth": 748
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "documentWidth": 1440,
+      "viewport": 1440,
+      "tableWidth": 1412,
+      "tableScrollWidth": 1410
+    }
+  ],
+  "setupText": "SEASON 2\n\nBig Small\nBoard preview\nHow to play\nChange game",
+  "seats": "SEASON 2\n\nBig Small\nBoard preview\nHow to play\nChange game",
+  "objective": "Swipe or drag right for the next page and left to go back. You can also use the arrow keys or choose a page mark.\n4\n·\nSwipe right\nFIELD GUIDE · 01 / 05\nRead the reference\n\nThe dealer opens a 4. Both seats see it; only the duelist chooses a card.",
+  "action": {
+    "accepted": "Selected own card, called its relationship and sealed",
+    "nextPhase": "Bot prediction resolved and chosen card revealed",
+    "disallowed": "Not exercised in this production sweep; see mapped engine tests"
+  },
+  "afterAction": "Match time\n9:59\nPlayer\nBot 1\n· Bot\nCompare your cards\nTHE COMPARISON TABLE\nRound 1 / 18\nPlayer\nDuelist · You\n16 chips\nBot 1\nBettor\n11 chips\n6\nReference 6\n0\nPlayed 0\n\nSmaller card. Compare the two chip changes below.\n\nPlayer\nCalled Small\n+6\n\nBot 1\nPredicted Small · 1 chip\n+1\n\nNext round\nRound ledger (1)\n\nFictional chips only. No money or prizes.\n\nHow to play\nReturn to lobby",
+  "terminal": "MATCH RECORD\nNo winner or league points for this game.\n\nBIG SMALL\n\nMatch time expired\n\nNo public board snapshot for this game.\n\nShare result\nSave result image\nBrowse games\n(opens in a new tab)\nShared cards use seat numbers, not nicknames.\n\nReturn to lobby\nRematch",
+  "rematch": "Fresh table visible; prior result removed",
+  "exit": "Returned to originating catalog control with keyboard focus",
+  "url": "http://127.0.0.1:4283/imp-plan/#play",
+  "errors": []
+}

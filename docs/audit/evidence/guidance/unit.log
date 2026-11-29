@@ -1,0 +1,138 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> mind-arena@0.1.0 test
+> vitest run tests/player-results.test.tsx tests/gem-market.test.ts tests/gem-market-room.test.ts tests/zoo.test.ts tests/zoo-room.test.ts tests/virus-game.test.ts tests/virus-game-room.test.ts tests/rules-race.test.ts tests/rules-race-room.test.ts tests/chamber-unlock.test.ts tests/chamber-unlock-room.test.ts tests/hidden-well.test.ts tests/hidden-well-room.test.ts tests/question-truth.test.ts tests/question-truth-room.test.ts tests/mystery-market.test.ts tests/mystery-market-room.test.ts tests/either-or.test.ts tests/either-or-room.test.ts tests/secret-vault.test.ts tests/secret-vault-room.test.ts tests/halloween-monster.test.ts tests/halloween-monster-room.test.ts tests/sigil-deduction.test.ts tests/sigil-deduction-room.test.ts tests/engine.test.ts tests/host.test.ts tests/hot-seat.test.ts tests/match-clock.test.ts tests/new-games.test.ts tests/puzzles.test.ts tests/next-games.test.ts tests/season-expansion.test.ts tests/grass.test.ts tests/equations.test.ts tests/code-lock.test.ts tests/pyramid.test.ts tests/fragments.test.ts tests/spot.test.ts tests/scale.test.ts tests/fence.test.ts tests/tower.test.ts tests/bot-levels.test.ts tests/piece.test.ts tests/rule-demo.test.tsx tests/game-feedback.test.ts tests/memory-poker.test.ts tests/memory-duel-room.test.ts tests/blind-covers.test.ts tests/memory-duel.test.ts tests/time-hold.test.ts tests/time-hold-room.test.ts tests/time-hold-ui.test.ts tests/wall-go.test.ts tests/wall-go-room.test.ts tests/wall-go2.test.ts tests/wall-go2-room.test.ts tests/montage.test.ts tests/montage-room.test.ts tests/heavy-13.test.ts tests/heavy-13-room.test.ts tests/game-venues.test.ts tests/stage-folio.test.tsx tests/color-link.test.ts tests/color-link-room.test.ts tests/symmetry.test.ts tests/symmetry-room.test.ts tests/three-row.test.ts tests/three-row-room.test.ts tests/three-row-ui.test.tsx tests/flags.test.ts tests/flags-room.test.ts tests/flags-ui.test.tsx tests/coop-puzzle.test.ts tests/bagh-lesson.test.tsx tests/point-lesson.test.tsx tests/mancala-lesson.test.tsx tests/gradation.test.ts tests/gradation-room.test.ts tests/big-small.test.ts tests/big-small-room.test.ts tests/triple-dice.test.ts tests/triple-dice-room.test.ts tests/lesson-coverage.test.tsx tests/archive-lessons.test.tsx tests/auction-bingo.test.ts tests/auction-bingo-room.test.ts tests/crooked-cops.test.ts tests/crooked-cops-room.test.ts tests/crooked-cops-ui.test.tsx tests/equation-high-low.test.ts tests/equation-high-low-room.test.ts tests/hidden-word.test.ts tests/hidden-word-room.test.ts tests/unknown.test.ts tests/doubt-bet.test.ts tests/doubt-bet-room.test.ts tests/equation-tower.test.ts tests/equation-tower-room.test.ts tests/hit-stay.test.ts tests/hit-stay-room.test.ts tests/treasure-island.test.ts tests/piggy-bank.test.ts tests/piggy-bank-room.test.ts tests/dice-poker.test.ts tests/dice-poker-room.test.ts tests/card-janggi.test.ts tests/card-janggi-room.test.ts tests/prison-puzzle.test.ts tests/prison-puzzle-room.test.ts tests/sniper-holdem.test.ts tests/sniper-holdem-room.test.ts
+
+
+ RUN  v3.2.4 /workspace/scratch/ca8658f78d55/imp-plan-ui
+
+ ✓ tests/montage.test.ts (10 tests) 31ms
+ ✓ tests/three-row.test.ts (16 tests) 78ms
+ ✓ tests/flags.test.ts (10 tests) 88ms
+ ✓ tests/memory-duel.test.ts (12 tests) 47ms
+ ✓ tests/memory-poker.test.ts (20 tests) 15ms
+ ✓ tests/symmetry.test.ts (8 tests) 665ms
+   ✓ S3-21 Symmetrical Puzzle fan variant > deterministically builds an independently valid witness for each axis, not just one fixed tray  642ms
+ ✓ tests/wall-go.test.ts (15 tests) 547ms
+   ✓ generated legal turns agree with an independent board oracle across random replays  435ms
+ ✓ tests/heavy-13.test.ts (11 tests) 637ms
+   ✓ random complete games consume exact inventories per cycle, keep stands/scores and finish after 14 rounds  590ms
+ ✓ tests/sniper-holdem.test.ts (11 tests) 163ms
+ ✓ tests/color-link.test.ts (10 tests) 54ms
+ ✓ tests/big-small.test.ts (7 tests) 14ms
+ ✓ tests/gem-market.test.ts (13 tests) 26ms
+ ✓ tests/piggy-bank.test.ts (6 tests) 119ms
+ ✓ tests/memory-duel-room.test.ts (7 tests) 44ms
+ ✓ tests/treasure-island.test.ts (8 tests) 242ms
+ ✓ tests/time-hold-room.test.ts (7 tests) 126ms
+ ✓ tests/unknown.test.ts (11 tests) 156ms
+ ✓ tests/hidden-word.test.ts (6 tests) 176ms
+ ✓ tests/time-hold.test.ts (7 tests) 12ms
+ ✓ tests/host.test.ts (23 tests) 511ms
+   ✓ matches audited table limits for all choices, rather than falling back to a generic room  314ms
+ ✓ tests/either-or.test.ts (6 tests) 15ms
+ ✓ tests/equation-high-low.test.ts (10 tests) 50ms
+ ✓ tests/wall-go2.test.ts (9 tests) 98ms
+ ✓ tests/bot-levels.test.ts (13 tests) 978ms
+   ✓ every game offering AI has legal deterministic opening choices at all three levels  372ms
+ ✓ tests/dice-poker.test.ts (8 tests) 42ms
+ ✓ tests/card-janggi.test.ts (6 tests) 152ms
+ ✓ tests/match-clock.test.ts (8 tests) 269ms
+ ✓ tests/doubt-bet.test.ts (15 tests) 131ms
+ ✓ tests/question-truth.test.ts (6 tests) 17ms
+ ✓ tests/crooked-cops.test.ts (6 tests) 472ms
+   ✓ bounded no-show run and full seeded bot games finish with team ballots and individual results  395ms
+ ✓ tests/time-hold-ui.test.ts (10 tests) 17ms
+ ✓ tests/chamber-unlock.test.ts (6 tests) 213ms
+ ✓ tests/piece.test.ts (6 tests) 646ms
+   ✓ seeded irregular piece partitions have exact covers, visible shapes but no answer  533ms
+ ✓ tests/game-feedback.test.ts (6 tests) 145ms
+ ✓ tests/triple-dice.test.ts (8 tests) 20ms
+ ✓ tests/dice-poker-room.test.ts (5 tests) 63ms
+ ✓ tests/montage-room.test.ts (5 tests) 53ms
+ ✓ tests/hidden-word-room.test.ts (3 tests) 72ms
+ ✓ tests/virus-game.test.ts (9 tests) 14ms
+ ✓ tests/puzzles.test.ts (6 tests) 89ms
+ ✓ tests/hidden-well.test.ts (5 tests) 65ms
+ ✓ tests/symmetry-room.test.ts (3 tests) 94ms
+ ✓ tests/mystery-market.test.ts (5 tests) 33ms
+ ✓ tests/hot-seat.test.ts (5 tests) 132ms
+ ✓ tests/sigil-deduction.test.ts (7 tests) 14ms
+ ✓ tests/hit-stay.test.ts (6 tests) 28ms
+ ✓ tests/rules-race.test.ts (7 tests) 15ms
+ ✓ tests/secret-vault.test.ts (4 tests) 35ms
+ ✓ tests/auction-bingo.test.ts (6 tests) 22ms
+ ✓ tests/heavy-13-room.test.ts (5 tests) 98ms
+ ✓ tests/coop-puzzle.test.ts (4 tests) 337ms
+   ✓ all roster sizes generate connected 3–5-cell pieces and a verified exact rectangle  305ms
+ ✓ tests/question-truth-room.test.ts (4 tests) 34ms
+ ✓ tests/gem-market-room.test.ts (4 tests) 50ms
+ ✓ tests/wall-go-room.test.ts (5 tests) 93ms
+ ✓ tests/halloween-monster.test.ts (5 tests) 35ms
+ ✓ tests/gradation.test.ts (6 tests) 12ms
+ ✓ tests/auction-bingo-room.test.ts (4 tests) 62ms
+ ✓ tests/flags-room.test.ts (4 tests) 47ms
+ ✓ tests/chamber-unlock-room.test.ts (4 tests) 104ms
+ ✓ tests/equation-high-low-room.test.ts (4 tests) 125ms
+ ✓ tests/prison-puzzle.test.ts (4 tests) 181ms
+ ✓ tests/zoo.test.ts (5 tests) 50ms
+ ✓ tests/equation-tower.test.ts (5 tests) 205ms
+ ✓ tests/mystery-market-room.test.ts (4 tests) 51ms
+ ✓ tests/wall-go2-room.test.ts (3 tests) 138ms
+ ✓ tests/triple-dice-room.test.ts (4 tests) 89ms
+ ✓ tests/secret-vault-room.test.ts (2 tests) 47ms
+ ✓ tests/archive-lessons.test.tsx (15 tests) 138ms
+ ✓ tests/sigil-deduction-room.test.ts (3 tests) 58ms
+ ✓ tests/sniper-holdem-room.test.ts (4 tests) 88ms
+ ✓ tests/flags-ui.test.tsx (8 tests) 95ms
+ ✓ tests/three-row-room.test.ts (3 tests) 57ms
+ ✓ tests/engine.test.ts (8 tests) 2480ms
+   ✓ each board engine reaches a terminal state in multiple legal bot-driven matches  2338ms
+ ✓ tests/doubt-bet-room.test.ts (3 tests) 40ms
+ ✓ tests/virus-game-room.test.ts (3 tests) 88ms
+ ✓ tests/color-link-room.test.ts (3 tests) 95ms
+ ✓ tests/blind-covers.test.ts (4 tests) 132ms
+ ✓ tests/equations.test.ts (5 tests) 104ms
+ ✓ tests/rules-race-room.test.ts (3 tests) 42ms
+ ✓ tests/card-janggi-room.test.ts (3 tests) 90ms
+ ✓ tests/equation-tower-room.test.ts (3 tests) 79ms
+ ✓ tests/big-small-room.test.ts (3 tests) 32ms
+ ✓ tests/piggy-bank-room.test.ts (2 tests) 80ms
+ ✓ tests/bagh-lesson.test.tsx (2 tests) 186ms
+ ✓ tests/fragments.test.ts (4 tests) 93ms
+ ✓ tests/crooked-cops-room.test.ts (3 tests) 79ms
+ ✓ tests/hit-stay-room.test.ts (3 tests) 77ms
+ ✓ tests/three-row-ui.test.tsx (6 tests) 33ms
+ ✓ tests/stage-folio.test.tsx (4 tests) 39ms
+ ✓ tests/rule-demo.test.tsx (4 tests) 63ms
+ ✓ tests/prison-puzzle-room.test.ts (2 tests) 53ms
+ ✓ tests/halloween-monster-room.test.ts (2 tests) 49ms
+ ✓ tests/tower.test.ts (4 tests) 43ms
+ ✓ tests/hidden-well-room.test.ts (2 tests) 55ms
+ ✓ tests/gradation-room.test.ts (2 tests) 59ms
+ ✓ tests/either-or-room.test.ts (2 tests) 38ms
+ ✓ tests/scale.test.ts (3 tests) 138ms
+ ✓ tests/game-venues.test.ts (3 tests) 6ms
+ ✓ tests/grass.test.ts (4 tests) 795ms
+   ✓ both engines reach results with legal bot actions at minimum and maximum seats  781ms
+ ✓ tests/fence.test.ts (3 tests) 150ms
+ ✓ tests/code-lock.test.ts (3 tests) 231ms
+ ✓ tests/season-expansion.test.ts (3 tests) 443ms
+   ✓ Bagh Chal reaches terminal results against both bot styles without losing pieces  432ms
+ ✓ tests/player-results.test.tsx (4 tests) 46ms
+ ✓ tests/pyramid.test.ts (4 tests) 30ms
+ ✓ tests/new-games.test.ts (4 tests) 12ms
+ ✓ tests/crooked-cops-ui.test.tsx (2 tests) 39ms
+ ✓ tests/spot.test.ts (3 tests) 192ms
+ ✓ tests/mancala-lesson.test.tsx (2 tests) 28ms
+ ✓ tests/zoo-room.test.ts (2 tests) 26ms
+ ✓ tests/point-lesson.test.tsx (2 tests) 51ms
+ ✓ tests/next-games.test.ts (3 tests) 128ms
+ ✓ tests/lesson-coverage.test.tsx (2 tests) 471ms
+   ✓ every playable catalog title has a multi-step worked example, not the rules-only fallback  462ms
+
+ Test Files  112 passed (112)
+      Tests  653 passed (653)
+   Start at  09:39:14
+   Duration  12.88s (transform 6.91s, setup 0ms, collect 39.42s, tests 16.86s, environment 26ms, prepare 10.73s)
+

@@ -1,0 +1,105 @@
+{
+  "id": "S2-01",
+  "game": "crookedCops",
+  "title": "Crooked Cops / Corrupt Police",
+  "build": "production",
+  "seed": 20261129,
+  "clock": "Playwright controlled; accelerated ten-minute match cap",
+  "mode": "accountless local practice",
+  "network": "external requests blocked; no room created",
+  "fullGameWin": "not tested by this sweep; see separately mapped game-specific tests",
+  "status": "failed",
+  "screens": [
+    "docs/audit/evidence/production-release/S2-01-failure.png"
+  ],
+  "steps": [
+    {
+      "type": "click",
+      "label": "Browse games"
+    },
+    {
+      "type": "change",
+      "label": "",
+      "value": "Crooked Cops"
+    },
+    {
+      "type": "click",
+      "label": "Practice Crooked Cops"
+    },
+    {
+      "type": "click",
+      "label": "Match limitNo limit"
+    },
+    {
+      "type": "change",
+      "label": "",
+      "value": "10"
+    },
+    {
+      "type": "click",
+      "label": "Apply match limit"
+    },
+    {
+      "type": "click",
+      "label": "Start match"
+    },
+    {
+      "type": "keydown",
+      "label": "Board focus",
+      "value": "Enter"
+    },
+    {
+      "type": "click",
+      "label": "Board focus"
+    },
+    {
+      "type": "keydown",
+      "label": "Exit focus",
+      "value": "Escape"
+    },
+    {
+      "type": "click",
+      "label": "Open private dossier"
+    }
+  ],
+  "layout": [
+    {
+      "width": 320,
+      "height": 568,
+      "documentWidth": 320,
+      "viewport": 320,
+      "tableWidth": 310,
+      "tableScrollWidth": 308
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "documentWidth": 568,
+      "viewport": 568,
+      "tableWidth": 554,
+      "tableScrollWidth": 552
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "documentWidth": 768,
+      "viewport": 768,
+      "tableWidth": 750,
+      "tableScrollWidth": 748
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "documentWidth": 1440,
+      "viewport": 1440,
+      "tableWidth": 1412,
+      "tableScrollWidth": 1410
+    }
+  ],
+  "setupText": "SEASON 2\n\nCrooked Cops\nBoard preview\nHow to play\nChange game",
+  "seats": "Seats 6/16\nPlayer\nHost · Seat 1\nBot 1\nBot · Seat 2\n×\nBot 2\nBot · Seat 3\n×\nBot 3\nBot · Seat 4\n×\nBot 4\nBot · Seat 5\n×\nBot 5\nBot · Seat 6\n×",
+  "objective": "Swipe or drag right for the next page and left to go back. You can also use the arrow keys or choose a page mark.\nOpening the case file…\nSwipe right\nFIELD GUIDE · 01 / 04\nOpen your own dossier\n\nA patrol badge never gives away a crooked officer. Open the curtain privately; close it before anyone looks at your screen.",
+  "failure": "TimeoutError: locator.tap: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('region', { name: 'Crooked Cops table', exact: true }).getByRole('button', { name: 'Seal stay', exact: true })\u001b[22m\n",
+  "url": "http://127.0.0.1:4283/imp-plan/#play",
+  "errors": []
+}

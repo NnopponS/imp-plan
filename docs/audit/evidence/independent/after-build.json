@@ -1,0 +1,16 @@
+{
+  "sourceCommit": "f7b764f8fcb573097f97b31ead8d5213f92ea48a",
+  "build": "npm run build in the independent combined engine and UI worktree",
+  "assets": [
+    {
+      "url": "/imp-plan/assets/main-Dzfc4LbL.js",
+      "size": 1240638,
+      "sha256": "d84618403e12414afe47dbe0a696e7c0d02b9271dc23435a3acf08f4b3fbf4e3"
+    },
+    {
+      "url": "/imp-plan/assets/main-B2FvtFR_.css",
+      "size": 393919,
+      "sha256": "5d24b6317ec37def848a47a21d37e8547993f129ba0def10b5902ae3003ebca0"
+    }
+  ]
+}
