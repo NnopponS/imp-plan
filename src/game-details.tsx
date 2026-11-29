@@ -1,6 +1,6 @@
 import {Fragment,lazy,Suspense,useEffect,useId,useLayoutEffect,useRef,useState,type ReactNode} from 'react'
 import {createPortal} from 'react-dom'
-import {ArenaGamePreview,clipFormat,previewClipURL,previewDialogIsActive,watchPreview,watchPreviewDialogs,type SaveDataConnection} from './arena-preview'
+import {ArenaGamePreview,clipFormats,previewClipURL,previewDialogIsActive,previewStartupMs,watchPreview,watchPreviewDialogs,type SaveDataConnection} from './arena-preview'
 import {titles,tutorials,type Game} from './engine'
 import {GameToken} from './game-identity'
 import {loadTable,TableLoadBoundary} from './lazy-table'
@@ -17,39 +17,48 @@ function RecordedRulePreview({game,motionOff=false}:{game:Game;motionOff?:boolea
  const art=useRef<HTMLDivElement>(null)
  const [url,setUrl]=useState<string>()
  const [ready,setReady]=useState(false)
- const fail=useRef(()=>{})
+ const fail=useRef<(source:string)=>void>(()=>{})
+ const play=useRef<(source:string)=>void>(()=>{})
  useEffect(()=>{
   const target=art.current
   if(!target||motionOff||typeof IntersectionObserver!=='function')return
-  const format=clipFormat(document.createElement('video'))
-  if(!format)return
-  const source=previewClipURL('rule-'+game,format)
-  if(!source)return
+  const sources=clipFormats(document.createElement('video')).map(format=>previewClipURL('rule-'+game,format))
+  if(!sources.some(Boolean))return
   const media=window.matchMedia?.('(prefers-reduced-motion: reduce)')
   const connection=(navigator as Navigator&{connection?:SaveDataConnection}).connection
-  let ratio=0,mounted=false,blocked=false
+  let ratio=0,active:string|undefined
+  const failed=new Set<string>()
   let timer:number|undefined
   const stop=()=>{
-   if(!mounted)return
-   mounted=false
+   if(!active)return
+   active=undefined
    window.clearTimeout(timer)
    const clip=target.querySelector('video')
    if(clip){clip.pause();clip.removeAttribute('src');clip.load()}
    setReady(false)
    setUrl(undefined)
   }
-  fail.current=()=>{blocked=true;stop()}
   const changed=()=>{
    if(ratio<.25||document.hidden||media?.matches||connection?.saveData||navigator.onLine===false||
     !previewDialogIsActive(target)||document.documentElement.dataset.gameMotion==='off'){stop();return}
-   if(blocked||mounted)return
-   mounted=true
+   if(active)return
+   const source=sources.find(source=>source&&!failed.has(source))
+   if(!source)return
+   active=source
    setUrl(source)
-   timer=window.setTimeout(()=>{if(!target.querySelector<HTMLVideoElement>('video')?.currentTime)fail.current()},5000)
+   timer=window.setTimeout(()=>fail.current(source),previewStartupMs)
+  }
+  fail.current=source=>{
+   if(active!==source)return
+   failed.add(source);stop();changed()
+  }
+  play.current=source=>{
+   if(active!==source)return
+   window.clearTimeout(timer);setReady(true)
   }
   const offView=watchPreview(target,entry=>{ratio=entry.isIntersecting?entry.intersectionRatio:0;changed()})
   const offDialogs=watchPreviewDialogs(changed)
-  const onOnline=()=>{blocked=false;changed()}
+  const onOnline=()=>{failed.clear();changed()}
   document.addEventListener('visibilitychange',changed)
   media?.addEventListener?.('change',changed)
   connection?.addEventListener('change',changed)
@@ -71,8 +80,8 @@ function RecordedRulePreview({game,motionOff=false}:{game:Game;motionOff?:boolea
   <div ref={art} className="game-rule-illustration">
    <div className="recorded-rule-clip" data-rule-playing={ready&&!motionOff||undefined}>
     <ArenaGamePreview game={game} motionOff/>
-    {url&&!motionOff&&<video src={url} data-rule-clip={game} muted autoPlay loop playsInline preload="none" disablePictureInPicture disableRemotePlayback
-     aria-hidden="true" tabIndex={-1} onPlaying={()=>setReady(true)} onError={()=>fail.current()}/>}
+    {url&&!motionOff&&<video key={url} src={url} data-rule-clip={game} muted autoPlay loop playsInline preload="none" disablePictureInPicture disableRemotePlayback
+     aria-hidden="true" tabIndex={-1} onPlaying={()=>play.current(url)} onError={()=>fail.current(url)}/>}
    </div>
   </div>
  </figure>

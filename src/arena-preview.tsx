@@ -54,11 +54,15 @@ export function previewClipURL(stem:string,format:'mp4'|'webm'){
  return version?base+'preview-clips/'+stem+'.'+format+'?v='+version:undefined
 }
 
-export function clipFormat(video:HTMLVideoElement){
- // Hardware-accelerated H.264 where available; open-codec fallback in Chromium builds.
- if(video.canPlayType('video/mp4; codecs="avc1.42E01E"'))return 'mp4'
- if(video.canPlayType('video/webm; codecs="vp8"'))return 'webm'
+// A supported codec can still fail to start on a particular browser or request.
+// Try one stream at a time, and keep the still visible until playback begins.
+export function clipFormats(video:HTMLVideoElement){
+ const formats:Array<'mp4'|'webm'>=[]
+ if(video.canPlayType('video/mp4; codecs="avc1.42E01E"'))formats.push('mp4')
+ if(video.canPlayType('video/webm; codecs="vp8"'))formats.push('webm')
+ return formats
 }
+export const previewStartupMs=15_000
 
 export function ArenaPreview({game,posterClass,motionOff=false,children}:{game:Game;motionOff?:boolean;posterClass:string;children:ReactNode}){
  const node=useRef<HTMLDivElement>(null)
@@ -72,12 +76,12 @@ export function ArenaPreview({game,posterClass,motionOff=false,children}:{game:G
   const target=node.current
   const poster=target?.querySelector<HTMLImageElement>('img[data-arena-art]')
   if(!target||!poster||motionOff||typeof IntersectionObserver!=='function')return
-  const probe=clipFormat(document.createElement('video'))
-  if(!probe)return
-  const format=probe
+  const formats=clipFormats(document.createElement('video'))
+  if(!formats.length)return
   const media=window.matchMedia?.('(prefers-reduced-motion: reduce)')
   const connection=(navigator as Navigator&{connection?:SaveDataConnection}).connection
-  let ratio=0,active='',failed='',timer:number|undefined
+  let ratio=0,active='',timer:number|undefined
+  const failed=new Set<string>()
   let requested:CoverClip|undefined
   function stop(){
    if(!active)return
@@ -94,7 +98,7 @@ export function ArenaPreview({game,posterClass,motionOff=false,children}:{game:G
    active=requested.url
    const url=active
    setClip(requested)
-   timer=window.setTimeout(()=>clearFailed.current(url),5000)
+   timer=window.setTimeout(()=>clearFailed.current(url),previewStartupMs)
   }
   const limit=watchCoverBudget(target,allowed=>allowed?start():stop())
   function changed(){
@@ -105,8 +109,8 @@ export function ArenaPreview({game,posterClass,motionOff=false,children}:{game:G
     const selected=new URL(poster!.currentSrc)
     const art=base+'art/'
     const stem=selected.origin===location.origin&&selected.pathname.startsWith(art)?selected.pathname.slice(art.length).match(/^([a-zA-Z0-9-]+)\.svg$/)?.[1]:undefined
-    const url=stem&&previewClipURL(stem,format)
-    if(url&&url!==failed){
+    const url=stem&&formats.map(format=>previewClipURL(stem,format)).find(url=>url&&!failed.has(url))
+    if(url){
      const style=getComputedStyle(poster!)
      requested={url,source:selected.href,objectFit:style.objectFit,objectPosition:style.objectPosition}
     }
@@ -116,7 +120,7 @@ export function ArenaPreview({game,posterClass,motionOff=false,children}:{game:G
   }
   clearFailed.current=url=>{
    if(active!==url)return
-   failed=url
+   failed.add(url)
    changed()
   }
   markReady.current=url=>{
@@ -126,7 +130,7 @@ export function ArenaPreview({game,posterClass,motionOff=false,children}:{game:G
   }
   const release=watchPreview(target,entry=>{ratio=entry.isIntersecting?entry.intersectionRatio:0;changed()})
   const releaseDialogs=watchPreviewDialogs(changed)
-  const onOnline=()=>{failed='';changed()}
+  const onOnline=()=>{failed.clear();changed()}
   poster.addEventListener('load',changed)
   document.addEventListener('visibilitychange',changed)
   media?.addEventListener?.('change',changed)
