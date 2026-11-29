@@ -78,6 +78,15 @@ export function localizedHref(href:string,locale:Locale,base=appBase):string{
  const withoutLocale=path.replace(/^(?:th|ko|ja|zh)\//,'')
  return normalizedBase+(locale==='en'?'':locale+'/')+withoutLocale
 }
+/** Keep an explicit English choice reloadable when its preference cannot be saved. */
+export function localeNavigationUrl(href:string,locale:Locale,{explicit,persisted}:{explicit:boolean;persisted:boolean},base=appBase):URL{
+ const next=new URL(href)
+ next.pathname=localizedHref(next.pathname,locale,base)
+ // Other languages already have an unambiguous path; English uses the unprefixed root.
+ if(locale==='en'&&explicit&&!persisted)next.searchParams.set('lang','en')
+ else next.searchParams.delete('lang')
+ return next
+}
 export function pageMetadataFor(locale:Locale,pathname:string,base=appBase):PageMetadata{
  const normalizedBase=base.endsWith('/')?base:base+'/'
  const path=(pathname.startsWith(normalizedBase)?pathname.slice(normalizedBase.length):'').replace(/^(?:th|ko|ja|zh)\//,'').replace(/index\.html$/,'')
@@ -86,11 +95,10 @@ export function pageMetadataFor(locale:Locale,pathname:string,base=appBase):Page
 function syncLocalePage(locale:Locale){
  document.documentElement.lang=localeLanguageTags[locale]
  document.documentElement.dataset.locale=locale
- const current=new URL(location.href)
- const explicit=normalizeLocale(current.searchParams.get('lang'))??localeFromPath(current.pathname,appBase)
- if(explicit)persistLocale(locale,browserStorage())
- current.pathname=localizedHref(current.pathname,locale)
- current.searchParams.delete('lang')
+ const previous=new URL(location.href)
+ const explicit=normalizeLocale(previous.searchParams.get('lang'))??localeFromPath(previous.pathname,appBase)
+ const persisted=!!explicit&&persistLocale(locale,browserStorage())
+ const current=localeNavigationUrl(previous.href,locale,{explicit:!!explicit,persisted})
  try{if(current.href!==location.href)history.replaceState(history.state,'',current)}catch{/* Embedded contexts can deny history changes. The selected language still works. */}
  const meta=pageMetadataFor(locale,current.pathname)
  document.title=meta.title
@@ -130,12 +138,10 @@ export function I18nProvider({children,initialLocale}:{children:ReactNode;initia
  const [locale,setCurrentLocale]=useState<Locale>(()=>initialLocale??initialBrowserLocale())
  const setLocale=useCallback((next:Locale)=>{
   if(!locales.includes(next))return
-  persistLocale(next,browserStorage())
+  const persisted=persistLocale(next,browserStorage())
   setCurrentLocale(next)
   if(typeof location!=='undefined'&&typeof history!=='undefined'){
-   const url=new URL(location.href)
-   url.pathname=localizedHref(url.pathname,next)
-   url.searchParams.delete('lang')
+   const url=localeNavigationUrl(location.href,next,{explicit:true,persisted})
    // No navigation/reload: a private room and the player's in-progress moves stay intact.
    try{history.replaceState(history.state,'',url)}catch{/* Keep the live room usable when navigation is restricted. */}
   }

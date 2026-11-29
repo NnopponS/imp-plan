@@ -5,6 +5,14 @@ for(const [width,height,columns] of [[320,568,1],[390,844,2],[1440,900,3]]){
   await page.setViewportSize({width,height})
   await page.emulateMedia({reducedMotion:'reduce'})
   await page.goto('./season/2/')
+  const roomEntry=page.locator('.season-heading').getByRole('link',{name:'Create or join a room',exact:true})
+  const localEntry=page.locator('.season-heading').getByRole('button',{name:'Same-device play',exact:true})
+  const [roomBox,localBox]=await Promise.all([roomEntry.boundingBox(),localEntry.boundingBox()])
+  for(const box of [roomBox,localBox]){
+   expect(box!.width).toBeGreaterThanOrEqual(44)
+   expect(box!.height).toBeGreaterThanOrEqual(44)
+  }
+  expect(roomBox!.x+roomBox!.width<=localBox!.x+1||roomBox!.y+roomBox!.height<=localBox!.y+1).toBe(true)
   const cards=page.locator('.featured .card')
   const first=cards.first()
   const art=first.locator('.game-art')

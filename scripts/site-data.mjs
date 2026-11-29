@@ -166,7 +166,13 @@ export function metadata({locale='en',path,title,description,graph=[]}){
  const current=locales.find(item=>item.id===locale)
  const url=site+localizedPath(locale,path)
  const shareImage=site+'art/imp-plan-social-v1.jpg'
- const shareAlt='Imp Plan — Unofficial Fan Project'
+ const shareAlt={
+  en:'A masked keeper at a candlelit game table, beside the Imp Plan book seal and the label Unofficial Fan Project.',
+  th:'ผู้ดูแลสวมหน้ากากที่โต๊ะเกมใต้แสงเทียน ข้างตราหนังสือ Imp Plan และข้อความ Unofficial Fan Project',
+  ko:'촛불이 켜진 게임 테이블의 가면 쓴 관리인, 옆에는 Imp Plan 책 문장과 Unofficial Fan Project 문구가 있습니다.',
+  ja:'ろうそくに照らされたゲームテーブルに仮面の番人が座り、横に Imp Plan の本の紋章と Unofficial Fan Project の文字があります。',
+  zh:'烛光游戏桌旁的蒙面守门人，一侧是 Imp Plan 书籍徽章和 Unofficial Fan Project 字样。',
+ }[locale]
  return `<title>${escapeHtml(title)}</title>
 <meta name="description" content="${escapeHtml(description)}">
 <link rel="canonical" href="${url}">

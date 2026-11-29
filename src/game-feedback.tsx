@@ -1,5 +1,5 @@
-import {LocalizedText,useI18n as useActionI18n} from './i18n'
-import {useCallback,useEffect,useRef,useState} from 'react'
+import {LanguagePicker,LocalizedText,useI18n as useActionI18n} from './i18n'
+import {useCallback,useEffect,useLayoutEffect,useRef,useState} from 'react'
 import type {GameView} from './engine'
 import type {SessionState} from './session'
 import './game-feedback.css'
@@ -198,13 +198,36 @@ export function useGameFeedback(state:GameFeedbackState){
 }
 
 export function GameFeedbackControls({feedback}:{feedback:ReturnType<typeof useGameFeedback>}){
- const {text:_actionText}=useActionI18n()
+ const {locale,text:_actionText}=useActionI18n()
  const {prefs,toggleSound,toggleMotion}=feedback
  const menu=useRef<HTMLDetailsElement>(null)
+ const panel=useRef<HTMLDivElement>(null)
  const toggle=useRef<HTMLElement>(null)
  const [full,setFull]=useState(false)
  const [expanded,setExpanded]=useState(false)
  const [fullscreenError,setFullscreenError]=useState(false)
+ useLayoutEffect(()=>{
+  if(!expanded)return
+  const viewport=window.visualViewport
+  const fit=()=>{
+   const element=panel.current
+   if(!element)return
+   const bottom=(viewport?.offsetTop??0)+(viewport?.height??window.innerHeight)
+   const available=Math.max(0,Math.floor(bottom-element.getBoundingClientRect().top-8))
+   element.style.setProperty('--settings-available-height',available+'px')
+  }
+  fit()
+  window.addEventListener('resize',fit)
+  window.addEventListener('scroll',fit,true)
+  viewport?.addEventListener('resize',fit)
+  viewport?.addEventListener('scroll',fit)
+  return ()=>{
+   window.removeEventListener('resize',fit)
+   window.removeEventListener('scroll',fit,true)
+   viewport?.removeEventListener('resize',fit)
+   viewport?.removeEventListener('scroll',fit)
+  }
+ },[expanded,locale])
  useEffect(()=>{
   const update=()=>setFull(!!document.fullscreenElement)
   const outside=(e:PointerEvent)=>{if(menu.current?.open&&e.target instanceof Node&&!menu.current.contains(e.target))menu.current.open=false}
@@ -228,7 +251,8 @@ export function GameFeedbackControls({feedback}:{feedback:ReturnType<typeof useG
   <summary className="settings-gear" role="button" aria-label={_actionText("Audio and display settings")} aria-expanded={expanded} aria-controls="game-settings-panel" title={_actionText("Audio and display settings")} ref={e=>{toggle.current=e}}>
    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 3-.4 2.3-1.8.9-2-.9-1.4 1.7 1.1 2-.5 2-2.2 1v2.1l2.2.8.6 1.9-1.2 2 1.5 1.6 2.1-.9 1.7.8.5 2h2.1l.6-2 1.9-.8 2 .9 1.4-1.6-1.1-2 .6-1.9 2.1-.8V12l-2.1-1-.6-2 1.1-2-1.4-1.7-2.1.9-1.7-.9-.5-2.3z"/><circle cx="11.25" cy="12.6" r="3.3"/></svg>
   </summary>
-  <div id="game-settings-panel" className="settings-popover" role="group" aria-label={_actionText("Sound, motion and display")}>
+  <div id="game-settings-panel" className="settings-popover" ref={panel} role="group" aria-label={_actionText("Sound, motion and display")}>
+   <div className="settings-language"><LanguagePicker/></div>
    <button type="button" className="feedback-control" aria-label={_actionText("Sound")} aria-pressed={prefs.sound} onClick={toggleSound}>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/>{prefs.sound?<path d="M16 8a6 6 0 0 1 0 8m2-10a9 9 0 0 1 0 12"/>:<path d="M16 10l5 5m0-5-5 5"/>}</svg>
     <span><LocalizedText source="Sound"/></span><b aria-hidden="true">{_actionText(prefs.sound?'On':'Off')}</b>
@@ -237,7 +261,7 @@ export function GameFeedbackControls({feedback}:{feedback:ReturnType<typeof useG
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h9m-6 5h10m-4-7 4 2-4 2m-9 9h9m-2-8 4 2-4 2"/></svg>
     <span><LocalizedText source="Motion"/></span><b aria-hidden="true">{_actionText(prefs.motion==='off'?'Reduced':'System')}</b>
    </button>
-   {document.fullscreenEnabled&&<button type="button" className="feedback-control" onClick={()=>void changeFullscreen()}>
+   {typeof document!=='undefined'&&document.fullscreenEnabled&&<button type="button" className="feedback-control" onClick={()=>void changeFullscreen()}>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
     <span>{_actionText(full?'Exit full screen':'Full screen')}</span>
    </button>}

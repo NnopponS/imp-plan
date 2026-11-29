@@ -97,6 +97,47 @@ test('Point Gomoku uses the real scored board on the same device',async({page})=
  await expect(table(page,'point').locator('.point-scoreboard [data-side="0"]')).toContainText('1')
 })
 
+test('local settings change language without losing a played Point Gomoku stone',async({page})=>{
+ await page.setViewportSize({width:320,height:640})
+ await page.emulateMedia({reducedMotion:'reduce'})
+ await page.goto('./season/3/')
+ await setup(page,'Point Gomoku')
+ await pass(page,'Ash','point')
+ await table(page,'point').getByRole('button',{name:'Row 7, column 6, open',exact:true}).click()
+ await pass(page,'River','point')
+ await expect(page.locator('header.bar')).toBeHidden()
+
+ const settings=page.locator('.hot-seat-heading .game-settings')
+ const gear=settings.getByRole('button',{name:'Audio and display settings',exact:true})
+ await gear.click()
+ const panel=settings.getByRole('group',{name:'Sound, motion and display',exact:true})
+ const language=panel.getByRole('combobox',{name:'Language',exact:true})
+ await expect(language).toBeVisible()
+ expect((await language.boundingBox())!.height).toBeGreaterThanOrEqual(44)
+ const bounds=(await panel.boundingBox())!
+ expect(bounds.x).toBeGreaterThanOrEqual(0)
+ expect(bounds.x+bounds.width).toBeLessThanOrEqual(320)
+ expect(bounds.y+bounds.height).toBeLessThanOrEqual(640)
+
+ await language.selectOption('ja')
+ await expect(page.locator('html')).toHaveAttribute('lang','ja')
+ await expect(settings.getByRole('combobox',{name:'言語',exact:true})).toHaveValue('ja')
+ await expect(table(page,'point').getByRole('button',{name:'7行6列、Ash',exact:true})).toBeVisible()
+ await expect(table(page,'point').locator('.point-scoreboard [data-current]')).toContainText('River')
+ await expect(table(page,'point').locator('.point-board .cell.color0')).toHaveCount(1)
+
+ await settings.getByRole('combobox',{name:'言語',exact:true}).selectOption('en')
+ await expect(page.locator('html')).toHaveAttribute('lang','en')
+ await settings.getByRole('combobox',{name:'Language',exact:true}).press('Escape')
+ await expect(settings).not.toHaveAttribute('open','')
+ await expect(gear).toBeFocused()
+ await table(page,'point').getByRole('button',{name:'Row 8, column 6, open',exact:true}).click()
+ await pass(page,'Ash','point')
+ await expect(table(page,'point').getByRole('button',{name:'Row 7, column 6, Ash',exact:true})).toBeVisible()
+ await expect(table(page,'point').getByRole('button',{name:'Row 8, column 6, River',exact:true})).toBeVisible()
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320)
+})
+
 test('local Wall Go keeps its native two seats, pauses a hidden handoff clock, and plays to real territory scoring',async({page},info)=>{
  await page.setViewportSize({width:320,height:640})
  await page.emulateMedia({reducedMotion:'reduce'})

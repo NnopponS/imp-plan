@@ -11,6 +11,16 @@
 .game-feedback .feedback-control:focus-visible{outline:2px solid #edca8a;outline-offset:2px}
 .game-feedback svg{width:17px;height:17px;flex:none;fill:none;stroke:#ebc483;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .game-feedback b{font-size:.68rem;font-weight:550;color:#dfc299}
+.game-settings .settings-popover{
+ box-sizing:border-box;max-block-size:var(--settings-available-height,calc(100dvh - 5rem));
+ overflow-y:auto;overscroll-behavior:contain
+}
+.game-settings .settings-language{padding:3px 2px 8px;border-bottom:1px solid #806440}
+.game-settings .settings-language .language-picker{display:flex;width:100%;min-width:0;gap:8px}
+.game-settings .settings-language select{
+ flex:1;min-width:0;min-height:44px;max-width:100%;padding:7px 9px;
+ background:#30261f;color:#f4e9d5;font-size:.85rem
+}
 [data-game-motion=off],[data-game-motion=off] *,[data-game-motion=off] *::before,[data-game-motion=off] *::after{
  animation:none!important;transition:none!important;scroll-behavior:auto!important
 }

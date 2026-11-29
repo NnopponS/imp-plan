@@ -5,6 +5,7 @@ import {ArenaTable,warmTable} from './arena-table'
 import {tutorials} from './engine'
 import {createHotSeat,hotSeatGames,type HotSeatGame,type LocalFrame} from './hot-seat'
 import {MatchInstruments,useBoardFocus} from './match-play'
+import {GameFeedbackControls,type useGameFeedback} from './game-feedback'
 import './hot-seat.css'
 import {MatchRecord} from './match-record'
 
@@ -46,7 +47,7 @@ function Table({frame,game,onMove,onNext,motionOff}:{frame:AtTable;game:HotSeatG
  </section>
 }
 
-export function HotSeatPlay({onClose,motionOff}:{onClose:()=>void;motionOff:boolean}){
+export function HotSeatPlay({onClose,motionOff,feedback}:{onClose:()=>void;motionOff:boolean;feedback:ReturnType<typeof useGameFeedback>}){
  const {text:_actionText,t,gameTitle}=useActionI18n()
  const [game,setGame]=useState<HotSeatGame>('morris')
  const [names,setNames]=useState<[string,string]>(()=>[t('Player {number}',{number:1}),t('Player {number}',{number:2})])
@@ -81,12 +82,15 @@ export function HotSeatPlay({onClose,motionOff}:{onClose:()=>void;motionOff:bool
  }
  return <section className="hot-seat" data-local-state={frame?.kind??'setup'} aria-label={_actionText("Same-device table")}>
   <div className="hot-seat-heading">
-   <div><p className="eyebrow"><LocalizedText source="LOCAL · TWO PLAYERS"/></p>
+   <div className="hot-seat-title"><p className="eyebrow"><LocalizedText source="LOCAL · TWO PLAYERS"/></p>
     <h1 tabIndex={-1} ref={heading}>{frame?gameTitle(game):t('Same-device play')}</h1></div>
-   <button type="button" className="hot-seat-back" aria-label={_actionText("Back to games")} title={_actionText("Back to games")} onClick={close}>
-    <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
-    <span><LocalizedText source="Back to games"/></span>
-   </button>
+   <div className="hot-seat-controls">
+    <GameFeedbackControls feedback={feedback}/>
+    <button type="button" className="hot-seat-back" aria-label={_actionText("Back to games")} title={_actionText("Back to games")} onClick={close}>
+     <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+     <span><LocalizedText source="Back to games"/></span>
+    </button>
+   </div>
   </div>
   {!frame?<form className="hot-seat-panel hot-seat-form" onSubmit={start}>
    <p><LocalizedText source="Take turns with one screen. No bots, account, or invite code."/></p>

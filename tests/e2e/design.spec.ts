@@ -1,6 +1,9 @@
 import {test,expect,type Page} from '@playwright/test'
+import {readFileSync} from 'node:fs'
 import {selectedGame} from '../lobby-controls'
 import {catalogScope,expectedCatalog,scopedCatalogIds} from './catalog-expectations'
+
+const localizedCatalog=JSON.parse(readFileSync(new URL('../../src/locales/catalog.json',import.meta.url),'utf8')) as Record<string,{en:{title:string}}>
 
 async function expectCatalogCards(page:Page,season?:number){
  const {playableKeys}=expectedCatalog(season)
@@ -16,7 +19,7 @@ test('fan brand and original art are visible without motion or mobile overflow',
  await page.setViewportSize({width:390,height:844})
  await page.emulateMedia({reducedMotion:'reduce'})
  await page.goto('./')
- await expect(page).toHaveTitle(/Imp Plan.*Unofficial/)
+ await expect(page).toHaveTitle('Imp Plan – Free The Devil’s Plan Fan Games Online')
  await expect(page.getByRole('heading',{name:'Imp Plan',exact:true})).toBeVisible()
  await expect(page.getByRole('button',{name:'Create party'})).toBeVisible()
  await expect(page.getByText('Unofficial fan project', {exact:true})).toBeVisible()
@@ -54,12 +57,13 @@ test.describe('without client JavaScript',()=>{
   for(const [route,season] of [['./',undefined] as const,...catalogScope.map(([n])=>['./season/'+n+'/',n] as const)]){
    const response=await page.goto(route)
    expect(response?.ok()).toBe(true)
-   const {playableTitles}=expectedCatalog(season)
+   const {playableKeys}=expectedCatalog(season)
+   const playableTitles=playableKeys.map(game=>localizedCatalog[game].en.title).sort()
    const gallery=page.locator('#play .boot-cards')
    await expect(page.getByText('Challenge index',{exact:true})).toHaveCount(0)
    await expect(page.getByRole('link',{name:'Game guides',exact:true})).toBeVisible()
    const headings=gallery.getByRole('heading',{level:3})
-   await expect(headings).toHaveCount(playableTitles.length)
+   await expect(headings).toHaveCount(playableKeys.length)
    expect((await headings.allTextContents()).sort()).toEqual(playableTitles)
   }
  })

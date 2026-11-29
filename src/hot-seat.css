@@ -1,5 +1,9 @@
 .hot-seat{padding-block:clamp(14px,4vw,35px) 24px}
-.hot-seat-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 16px;margin-bottom:16px}
+.hot-seat-heading{position:relative;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 16px;margin-bottom:16px}
+.hot-seat-title{min-width:0;flex:1}
+.hot-seat-controls{display:flex;align-items:center;gap:6px;flex:none}
+.hot-seat-heading .game-settings{position:static}
+.hot-seat-heading .settings-popover{inset-inline-end:0;max-width:100%}
 .hot-seat-heading h1,.hot-seat-turn,.hot-seat-curtain h2{font:normal clamp(1.55rem,4vw,2.45rem)/1.12 Georgia,serif;margin:0;color:#f7ecd6;overflow-wrap:anywhere}
 .hot-seat-back{display:inline-flex;align-items:center;justify-content:center;gap:4px}.hot-seat-turn-announcement:focus{outline:0}
 .hot-seat-heading .eyebrow{margin:0 0 4px;color:#dab37f}
@@ -39,5 +43,7 @@
  .hot-seat[data-local-state=playing] .hot-seat-heading .eyebrow{font-size:.66rem;margin-bottom:2px}
  .hot-seat[data-local-state=playing] .hot-seat-back{order:-1;padding:0;width:44px;flex:none}
  .hot-seat[data-local-state=playing] .hot-seat-back span{display:none}
- .hot-seat[data-local-state=playing] .hot-seat-heading>div{flex:1}
+ .hot-seat[data-local-state=playing] .hot-seat-controls{display:contents}
+ .hot-seat[data-local-state=playing] .hot-seat-title{flex:1}
+ .hot-seat[data-local-state=playing] .hot-seat-title h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }

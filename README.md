@@ -34,7 +34,7 @@ Use the [game library](https://nnoppons.github.io/imp-plan/#play) to search by E
 
 ## Languages
 
-English, Thai, Korean, Japanese and Simplified Chinese have native language selection, localized game names and game-specific quick rules for all 64 games, shared controls, translated search aliases and individual search-readable pages. Your choice stays on this device; changing it does not restart your current room. Detailed worked examples and some specialist in-game text still use English and are identified as such. Word-bank games retain their current English vocabulary.
+English, Thai, Korean, Japanese and Simplified Chinese have native language selection, localized game names and game-specific quick rules for all 64 games, shared controls, translated search aliases and individual search-readable pages. Use the language menu in the header or the in-game settings gear, including during same-device play. Your choice stays on this device; changing it does not restart your current room. Detailed worked examples and some specialist in-game text still use English and are identified as such. Word-bank games retain their current English vocabulary.
 
 - ภาษาไทย · เกมวางแผนและปริศนาที่เล่นผ่านเบราว์เซอร์ได้ ไม่ต้องสมัครบัญชี
 - 한국어 · 가입 없이 즐기는 브라우저 전략 게임과 퍼즐

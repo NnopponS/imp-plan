@@ -1,4 +1,4 @@
-import {useEffect,useId,useRef,useState} from 'react'
+import {useEffect,useId,useLayoutEffect,useRef,useState} from 'react'
 import {createPortal} from 'react-dom'
 import {type Game} from './engine'
 import {GameToken} from './game-identity'
@@ -8,11 +8,28 @@ import {gameGuidePath,gamePlayerInfo,trailerChapterMs,trailerChapters,trailerMed
 import {localizedHref,useI18n} from './i18n'
 import './game-trailer.css'
 
+/** A rejected source can already have emitted its error event before play(). */
+export function requestTrailerPlayback(element:Pick<HTMLVideoElement,'play'|'error'|'readyState'>,handlers:{current:()=>boolean;ready:()=>void;failed:()=>void;paused:()=>void}){
+ let cancelled=false
+ void element.play().then(()=>{
+  if(!cancelled&&handlers.current())handlers.ready()
+ },(error:unknown)=>{
+  if(cancelled||!handlers.current())return
+  if(element.error||(error instanceof Error&&error.name==='NotSupportedError')){handlers.failed();return}
+  // Autoplay permission is different from a broken source. Keep any frame
+  // that already loaded, and leave Resume available for an explicit gesture.
+  if(element.readyState>=2)handlers.ready()
+  handlers.paused()
+ })
+ return ()=>{cancelled=true}
+}
+
 export function GameTrailer({game,motionOff=false,close,restore,play}:{game:Game;motionOff?:boolean;close:()=>void;restore:()=>void;play:()=>void}){
  const {locale,t,gameTitle,gameSummary}=useI18n()
  const modal=useRef<HTMLDialogElement>(null)
  const dismiss=useRef<HTMLButtonElement>(null)
  const video=useRef<HTMLVideoElement>(null)
+ const failedVideos=useRef(new WeakSet<HTMLVideoElement>())
  const returnTo=useRef(restore)
  const title=useId()
  const [step,setStep]=useState(0)
@@ -35,6 +52,7 @@ export function GameTrailer({game,motionOff=false,close,restore,play}:{game:Game
  const chapterNames=[t('The table'),t('Your move'),t('The challenge')]
  const choose=(next:number)=>{setStep(next);setReel(value=>value+1);setReady(false);setFailed(false);setFormatIndex(0)}
 
+ useLayoutEffect(()=>setReady(false),[src,reel])
  useEffect(()=>{
   modal.current?.showModal()
   dismiss.current?.focus({preventScroll:true})
@@ -54,9 +72,12 @@ export function GameTrailer({game,motionOff=false,close,restore,play}:{game:Game
   const element=video.current
   if(!element)return
   if(!active){element.pause();return}
-  let cancelled=false
-  void element.play().catch(()=>{if(!cancelled)setPlaying(false)})
-  return ()=>{cancelled=true}
+  return requestTrailerPlayback(element,{
+   current:()=>video.current===element,
+   ready:()=>markReady(element),
+   failed:()=>fallback(element),
+   paused:()=>setPlaying(false),
+  })
  },[active,src,reel])
  useEffect(()=>{
   if(!active||!ready)return
@@ -67,13 +88,21 @@ export function GameTrailer({game,motionOff=false,close,restore,play}:{game:Game
   return ()=>window.clearTimeout(timer)
  },[active,ready,step,reel])
  useEffect(()=>{
-  if(!src||ready)return
-  const timer=window.setTimeout(fallback,previewStartupMs)
+  const element=video.current
+  if(!src||ready||!element)return
+  const timer=window.setTimeout(()=>fallback(element),previewStartupMs)
   return ()=>window.clearTimeout(timer)
  },[src,ready,reel])
- function fallback(){
+ function markReady(element:HTMLVideoElement){
+  if(video.current===element&&!failedVideos.current.has(element))setReady(true)
+ }
+ function fallback(element:HTMLVideoElement){
+  // The error event, rejected play promise and startup timer may all report
+  // the same failure. Advance one codec only, and ignore a replaced video.
+  if(video.current!==element||failedVideos.current.has(element))return
+  failedVideos.current.add(element)
   setReady(false)
-  if(formatIndex+1<formats.length)setFormatIndex(value=>value+1)
+  if(formatIndex+1<formats.length)setFormatIndex(formatIndex+1)
   else {setFailed(true);setPlaying(false)}
  }
  function replay(){choose(0);setPlaying(true)}
@@ -91,7 +120,7 @@ export function GameTrailer({game,motionOff=false,close,restore,play}:{game:Game
   <header className="trailer-head"><GameToken game={game}/><div><span>{t('Game preview')}</span><h2 id={title}>{gameTitle(game)}</h2></div><button ref={dismiss} type="button" onClick={close} aria-label={t('Close preview')}><CardMark kind="close"/></button></header>
   <div className="trailer-stage" data-chapter={chapter} data-playing={active&&ready||undefined} tabIndex={0} aria-label={chapterNames[step]}>
    <img src={media.poster} width="960" height="540" alt="" className="trailer-poster"/>
-   {src&&<video key={src+':'+reel} ref={video} src={src} muted loop playsInline autoPlay={active} preload="metadata" aria-hidden="true" tabIndex={-1} disablePictureInPicture disableRemotePlayback data-trailer-clip data-ready={ready} onPlaying={()=>setReady(true)} onLoadedData={()=>{if(!playing)setReady(true)}} onError={fallback}/>}
+   {src&&<video key={src+':'+reel} ref={video} src={src} muted loop playsInline autoPlay={active} preload="metadata" aria-hidden="true" tabIndex={-1} disablePictureInPicture disableRemotePlayback data-trailer-clip data-ready={ready} onPlaying={event=>markReady(event.currentTarget)} onLoadedData={event=>{if(!playing)markReady(event.currentTarget)}} onError={event=>fallback(event.currentTarget)}/>}
    <div className="trailer-vignette"/>
    <div className="trailer-copy" key={step}>
     <span className="trailer-chapter-label">0{step+1} / 03 · {chapterNames[step]}</span>

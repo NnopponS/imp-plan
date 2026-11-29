@@ -4,7 +4,7 @@ import {titles,type Game} from '../src/engine'
 import catalog from '../src/catalog.json'
 import {gameSearchKey} from '../src/game-search'
 import {messageRows} from '../src/locales/messages'
-import {I18nProvider,LanguagePicker,LocalizedGameGuide,LocalizedText,gameTranslations,gameGuideSummary,interpolate,localeFromPath,localeLanguageTags,localeNames,locales,localeStorageKey,localizedGameSearchText,localizedGameTitle,localizedHref,messages,normalizeLocale,pageMetadataFor,persistLocale,readSavedLocale,resolveInitialLocale,translate,translateText,type Locale} from '../src/i18n'
+import {I18nProvider,LanguagePicker,LocalizedGameGuide,LocalizedText,gameTranslations,gameGuideSummary,interpolate,localeFromPath,localeLanguageTags,localeNames,locales,localeStorageKey,localizedGameSearchText,localizedGameTitle,localizedHref,localeNavigationUrl,messages,normalizeLocale,pageMetadataFor,persistLocale,readSavedLocale,resolveInitialLocale,translate,translateText,type Locale} from '../src/i18n'
 import {HotSeatPlay} from '../src/hot-seat-ui'
 import {TableInstruments} from '../src/table-instruments'
 import {defaults,type Snapshot} from '../src/room'
@@ -89,6 +89,49 @@ describe('locale selection and navigation',()=>{
   expect(saved.get(localeStorageKey)).toBe('zh')
   expect(resolveInitialLocale({storage:store,languages:['en-US']})).toBe('zh')
  })
+ it('keeps an explicit English link stable after reload when storage is unavailable or blocked',()=>{
+  const unavailable=[undefined,{getItem:()=>{throw Error('blocked')},setItem:()=>{throw Error('blocked')}},{getItem:()=> 'th',setItem:()=>{throw Error('read-only')}}]
+  for(const store of unavailable){
+   const original=new URL('https://example.test/imp-plan/season/1/?lang=en&practice=point#/join?room=ABC234')
+   const locale=resolveInitialLocale({storage:store,languages:['th-TH'],pathname:original.pathname,search:original.search,base:'/imp-plan/'})
+   expect(locale).toBe('en')
+   const saved=persistLocale(locale,store)
+   expect(saved).toBe(false)
+   const normalized=localeNavigationUrl(original.href,locale,{explicit:true,persisted:saved},'/imp-plan/')
+   expect(normalized.pathname).toBe('/imp-plan/season/1/')
+   expect(normalized.searchParams.get('lang')).toBe('en')
+   expect(normalized.searchParams.get('practice')).toBe('point')
+   expect(normalized.hash).toBe('#/join?room=ABC234')
+   expect(resolveInitialLocale({storage:store,languages:['th-TH'],pathname:normalized.pathname,search:normalized.search,base:'/imp-plan/'})).toBe('en')
+   expect(localeNavigationUrl(normalized.href,locale,{explicit:true,persisted:false},'/imp-plan/').href).toBe(normalized.href)
+   expect(original.search).toBe('?lang=en&practice=point')
+  }
+ })
+ it('retains the English picker choice when leaving any localized route with blocked storage',()=>{
+  const blocked={getItem:()=> 'th',setItem:()=>{throw Error('blocked')}}
+  for(const from of ['th','ko','ja','zh']){
+   const next=localeNavigationUrl('https://example.test/imp-plan/'+from+'/season/2/?practice=point&lang='+from+'#/join?room=ABC234','en',{explicit:true,persisted:persistLocale('en',blocked)},'/imp-plan/')
+   expect(next.pathname).toBe('/imp-plan/season/2/')
+   expect([...next.searchParams]).toEqual([['practice','point'],['lang','en']])
+   expect(next.hash).toBe('#/join?room=ABC234')
+   expect(resolveInitialLocale({storage:blocked,languages:['th-TH'],pathname:next.pathname,search:next.search,base:'/imp-plan/'})).toBe('en')
+  }
+ })
+ it('removes redundant English query intent once the selected language is persisted',()=>{
+  const saved=new Map<string,string>([[localeStorageKey,'th']])
+  const store={getItem:(key:string)=>saved.get(key)??null,setItem:(key:string,value:string)=>{saved.set(key,value)}}
+  const next=localeNavigationUrl('https://example.test/imp-plan/th/season/1/?practice=point&lang=en#play','en',{explicit:true,persisted:persistLocale('en',store)},'/imp-plan/')
+  expect(next.href).toBe('https://example.test/imp-plan/season/1/?practice=point#play')
+  expect(resolveInitialLocale({storage:store,languages:['th-TH'],pathname:next.pathname,search:next.search,base:'/imp-plan/'})).toBe('en')
+ })
+ it('uses localized paths as fallback intent and does not mark an automatic English default as explicit',()=>{
+  for(const locale of locales.filter(value=>value!=='en')){
+   const next=localeNavigationUrl('https://example.test/imp-plan/season/1/?practice=point&lang=en#play',locale,{explicit:true,persisted:false},'/imp-plan/')
+   expect(next.href).toBe('https://example.test/imp-plan/'+locale+'/season/1/?practice=point#play')
+   expect(resolveInitialLocale({languages:['en-US'],pathname:next.pathname,search:next.search,base:'/imp-plan/'})).toBe(locale)
+  }
+  expect(localeNavigationUrl('https://example.test/imp-plan/?practice=point#play','en',{explicit:false,persisted:false},'/imp-plan/').href).toBe('https://example.test/imp-plan/?practice=point#play')
+ })
  it('keeps localized runtime metadata aligned with the equivalent published page',()=>{
   for(const locale of locales){
    const home=pageMetadataFor(locale,'/imp-plan/','/imp-plan/')
@@ -140,7 +183,7 @@ describe('localized play surfaces and rule variants',()=>{
   expect(html).toContain('aria-checked="true"')
  })
  it('provides a fully native same-device setup and game rules summary',()=>{
-  const html=renderToStaticMarkup(<I18nProvider initialLocale="ja"><HotSeatPlay motionOff onClose={()=>{}}/></I18nProvider>)
+  const html=renderToStaticMarkup(<I18nProvider initialLocale="ja"><HotSeatPlay motionOff onClose={()=>{}} feedback={{prefs:{sound:false,motion:'off'},toggleSound(){},toggleMotion(){},playConfirmed(){return false}}}/></I18nProvider>)
   expect(html).toContain('同じ端末で遊ぶ')
   expect(html).toContain('ローカル対戦を開始')
   expect(html).toContain('プレイヤー1の名前')

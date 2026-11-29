@@ -230,7 +230,7 @@ function App(){
  const seasonLibrary=page==='/join'?undefined:selected
  const isLanding=!sameDevice&&!kind&&!selected&&page!=='/join'
  const openSameDevice=()=>{sameDeviceOrigin.current=window.scrollY;setSameDevice(true)}
- const sameDeviceEntry=<button id="same-device-play" type="button" className="front-cta chapter-entry-link" onClick={openSameDevice}><FolioMark kind="stacks"/>{t('Same-device play')}</button>
+ const sameDeviceEntry=<button id="same-device-play" type="button" className="front-cta chapter-entry-link" title={t('Same-device play')} onClick={openSameDevice}><FolioMark kind="stacks"/><span>{t('Same-device play')}</span></button>
  const roomEntry=(
    <form id="room-entry" tabIndex={-1} className="panel entrance entry-ticket-form" onSubmit={e=>{e.preventDefault();connect(submitEntry)}}>
     <h2><FolioMark kind={page==='/join'?'invite':'create'}/>{page==='/join'?t('Join a party'):t('Start or join a game')}</h2>
@@ -278,9 +278,9 @@ function App(){
    <LanguagePicker/><span className="pill alpha-pill">{t('Playable alpha')}</span>
   </div></header>
   <main className={'wrap'+(isLanding?' illustrated-landing':playing?' playing-arena':'')+(!kind&&!sameDevice?' collection-lobby':'')} data-live-arena={liveMatch||undefined} data-board-focus={boardFocus.focused||undefined}>
-  {sameDevice?<TableLoadBoundary title="Same-device play"><Suspense fallback={<p role="status">Opening the local table…</p>}><HotSeatPlay onClose={()=>setSameDevice(false)} motionOff={motionOff}/></Suspense></TableLoadBoundary>:!kind?<>{seasonLibrary?<section className="season-heading" aria-labelledby="season-title">
+  {sameDevice?<TableLoadBoundary title="Same-device play"><Suspense fallback={<p role="status">Opening the local table…</p>}><HotSeatPlay onClose={()=>setSameDevice(false)} motionOff={motionOff} feedback={feedback}/></Suspense></TableLoadBoundary>:!kind?<>{seasonLibrary?<section className="season-heading" aria-labelledby="season-title">
    <div><p className="eyebrow">Season {seasonLibrary.id} · {seasonLibrary.year}{folio}</p><h1 id="season-title">{text(seasonLibrary.title)}</h1></div>
-   <div className="front-actions"><a className="front-cta chapter-entry-link" href="#room-entry"><FolioMark kind="invite"/>{t('Create or join a room')}</a>{sameDeviceEntry}</div>
+   <div className="front-actions"><a className="front-cta chapter-entry-link" href="#room-entry" title={t('Create or join a room')}><FolioMark kind="invite"/><span>{t('Create or join a room')}</span></a>{sameDeviceEntry}</div>
   </section>:<section className={'front-desk'+(selected?' season-desk':'')+(page==='/join'?' invite-desk':'')+(isLanding?' painted-desk':'')}>
    {isLanding&&<LandingPainting/>}
    <div className="front-copy">
