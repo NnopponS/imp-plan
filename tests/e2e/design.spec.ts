@@ -3,16 +3,14 @@ import {selectedGame} from '../lobby-controls'
 import {catalogScope,expectedCatalog,scopedCatalogIds} from './catalog-expectations'
 
 async function expectCatalogCards(page:Page,season?:number){
- const {ids,playableKeys}=expectedCatalog(season)
+ const {playableKeys}=expectedCatalog(season)
  const previewKeys=page.locator('#play .card [data-preview-game]')
  const cardButtons=page.locator('#play .card button[id^="practice-gallery-"]')
  await expect(previewKeys).toHaveCount(playableKeys.length)
  expect(await previewKeys.evaluateAll(nodes=>nodes.map(node=>node.getAttribute('data-preview-game')).sort())).toEqual(playableKeys)
  await expect(cardButtons).toHaveCount(playableKeys.length)
  expect(await cardButtons.evaluateAll(nodes=>nodes.map(node=>node.id.slice('practice-gallery-'.length)).sort())).toEqual(playableKeys)
- const index=page.locator('#catalog')
- await index.locator('summary').first().click()
- await expect(index.locator('.directory article .register-seal .mono')).toHaveText(ids)
+ await expect(page.getByText('Challenge index',{exact:true})).toHaveCount(0)
 }
 test('fan brand and original art are visible without motion or mobile overflow',async({page})=>{
  await page.setViewportSize({width:390,height:844})
@@ -31,7 +29,8 @@ test('fan brand and original art are visible without motion or mobile overflow',
  await page.getByRole('button',{name:'Solo practice'}).click()
  await expect(page.getByRole('heading',{name:'Practice lobby'})).toBeVisible()
 })
-test('each season has a distinct path, accurate index and playable cards',async({page})=>{
+test('each season has a distinct path and accurate playable cards',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'})
  const allIds=expectedCatalog().ids
  expect([...allIds].sort()).toEqual(scopedCatalogIds)
  await page.goto('./')
@@ -55,12 +54,10 @@ test.describe('without client JavaScript',()=>{
   for(const [route,season] of [['./',undefined] as const,...catalogScope.map(([n])=>['./season/'+n+'/',n] as const)]){
    const response=await page.goto(route)
    expect(response?.ok()).toBe(true)
-   const {titles,playableTitles}=expectedCatalog(season)
-   const index=page.locator('#catalog')
+   const {playableTitles}=expectedCatalog(season)
    const gallery=page.locator('#play .boot-cards')
-   await expect(index.getByRole('heading',{name:'Challenge index'})).toBeVisible()
-   await expect(index.locator('> p')).toHaveText(playableTitles.length+' of '+titles.length+' indexed challenges are playable.')
-   await expect(index.getByRole('listitem')).toHaveText(titles)
+   await expect(page.getByText('Challenge index',{exact:true})).toHaveCount(0)
+   await expect(page.getByRole('link',{name:'Game guides',exact:true})).toBeVisible()
    const headings=gallery.getByRole('heading',{level:3})
    await expect(headings).toHaveCount(playableTitles.length)
    expect((await headings.allTextContents()).sort()).toEqual(playableTitles)

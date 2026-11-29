@@ -52,23 +52,26 @@ test('a low-core phone animates the two closest eligible covers and keeps other 
  }))
  await page.setViewportSize({width:390,height:844})
  await page.goto('./#play')
- const running=page.locator('video[data-cover-motion]')
- const candidates=()=>page.locator('[data-preview-game]').evaluateAll(covers=>covers.flatMap(cover=>{
-  const r=cover.getBoundingClientRect()
-  const visible=Math.min(r.bottom,innerHeight)-Math.max(r.top,0)
-  return r.height&&visible>=r.height/2?[{game:cover.getAttribute('data-preview-game')!,distance:Math.abs((r.top+r.bottom)/2-innerHeight/2)}]:[]
- }).sort((a,b)=>a.distance-b.distance).map(({game})=>game))
- const activeGames=()=>running.evaluateAll(videos=>videos.map(video=>video.closest('[data-preview-game]')!.getAttribute('data-preview-game')).sort())
+ const snapshot=()=>page.evaluate(()=>{
+  const covers=Array.from(document.querySelectorAll('[data-preview-game]'))
+  const active=covers.filter(cover=>cover.querySelector('video[data-cover-motion]')).map(cover=>cover.getAttribute('data-preview-game')!).sort()
+  const eligible=covers.flatMap(cover=>{
+   const r=cover.getBoundingClientRect()
+   const visible=Math.min(r.bottom,innerHeight)-Math.max(r.top,0)
+   return r.height&&visible>=r.height/2?[{game:cover.getAttribute('data-preview-game')!,distance:Math.abs((r.top+r.bottom)/2-innerHeight/2)}]:[]
+  }).sort((a,b)=>a.distance-b.distance).map(({game})=>game)
+  return {active,eligible}
+ })
  for(const game of ['blind','heavy13']){
   const target=page.locator('[data-preview-game="'+game+'"]')
   await target.evaluate(node=>node.scrollIntoView({block:'center',behavior:'instant'}))
-  await expect.poll(async()=>(await candidates()).length).toBeGreaterThan(2)
+  await expect.poll(async()=>(await snapshot()).eligible.length).toBeGreaterThan(2)
   await expect.poll(async()=>{
-   const [active,eligible]=await Promise.all([activeGames(),candidates()])
+   const {active,eligible}=await snapshot()
    return active.length===2&&active.join(',')===eligible.slice(0,2).sort().join(',')
   }).toBe(true)
   await expect(page.locator('video[data-cover-motion][data-cover-ready="true"]')).toHaveCount(2)
-  const [, , still]=await candidates()
+  const [, , still]=(await snapshot()).eligible
   await expect(page.locator('[data-preview-game="'+still+'"] img[data-arena-art]')).toBeVisible()
   await expect(page.locator('[data-preview-game="'+still+'"] video')).toHaveCount(0)
  }

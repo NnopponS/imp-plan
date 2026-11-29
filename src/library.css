@@ -17,37 +17,8 @@
 .season-room {display:block;padding-block:32px 0;}
 .season-room .entrance:target,.season-room .entrance:focus-within {border-color:#9f794d;}
 
-.library-tools {
- display:grid;grid-template-columns:minmax(0,19rem) auto;align-items:center;
- justify-content:space-between;gap:8px 12px;margin-block:0 12px;
-}
-.library-tools input {width:100%;min-width:0;margin:0;}
-.library-tools a {
- color:var(--gold);font-size:.85rem;font-weight:650;text-underline-offset:.25em;
- padding-block:.55rem;
-}
-.season-gallery .library-tools {border-top:0;}
-
-.library-index {
- margin-block:24px;padding:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-}
-.library-index summary {
- display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:12px;
- padding:12px 0;list-style:none;font-size:1rem;
-}
-.library-index summary::-webkit-details-marker {display:none;}
-.library-index summary>:first-child {font:normal 1.35rem Georgia,serif;color:var(--ink);}
-.library-index summary small,.index-note {color:var(--sub);}
-.library-index summary:focus-visible {outline:2px solid var(--gold);outline-offset:2px;}
-.index-toggle {display:grid;place-items:center;min-width:1.5rem;font-size:1.25em;color:var(--gold);}
-.index-toggle::after {content:'+';}
-.library-index[open] .index-toggle::after {content:'−';}
-.index-note {font-size:.86rem;}
-.catalog-practice {color:#f3cd92;background:#362b20;border-color:#806242;min-height:40px;}
-.catalog-unavailable {color:var(--sub);}
 @media(max-width:760px){
  .season-room {padding-top:24px;}
- .library-tools {grid-template-columns:minmax(0,1fr) auto;}
  .season-gallery .section-head {display:flex;justify-content:space-between;}
 }
 @media(max-width:355px){
@@ -65,10 +36,6 @@
   grid-area:season-key;min-height:44px;padding:6px 8px;font-size:.8rem;
  }
  .season-gallery {padding-top:9px;}
- .season-gallery .library-tools {padding-block:3px;margin-bottom:8px;}
- .library-tools a {font-size:.78rem;}
- .catalog-practice {font-size:.8rem;padding-inline:8px;}
- .catalog-unavailable {max-width:6.5ch;text-align:right;}
 }
 
 /* The reel can be stopped before joining a room or opening game settings. */
@@ -76,3 +43,28 @@
 .gallery-reel-actions .preview-reel-control{min-height:44px;padding:5px 8px;border-color:transparent;background:transparent;color:var(--gold);font-size:.73rem;text-decoration:underline;text-underline-offset:.22em;white-space:nowrap}
 .gallery-reel-actions .preview-reel-control:hover,.gallery-reel-actions .preview-reel-control:focus-visible{background:#36291f;border-color:#9f794d;color:#ffe7b6}
 @media(prefers-reduced-motion:reduce){.gallery-reel-actions .preview-reel-control{display:none}}
+
+/* One place to browse playable games; expanded filters keep the cards in flow. */
+.gallery-browser{margin-block:2px 12px}
+.gallery-search-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:6px 12px}
+.gallery-search-field{position:relative;display:block;min-width:0}
+.gallery-search-field .folio-mark{position:absolute;inset:50% auto auto 12px;transform:translateY(-50%);color:#ddb484;pointer-events:none}
+.gallery-search-field input{box-sizing:border-box;width:100%;min-width:0;height:44px;margin:0;padding:0 10px 0 39px;background:#241b16;border:1px solid #846846;color:#f7e6cc;border-radius:4px}
+.gallery-search-field input::placeholder{color:#cebaa1}
+.gallery-filters-toggle,.gallery-guides,.gallery-filter-group button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px}
+.gallery-filters-toggle,.gallery-filter-group button{padding:5px 10px;border:1px solid #806044;border-radius:4px;background:#32251c;color:#f6dbb6;font-size:.82rem;font-weight:650}
+.gallery-filters-toggle[aria-expanded=true],.gallery-filter-group button[aria-pressed=true]{border-color:#e3b677;background:#564028;color:#fff2d8}
+.gallery-guides{color:#e7c79d;white-space:nowrap;font-size:.83rem}
+.gallery-filter-panel:not([hidden]){display:grid;gap:6px;margin-top:8px;padding:8px;border:1px solid #72573e;background:#261c16}
+.gallery-filter-group{display:flex;flex-wrap:wrap;gap:5px}
+.gallery-filter-group .folio-mark{width:16px;height:16px}
+.gallery-clear-filters{justify-self:start;min-height:44px;border-color:transparent;background:transparent;color:#eacb9c;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:430px){
+ .gallery-search-row{gap:5px}
+ .gallery-search-field input{padding-left:31px}
+ .gallery-search-field .folio-mark{left:7px;width:17px}
+ .gallery-guides span,.gallery-filters-toggle .folio-mark{display:none}
+ .gallery-guides{min-width:44px;border:1px solid #806044;border-radius:4px}
+ .gallery-filters-toggle{padding-inline:8px}
+ .gallery-guides{font-size:.72rem}
+}

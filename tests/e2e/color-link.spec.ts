@@ -131,7 +131,9 @@ test('static shells index Color Link without client JavaScript',async({request})
   const response=await request.get(route)
   expect(response.ok()).toBe(true)
   const markup=await response.text()
-  expect(markup).toContain('<li>Color Link</li>')
+  expect(markup).toContain('<h3>Color Link</h3>')
+  expect(markup).toContain('>Game guides</a>')
+  expect(markup).not.toContain('>Challenge index</a>')
  }
 })
 

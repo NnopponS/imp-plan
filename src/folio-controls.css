@@ -12,8 +12,8 @@
  border-color:var(--chapter-edge);background:linear-gradient(115deg,var(--chapter-face),#231c18);
  color:#fff3db;box-shadow:inset 0 -2px var(--chapter-edge);
 }
-.bar .chapter-bookmark[data-chapter="2"],.archive-chapters [data-chapter="2"]{--chapter-edge:#92a78a;--chapter-color:#d4ecc3;--chapter-face:#283c32}
-.bar .chapter-bookmark[data-chapter="3"],.archive-chapters [data-chapter="3"]{--chapter-edge:#b19457;--chapter-color:#ffe4a6;--chapter-face:#443525}
+.bar .chapter-bookmark[data-chapter="2"]{--chapter-edge:#92a78a;--chapter-color:#d4ecc3;--chapter-face:#283c32}
+.bar .chapter-bookmark[data-chapter="3"]{--chapter-edge:#b19457;--chapter-color:#ffe4a6;--chapter-face:#443525}
 .chapter-seal{color:var(--chapter-color,#ffd0a4);inline-size:23px;block-size:29px;flex:none}
 .chapter-metal{fill:var(--chapter-face,#482a24);stroke:var(--chapter-edge,#a97757);stroke-width:1.15}
 .chapter-entry-link{gap:7px}
@@ -85,85 +85,18 @@
 .season-room .entry-ticket-form{max-width:40rem}
 .invite-desk .entry-nameplate{grid-column:1/-1}
 
-/* Register controls change the actual local result set, never the room. */
-.challenge-folio>summary>span:first-child,.archive-venue-controls summary>span{display:flex;align-items:center;gap:7px}
-.challenge-folio>summary>span:first-child{min-width:0;font-size:clamp(1.1rem,4vw,1.35rem)}
-.challenge-folio>summary .folio-mark,.archive-venue-controls summary .folio-mark{color:#d6ad76}
-.challenge-folio .challenge-controls{
- display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:9px 13px;
- padding:12px 0;border-block:1px solid #a97f535e;
-}
-.archive-search{position:relative;min-width:0}
-.archive-search>input{margin:0;min-width:0;min-height:44px;border-radius:2px;padding-inline-start:32px}
-.archive-search>.folio-mark{position:absolute;inset-block-start:13px;inset-inline-start:8px;color:#d9b681;pointer-events:none}
-.archive-shelves,.archive-chapters,.archive-venues{display:flex;flex-wrap:wrap;gap:5px;min-width:0}
-.archive-shelves button,.archive-chapters button,.archive-venues button,.challenge-folio .archive-reset{
- display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:44px;min-height:44px;
- padding:3px 7px;border:1px solid #7e6348;border-radius:2px;background:#29221c;color:#e3c9a5;
- font-size:.75rem;font-weight:700;line-height:1.05;
-}
-.archive-shelves .folio-mark,.archive-venues .folio-mark,.archive-chapters .folio-mark{inline-size:17px;block-size:17px}
-.challenge-folio :is(.archive-shelves,.archive-chapters,.archive-venues) button[aria-pressed="true"]{
- color:#fff3d5;background:#503827;border-color:#d1a26a;box-shadow:inset 0 -2px #dbac73;
-}
-.challenge-folio :is(.archive-shelves,.archive-chapters,.archive-venues) button:hover:not(:disabled){background:#463426;border-color:#c09260;color:#fff1d5}
-.archive-chapters .chapter-seal{width:19px;height:24px}
-.challenge-controls .archive-venue-controls{grid-column:1/-1;margin:0}
-.challenge-folio .archive-venue-controls summary{
- display:inline-flex;align-items:center;gap:8px;padding:0;min-height:44px;color:#dfc49d;font-size:.8rem;
-}
-.challenge-folio .archive-venue-controls summary>span{color:inherit;font:700 .78rem system-ui,sans-serif}
-.archive-venue-controls summary::after{
- content:'';display:block;width:6px;height:6px;margin-block-end:4px;
- border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg);
-}
-.archive-venue-controls[open] summary::after{transform:rotate(225deg);margin-block:4px 0}
-.archive-venues{padding-block:0 5px}
-.archive-results{
- display:flex;align-items:center;justify-content:space-between;gap:6px;
- min-height:44px;padding-block:2px;color:#d7bea0;font-size:.76rem;
-}
-.challenge-folio .archive-reset{padding-inline:7px;border-color:transparent;background:none;text-decoration:underline;text-underline-offset:3px}
-.challenge-folio .folio-register{
- display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;
- padding-block-end:12px;border:0;
-}
-.challenge-folio .folio-register article{
- --register-ink:#302820;--register-edge:#866c50;
- display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:7px;
- padding:7px;border:1px solid var(--register-edge);border-radius:3px;
- background:linear-gradient(105deg,#a8825230,transparent 28%),var(--register-ink);
-}
-.challenge-folio .folio-register article[data-shelf="archive"]{--register-ink:#27221d;--register-edge:#695743;border-style:dashed}
-.register-seal{display:grid;justify-items:center;gap:4px;color:#c4a57f}
-.register-seal>.folio-mark{width:27px;height:27px}
-.register-seal .game-token{width:31px}
-.folio-register .register-seal .mono{font-size:.61rem;white-space:nowrap}
-.register-copy{min-width:0}
-.register-copy strong{display:block;font:600 1rem/1.13 Georgia,serif;color:#f5e9d3;overflow-wrap:anywhere}
-.challenge-folio .register-copy .game-venue{gap:2px 5px}
-.folio-register .register-copy .register-genre{font-size:.72rem;color:#ccb89c;line-height:1.17}
-.folio-register .catalog-practice{display:inline-flex;align-items:center;justify-content:center;gap:3px;min-height:44px;padding:5px 7px;line-height:1.1;font-size:.76rem}
-.folio-register .catalog-practice .folio-mark{inline-size:15px;block-size:15px}
-.folio-register .catalog-unavailable{max-width:7ch;text-align:right;line-height:1.2;font-size:.71rem}
-.challenge-folio .index-note{padding-block-end:9px}
 @media(max-width:760px){
  .bar .chapter-bookmarks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
  .bar .chapter-bookmarks .chapter-bookmark{padding-inline:3px;gap:4px;font-size:.71rem}
  .chapter-bookmarks .chapter-seal{inline-size:19px;block-size:25px}
- .challenge-folio .challenge-controls,.challenge-folio .folio-register{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:365px){
  #room-entry .entry-connection summary>.folio-mark{display:none}
- .challenge-folio .folio-register article{grid-template-columns:33px minmax(0,1fr) auto;gap:4px;padding:5px}
- .folio-register .register-copy .game-venue{margin-top:2px}
- .register-seal .game-token{width:27px}
- .folio-register .catalog-practice .folio-mark{display:none}
 }
 @media(forced-colors:active){
  #room-entry.entry-ticket-form{border:1px solid CanvasText}
  .entry-ticket-form::before,.entry-ticket-form::after{display:none}
  .chapter-metal{fill:Canvas;stroke:CanvasText}
  .chapter-seal,.folio-mark{color:CanvasText}
- .bar .chapter-bookmarks .chapter-bookmark[aria-current=page],.challenge-folio button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-3px}
+ .bar .chapter-bookmarks .chapter-bookmark[aria-current=page],.gallery-filter-group button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-3px}
 }

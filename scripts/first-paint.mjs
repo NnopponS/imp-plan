@@ -51,12 +51,11 @@ export function firstPaint({data,description,season,seasons,entries}){
   const [label,style]=venue(entry)
   return '<li class="boot-card"><article><div class="boot-cover"><img src="'+cover(entry)+'" width="960" height="540" alt=""'+(index>=4?' loading="lazy"':'')+' decoding="async"><span class="boot-venue boot-venue-'+style+'">'+escapeHtml(label)+'</span></div><h3>'+escapeHtml(entry.title)+'</h3></article></li>'
  }).join('')
- const challengeIndex=data.map(g=>'<li>'+escapeHtml(g.title)+'</li>').join('')
  return '<div class="boot-shell" data-first-paint><header class="boot-header"><div class="boot-wrap"><div class="boot-mast"><a class="boot-brand" href="%BASE_URL%"><img src="'+artUrl+'imp-plan-mark.svg" width="34" height="34" alt=""><span><strong>Imp Plan</strong><small>Unofficial fan project</small></span></a><span class="boot-alpha">Playable alpha</span></div><nav aria-label="Seasons">'+nav+'</nav></div></header>'
   +'<main class="boot-wrap">'+hero+chapters+'<section id="play"><div class="boot-gallery-head boot-rule"><h2>'+(season?'Play this season':'Pick a game')+'</h2><span>'+cards.length+' playable</span></div>'
-  +'<div class="boot-tools"><a href="#room-entry">Game controls</a><a href="#catalog">Challenge index</a><a href="%BASE_URL%games/">Game guides</a></div><ul class="boot-cards">'+gallery+'</ul></section>'
+  +'<div class="boot-tools"><a href="#room-entry">Game controls</a><a href="%BASE_URL%games/">Game guides</a></div><ul class="boot-cards">'+gallery+'</ul></section>'
   +'<section class="boot-entry boot-rule" id="room-entry"><h2>Open the game controls</h2><p>If the game controls haven’t appeared, reload the full experience.</p>'+button('?view=full','Reload game controls')+'<p>Turn on JavaScript to play. You can still browse every season.</p></section>'
-  +'<section class="boot-index" id="catalog"><h2>Challenge index</h2><p>'+cards.length+' of '+data.length+' indexed challenges are playable.</p><ul>'+challengeIndex+'</ul></section></main>'
+  +'</main>'
   +'<footer class="boot-wrap boot-footer">Imp Plan is fan-made, not affiliated with Netflix. No real stakes.</footer></div>'
 }
 
@@ -88,7 +87,7 @@ export const firstPaintRecovery = `(() => {
   }
   if (!location.hash.slice(1).startsWith('/join?')) return;
   const href = link.getAttribute('href');
-  if (!['#play', '#catalog', '#room-entry'].includes(href)) return;
+  if (!['#play', '#room-entry'].includes(href)) return;
   const section = document.getElementById(href.slice(1));
   if (!section) return;
   event.preventDefault();

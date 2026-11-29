@@ -62,7 +62,7 @@ test('a 320px season visitor taps Details and gets a static mechanic under reduc
 test('the playable catalog also finds original-name aliases and either apostrophe style',async({page})=>{
  await page.goto('./')
  const search=page.getByRole('searchbox',{name:'Find playable games'})
- for(const [alias,title] of [['Trial of God','Divine Test'],['Equation Traffic Light','Equation Lights'],["Knight's Tour",'Knight’s Tour']]){
+ for(const [alias,title] of [['Trial of God','Divine Test'],['Equation Traffic Light','Equation Lights'],["Knight's Tour",'Knight’s Tour'],['knights tour','Knight’s Tour'],['nine mens morris','Nine Men’s Morris']]){
   await search.fill(alias)
   await expect(page.locator('.featured').getByRole('heading',{name:title,exact:true})).toBeVisible()
   await expect(page.locator('.featured .card')).toHaveCount(1)

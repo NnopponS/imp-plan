@@ -46,7 +46,7 @@ test('a blocked invite keeps its room code through fallback browsing and retry',
  await page.goto('./?view=quick#/join?room=ABC234')
  const invite=/#\/join\?room=ABC234$/
  const shell=page.locator('[data-first-paint]')
- for(const label of ['Browse games','Challenge index','Game controls']){
+ for(const label of ['Browse games','Game controls']){
   await shell.getByRole('link',{name:label,exact:true}).click()
   await expect(page).toHaveURL(invite)
  }
