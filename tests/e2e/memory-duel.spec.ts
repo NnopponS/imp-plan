@@ -9,6 +9,7 @@ const wholeGrid=async(page:Page)=>{const bounds=await cards(page).evaluateAll(el
 const labels=(page:Page)=>cards(page).evaluateAll(els=>els.map(el=>el.getAttribute('data-card')))
 const choose=async(page:Page,positions:readonly number[],touch=false)=>{
  for(const index of positions){if(touch)await cards(page).nth(index).tap();else await cards(page).nth(index).press('Enter')}
+ await expect(table(page).getByText('2 / 2 selected',{exact:true})).toBeVisible()
  await table(page).getByRole('button',{name:'Lock two cards'}).click()
 }
 function extremes(board:number[],shared:number[]){
@@ -55,7 +56,11 @@ test('episode-style two-human duel waits for Enter, seals picks, redeals a tie a
   await guest.getByLabel('Message',{exact:true}).fill('Ready for the cards.')
   await guest.getByRole('button',{name:'Send',exact:true}).click()
   await expect(host.locator('.messages')).toContainText('Ready for the cards.')
+  // Keep the authoritative host clock under test control. Chromium's wall
+  // time must not consume the selection window while assertions or typing run.
+  await host.clock.pauseAt(await host.evaluate(()=>Date.now()+2000))
   await briefing.getByRole('button',{name:'Enter match',exact:true}).click()
+  await host.clock.runFor(3200)
 
   await expect(cards(host)).toHaveCount(16)
   await expect(cards(guest)).toHaveCount(16)
@@ -87,6 +92,7 @@ test('episode-style two-human duel waits for Enter, seals picks, redeals a tie a
    await expect(table(page).getByRole('region',{name:'Revealed hands'}).getByRole('img')).toHaveCount(4)
   }
   await time(host,3_600)
+  await host.clock.runFor(3200)
   await expect(table(guest).getByText('Deal 2',{exact:true})).toBeVisible()
   await expect(table(host).getByRole('heading',{name:'Memorize the grid'})).toBeVisible()
   const second=(await labels(host)).map(Number)

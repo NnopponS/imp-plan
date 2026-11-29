@@ -18,6 +18,12 @@ const tableObjects:Record<string,string>={
  flags:'.fa-atlas',exile:'.rect-chart',divine:'.divine',point:'.board.gomoku',colorLink:'.color-link',equations:'.equation-operators',
 }
 
+function paintedObject(el:Element){
+ const css=getComputedStyle(el)
+ if(!el.isConnected||!css.color||!css.backgroundColor||!el.getClientRects().length)return null
+ return [el.localName,css.color,css.backgroundColor,...(el instanceof SVGElement?[el.getAttribute('viewBox')]:[])]
+}
+
 for(const season of [1,2,3]){
  const games=catalog.filter(r=>r.season===season&&r.game)
  const batchSize=5
@@ -39,20 +45,21 @@ for(const season of [1,2,3]){
    await expect(piece).toBeVisible()
    expect(await sample.evaluate(node=>!!node.closest('[inert]'))).toBeTruthy()
    expect(await page.locator('.room[data-playing]:not([inert])').count()).toBe(0)
-   const appearance=await piece.evaluate(el=>{
-    const css=getComputedStyle(el)
-    return [el.localName,css.color,css.backgroundColor,...(el instanceof SVGElement?[el.getAttribute('viewBox')]:[])]
-   })
+   let appearance:ReturnType<typeof paintedObject>=null
+   await expect.poll(async()=>{
+    appearance=await piece.evaluate(paintedObject)
+    return appearance!==null
+   },{message:game+' preview must expose a painted object'}).toBe(true)
    if(['mancala','codeLock','coopPuzzle'].includes(game))await preview.screenshot({path:info.outputPath(game+'-preview.png')})
    await page.getByRole('dialog').getByRole('button',{name:/^Practice /}).click()
    await startMatch(page)
    const live=page.locator('.room[data-playing]:not([inert]) [data-rendered-table="'+game+'"]').locator(object).first()
    await expect(live).toBeVisible()
-   const actualAppearance=await live.evaluate(el=>{
-    const css=getComputedStyle(el)
-    return [el.localName,css.color,css.backgroundColor,...(el instanceof SVGElement?[el.getAttribute('viewBox')]:[])]
-   })
-   expect(actualAppearance,game+' must have the same painted object and ink').toEqual(appearance)
+   // Host-driven updates can replace an individual object between attaching
+   // and sampling it. Compare exact ink once the current object has CSS.
+   await expect.poll(()=>live.evaluate(paintedObject),{
+    message:game+' must have the same painted object and ink',
+   }).toEqual(appearance)
    if(['mancala','codeLock','coopPuzzle'].includes(game))await live.screenshot({path:info.outputPath(game+'-played.png')})
    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(390)
    if(index<batch.length-1)await page.getByRole('button',{name:'Leave room',exact:true}).click()

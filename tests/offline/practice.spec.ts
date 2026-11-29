@@ -69,9 +69,21 @@ test('a fresh Pages visit saves unvisited games and can be reopened offline',asy
  await startMatch(reopened)
  const board=reopened.getByRole('region',{name:'Heavy 13 table'})
  await expect(board).toBeVisible()
- for(const name of ['Number 6','Rainbow, 1 left','Lock pair privately','Place on Green']){
-  await board.getByRole('button',{name,exact:true}).press('Enter')
+ for(const name of ['Number 6','Rainbow, 1 left','Lock pair privately']){
+  const control=board.getByRole('button',{name,exact:true})
+  await expect(control).toBeEnabled()
+  await control.press('Enter')
  }
+ const place=board.getByRole('button',{name:'Place on Green',exact:true})
+ await expect(place).toBeEnabled()
+ // Test the bot and the round curtain using browser time, not the runner's
+ // five-second assertion budget. First prove the actual keyboard move landed.
+ await reopened.clock.pauseAt(await reopened.evaluate(()=>Date.now()+2000))
+ await place.press('Enter')
+ await expect(board.getByRole('group',{name:'Green stand',exact:true}).getByText('6 / 13',{exact:true})).toBeVisible()
+ await reopened.clock.runFor(1000)
+ await expect(reopened.getByRole('dialog',{name:'Round 2',exact:true})).toBeVisible()
+ await reopened.clock.runFor(3200)
  await expect(board.getByText('Round 2 / 14',{exact:true})).toBeVisible()
  const invite=await reopened.goto('./#/join?room=ABC234')
  expect(invite?.fromServiceWorker()).toBe(true)
