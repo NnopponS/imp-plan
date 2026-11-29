@@ -46,10 +46,16 @@ test('320px practice: ten decisions, real challenges, clock and final register',
   await table(page).getByRole('textbox',{name:'Your count'}).fill(String(total))
   await table(page).getByRole('button',{name:'Submit count'}).tap()
   await expect(table(page).getByText('Correct. Your priority is 1.')).toBeVisible()
-  await page.clock.fastForward(21000)
-  await page.clock.runFor(500)
-  await page.clock.fastForward(2400)
+  // The review has its own deadline, starting on the host tick that ends the cubes.
+  // Advance the ticking host until that boundary instead of jumping over both stages.
+  await page.clock.pauseAt(await page.evaluate(()=>Date.now())+100)
+  for(let tick=0;tick<204&&await table(page).getAttribute('data-either-phase')==='cubes';tick++){
+   await page.clock.runFor(250)
+  }
+  await phase(page,'review')
+  await page.clock.runFor(2000)
   await phase(page,'choice')
+  await page.clock.resume()
   await vote(page,/Solo/)
   await page.clock.runFor(3000)
   await phase(page,'rectangles')

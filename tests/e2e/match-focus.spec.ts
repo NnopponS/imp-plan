@@ -213,10 +213,6 @@ test('the incoming full-body figure steps into the lead spot without moving the 
  await page.setViewportSize({width:1280,height:820})
  await page.goto('./')
  await page.getByRole('button',{name:'Practice Blind Gomoku',exact:true}).click()
- await startMatch(page)
- await expect(featured(page)).toContainText('Player')
- const playerLook=await figure(featured(page)).getAttribute('data-player-look')
- const before=await board(page).boundingBox()
  await page.evaluate(()=>{
   const observed:string[]=[]
   document.body.dataset.entrances=''
@@ -228,8 +224,13 @@ test('the incoming full-body figure steps into the lead spot without moving the 
    }
   })
  })
+ await startMatch(page)
+ await expect(featured(page)).toContainText('Player')
+ const playerLook=await figure(featured(page)).getAttribute('data-player-look')
+ const before=await board(page).boundingBox()
+ await expect(page.locator('body')).toHaveAttribute('data-entrances','Player')
  await cell(page,8,8).click()
- await expect(page.locator('body')).toHaveAttribute('data-entrances',/^Bot 1(?:\|Player)?$/)
+ await expect(page.locator('body')).toHaveAttribute('data-entrances','Player|Bot 1|Player')
  await expect(featured(page)).toContainText('Player')
  await expect(figure(featured(page))).toHaveAttribute('data-player-look',playerLook!)
  expect((await board(page).boundingBox())!.y).toBeCloseTo(before!.y,0)
