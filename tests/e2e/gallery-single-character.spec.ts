@@ -5,6 +5,10 @@ const overlay=(page:Page)=>page.locator('.arena-preview .arena-cover-motion')
 const motion=(page:Page,game:string)=>cover(page,game).locator('[data-cover-motion][data-cover-ready="true"]')
 
 test('both columns and both visible rows play together on a phone',async({page})=>{
+ // A narrow viewport is not a low-capability device. CI runner hardware varies.
+ await page.addInitScript(()=>Object.defineProperties(navigator,{
+  hardwareConcurrency:{value:8},deviceMemory:{value:8},
+ }))
  await page.setViewportSize({width:390,height:844})
  await page.goto('./#play')
  const games=['blind','morris','auction','point']

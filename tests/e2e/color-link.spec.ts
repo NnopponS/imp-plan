@@ -142,12 +142,12 @@ test('Color Link loops its own painted traces, shows its final venue, and keeps 
  const card=page.getByRole('article').filter({has:page.getByRole('heading',{name:'Color Link',exact:true})})
  await expect(card.locator('[data-venue=final]')).toHaveText('Final Match')
  await cover.evaluate(node=>node.scrollIntoView({block:'center',behavior:'instant'}))
- const copy=cover.locator('img[data-cover-motion]')
+ const copy=cover.locator('video[data-cover-motion]')
  await expect(copy).toHaveAttribute('data-cover-ready','true')
  await expect(copy).toHaveAttribute('data-cover-original',/color-link-board\.svg$/)
- const cue=await copy.evaluate(async (el:HTMLImageElement)=>{
-  const doc=new DOMParser().parseFromString(await (await fetch(el.src)).text(),'image/svg+xml')
-  return Array.from(doc.querySelectorAll('[data-cover-at]')).map(n=>[n.parentElement!.localName,n.getAttribute('attributeName'),n.getAttribute('begin')])
+ const cue=await copy.evaluate(async (el:HTMLVideoElement)=>{
+  const doc=new DOMParser().parseFromString(await (await fetch(el.getAttribute('data-cover-original')!)).text(),'image/svg+xml')
+  return Array.from(doc.querySelectorAll('[data-cover-at]')).map(n=>[n.parentElement!.localName,n.getAttribute('attributeName'),n.getAttribute('data-cover-at')])
  })
  expect(cue).toEqual([
   ...Array(3).fill(['polyline','stroke-dashoffset','0.12s']),

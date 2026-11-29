@@ -101,11 +101,11 @@ test('the cover keeps the original still and can pause its gavel, wax seal and c
  await page.goto('./season/3/')
  const cover=page.locator('[data-preview-game="auctionBingo"]:visible').first()
  await cover.evaluate(node=>node.scrollIntoView({block:'center',behavior:'instant'}))
- const moving=cover.locator('img[data-cover-motion]')
+ const moving=cover.locator('video[data-cover-motion]')
  await expect(moving).toHaveAttribute('data-cover-ready','true')
- const loops=await moving.evaluate(async(img:HTMLImageElement)=>{
-  const doc=new DOMParser().parseFromString(await(await fetch(img.src)).text(),'image/svg+xml')
-  return doc.querySelectorAll('animateTransform[repeatCount="indefinite"]').length
+ const loops=await moving.evaluate(async(img:HTMLVideoElement)=>{
+  const doc=new DOMParser().parseFromString(await(await fetch(img.getAttribute('data-cover-original')!)).text(),'image/svg+xml')
+  return doc.querySelectorAll('animateTransform[data-cover-at]').length
  })
  expect(loops).toBe(3)
  await page.getByRole('button',{name:'Pause previews',exact:true}).click()

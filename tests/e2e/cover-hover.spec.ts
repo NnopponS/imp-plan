@@ -8,7 +8,7 @@ for(const motion of ['no-preference','reduce'] as const){
   await page.getByRole('searchbox',{name:'Find playable games'}).fill('Treasure Island')
   const cover=page.locator('[data-preview-game="treasureIsland"]')
   const button=page.getByRole('button',{name:'Open Treasure Island',exact:true})
-  const art=motion==='reduce'?cover.locator('img[data-arena-art]'):cover.locator('img[data-cover-motion][data-cover-ready="true"]')
+  const art=motion==='reduce'?cover.locator('img[data-arena-art]'):cover.locator('video[data-cover-motion][data-cover-ready="true"]')
   await cover.scrollIntoViewIfNeeded()
   await expect(art).toBeVisible()
   await expect(button).toHaveCSS('background-color','rgba(0, 0, 0, 0)')

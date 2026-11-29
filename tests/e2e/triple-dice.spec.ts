@@ -96,12 +96,12 @@ test('the authored cover loops three dice and leaves its still when paused',asyn
  await page.goto('./season/2/')
  const cover=page.locator('[data-preview-game="tripleDice"]').filter({visible:true}).first()
  await cover.evaluate(node=>node.scrollIntoView({block:'center',behavior:'instant'}))
- const animated=cover.locator('img[data-cover-motion]')
+ const animated=cover.locator('video[data-cover-motion]')
  await expect(animated).toHaveAttribute('data-cover-ready','true')
  await expect(animated).toHaveAttribute('data-cover-original',/seasonal-tripleDice\.svg$/)
- const animatedDice=await animated.evaluate(async(img:HTMLImageElement)=>{
-  const doc=new DOMParser().parseFromString(await(await fetch(img.src)).text(),'image/svg+xml')
-  return doc.querySelectorAll('animateTransform[repeatCount="indefinite"]').length
+ const animatedDice=await animated.evaluate(async(img:HTMLVideoElement)=>{
+  const doc=new DOMParser().parseFromString(await(await fetch(img.getAttribute('data-cover-original')!)).text(),'image/svg+xml')
+  return doc.querySelectorAll('animateTransform[data-cover-at]').length
  })
  expect(animatedDice).toBe(3)
  await page.getByRole('button',{name:'Pause previews',exact:true}).click()

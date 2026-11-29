@@ -138,4 +138,34 @@ describe('Color Link duel',()=>{
   }
   expect(colorLinkView(g).phase).toBe('finished')
  })
+ it.each(['easy','normal','hard'] as const)('completes a visible-state bot duel at %s difficulty without a private adjudication leak',level=>{
+  let g=colorLinkStart(['Ada','Ben'],0,45_000)
+  for(let step=0;step<100&&g.phase!=='finished';step++){
+   const v=colorLinkView(g)
+   expect(v).not.toHaveProperty('blocker')
+   expect(v).not.toHaveProperty('budget')
+   if(v.phase==='review'){g=colorLinkTick(g,g.deadline!);continue}
+   const actor=v.actor??'Ada'
+   const action=colorLinkBot(v,actor,20261129,level)
+   expect(action).not.toBeUndefined()
+   expect(colorLinkBot(v,actor,20261129,level)).toEqual(action)
+   g=ok(g,actor,action!,g.deadline!-1)
+  }
+  expect(g.phase).toBe('finished')
+  expect(colorLinkAct(g,'Ada',pair(0,1),1)).toBeNull()
+ })
+ it('rejects every unsupported native roster, awards a placement timeout and draws three inconclusive rounds',()=>{
+  for(const seats of [[],['a'],['a','a'],['a','b','c']])expect(()=>colorLinkStart(seats,0,1000)).toThrow()
+  const timed=colorLinkTick(colorLinkStart(['a','b'],0,1000),1000)
+  expect(timed.review).toMatchObject({winner:'b',reason:'place-timeout'})
+  let g=colorLinkStart(['a','b'],0,1000,0)
+  for(let round=1;round<=3;round++){
+   for(let retry=0;retry<2;retry++){
+    g=ok(g,g.actor!,pair(0,5),g.deadline!-1)
+    g=ok(g,g.actor!,{type:'challenge'},g.deadline!-1)
+   }
+   if(round<3)g=colorLinkTick(g,g.deadline!)
+  }
+  expect(g).toMatchObject({phase:'finished',score:[0,0],winner:null,round:3})
+ })
 })

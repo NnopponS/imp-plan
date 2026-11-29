@@ -5,52 +5,13 @@ import {useEffect,useRef,useState,type CSSProperties,type ReactNode} from 'react
 import {titles,type Game} from './engine'
 import {UnknownWorkedScene} from './unknown-art'
 import {base} from './brand'
+import clips from './preview-clips.generated.json'
+import {watchCoverBudget} from './preview-budget'
 import './arena-preview.css'
 
 type EntryHandler=(entry:IntersectionObserverEntry)=>void
 const watched=new Map<Element,EntryHandler>()
 let observer:IntersectionObserver|undefined
-
-const SVG_NS='http://www.w3.org/2000/svg'
-const animationTags=['animate','animateTransform','animateMotion']
-const coverCycle=2.2
-type MotionCopy={url:string;source:string;objectFit:string;objectPosition:string}
-
-function activateArtwork(contents:string){
- const parsed=new DOMParser().parseFromString(contents,'image/svg+xml')
- const svg=parsed.documentElement
- if(svg.namespaceURI!==SVG_NS||svg.localName!=='svg')return
- let activated=false
- for(const tag of animationTags){
-  for(const cue of svg.getElementsByTagNameNS(SVG_NS,tag)){
-   const at=cue.getAttribute('data-cover-at')
-   const duration=cue.getAttribute('dur')
-   const times=cue.getAttribute('keyTimes')?.split(';').map(Number)
-   const valueAttr=tag==='animateMotion'?'keyPoints':'values'
-   const values=cue.getAttribute(valueAttr)?.split(';')
-   if(!at||!/^0\.\d{1,3}s$/.test(at)||cue.getAttribute('begin')!=='indefinite'||
-    !duration||!/^\d+(?:\.\d+)?s$/.test(duration)||!times||!values||
-    values.length!==times.length||times[0]!==0||times.at(-1)!==1||
-    !times.every((time,i)=>Number.isFinite(time)&&time>=0&&time<=1&&(i===0||time>times[i-1])))continue
-   const original=Number.parseFloat(duration)
-   if(original<=0||original>=coverCycle)continue
-   // Preserve all authored movements and their staggered starts. Extend each
-   // layer's final still pose so native SMIL can repeat them on one shared beat.
-   cue.setAttribute('keyTimes',[...times.map(time=>(time*original/coverCycle).toFixed(6)),'1'].join(';'))
-   cue.setAttribute(valueAttr,[...values,values.at(-1)].join(';'))
-   if(cue.getAttribute('calcMode')==='spline'){
-    const splines=cue.getAttribute('keySplines')
-    if(splines)cue.setAttribute('keySplines',splines+';0 0 1 1')
-   }
-   cue.setAttribute('begin',at)
-   cue.setAttribute('dur',coverCycle+'s')
-   cue.setAttribute('repeatCount','indefinite')
-   activated=true
-  }
- }
- // Assigned to an <img>, never imported into the app document or run as markup.
- if(activated)return new XMLSerializer().serializeToString(svg)
-}
 
 export function watchPreview(element:Element,handler:EntryHandler){
  if(!observer)observer=new IntersectionObserver(entries=>{
@@ -85,117 +46,113 @@ export function previewDialogIsActive(target:Element){
  return !dialog.length||dialog[dialog.length-1].contains(target)
 }
 
-export function ArenaPreview({game,posterClass,motionOff=false,children}:{game:Game;posterClass:string;motionOff?:boolean;children:ReactNode}){
+type CoverClip={url:string;source:string;objectFit:string;objectPosition:string}
+export type SaveDataConnection=EventTarget&{saveData?:boolean}
+
+export function previewClipURL(stem:string,format:'mp4'|'webm'){
+ const version=(clips as Record<string,{mp4:string;webm:string}>)[stem]?.[format]
+ return version?base+'preview-clips/'+stem+'.'+format+'?v='+version:undefined
+}
+
+export function clipFormat(video:HTMLVideoElement){
+ // Hardware-accelerated H.264 where available; open-codec fallback in Chromium builds.
+ if(video.canPlayType('video/mp4; codecs="avc1.42E01E"'))return 'mp4'
+ if(video.canPlayType('video/webm; codecs="vp8"'))return 'webm'
+}
+
+export function ArenaPreview({game,posterClass,motionOff=false,children}:{game:Game;motionOff?:boolean;posterClass:string;children:ReactNode}){
  const node=useRef<HTMLDivElement>(null)
- const [copy,setCopy]=useState<MotionCopy|null>(null)
+ const [clip,setClip]=useState<CoverClip|null>(null)
  const [ready,setReady]=useState(false)
- const loaded=useRef<(url:string)=>void>(()=>{})
- const failed=useRef<(url:string)=>void>(()=>{})
+ const clearFailed=useRef<(url:string)=>void>(()=>{})
+ const markReady=useRef<(url:string)=>void>(()=>{})
  useEffect(()=>{
-  setCopy(null)
+  setClip(null)
   setReady(false)
   const target=node.current
   const poster=target?.querySelector<HTMLImageElement>('img[data-arena-art]')
   if(!target||!poster||motionOff||typeof IntersectionObserver!=='function')return
-  const motion=window.matchMedia?.('(prefers-reduced-motion: reduce)')
-  let currentRatio=0
-  let url:string|undefined
-  let source=''
-  let artwork:string|undefined
-  let couldNotLoad=false
-  let request:AbortController|undefined
-  let deadline:number|undefined
-  function visible(){
-   return currentRatio>=.5&&!motion?.matches&&!document.hidden&&previewDialogIsActive(target!)&&
-    document.documentElement.dataset.gameMotion!=='off'&&poster!.complete&&poster!.naturalWidth>0
-  }
-  function stopCopy(){
-   if(!url)return
-   window.clearTimeout(deadline)
-   URL.revokeObjectURL(url)
-   url=undefined
-   setCopy(null)
+  const probe=clipFormat(document.createElement('video'))
+  if(!probe)return
+  const format=probe
+  const media=window.matchMedia?.('(prefers-reduced-motion: reduce)')
+  const connection=(navigator as Navigator&{connection?:SaveDataConnection}).connection
+  let ratio=0,active='',failed='',timer:number|undefined
+  let requested:CoverClip|undefined
+  function stop(){
+   if(!active)return
+   active=''
+   window.clearTimeout(timer)
+   const video=target!.querySelector<HTMLVideoElement>('video[data-cover-motion]')
+   if(video){video.pause();video.removeAttribute('src');video.load()}
+   setClip(null)
    setReady(false)
   }
-  function makeCopy(){
-   const style=getComputedStyle(poster!)
-   const created=URL.createObjectURL(new Blob([artwork!],{type:'image/svg+xml'}))
-   url=created
-   setCopy({url:created,source,objectFit:style.objectFit,objectPosition:style.objectPosition})
-   deadline=window.setTimeout(()=>failed.current(created),2500) // A slow/failed decode leaves the still.
+  function start(){
+   if(!requested||active===requested.url)return
+   stop()
+   active=requested.url
+   const url=active
+   setClip(requested)
+   timer=window.setTimeout(()=>clearFailed.current(url),5000)
   }
+  const limit=watchCoverBudget(target,allowed=>allowed?start():stop())
   function changed(){
-   if(!visible()){
-    stopCopy()
-    request?.abort()
-    request=undefined
-    return
+   requested=undefined
+   if(ratio>=.5&&!media?.matches&&!connection?.saveData&&navigator.onLine!==false&&!document.hidden&&
+    previewDialogIsActive(target!)&&document.documentElement.dataset.gameMotion!=='off'&&
+    poster!.complete&&poster!.naturalWidth&&poster!.currentSrc){
+    const selected=new URL(poster!.currentSrc)
+    const art=base+'art/'
+    const stem=selected.origin===location.origin&&selected.pathname.startsWith(art)?selected.pathname.slice(art.length).match(/^([a-zA-Z0-9-]+)\.svg$/)?.[1]:undefined
+    const url=stem&&previewClipURL(stem,format)
+    if(url&&url!==failed){
+     const style=getComputedStyle(poster!)
+     requested={url,source:selected.href,objectFit:style.objectFit,objectPosition:style.objectPosition}
+    }
    }
-   const selected=new URL(poster!.currentSrc)
-   if(selected.href!==source){
-    stopCopy()
-    request?.abort()
-    request=undefined
-    couldNotLoad=false
-    artwork=undefined
-    source=selected.href
-   }
-   if(url||request||couldNotLoad||selected.origin!==location.origin||
-    !selected.pathname.startsWith(base+'art/')||!selected.pathname.endsWith('.svg'))return
-   if(artwork){makeCopy();return}
-   const pending=new AbortController()
-   request=pending
-   void fetch(source,{signal:pending.signal}).then(response=>{
-    if(!response.ok)throw new Error('Cover unavailable')
-    return response.text()
-   }).then(svg=>{
-    if(request!==pending)return
-    request=undefined
-    artwork=activateArtwork(svg)
-    couldNotLoad=!artwork
-    changed()
-   }).catch(()=>{
-    if(request!==pending)return
-    request=undefined
-    couldNotLoad=true
-   })
+   if(requested&&active)start()
+   limit.update(!!requested)
   }
-  loaded.current=(candidate)=>{
-   if(candidate!==url)return
-   window.clearTimeout(deadline)
+  clearFailed.current=url=>{
+   if(active!==url)return
+   failed=url
+   changed()
+  }
+  markReady.current=url=>{
+   if(active!==url)return
+   window.clearTimeout(timer)
    setReady(true)
   }
-  failed.current=(candidate)=>{
-   if(candidate!==url)return
-   couldNotLoad=true
-   stopCopy()
-  }
-  const release=watchPreview(target,entry=>{
-   currentRatio=entry.isIntersecting?entry.intersectionRatio:0
-   changed()
-  })
+  const release=watchPreview(target,entry=>{ratio=entry.isIntersecting?entry.intersectionRatio:0;changed()})
   const releaseDialogs=watchPreviewDialogs(changed)
+  const onOnline=()=>{failed='';changed()}
   poster.addEventListener('load',changed)
   document.addEventListener('visibilitychange',changed)
-  motion?.addEventListener?.('change',changed)
+  media?.addEventListener?.('change',changed)
+  connection?.addEventListener('change',changed)
+  window.addEventListener('online',onOnline)
+  window.addEventListener('offline',changed)
   return ()=>{
    release()
    releaseDialogs()
-   window.clearTimeout(deadline)
-   request?.abort()
-   request=undefined
-   if(url)URL.revokeObjectURL(url)
+   limit.release()
+   stop()
    poster.removeEventListener('load',changed)
    document.removeEventListener('visibilitychange',changed)
-   motion?.removeEventListener?.('change',changed)
+   media?.removeEventListener?.('change',changed)
+   connection?.removeEventListener('change',changed)
+   window.removeEventListener('online',onOnline)
+   window.removeEventListener('offline',changed)
   }
  },[game,motionOff])
- return <div ref={node} className={'game-art arena-preview '+posterClass} data-preview-game={game} data-preview-painted={ready||undefined} data-preview-state={copy?'playing':'idle'}>
+ return <div ref={node} className={'game-art arena-preview '+posterClass} data-preview-game={game} data-preview-painted={ready||undefined} data-preview-state={clip?'playing':'idle'}>
   {children}
-  {copy&&!motionOff&&<img className="arena-cover-motion" src={copy.url} alt="" aria-hidden="true" draggable={false}
-   data-cover-motion data-cover-original={copy.source} data-cover-ready={ready}
-   style={{objectFit:copy.objectFit as CSSProperties['objectFit'],objectPosition:copy.objectPosition}}
-   onLoad={event=>loaded.current(event.currentTarget.src)} onError={event=>failed.current(event.currentTarget.src)}/>}
+  {clip&&!motionOff&&<video key={clip.url} className="arena-cover-motion" src={clip.url} muted loop playsInline autoPlay preload="none"
+   aria-hidden="true" disablePictureInPicture disableRemotePlayback tabIndex={-1}
+   data-cover-motion data-cover-original={clip.source} data-cover-ready={ready}
+   style={{objectFit:clip.objectFit as CSSProperties['objectFit'],objectPosition:clip.objectPosition}}
+   onPlaying={()=>markReady.current(clip.url)} onError={()=>clearFailed.current(clip.url)}/>}
  </div>
 }
 

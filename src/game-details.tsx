@@ -1,6 +1,6 @@
 import {Fragment,lazy,Suspense,useEffect,useId,useLayoutEffect,useRef,useState,type ReactNode} from 'react'
 import {createPortal} from 'react-dom'
-import {ArenaGamePreview,gamePreviewPlaybackTime,previewDialogIsActive,watchPreview,watchPreviewDialogs} from './arena-preview'
+import {ArenaGamePreview,clipFormat,previewClipURL,previewDialogIsActive,watchPreview,watchPreviewDialogs,type SaveDataConnection} from './arena-preview'
 import {titles,tutorials,type Game} from './engine'
 import {GameToken} from './game-identity'
 import {loadTable,TableLoadBoundary} from './lazy-table'
@@ -10,12 +10,80 @@ import './game-details.css'
 const RealTablePreview=lazy(()=>loadTable(()=>import('./real-table-preview')).then(m=>({default:m.RealTablePreview})))
 
 export function GameRulePreview({game,motionOff,illustration}:{game:Game;motionOff?:boolean;illustration?:ReactNode}){
+ return illustration?<CustomRulePreview game={game} motionOff={motionOff} illustration={illustration}/>:<RecordedRulePreview key={game} game={game} motionOff={motionOff}/>
+}
+
+function RecordedRulePreview({game,motionOff=false}:{game:Game;motionOff?:boolean}){
+ const art=useRef<HTMLDivElement>(null)
+ const [url,setUrl]=useState<string>()
+ const [ready,setReady]=useState(false)
+ const fail=useRef(()=>{})
+ useEffect(()=>{
+  const target=art.current
+  if(!target||motionOff||typeof IntersectionObserver!=='function')return
+  const format=clipFormat(document.createElement('video'))
+  if(!format)return
+  const source=previewClipURL('rule-'+game,format)
+  if(!source)return
+  const media=window.matchMedia?.('(prefers-reduced-motion: reduce)')
+  const connection=(navigator as Navigator&{connection?:SaveDataConnection}).connection
+  let ratio=0,mounted=false,blocked=false
+  let timer:number|undefined
+  const stop=()=>{
+   if(!mounted)return
+   mounted=false
+   window.clearTimeout(timer)
+   const clip=target.querySelector('video')
+   if(clip){clip.pause();clip.removeAttribute('src');clip.load()}
+   setReady(false)
+   setUrl(undefined)
+  }
+  fail.current=()=>{blocked=true;stop()}
+  const changed=()=>{
+   if(ratio<.25||document.hidden||media?.matches||connection?.saveData||navigator.onLine===false||
+    !previewDialogIsActive(target)||document.documentElement.dataset.gameMotion==='off'){stop();return}
+   if(blocked||mounted)return
+   mounted=true
+   setUrl(source)
+   timer=window.setTimeout(()=>{if(!target.querySelector<HTMLVideoElement>('video')?.currentTime)fail.current()},5000)
+  }
+  const offView=watchPreview(target,entry=>{ratio=entry.isIntersecting?entry.intersectionRatio:0;changed()})
+  const offDialogs=watchPreviewDialogs(changed)
+  const onOnline=()=>{blocked=false;changed()}
+  document.addEventListener('visibilitychange',changed)
+  media?.addEventListener?.('change',changed)
+  connection?.addEventListener('change',changed)
+  window.addEventListener('online',onOnline)
+  window.addEventListener('offline',changed)
+  return ()=>{
+   stop()
+   offView()
+   offDialogs()
+   document.removeEventListener('visibilitychange',changed)
+   media?.removeEventListener?.('change',changed)
+   connection?.removeEventListener('change',changed)
+   window.removeEventListener('online',onOnline)
+   window.removeEventListener('offline',changed)
+  }
+ },[game,motionOff])
+ return <figure className="game-rule-preview" data-preview-motion={motionOff?'off':undefined} data-preview-loop={ready&&!motionOff?'playing':'paused'}>
+  <figcaption>Worked rules example</figcaption>
+  <div ref={art} className="game-rule-illustration">
+   <div className="recorded-rule-clip" data-rule-playing={ready&&!motionOff||undefined}>
+    <ArenaGamePreview game={game} motionOff/>
+    {url&&!motionOff&&<video src={url} data-rule-clip={game} muted autoPlay loop playsInline preload="none" disablePictureInPicture disableRemotePlayback
+     aria-hidden="true" tabIndex={-1} onPlaying={()=>setReady(true)} onError={()=>fail.current()}/>}
+   </div>
+  </div>
+ </figure>
+}
+
+function CustomRulePreview({game,motionOff,illustration}:{game:Game;motionOff?:boolean;illustration:ReactNode}){
  const art=useRef<HTMLDivElement>(null)
  const [cycle,setCycle]=useState(0)
  const [playing,setPlaying]=useState(false)
- // Built-in diagrams get their full authored sequence, then a short hold
- // before resetting. Custom lobby diagrams have at most 1.5 s of motion.
- const period=(illustration?1500:gamePreviewPlaybackTime(game))+650
+ // Settings-specific diagrams stay live. Replay after the original hold.
+ const period=2150
  useEffect(()=>{
   const target=art.current
   if(!target||motionOff||typeof IntersectionObserver!=='function'){setPlaying(false);return}
@@ -55,7 +123,7 @@ export function GameRulePreview({game,motionOff,illustration}:{game:Game;motionO
  },[period,game,motionOff])
  return <figure className="game-rule-preview" data-preview-motion={motionOff?'off':undefined} data-preview-loop={playing?'playing':'paused'} data-preview-cycle={cycle}>
   <figcaption>Worked rules example</figcaption>
-  <div ref={art} className="game-rule-illustration"><Fragment key={cycle}>{illustration??<ArenaGamePreview game={game} motionOff={motionOff}/>}</Fragment></div>
+  <div ref={art} className="game-rule-illustration"><Fragment key={cycle}>{illustration}</Fragment></div>
  </figure>
 }
 

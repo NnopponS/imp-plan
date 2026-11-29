@@ -49,7 +49,7 @@ test('Loop Fence solves a private 5×5 board via mobile touch and keyboard',asyn
    if(i%2)await edge(i).press('Enter');else await edge(i).tap()
    await expect(edge(i)).toHaveAttribute('data-mark','1')
   }
-  await expect(page.getByRole('heading',{name:'Practice complete'})).toBeVisible()
+  await expect(page.getByRole('heading',{name:'Loop solved'})).toBeVisible()
   await expect(board.locator('.fence-progress')).toContainText('17/17')
   await expect(board.locator('.fence-ink-line')).toHaveCount(solution.filter(Boolean).length)
   await board.getByText('Read clues as text').click()
@@ -62,4 +62,24 @@ test('Loop Fence solves a private 5×5 board via mobile touch and keyboard',asyn
   await page.setViewportSize({width:320,height:690})
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320)
  }finally{await ctx.close()}
+})
+
+test('Loop Fence explains the native clock and never calls a timed-out solo loop complete',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'})
+ await page.clock.install()
+ await page.goto('./season/3/')
+ await page.getByRole('button',{name:'Practice Loop Fence Puzzle',exact:true}).click()
+ const settings=page.locator('details.match-limit')
+ await expect(settings.locator('summary')).toContainText('No additional limit')
+ await settings.locator('summary').click()
+ await expect(settings).toContainText('Native clock 4:00')
+ await page.getByRole('button',{name:'How to play',exact:true}).click()
+ const rules=page.getByRole('dialog')
+ await expect(rules).toContainText('Back to lobby to start when you’re ready.')
+ await rules.getByRole('button',{name:'Back to lobby',exact:true}).click()
+ await startMatch(page)
+ await expect(page.getByRole('region',{name:'Loop Fence board'})).toBeVisible()
+ await page.clock.fastForward(245_000)
+ await expect(page.getByRole('heading',{name:'Time expired · loop incomplete',exact:true})).toBeVisible()
+ await expect(page.getByRole('region',{name:'Match record'}).getByRole('article',{name:'Result card'})).toContainText('Time expired · loop incomplete')
 })

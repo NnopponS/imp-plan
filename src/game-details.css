@@ -65,3 +65,12 @@
 .game-details-modal .example-rules>summary::-webkit-details-marker {display:none}
 .game-details-modal .example-rules .game-rule-preview {border:0;padding-inline:0}
 @media (max-height:460px) {.real-table-window {max-height:49dvh}}
+.recorded-rule-clip{position:relative;inline-size:min(100%,29rem);aspect-ratio:172/72;overflow:hidden}
+.recorded-rule-clip>video{display:block;position:absolute;inset:0;inline-size:100%;block-size:100%;pointer-events:none;visibility:hidden}
+.recorded-rule-clip[data-rule-playing]>video{visibility:visible}
+.recorded-rule-clip[data-rule-playing]>svg{opacity:0}
+@media(max-width:420px){.recorded-rule-clip{inline-size:min(100%,20.3rem)}}
+@media(prefers-reduced-motion:reduce){
+ .recorded-rule-clip[data-rule-playing]>video{visibility:hidden}
+ .recorded-rule-clip[data-rule-playing]>svg{opacity:1}
+}

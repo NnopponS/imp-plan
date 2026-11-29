@@ -2,7 +2,6 @@ import {expect,test} from '@playwright/test'
 
 test('the home keyboard Details button alone opens Blind Gomoku mechanics and rules',async({page})=>{
  await page.emulateMedia({reducedMotion:'no-preference'})
- await page.clock.install()
  await page.goto('./')
  const card=page.locator('.card').filter({has:page.getByRole('heading',{name:'Blind Gomoku',exact:true})})
  const details=card.getByRole('button',{name:'Details for Blind Gomoku',exact:true})
@@ -17,19 +16,18 @@ test('the home keyboard Details button alone opens Blind Gomoku mechanics and ru
  await dialog.locator('.example-rules summary').click()
  const preview=dialog.locator('[data-game-preview="blind"]')
  await preview.scrollIntoViewIfNeeded()
- await expect(preview).toBeVisible()
- await expect.poll(()=>preview.evaluate(node=>node.getAnimations({subtree:true}).some(animation=>animation.playState==='running'))).toBe(true)
+ const clip=dialog.locator('video[data-rule-clip="blind"]')
  const playback=dialog.locator('.game-rule-preview')
+ await expect(clip).toBeVisible()
  await expect(playback).toHaveAttribute('data-preview-loop','playing')
- const cycle=Number(await playback.getAttribute('data-preview-cycle'))
- await page.clock.fastForward(3100)
- await expect.poll(async()=>Number(await playback.getAttribute('data-preview-cycle'))).toBeGreaterThan(cycle)
+ await expect.poll(()=>clip.evaluate((v:HTMLVideoElement)=>v.loop&&!v.paused&&v.currentTime>0)).toBe(true)
  await page.evaluate(()=>{
   Object.defineProperty(document,'hidden',{value:true,configurable:true})
   document.dispatchEvent(new Event('visibilitychange'))
  })
  await expect(playback).toHaveAttribute('data-preview-loop','paused')
- await expect.poll(()=>preview.evaluate(node=>node.getAnimations({subtree:true}).every(animation=>animation.playState!=='running'))).toBe(true)
+ await expect(clip).toHaveCount(0)
+ await expect(preview).toBeVisible()
  await page.evaluate(()=>{
   Reflect.deleteProperty(document,'hidden')
   document.dispatchEvent(new Event('visibilitychange'))

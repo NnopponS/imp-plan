@@ -1,4 +1,4 @@
-node_modules/
+node_modules
 .vite-local-cache/
 dist/
 test-results/
@@ -6,3 +6,5 @@ playwright-report/
 .env*
 
 art-source-renders/
+
+test-results-*/

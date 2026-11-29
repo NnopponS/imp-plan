@@ -81,11 +81,11 @@ test('cabinet poster animates seven local engraved weights only when previews ar
  await page.goto(baseURL!+'season/3/')
  const cover=page.locator('[data-preview-game="gradation"]')
  await cover.evaluate(n=>n.scrollIntoView({block:'center',behavior:'instant'}))
- const copy=cover.locator('img[data-cover-motion]')
+ const copy=cover.locator('video[data-cover-motion]')
  await expect(copy).toHaveAttribute('data-cover-ready','true')
- const cues=await copy.evaluate(async(img:HTMLImageElement)=>{
-  const svg=new DOMParser().parseFromString(await(await fetch(img.src)).text(),'image/svg+xml')
-  return svg.querySelectorAll('[data-cover-at][repeatCount="indefinite"]').length
+ const cues=await copy.evaluate(async(img:HTMLVideoElement)=>{
+  const svg=new DOMParser().parseFromString(await(await fetch(img.getAttribute('data-cover-original')!)).text(),'image/svg+xml')
+  return svg.querySelectorAll('[data-cover-at]').length
  })
  expect(cues).toBe(7)
  await page.getByRole('button',{name:'Pause previews'}).click()

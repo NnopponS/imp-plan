@@ -110,12 +110,12 @@ test('Flags cover animates original drawn objects; reduced motion preserves post
  await page.goto(baseURL!+'season/3/')
  const cover=page.locator('[data-preview-game="flags"]')
  await cover.evaluate(node=>node.scrollIntoView({block:'center',behavior:'instant'}))
- const moving=cover.locator('img[data-cover-motion]')
+ const moving=cover.locator('video[data-cover-motion]')
  await expect(moving).toHaveAttribute('data-cover-ready','true')
  await expect(moving).toHaveAttribute('data-cover-original',/season-three-flags\.svg$/)
- const cues=await moving.evaluate(async (image:HTMLImageElement)=>{
-  const svg=new DOMParser().parseFromString(await(await fetch(image.src)).text(),'image/svg+xml')
-  return [...svg.querySelectorAll('[data-cover-at]')].filter(n=>n.getAttribute('repeatCount')==='indefinite').map(n=>n.getAttribute('type')??n.getAttribute('attributeName'))
+ const cues=await moving.evaluate(async (image:HTMLVideoElement)=>{
+  const svg=new DOMParser().parseFromString(await(await fetch(image.getAttribute('data-cover-original')!)).text(),'image/svg+xml')
+  return [...svg.querySelectorAll('[data-cover-at]')].map(n=>n.getAttribute('type')??n.getAttribute('attributeName'))
  })
  expect(cues).toHaveLength(7)
  expect(cues).toContain('rotate')

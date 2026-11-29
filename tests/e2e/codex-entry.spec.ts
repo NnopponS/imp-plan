@@ -89,6 +89,8 @@ for(const setting of ['OS reduced motion','saved Motion off']){
 test('keyboard skip restores focus to the Home navigation',async({page})=>{
  await page.goto('./')
  const skip=page.getByRole('button',{name:'Skip intro'})
+ // The static Pages shell is navigable before the React intro has mounted.
+ await expect(skip).toBeVisible()
  await page.keyboard.press('Tab')
  await expect(skip).toBeFocused()
  await page.keyboard.press('Enter')

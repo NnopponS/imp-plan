@@ -195,7 +195,7 @@ test('the cover motion and the narrowing lesson are distinct and respect reduced
  await page.goto(baseURL!+'season/3/')
  const cover=page.locator('[data-preview-game="hiddenWord"]').filter({visible:true}).first()
  await cover.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}))
- const art=cover.locator('img[data-cover-motion]')
+ const art=cover.locator('video[data-cover-motion]')
  await expect(art).toHaveAttribute('data-cover-ready','true')
  await expect(art).toHaveAttribute('data-cover-original',/seasonal-hiddenWord\.svg$/)
  await page.getByRole('button',{name:'Practice Hidden Word',exact:true}).click()

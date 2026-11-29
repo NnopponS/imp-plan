@@ -1,3 +1,4 @@
+import {fenceSide,fenceTime} from './fence'
 import {prisonSizes,type PrisonSize} from './prison-puzzle'
 import {symmetryAxes} from './symmetry'
 import {useId,useRef,useState,type CSSProperties,type KeyboardEvent,type ReactNode} from 'react'
@@ -62,14 +63,15 @@ function Timer({name,caption,seconds,presets,readOnly,minutes=false,config}:{nam
   choices={ordered.map(n=>({value:String(n),label:displayed(n)+(minutes&&n%60===0?' minutes':' seconds'),face:displayed(n)+(minutes&&n%60===0?'m':'s')}))}/>
 }
 
-function MatchLimit({seconds,readOnly,config}:{seconds:number;readOnly:boolean;config:Wire}){
+function MatchLimit({seconds,readOnly,config,nativePuzzleClock}:{seconds:number;readOnly:boolean;config:Wire;nativePuzzleClock?:string}){
  const [minutes,setMinutes]=useState(String(seconds?Math.floor(seconds/60):5))
  const [remainder,setRemainder]=useState(String(seconds%60))
  const total=Number(minutes)*60+Number(remainder)
  const valid=/^\d+$/.test(minutes)&&/^\d+$/.test(remainder)&&Number(remainder)<60&&total>=matchLimitMin&&total<=matchLimitMax
  return <details className="instrument match-limit">
-  <summary><span className="instrument-name">Match limit</span><strong>{seconds?formatMatchTime(seconds):'No limit'}</strong></summary>
+  <summary><span className="instrument-name">Match limit</span><strong>{seconds?formatMatchTime(seconds):nativePuzzleClock?'No additional limit':'No limit'}</strong></summary>
   <p>{readOnly?'Only the host can change this. ':''}Applies to the whole game (each leg in a league), separately from any round or turn clock. Reaching the limit ends unfinished play without a winner.</p>
+  {nativePuzzleClock&&<p>{nativePuzzleClock}</p>}
   {!readOnly&&<form onSubmit={event=>{event.preventDefault();if(valid)config({matchLimitSeconds:total})}}>
    <div className="match-limit-fields">
     <label>Minutes<input type="number" inputMode="numeric" required min={0} max={matchLimitMax/60} step={1} value={minutes} onChange={e=>setMinutes(e.target.value)}/></label>
@@ -213,7 +215,8 @@ export function TableInstruments({snap,solo,readOnly,config}:{snap:Snapshot;solo
     choices={[{value:'easy',label:'Easy',art:<Stones count={1}/>},{value:'normal',label:'Standard',art:<Stones count={2}/>},{value:'hard',label:'Hard',art:<Stones count={3}/>}]}/>}
    {switches.length>0&&<div className="instrument-latches">{switches.map(item=><Latch key={item.label} {...item} readOnly={readOnly||!!('disabled'in item&&item.disabled)}/>)}</div>}
    {s.game==='secretVault'&&<p className="instrument-caption">Shared 5-minute timer · 5 code attempts</p>}
-   <MatchLimit key={s.game} seconds={s.matchLimitSeconds??0} readOnly={readOnly} config={config}/>
+   {s.game==='fence'&&<p className="instrument-caption">Puzzle clock: {fenceTime/60000} minutes · {fenceSide} × {fenceSide} board. Match limit is an optional extra cap.</p>}
+   <MatchLimit key={s.game} nativePuzzleClock={s.game==='fence'?fenceSide+' × '+fenceSide+' puzzle · Native clock '+formatMatchTime(fenceTime/1000)+'. This clock still applies without an additional limit.':undefined} seconds={s.matchLimitSeconds??0} readOnly={readOnly} config={config}/>
   </div>
  </section>
 }

@@ -128,12 +128,14 @@ export function memoryPokerAction(old:MemoryPoker,seat:string,code:number,now:nu
  const next={...s,picks:s.picks.map((p,j)=>i===j?positions:p)}
  return next.picks.every(p=>p!==null)?reveal(next,now):next
 }
-export function memoryPokerView(s:MemoryPoker,seat:string){
+export function memoryPokerView(s:MemoryPoker,seat:string,now?:number){
  const i=s.seats.indexOf(seat)
  const mine=i<0?null:s.picks[i]
  const peek=i<0?null:s.peeks[i]
+ // A late host tick must not retransmit the study layout after its deadline.
+ const studying=s.phase==='study'&&(now===undefined||now<s.deadline)
  return {round:s.round,phase:s.phase,deadline:s.phase==='finished'?null:s.deadline,
-  cards:s.layout.map((card,j)=>i>=0&&(s.phase==='study'||(s.phase==='select'&&!mine&&peek===j))?card:null),
+  cards:s.layout.map((card,j)=>i>=0&&(studying||(s.phase==='select'&&!mine&&peek===j))?card:null),
   mine:s.phase==='select'?mine:null,submitted:s.picks.filter(p=>p!==null).length,
   canPeek:i>=0&&s.allowPeek&&s.phase==='select'&&!mine&&peek===null,
   peekEnabled:s.allowPeek,scores:s.scores.map(points=>points/scoreUnit),results:s.results,winner:s.winner}

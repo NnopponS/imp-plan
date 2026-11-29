@@ -1,15 +1,15 @@
 import {expect,test,type Locator,type Page} from '@playwright/test'
 
 const cover=(page:Page,game:string)=>page.locator(`[data-preview-game="${game}"]`)
-const moving=(page:Page,game:string)=>cover(page,game).locator('img[data-cover-motion]')
+const moving=(page:Page,game:string)=>cover(page,game).locator('video[data-cover-motion]')
 const meet=(page:Page,game:string)=>cover(page,game).evaluate(node=>node.scrollIntoView({block:'center',behavior:'instant'}))
 const gamePreview=(page:Page)=>page.locator('[data-game-preview],.arena-preview-scene:not(.arena-preview-still)')
 async function motions(copy:Locator){
  return copy.evaluate(async image=>{
-  const text=await (await fetch((image as HTMLImageElement).src)).text()
+  const text=await (await fetch(image.getAttribute('data-cover-original')!)).text()
   const svg=new DOMParser().parseFromString(text,'image/svg+xml')
   return Array.from(svg.querySelectorAll('[data-cover-at]')).map(element=>[
-   element.localName,element.getAttribute('attributeName'),element.getAttribute('type'),element.getAttribute('begin'),element.getAttribute('values'),
+   element.localName,element.getAttribute('attributeName'),element.getAttribute('type'),element.getAttribute('data-cover-at'),element.getAttribute('values'),
   ])
  })
 }
@@ -29,14 +29,9 @@ test('the painting itself loops; rules remain behind Details',async({page})=>{
  await expect(gamePreview(page)).toHaveCount(0)
  await expect(page.getByRole('button',{name:'Practice Blind Gomoku',exact:true})).toBeVisible()
  const token=await copy.getAttribute('src')
- const rules=await copy.evaluate(async image=>{
-  const svg=new DOMParser().parseFromString(await(await fetch((image as HTMLImageElement).src)).text(),'image/svg+xml')
-  return Array.from(svg.querySelectorAll('[data-cover-at]')).map(cue=>[cue.getAttribute('dur'),cue.getAttribute('repeatCount')])
- })
- expect(rules.length).toBeGreaterThan(0)
- expect(rules.every(([duration,repeat])=>duration==='2.2s'&&repeat==='indefinite')).toBe(true)
- // Inspect rendered art after the previous one-shot would have stopped. A
- // stable blob plus different pixels proves native repeat, not image refresh.
+ expect(await copy.evaluate((video:HTMLVideoElement)=>video.muted&&video.loop&&video.playsInline)).toBe(true)
+ await expect.poll(()=>copy.evaluate((video:HTMLVideoElement)=>video.duration)).toBeCloseTo(2.2,1)
+ // Wait past one full playback; the same clip must keep advancing.
  await page.waitForTimeout(2400)
  const frame=await copy.screenshot()
  await expect.poll(async()=>!(await copy.screenshot()).equals(frame),{timeout:2800,intervals:[170,235,310]}).toBe(true)
