@@ -1,0 +1,125 @@
+{
+  "id": "S3-07",
+  "game": "gemMarket",
+  "title": "Gem Black Market",
+  "build": "production",
+  "seed": 20261129,
+  "clock": "Playwright controlled; accelerated ten-minute match cap",
+  "mode": "accountless local practice",
+  "network": "external requests blocked; no room created",
+  "fullGameWin": "not tested by this sweep; see separately mapped game-specific tests",
+  "status": "passed",
+  "screens": [
+    "docs/audit/evidence/season3/S3-07-action.png"
+  ],
+  "steps": [
+    {
+      "type": "click",
+      "label": "Browse games"
+    },
+    {
+      "type": "change",
+      "label": "",
+      "value": "Gem Black Market"
+    },
+    {
+      "type": "click",
+      "label": "Practice Gem Black Market"
+    },
+    {
+      "type": "click",
+      "label": "Match limitNo limit"
+    },
+    {
+      "type": "change",
+      "label": "",
+      "value": "10"
+    },
+    {
+      "type": "click",
+      "label": "Apply match limit"
+    },
+    {
+      "type": "click",
+      "label": "Start match"
+    },
+    {
+      "type": "keydown",
+      "label": "Board focus",
+      "value": "Enter"
+    },
+    {
+      "type": "click",
+      "label": "Board focus"
+    },
+    {
+      "type": "keydown",
+      "label": "Exit focus",
+      "value": "Escape"
+    },
+    {
+      "type": "click",
+      "label": "Bid 0"
+    },
+    {
+      "type": "click",
+      "label": "Seal 0 Pieces"
+    },
+    {
+      "type": "click",
+      "label": "Rematch"
+    },
+    {
+      "type": "click",
+      "label": "Leave room"
+    }
+  ],
+  "layout": [
+    {
+      "width": 320,
+      "height": 568,
+      "documentWidth": 320,
+      "viewport": 320,
+      "tableWidth": 310,
+      "tableScrollWidth": 308
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "documentWidth": 568,
+      "viewport": 568,
+      "tableWidth": 554,
+      "tableScrollWidth": 552
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "documentWidth": 768,
+      "viewport": 768,
+      "tableWidth": 750,
+      "tableScrollWidth": 748
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "documentWidth": 1440,
+      "viewport": 1440,
+      "tableWidth": 1412,
+      "tableScrollWidth": 1410
+    }
+  ],
+  "setupText": "SEASON 3\n\nGem Black Market\nBoard preview\nHow to play\nChange game",
+  "seats": "SEASON 3\n\nGem Black Market\nBoard preview\nHow to play\nChange game",
+  "objective": "Swipe or drag right for the next page and left to go back. You can also use the arrow keys or choose a page mark.\n✦\n✦\n✦\n\n3 sealed vs 2 sealed → winner pays 3\n\nSwipe right\nFIELD GUIDE · 01 / 05\nSeal a Piece bid\n\nStart with 3 fictional Pieces. The highest bid opens the round and pays; others keep their Pieces.",
+  "action": {
+    "accepted": "Sealed a zero-Piece auction bid through the bid controls.",
+    "nextPhase": "Auction advanced to briefing with Ready to exchange available.",
+    "disallowed": "Not tested by this first-action adapter."
+  },
+  "afterAction": "Match time\n9:58\nGEM BLACK MARKET · ROUND 1 / 3\nInspect your sealed card\n0:25\n01\nBuyer’s tray\n03\nBuyer 1\n✦\nBuyer 2\n✦\nBuyer 3\n✦\nDiscard\n✦\n\nThree cards determine demand. The discard never scores.\n\nPASS 1\nExchange order\n3 seats\n1\nBot 2\nRound starter\n0\n2\nPlayer\nYou\n0\n3\nBot 1\n0\n✦\nPrivate station\n✦\n2\nBronze 2\n3 Pieces left\n\nYour total counts toward Bot 2’s final result. The dealer does not name whose total counts toward yours. With three seats, you can infer that link.\n\nBot 2 paid 2 Pieces and opens.\n\n1/3 ready. Check your card before play.\n\nPrivate peek · 1 Piece\nReady to exchange\nEpisode-informed fan table. Fictional Pieces only. Equal wallets, a room clock, sealed reserve below nine seats.\nHow to play\nReturn to lobby",
+  "terminal": "MATCH RECORD\nNo winner or league points for this game.\n\nGEM BLACK MARKET\n\nMatch time expired\n\nNo public board snapshot for this game.\n\nShare result\nSave result image\nBrowse games\n(opens in a new tab)\nShared cards use seat numbers, not nicknames.\n\nReturn to lobby\nRematch",
+  "rematch": "Fresh table visible; prior result removed",
+  "exit": "Returned to originating catalog control with keyboard focus",
+  "url": "http://127.0.0.1:4383/imp-plan/#play",
+  "errors": []
+}

@@ -1,0 +1,126 @@
+{
+  "id": "S2-06",
+  "game": "sniperHoldem",
+  "title": "Sniper Hold'em",
+  "build": "production",
+  "seed": 20261129,
+  "clock": "Playwright controlled; accelerated ten-minute match cap",
+  "mode": "accountless local practice",
+  "network": "external requests blocked; no room created",
+  "fullGameWin": "not tested by this sweep; see separately mapped game-specific tests",
+  "status": "passed",
+  "screens": [
+    "docs/audit/evidence/production-baseline/S2-06-action.png"
+  ],
+  "steps": [
+    {
+      "type": "click",
+      "label": "Browse games"
+    },
+    {
+      "type": "change",
+      "label": "",
+      "value": "Sniper Hold’em"
+    },
+    {
+      "type": "click",
+      "label": "Practice Sniper Hold’em"
+    },
+    {
+      "type": "click",
+      "label": "Match limitNo limit"
+    },
+    {
+      "type": "change",
+      "label": "",
+      "value": "10"
+    },
+    {
+      "type": "click",
+      "label": "Apply match limit"
+    },
+    {
+      "type": "click",
+      "label": "Start match"
+    },
+    {
+      "type": "keydown",
+      "label": "Board focus",
+      "value": "Enter"
+    },
+    {
+      "type": "click",
+      "label": "Board focus"
+    },
+    {
+      "type": "keydown",
+      "label": "Exit focus",
+      "value": "Escape"
+    },
+    {
+      "type": "keydown",
+      "label": "Check",
+      "value": "Enter"
+    },
+    {
+      "type": "click",
+      "label": "Check"
+    },
+    {
+      "type": "click",
+      "label": "Rematch"
+    },
+    {
+      "type": "click",
+      "label": "Leave room"
+    }
+  ],
+  "layout": [
+    {
+      "width": 320,
+      "height": 568,
+      "documentWidth": 320,
+      "viewport": 320,
+      "tableWidth": 310,
+      "tableScrollWidth": 308
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "documentWidth": 568,
+      "viewport": 568,
+      "tableWidth": 554,
+      "tableScrollWidth": 552
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "documentWidth": 768,
+      "viewport": 768,
+      "tableWidth": 750,
+      "tableScrollWidth": 748
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "documentWidth": 1440,
+      "viewport": 1440,
+      "tableWidth": 1412,
+      "tableScrollWidth": 1410
+    }
+  ],
+  "setupText": "SEASON 2\n\nSniper Hold’em\nBoard preview\nHow to play\nChange game",
+  "seats": "SEASON 2\n\nSniper Hold’em\nBoard preview\nHow to play\nChange game",
+  "objective": "Swipe or drag right for the next page and left to go back. You can also use the arrow keys or choose a page mark.\nTWO SHARED\n7\n7\n5\n5\nTWO PRIVATE\n8\n8\n8\n8\nSwipe right\nFIELD GUIDE · 01 / 04\nRead four numbers at first\n\nYou see two private numbers and two community numbers. The board is shared; your two cards stay hidden.",
+  "action": {
+    "accepted": "Checked/called through the visible action button",
+    "nextPhase": "Public betting step advanced",
+    "disallowed": "Not exercised in this production sweep; see mapped engine tests"
+  },
+  "afterAction": "Match time\n9:58\n\nPRISON D3 · BROWSER ADAPTATION\n\nSniper Hold’em\nDEAL\n01 / 08\n1\nFirst two\n2\nLast two\n3\nDeclarations\n4\nShowdown\n25 s\nCOMMUNITY · 4/4\n3\n3\n8\n8\n1\n1\n2\n2\n\nYour move\n\n10\n10\n5\n5\nYour private cards\n10 high card\nBest hand\n\nCheck to stay in without adding chips.\n\nCheck\nBet 1\nBet 2\nBet 3\nFold\n\nFICTIONAL CHIPS ONLY\n\n2 in pot\n01\nPlayer\nYou\n19\n02\nBot 1\nIn hand\n19\nRank reference\nBetting log (3 moves)\nHow to play\nReturn to lobby",
+  "terminal": "MATCH RECORD\nNo winner or league points for this game.\n\nSNIPER HOLD’EM\n\nMatch time expired\n\nNo public board snapshot for this game.\n\nShare result\nSave result image\nBrowse games\n(opens in a new tab)\nShared cards use seat numbers, not nicknames.\n\nReturn to lobby\nRematch",
+  "rematch": "Fresh table visible; prior result removed",
+  "exit": "Returned to originating catalog control with keyboard focus",
+  "url": "http://127.0.0.1:4283/imp-plan/#play",
+  "errors": []
+}

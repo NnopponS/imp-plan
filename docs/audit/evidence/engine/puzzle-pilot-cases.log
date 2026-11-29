@@ -1,0 +1,59 @@
+
+ RUN  v3.2.4 /workspace/scratch/ca8658f78d55/imp-plan-engine
+
+ ✓ tests/color-link.test.ts > bounded Color Link path reasoning > requires six cells including both terminals, while allowing a legal detour 2ms
+ ✓ tests/color-link.test.ts > bounded Color Link path reasoning > returns an exact witness, even where two individually shortest routes conflict 1ms
+ ✓ tests/color-link.test.ts > bounded Color Link path reasoning > distinguishes crossed boundary terminals from a budget-exhausted query 5ms
+ ✓ tests/color-link.test.ts > bounded Color Link path reasoning > rejects row wrapping, diagonals, revisits, shared cells, and foreign terminals 0ms
+ ✓ tests/color-link.test.ts > bounded Color Link path reasoning > finds a legal witness for generated disjoint horizontal or vertical strip pairs 14ms
+ ✓ tests/color-link.test.ts > Color Link duel > assigns challenges to the last placement, alternates openings and ends at two wins 2ms
+ ✓ tests/color-link.test.ts > Color Link duel > ignores late moves, auto-challenges responses, and never converts an unknown into a win 0ms
+ ✓ tests/color-link.test.ts > Color Link duel > starts a private race at six feasible pairs, only a complete valid proof wins 1ms
+ ✓ tests/color-link.test.ts > Color Link duel > attributes accepted blockers to the first bad pair at the six-pair cap 0ms
+ ✓ tests/color-link.test.ts > Color Link duel > a visible-state bot plays only legal actions and a bot duel terminates 17ms
+ ✓ tests/color-link.test.ts > Color Link duel > completes a visible-state bot duel at easy difficulty without a private adjudication leak 22ms
+ ✓ tests/color-link.test.ts > Color Link duel > completes a visible-state bot duel at normal difficulty without a private adjudication leak 17ms
+ ✓ tests/color-link.test.ts > Color Link duel > completes a visible-state bot duel at hard difficulty without a private adjudication leak 18ms
+ ✓ tests/color-link.test.ts > Color Link duel > rejects every unsupported native roster, awards a placement timeout and draws three inconclusive rounds 2ms
+ ✓ tests/new-games.test.ts > deals distinct physical cards, keeps opponent cards private, and scores the lowest unique kept value 6ms
+ ✓ tests/new-games.test.ts > ends an all-tied Remove One game after eight rounds and three tiebreaks 1ms
+ ✓ tests/new-games.test.ts > Knight’s Tour starts from a validated route, rejects illegal moves, undoes and finishes 2ms
+ ✓ tests/new-games.test.ts > validates all supplied sizes including closed even boards and discloses only personal paths 3ms
+ ✓ tests/new-games.test.ts > ranks a Knight timeout by the earliest best path, retaining that time across undo and replay 0ms
+ ✓ tests/new-games.test.ts > keeps sixteen Knight routes private and rejects unsupported rosters and a closed odd board 2ms
+ ✓ tests/fence.test.ts > every published clue pattern has exactly one connected solution and supports zero clues 63ms
+ ✓ tests/fence.test.ts > rejects disconnected cycles and numbers bordering the wrong edge count 0ms
+ ✓ tests/fence.test.ts > private marks persist, crosses never play as a line, exact solve stops seat and late inputs are ignored 5ms
+ ✓ tests/fence.test.ts > ranks all sixteen private fence solutions by completion time and locks each solved grid 9ms
+ ✓ tests/fence.test.ts > shares an exact fence tie, gives empty boards zero, and treats crosses only as removable notes 1ms
+ ✓ tests/memory-poker.test.ts > standard five-card poker > ranks Straight flush, including its tiebreak order 2ms
+ ✓ tests/memory-poker.test.ts > standard five-card poker > ranks Four of a kind, including its tiebreak order 0ms
+ ✓ tests/memory-poker.test.ts > standard five-card poker > ranks Full house, including its tiebreak order 0ms
+ ✓ tests/memory-poker.test.ts > standard five-card poker > ranks Flush, including its tiebreak order 0ms
+ ✓ tests/memory-poker.test.ts > standard five-card poker > ranks Straight, including its tiebreak order 0ms
+ ✓ tests/memory-poker.test.ts > standard five-card poker > ranks Three of a kind, including its tiebreak order 0ms
+ ✓ tests/memory-poker.test.ts > standard five-card poker > ranks Two pair, including its tiebreak order 0ms
+ ✓ tests/memory-poker.test.ts > standard five-card poker > ranks One pair, including its tiebreak order 0ms
+ ✓ tests/memory-poker.test.ts > standard five-card poker > ranks High card, including its tiebreak order 0ms
+ ✓ tests/memory-poker.test.ts > standard five-card poker > rejects malformed hands instead of awarding ranks 1ms
+ ✓ tests/memory-poker.test.ts > Memory Poker fan game > withholds study faces from room snapshots at the deadline before the host ticker runs 16ms
+ ✓ tests/memory-poker.test.ts > Memory Poker fan game > uses reproducible 20-card layouts with unique faces and a fresh layout each round 1ms
+ ✓ tests/memory-poker.test.ts > Memory Poker fan game > requires one to sixteen unique occupied seats 1ms
+ ✓ tests/memory-poker.test.ts > Memory Poker fan game > shows study faces until the 25s boundary, then never sends unselected faces or seed 1ms
+ ✓ tests/memory-poker.test.ts > Memory Poker fan game > locks exactly five distinct in-range positions once; other seats may choose the same cards 1ms
+ ✓ tests/memory-poker.test.ts > Memory Poker fan game > shares rank credit across a three-way tie and does not reward a missing hand 1ms
+ ✓ tests/memory-poker.test.ts > Memory Poker fan game > uses kicker strength rather than seat order when assigning rank points 0ms
+ ✓ tests/memory-poker.test.ts > Memory Poker fan game > peek is off by default, at most one card privately when enabled, and charged once at reveal 1ms
+ ✓ tests/memory-poker.test.ts > Memory Poker fan game > advances reveal and all four rounds on the host clock, including after an inactive tab 1ms
+ ✓ tests/memory-poker.test.ts > Memory Poker fan game > records meaningful solo hand points and no fictitious opponent over four completed rounds 1ms
+ ✓ tests/memory-poker.test.ts > Memory Poker fan game > selects the unique cumulative winner, not seating order, after the fourth round 0ms
+ ✓ tests/memory-poker.test.ts > Memory Poker fan game > retains exact tied rank averages for sixteen humans across four complete rounds 1ms
+ ✓ tests/memory-poker.test.ts > Memory Poker fan game > charges assistance even if the assisted player misses the hand deadline 0ms
+ ✓ tests/color-link-room.test.ts > Color Link caps the table at two and protects actions against stale position or match replay 23ms
+ ✓ tests/color-link-room.test.ts > the wire rejects wrong board coordinates, oversized proofs, and extra fields 7ms
+ ✓ tests/color-link-room.test.ts > practice adds exactly one bot and its response passes through the same host action 13ms
+
+ Test Files  5 passed (5)
+      Tests  51 passed (51)
+   Start at  09:32:01
+   Duration  2.34s (transform 1.86s, setup 0ms, collect 7.57s, tests 274ms, environment 1ms, prepare 605ms)

@@ -1,0 +1,45 @@
+{
+  "build": "fixed",
+  "pilot": "S3-28",
+  "title": "Color Link",
+  "mode": "offline practice",
+  "input": "Keyboard board actions with locator-seeded focus; not a complete Tab-only navigation audit",
+  "restart": "Return to lobby and Start match again, not terminal Rematch",
+  "clocks": "Native start/study countdowns accelerated; no performance measurements in this case",
+  "status": "passed",
+  "cycles": [
+    {
+      "iteration": 1,
+      "outcome": "Arrow keys moved A1\u2192F1; Enter/Space selected endpoints; Enter committed pair A.",
+      "layout": {
+        "viewport": {
+          "width": 568,
+          "height": 320,
+          "dpr": 1
+        },
+        "documentWidth": 568,
+        "reducedMotion": true
+      },
+      "runningAnimations": []
+    },
+    {
+      "iteration": 2,
+      "outcome": "Arrow keys moved A1\u2192F1; Enter/Space selected endpoints; Enter committed pair A.",
+      "layout": {
+        "viewport": {
+          "width": 568,
+          "height": 320,
+          "dpr": 1
+        },
+        "documentWidth": 568,
+        "reducedMotion": true
+      },
+      "runningAnimations": []
+    }
+  ],
+  "url": "http://127.0.0.1:4883/imp-plan/#play",
+  "errors": [],
+  "dialogs": [
+    "End this match and return to the lobby?"
+  ]
+}

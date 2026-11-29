@@ -1,0 +1,148 @@
+{
+  "config": {
+    "configFile": "/workspace/scratch/ca8658f78d55/imp-plan-release/playwright.audit.config.ts",
+    "rootDir": "/workspace/scratch/ca8658f78d55/imp-plan-release/tests/audit",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "line"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/workspace/scratch/ca8658f78d55/imp-plan-release/test-results-audit-release-recheck",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/workspace/scratch/ca8658f78d55/imp-plan-release/tests/audit",
+        "testIgnore": [],
+        "testMatch": [
+          "catalog-journeys.spec.ts",
+          "player-guidance.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.56.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run preview -- --host 127.0.0.1 --port 4283 --strictPort",
+      "url": "http://127.0.0.1:4283/imp-plan/",
+      "reuseExistingServer": false
+    }
+  },
+  "suites": [
+    {
+      "title": "catalog-journeys.spec.ts",
+      "file": "catalog-journeys.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S2-01 Crooked Cops / Corrupt Police: production controls, timeout, rematch and exit",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 10423,
+                  "error": {
+                    "message": "TimeoutError: locator.tap: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('region', { name: 'Crooked Cops table', exact: true }).getByRole('button', { name: 'Seal stay', exact: true })\u001b[22m\n",
+                    "stack": "TimeoutError: locator.tap: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('region', { name: 'Crooked Cops table', exact: true }).getByRole('button', { name: 'Seal stay', exact: true })\u001b[22m\n\n    at crookedCops (/workspace/scratch/ca8658f78d55/imp-plan-release/tests/audit/season2-actions.ts:14:80)\n    at /workspace/scratch/ca8658f78d55/imp-plan-release/tests/audit/catalog-journeys.spec.ts:97:15",
+                    "location": {
+                      "file": "/workspace/scratch/ca8658f78d55/imp-plan-release/tests/audit/season2-actions.ts",
+                      "column": 80,
+                      "line": 14
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mseason2-actions.ts:14\n\n  12 |   await t.getByRole('button',{name:'Open private dossier',exact:true}).tap()\n  13 |   const phase=await t.getAttribute('data-cops-phase')\n> 14 |   if(phase==='route')await t.getByRole('button',{name:'Seal stay',exact:true}).tap()\n     |                                                                                ^\n  15 |   else if(phase==='patrol')await t.getByRole('button',{name:'Attempt arrest here',exact:true}).tap()\n  16 |   else throw Error('Unexpected initial Cops phase: '+phase)\n  17 |   await p.clock.fastForward(1800)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/scratch/ca8658f78d55/imp-plan-release/tests/audit/season2-actions.ts",
+                        "column": 80,
+                        "line": 14
+                      },
+                      "message": "TimeoutError: locator.tap: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('region', { name: 'Crooked Cops table', exact: true }).getByRole('button', { name: 'Seal stay', exact: true })\u001b[22m\n\n\n   at season2-actions.ts:14\n\n  12 |   await t.getByRole('button',{name:'Open private dossier',exact:true}).tap()\n  13 |   const phase=await t.getAttribute('data-cops-phase')\n> 14 |   if(phase==='route')await t.getByRole('button',{name:'Seal stay',exact:true}).tap()\n     |                                                                                ^\n  15 |   else if(phase==='patrol')await t.getByRole('button',{name:'Attempt arrest here',exact:true}).tap()\n  16 |   else throw Error('Unexpected initial Cops phase: '+phase)\n  17 |   await p.clock.fastForward(1800)\n    at crookedCops (/workspace/scratch/ca8658f78d55/imp-plan-release/tests/audit/season2-actions.ts:14:80)\n    at /workspace/scratch/ca8658f78d55/imp-plan-release/tests/audit/catalog-journeys.spec.ts:97:15"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T04:30:52.807Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/scratch/ca8658f78d55/imp-plan-release/test-results-audit-release-recheck/catalog-journeys-S2-01-Cro-d595e-ls-timeout-rematch-and-exit/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/workspace/scratch/ca8658f78d55/imp-plan-release/test-results-audit-release-recheck/catalog-journeys-S2-01-Cro-d595e-ls-timeout-rematch-and-exit/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/scratch/ca8658f78d55/imp-plan-release/tests/audit/season2-actions.ts",
+                    "column": 80,
+                    "line": 14
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "bb1f32a26f91aa7c5ea4-51eda62948249f7164c5",
+          "file": "catalog-journeys.spec.ts",
+          "line": 29,
+          "column": 3
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-29T04:30:51.183Z",
+    "duration": 12423.31,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

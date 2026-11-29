@@ -1,0 +1,21 @@
+{
+  "name": "Loop Fence Puzzle",
+  "stage": "before",
+  "viewport": "320×568 portrait; 568×320 landscape",
+  "steps": [
+    "Homepage → Browse games → search Loop Fence Puzzle → Practice",
+    "Start match → Enter match → accelerated count-in",
+    "Tapped first edge → accepted line, incomplete board",
+    "Keyboard Tab reached Board focus after 7 tabs",
+    "Keyboard Board focus → landscape 568×320 → Escape restores Board focus",
+    "Native puzzle clock accelerated to expiry → result card → Share result copied to isolated browser clipboard; no message sent",
+    "Rematch → new active board with no previous result",
+    "Leave room → originating catalog Practice control regained focus"
+  ],
+  "observations": {
+    "clockSetup": "Table settings\nMatch limit\nNo limit",
+    "partialBoard": "5 × 5 slate\n4:00\n\nDraw one continuous loop. Numbers count the edges around their square.\n\nDraw line\nCross out\nClues matched\n4/17\n\nUse arrow keys to move between edges, then Enter or Space to mark one.\n\n2\n2\n1\n1\n1\n2\n1\n0\n2\n2\n0\n0\n2\n2\n0\n1\n3\nRead clues as text",
+    "result": "LOOP FENCE PUZZLE\n\nPlayer wins\n\nNo public board snapshot for this game.\n\nShare result\nSave result image\nBrowse games\n(opens in a new tab)\nShared cards use seat numbers, not nicknames.",
+    "localClipboard": "Loop Fence Puzzle · Imp Plan\nSeat 1 wins\nhttp://127.0.0.1:4883/imp-plan/season/3/#play"
+  }
+}

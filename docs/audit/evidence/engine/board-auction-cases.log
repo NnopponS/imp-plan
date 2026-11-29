@@ -1,0 +1,36 @@
+
+ RUN  v3.2.4 /workspace/scratch/ca8658f78d55/imp-plan-engine
+
+ ✓ tests/engine.test.ts > alpha games > Blind Gomoku reveals a real line of five and not earlier ownership 23ms
+ ✓ tests/engine.test.ts > alpha games > Morris requires capture after forming a mill 1ms
+ ✓ tests/engine.test.ts > alpha games > sealed bids are private, late bids invalid, ties share the prize 4ms
+ ✓ tests/engine.test.ts > alpha games > schedule gives every pair two legs and balances who starts 54ms
+ ✓ tests/engine.test.ts > Point Gomoku scores a growing line once per threshold; five is not a knockout 1ms
+ ✓ tests/engine.test.ts > each board engine reaches a terminal state in multiple legal bot-driven matches 2111ms
+ ✓ tests/engine.test.ts > projects just one completed Knight route and its host-recorded elapsed time 4ms
+ ✓ tests/engine.test.ts > prints each seat’s highest-scoring Knight route after undo without exposing it during play 1ms
+ ✓ tests/engine.test.ts > pilot board and sealed-auction edge cases > recognizes a Blind Gomoku horizontal through the last stone 1ms
+ ✓ tests/engine.test.ts > pilot board and sealed-auction edge cases > recognizes a Blind Gomoku vertical through the last stone 0ms
+ ✓ tests/engine.test.ts > pilot board and sealed-auction edge cases > recognizes a Blind Gomoku descending diagonal through the last stone 0ms
+ ✓ tests/engine.test.ts > pilot board and sealed-auction edge cases > recognizes a Blind Gomoku ascending diagonal through the last stone 0ms
+ ✓ tests/engine.test.ts > pilot board and sealed-auction edge cases > recognizes a Blind Gomoku overline through the last stone 0ms
+ ✓ tests/engine.test.ts > pilot board and sealed-auction edge cases > does not connect Blind Gomoku across a row boundary and draws at the declared move cap 8ms
+ ✓ tests/engine.test.ts > pilot board and sealed-auction edge cases > protects a Morris mill while an exposed opposing stone exists, and permits capture when all are in mills 0ms
+ ✓ tests/engine.test.ts > pilot board and sealed-auction edge cases > allows only adjacent Morris slides with four stones and any empty destination with three 0ms
+ ✓ tests/engine.test.ts > pilot board and sealed-auction edge cases > ends Morris on immobility, the third repeated position, or fifty capture-free slides 1ms
+ ✓ tests/engine.test.ts > pilot board and sealed-auction edge cases > completes legal Blind Gomoku and Morris matches at easy difficulty 27ms
+ ✓ tests/engine.test.ts > pilot board and sealed-auction edge cases > completes legal Blind Gomoku and Morris matches at normal difficulty 514ms
+ ✓ tests/engine.test.ts > pilot board and sealed-auction edge cases > completes legal Blind Gomoku and Morris matches at hard difficulty 68ms
+ ✓ tests/engine.test.ts > pilot board and sealed-auction edge cases > rejects invalid sealed bids and splits a positive prize exactly at sixteen seats 1ms
+ ✓ tests/engine.test.ts > pilot board and sealed-auction edge cases > awards no sealed prize for zero bids and rejects an overwrite before settlement 0ms
+ ✓ tests/engine.test.ts > pilot board and sealed-auction edge cases > ranks the last sealed round by score and then remaining time 0ms
+ ✓ tests/engine.test.ts > pilot board and sealed-auction edge cases > ranks the last sealed round by score and then remaining time 0ms
+ ✓ tests/engine.test.ts > pilot board and sealed-auction edge cases > ranks the last sealed round by score and then remaining time 0ms
+ ✓ tests/engine.test.ts > pilot board and sealed-auction edge cases > completes sealed auctions at two and sixteen seats using easy bots 6ms
+ ✓ tests/engine.test.ts > pilot board and sealed-auction edge cases > completes sealed auctions at two and sixteen seats using normal bots 21ms
+ ✓ tests/engine.test.ts > pilot board and sealed-auction edge cases > completes sealed auctions at two and sixteen seats using hard bots 6ms
+
+ Test Files  1 passed (1)
+      Tests  28 passed (28)
+   Start at  09:31:20
+   Duration  4.80s (transform 1.02s, setup 0ms, collect 1.45s, tests 2.86s, environment 0ms, prepare 236ms)

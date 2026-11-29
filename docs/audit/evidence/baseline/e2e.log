@@ -1,0 +1,314 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> mind-arena@0.1.0 test:e2e
+> playwright test --reporter=line,json
+
+[1A[2K[2m[WebServer] [22m(node:33) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1A[2K[2m[WebServer] [22m(node:42) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1A[2K[2m[WebServer] [22mnpm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+[1A[2K[2m[WebServer] [22m(node:55) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 377 tests using 1 worker
+
+[1A[2K(node:73) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:73) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[1/377] tests/e2e/actual-table-preview.spec.ts:5:52 › Balance Mancala previews its real opening artwork without entering a match
+[1A[2K[2/377] tests/e2e/actual-table-preview.spec.ts:5:52 › Blind Gomoku previews its real opening artwork without entering a match
+[1A[2K[3/377] tests/e2e/actual-table-preview.spec.ts:5:52 › Big Small previews its real opening artwork without entering a match
+[1A[2K[4/377] tests/e2e/actual-table-preview.spec.ts:43:1 › a current table preview mirrors each selected episode variant without starting the match
+[1A[2K[5/377] tests/e2e/archive-graphics.spec.ts:3:1 › chapter bookmarks keep a 44px tap target and navigate to the selected season
+[1A[2K[6/377] tests/e2e/archive-graphics.spec.ts:32:1 › archive switches shelf and chapter without losing the search
+[1A[2K[7/377] tests/e2e/archive-graphics.spec.ts:104:1 › venue seals filter in place, can clear, and do not crowd 320px
+[1A[2K[8/377] tests/e2e/arena-ten.spec.ts:3:1 › Balance Mancala starts with a bot, completes setup and supports previewing and sowing a pit
+[1A[2K[9/377] tests/e2e/arena-ten.spec.ts:33:1 › Count the Cubes uses three angles and inspectable layers, accepts five answers on a phone
+[1A[2K[10/377] tests/e2e/art-first-gallery.spec.ts:3:3 › gallery makes the game cover the largest element at 320px
+[1A[2K[11/377] tests/e2e/art-first-gallery.spec.ts:3:3 › gallery makes the game cover the largest element at 390px
+[1A[2K[12/377] tests/e2e/art-first-gallery.spec.ts:3:3 › gallery makes the game cover the largest element at 1440px
+[1A[2K[13/377] tests/e2e/art-first-gallery.spec.ts:44:1 › Details keeps the full venue breadcrumb, rule instructions and source link
+[1A[2K[14/377] tests/e2e/auction-bingo.spec.ts:23:1 › plays all seven practice rounds from the Season III gallery at 320 px
+[1A[2K  1) tests/e2e/auction-bingo.spec.ts:23:1 › plays all seven practice rounds from the Season III gallery at 320 px 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveAttribute[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator:  getByRole('region', { name: 'Auction Bingo table' })
+    Expected: [32m"review"[39m
+    Received: [31m"bid"[39m
+    Timeout:  5000ms
+
+    Call log:
+    [2m  - Expect "toHaveAttribute" with timeout 5000ms[22m
+    [2m  - waiting for getByRole('region', { name: 'Auction Bingo table' })[22m
+    [2m    9 × locator resolved to <section class="ab-board" data-bingo-phase="bid" aria-label="Auction Bingo table">…</section>[22m
+    [2m      - unexpected value "bid"[22m
+
+
+      4 |
+      5 | const table=(page:Page)=>page.getByRole('region',{name:'Auction Bingo table'})
+    > 6 | const phase=(p:Page,name:string)=>expect(table(p)).toHaveAttribute('data-bingo-phase',name)
+        |                                                    ^
+      7 | const select=async(p:Page,name:string)=>{
+      8 |  await table(p).getByRole('button',{name,exact:true}).press('Enter')
+      9 |  await table(p).getByRole('button',{name:'Seal shape'}).press('Enter')
+        at phase (/workspace/scratch/ca8658f78d55/imp-plan/tests/e2e/auction-bingo.spec.ts:6:52)
+        at /workspace/scratch/ca8658f78d55/imp-plan/tests/e2e/auction-bingo.spec.ts:46:10
+
+
+[1A[2K(node:443) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:443) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[15/377] tests/e2e/auction-bingo.spec.ts:113:1 › two distinct browsers get private acknowledgments and the same ordered reveal
+[1A[2K[16/377] tests/e2e/auction-bingo.spec.ts:187:1 › the cover keeps the original still and can pause its gavel, wax seal and coin animation
+[1A[2K[17/377] tests/e2e/auction-instrument.spec.ts:3:1 › Time Auction’s private bank meter and quick bids are visible and do not lock a draft
+[1A[2K[18/377] tests/e2e/bagh-carved-board.spec.ts:13:1 › Bagh Chal carved board: touch places, mouse captures, and next leg swaps sides
+[1A[2K[19/377] tests/e2e/big-small.spec.ts:31:1 › two connected browsers play through hidden steps, alternation, bankruptcy and final match record
+[1A[2K[20/377] tests/e2e/big-small.spec.ts:107:1 › Season 2 practice has drawn artwork and the accountless bot completes both roles
+[1A[2K  2) tests/e2e/big-small.spec.ts:107:1 › Season 2 practice has drawn artwork and the accountless bot completes both roles 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveAttribute[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator: getByRole('region', { name: 'Big Small table' })
+    Expected: [32m"predict"[39m
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+    [2m  - Expect "toHaveAttribute" with timeout 5000ms[22m
+    [2m  - waiting for getByRole('region', { name: 'Big Small table' })[22m
+    [2m    - locator resolved to <section class="bs-table" data-bs-phase="seal" aria-label="Big Small table">…</section>[22m
+    [2m    - unexpected value "seal"[22m
+
+
+      79 |  await expect(board(page)).toHaveAttribute('data-bs-phase','reveal')
+      80 |  await button(page,'Next round').click()
+    > 81 |  await expect(board(page)).toHaveAttribute('data-bs-phase','predict')
+         |                            ^
+      82 |  await predict(page,'Big',1)
+      83 |  await expect(board(page)).toHaveAttribute('data-bs-phase','reveal')
+      84 |  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(390)
+        at /workspace/scratch/ca8658f78d55/imp-plan/tests/e2e/big-small.spec.ts:81:28
+
+    Error Context: test-results/big-small-Season-2-practic-dc47b-ss-bot-completes-both-roles/error-context.md
+
+
+[1A[2K(node:700) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:700) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[21/377] tests/e2e/blind-stage.spec.ts:21:1 › engraved table completes a live private duel and only marks the winning line after reveal
+[1A[2K[22/377] tests/e2e/blind-stage.spec.ts:145:1 › the engraved compact table is full-width and coordinate placement remains usable at 320px
+[1A[2K[23/377] tests/e2e/brand.spec.ts:2:1 › the decorative home seal loads from the same Pages asset as the favicon
+[1A[2K[24/377] tests/e2e/briefing-art-parity.spec.ts:2:1 › Fragments teaches with its real cabinet, then shutters it before recall
+[1A[2K[25/377] tests/e2e/briefing-art-parity.spec.ts:122:3 › point teaches with an instrument from the actual match
+[1A[2K[26/377] tests/e2e/briefing-art-parity.spec.ts:122:3 › pyramid teaches with an instrument from the actual match
+[1A[2K[27/377] tests/e2e/briefing-art-parity.spec.ts:122:3 › memoryPoker teaches with an instrument from the actual match
+[1A[2K[28/377] tests/e2e/briefing-art-parity.spec.ts:122:3 › scale teaches with an instrument from the actual match
+[1A[2K[29/377] tests/e2e/briefing-art-parity.spec.ts:122:3 › spot teaches with an instrument from the actual match
+[1A[2K[30/377] tests/e2e/card-gestures.spec.ts:54:3 › card controls in a phone viewport › hold a cover for the game view; dragging across it does not launch anything
+[1A[2K[31/377] tests/e2e/card-gestures.spec.ts:112:3 › card controls in a phone viewport › hold a party card to inspect without changing the current table
+[1A[2K[32/377] tests/e2e/cinematic-narrow.spec.ts:2:1 › at 320 pixels the optional portrait comes before the room form, without widening the page
+[1A[2K[33/377] tests/e2e/cinematic-narrow.spec.ts:23:1 › narrow ivory briefing keeps its action visible and its rules readable on hover
+[1A[2K[34/377] tests/e2e/code-lock.spec.ts:23:1 › Secret Code room hides attempts, charges time, and accepts the unique mobile solution
+[1A[2K[35/377] tests/e2e/code-lock.spec.ts:129:1 › Secret Code keeps its twelve cards and four slots above the 640px fold
+[1A[2K  3) tests/e2e/code-lock.spec.ts:129:1 › Secret Code keeps its twelve cards and four slots above the 640px fold 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveAttribute[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator:  getByRole('region', { name: 'Your answer tray' }).getByRole('group', { name: 'Available cards' }).getByRole('button', { name: 'Teal 1', exact: true })
+    Expected: [32m"[7mtru[27me"[39m
+    Received: [31m"[7mfals[27me"[39m
+    Timeout:  1600ms
+
+    Call log:
+    [2m  - Expect "toHaveAttribute" with timeout 1600ms[22m
+    [2m  - waiting for getByRole('region', { name: 'Your answer tray' }).getByRole('group', { name: 'Available cards' }).getByRole('button', { name: 'Teal 1', exact: true })[22m
+    [2m    4 × locator resolved to <button type="button" data-tone="0" draggable="true" aria-label="Teal 1" aria-pressed="false">…</button>[22m
+    [2m      - unexpected value "false"[22m
+
+
+      93 |   const touch=await ctx.newCDPSession(page)
+      94 |   await touch.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:box.x+box.width/2,y:box.y+box.height/2}]})
+    > 95 |   await expect(card).toHaveAttribute('aria-pressed','true',{timeout:1600})
+         |                      ^
+      96 |   await touch.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
+      97 |   await expect(card).toHaveAttribute('aria-pressed','true')
+      98 |   await touch.detach()
+        at /workspace/scratch/ca8658f78d55/imp-plan/tests/e2e/code-lock.spec.ts:95:22
+
+
+[1A[2K(node:1112) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:1112) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[36/377] tests/e2e/codex-entry.spec.ts:2:1 › first Home shows its opening over already available content and Escape dismisses
+[1A[2K[37/377] tests/e2e/codex-entry.spec.ts:27:1 › opening leaves never swallow the first interaction on the actual Home
+[1A[2K[38/377] tests/e2e/codex-entry.spec.ts:47:1 › sixteen players make four different plays before the 30 second story ends
+[1A[2K[39/377] tests/e2e/codex-entry.spec.ts:97:3 › touch skip › the first phone viewport exposes the Skip button
+[1A[2K[40/377] tests/e2e/codex-entry.spec.ts:118:3 › never shows an opening on a direct entry: ./#play
+[1A[2K[41/377] tests/e2e/codex-entry.spec.ts:118:3 › never shows an opening on a direct entry: ./#room-entry
+[1A[2K[42/377] tests/e2e/codex-entry.spec.ts:118:3 › never shows an opening on a direct entry: ./#/join?room=ABC234
+[1A[2K[43/377] tests/e2e/codex-entry.spec.ts:118:3 › never shows an opening on a direct entry: ./season/2/
+[1A[2K[44/377] tests/e2e/codex-entry.spec.ts:130:3 › opens immediately with OS reduced motion
+[1A[2K[45/377] tests/e2e/codex-entry.spec.ts:130:3 › opens immediately with saved Motion off
+[1A[2K[46/377] tests/e2e/codex-entry.spec.ts:144:1 › keyboard skip restores focus to the Home navigation
+[1A[2K[47/377] tests/e2e/codex-entry.spec.ts:157:1 › blocked session storage fails open to the real Home
+[1A[2K[48/377] tests/e2e/codex-entry.spec.ts:182:1 › opening brings in the keeper character before the covers part
+[1A[2K[49/377] tests/e2e/codex-frames.spec.ts:3:3 › codex folios keep the art, entrances and real controls usable at 320px
+[1A[2K[50/377] tests/e2e/codex-frames.spec.ts:3:3 › codex folios keep the art, entrances and real controls usable at 768px
+[1A[2K[51/377] tests/e2e/codex-frames.spec.ts:3:3 › codex folios keep the art, entrances and real controls usable at 911px
+[1A[2K[52/377] tests/e2e/codex-frames.spec.ts:3:3 › codex folios keep the art, entrances and real controls usable at 1440px
+[1A[2K[53/377] tests/e2e/codex-frames.spec.ts:109:3 › touch on the narrow codex › wardrobe, anchor and room inputs all respond to touch
+[1A[2K[54/377] tests/e2e/color-link.spec.ts:20:1 › Color Link private duel hides drafts, races on six pairs and completes a rematch-ready series
+[1A[2K  4) tests/e2e/color-link.spec.ts:20:1 › Color Link private duel hides drafts, races on six pairs and completes a rematch-ready series 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m([22m[2m)[22m failed
+
+    Locator: getByRole('region', { name: 'Color Link board' }).getByRole('timer')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+    [2m  - Expect "toBeVisible" with timeout 5000ms[22m
+    [2m  - waiting for getByRole('region', { name: 'Color Link board' }).getByRole('timer')[22m
+
+
+      41 |   await guest.getByRole('button',{name:'Ready up'}).click()
+      42 |   await startMatch(host)
+    > 43 |   await expect(board(guest).getByRole('timer')).toBeVisible()
+         |                                                 ^
+      44 |   expect(await cell(guest,'A1').evaluate(e=>getComputedStyle(e).backgroundColor)).toBe('rgba(0, 0, 0, 0)')
+      45 |   expect((await cell(guest,'A1').boundingBox())!.width).toBeGreaterThanOrEqual(44)
+      46 |   await cell(host,'A1').focus()
+        at /workspace/scratch/ca8658f78d55/imp-plan/tests/e2e/color-link.spec.ts:43:49
+
+
+[1A[2K(node:1596) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:1596) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[55/377] tests/e2e/color-link.spec.ts:178:1 › Color Link season practice works on mobile without a room
+[1A[2K[56/377] tests/e2e/color-link.spec.ts:214:1 › static shells index Color Link without client JavaScript
+[1A[2K[57/377] tests/e2e/color-link.spec.ts:224:1 › Color Link loops its own painted traces, shows its final venue, and keeps rules behind Details
+[1A[2K[58/377] tests/e2e/compact-party-lobby.spec.ts:20:1 › mobile Wall Go lobby makes the whole host and guest readiness journey clear
+[1A[2K[59/377] tests/e2e/compact-party-lobby.spec.ts:163:1 › 320px keyboard setup and tablet/desktop retain distinct practice controls
+[1A[2K[60/377] tests/e2e/coop-puzzle.spec.ts:8:1 › a 320px solo seat completes a generated frame from just the visible shapes
+[1A[2K[61/377] tests/e2e/coop-puzzle.spec.ts:56:1 › a 390px mosaic bench puts the placement tools immediately at the board
+[1A[2K[62/377] tests/e2e/coop-puzzle.spec.ts:91:1 › two peers share a suggestion, commit, undo and expire together
+[1A[2K[63/377] tests/e2e/cover-hover.spec.ts:3:3 › hover and keyboard keep the Treasure Island artwork visible with motion no-preference
+[1A[2K[64/377] tests/e2e/cover-hover.spec.ts:3:3 › hover and keyboard keep the Treasure Island artwork visible with motion reduce
+[1A[2K[65/377] tests/e2e/crooked-cops.spec.ts:10:1 › 320px solo game starts with its curtain closed and completes all phases to the case ledger
+[1A[2K[66/377] tests/e2e/design.spec.ts:19:1 › fan brand and original art are visible without motion or mobile overflow
+[1A[2K[67/377] tests/e2e/design.spec.ts:54:1 › each season has a distinct path, accurate index and playable cards
+[1A[2K[68/377] tests/e2e/design.spec.ts:91:3 › without client JavaScript › static home and season catalogs match the source without hydration
+[1A[2K[69/377] tests/e2e/design.spec.ts:116:1 › a wardrobe choice takes effect without requiring a nickname
+[1A[2K[70/377] tests/e2e/divine-entry-landscape.spec.ts:3:1 › Divine practice from a scrolled season card gives the lobby focus and restores the card on exit
+[1A[2K[71/377] tests/e2e/divine-entry-landscape.spec.ts:59:1 › Divine 7×7 exposes its last row and tile tools together in touch landscape
+[1A[2K[72/377] tests/e2e/divine-instrument.spec.ts:4:1 › Divine solo starter puts the first move, numerical value and key in reach on a short phone
+[1A[2K[73/377] tests/e2e/divine-instrument.spec.ts:87:1 › Divine online defaults to 7×7 and the on-screen hard rack never decodes its symbols
+[1A[2K[74/377] tests/e2e/divine-instrument.spec.ts:193:1 › Divine still plays a 5×5 square in solo with the selected time limit
+[1A[2K[75/377] tests/e2e/doubt-bet.spec.ts:13:1 › original cards are the same in the mobile preview, motion lesson and playable table
+[1A[2K[76/377] tests/e2e/doubt-bet.spec.ts:121:1 › person and practice bot finish a full match on mobile
+[1A[2K[77/377] tests/e2e/doubt-bet.spec.ts:207:1 › two seated browsers see no other hands before a call and finish four deals
+[1A[2K[78/377] tests/e2e/engraved-tables.spec.ts:6:5 › engraved in-game art › Blind Gomoku uses its own original engraving on the lacquer table without horizontal spill
+[1A[2K[79/377] tests/e2e/engraved-tables.spec.ts:6:5 › engraved in-game art › Scale Game uses its own original engraving on the brass table without horizontal spill
+[1A[2K[80/377] tests/e2e/engraved-tables.spec.ts:6:5 › engraved in-game art › Memory Poker uses its own original engraving on the felt table without horizontal spill
+[1A[2K[81/377] tests/e2e/engraved-tables.spec.ts:6:5 › engraved in-game art › Piece Puzzle uses its own original engraving on the oak table without horizontal spill
+[1A[2K[82/377] tests/e2e/engraved-tables.spec.ts:6:5 › engraved in-game art › Color Link uses its own original engraving on the ink table without horizontal spill
+[1A[2K[83/377] tests/e2e/engraved-tables.spec.ts:6:5 › engraved in-game art › Montage uses its own original engraving on the vellum table without horizontal spill
+[1A[2K[84/377] tests/e2e/engraved-tables.spec.ts:62:3 › engraved in-game art › the practice gallery covers the entire playable catalog
+[1A[2K[85/377] tests/e2e/engraved-tables.spec.ts:76:5 › engraved in-game art › actual table engravings: auction, auctionBingo, bagh, bigSmall, blind
+[1A[2K[86/377] tests/e2e/engraved-tables.spec.ts:76:5 › engraved in-game art › actual table engravings: cardJanggi, chamberUnlock, codeLock, colorLink, coopPuzzle
+[1A[2K[87/377] tests/e2e/engraved-tables.spec.ts:76:5 › engraved in-game art › actual table engravings: crookedCops, cubes, dicePoker, divine, doubtBet
+[1A[2K[88/377] tests/e2e/engraved-tables.spec.ts:76:5 › engraved in-game art › actual table engravings: eitherOr, equationHighLow, equationTower, equations, exile
+[1A[2K[89/377] tests/e2e/engraved-tables.spec.ts:76:5 › engraved in-game art › actual table engravings: fence, flags, fragments, gemMarket, gradation
+[1A[2K[90/377] tests/e2e/engraved-tables.spec.ts:76:5 › engraved in-game art › actual table engravings: grass1, grass3, halloweenMonster, heavy13, hex
+[1A[2K[91/377] tests/e2e/engraved-tables.spec.ts:76:5 › engraved in-game art › actual table engravings: hiddenWell, hiddenWord, hitStay, knight, mancala
+[1A[2K[92/377] tests/e2e/engraved-tables.spec.ts:76:5 › engraved in-game art › actual table engravings: memoryPoker, montage, morris, mysteryMarket, piece
+[1A[2K[93/377] tests/e2e/engraved-tables.spec.ts:76:5 › engraved in-game art › actual table engravings: piggyBank, point, prisonPuzzle, pyramid, questionTruth
+[1A[2K[94/377] tests/e2e/engraved-tables.spec.ts:76:5 › engraved in-game art › actual table engravings: rectangles, remove, rulesRace, scale, secret
+[1A[2K[95/377] tests/e2e/engraved-tables.spec.ts:76:5 › engraved in-game art › actual table engravings: secretVault, sigilDeduction, sniperHoldem, spot, symmetry
+[1A[2K[96/377] tests/e2e/engraved-tables.spec.ts:76:5 › engraved in-game art › actual table engravings: threeRow, tower, treasureIsland, tripleDice, unknown
+[1A[2K[97/377] tests/e2e/engraved-tables.spec.ts:76:5 › engraved in-game art › actual table engravings: virusGame, wallGo, wallGo2, zoo
+[1A[2K[98/377] tests/e2e/entry-ticket.spec.ts:3:3 › entry ticket keeps a clear, aligned form at 320px
+[1A[2K[99/377] tests/e2e/entry-ticket.spec.ts:3:3 › entry ticket keeps a clear, aligned form at 390px
+[1A[2K[100/377] tests/e2e/entry-ticket.spec.ts:3:3 › entry ticket keeps a clear, aligned form at 1440px
+[1A[2K[101/377] tests/e2e/entry-ticket.spec.ts:80:1 › a direct invite has no redundant Create button, still fills the code and accepts a nickname
+[1A[2K[102/377] tests/e2e/equation-high-low.spec.ts:90:1 › two real browsers wager, privately declare, and play four rounds to a match record
+[1A[2K[103/377] tests/e2e/equation-high-low.spec.ts:206:1 › illustrated Season 1 cover and five animated lesson cues load before practice
+[1A[2K[104/377] tests/e2e/equation-tower.spec.ts:41:1 › real 320px touch goes from the gallery through animated art and three solved towers to the result
+[1A[2K[105/377] tests/e2e/equation-tower.spec.ts:164:1 › two browser contexts: Quick preview matches the selected pace; private draft is invisible; the lower bidder proves
+[1A[2K[106/377] tests/e2e/equation-tower.spec.ts:246:1 › the party picker previews the 2-seat standard clock before choice and retains Quick for the current card
+[1A[2K[107/377] tests/e2e/equation-wager-landscape.spec.ts:3:1 › Equation High-Low keeps the hand and wagers together on a short landscape phone
+[1A[2Ktests/e2e/equation-wager-landscape.spec.ts:3:1 › Equation High-Low keeps the hand and wagers together on a short landscape phone
+table {"cards":{"x":33.203125,"y":217,"width":228.140625,"height":66.859375},"bets":{"x":267.34375,"y":258.6875,"width":296.4375,"height":92}}
+
+[1A[2Kfocus {"cards":{"x":17,"y":190.921875,"width":237.765625,"height":66.859375},"bets":{"x":260.765625,"y":232.609375,"width":309.1875,"height":92}}
+
+[1A[2K[108/377] tests/e2e/equations.spec.ts:4:1 › Equation Lights keeps equations private and gives the guest a final response on mobile
+[1A[2K[109/377] tests/e2e/equations.spec.ts:86:1 › Equation Lights practice adds a bot that locks and takes a legal turn
+[1A[2K[110/377] tests/e2e/equations.spec.ts:107:1 › Equation Lights gives its short mobile table readable ink and an inline lock
+[1A[2K[111/377] tests/e2e/fence.spec.ts:4:1 › Loop Fence solves a private 5×5 board via mobile touch and keyboard
+[1A[2K[112/377] tests/e2e/first-paint.spec.ts:2:1 › a blocked module leaves the published mobile season fully illustrated
+[1A[2K[113/377] tests/e2e/first-paint.spec.ts:35:1 › the home page keeps painted navigation even with JavaScript disabled
+[1A[2K[114/377] tests/e2e/first-paint.spec.ts:68:1 › the painted shell gives way to interactive controls without duplicates
+[1A[2K[115/377] tests/e2e/first-paint.spec.ts:82:1 › a blocked invite keeps its room code through fallback browsing and retry
+[1A[2K[116/377] tests/e2e/first-paint.spec.ts:113:1 › retrying the same full-view invite reloads the document
+[1A[2K[117/377] tests/e2e/flags.spec.ts:25:1 › 320px practice studies named flags, then keyboard seals a correct recall and can focus the board
+[1A[2K[118/377] tests/e2e/flags.spec.ts:102:1 › room peers receive the same named archive and private lock receipts before results
+[1A[2K  5) tests/e2e/flags.spec.ts:102:1 › room peers receive the same named archive and private lock receipts before results 
+
+    [31mTest timeout of 45000ms exceeded.[39m
+
+    Error: browserContext.close: Target page, context or browser has been closed
+
+      103 |   }
+      104 |   expect(await guest.evaluate(()=>document.documentElement.scrollWidth)).toBe(390)
+    > 105 |  }finally{await Promise.all(contexts.map(c=>c.close()))}
+          |           ^
+      106 | })
+      107 |
+      108 | test('Flags cover animates original drawn objects; reduced motion preserves poster',async({page,baseURL})=>{
+        at /workspace/scratch/ca8658f78d55/imp-plan/tests/e2e/flags.spec.ts:105:11
+
+
+[1A[2K(node:3098) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:3098) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[119/377] tests/e2e/flags.spec.ts:172:1 › Flags cover animates original drawn objects; reduced motion preserves poster
+[1A[2K[120/377] tests/e2e/flags.spec.ts:204:1 › 320×640: the hand-drawn atlas fits all twelve untouched flags and names at once
+[1A[2K[121/377] tests/e2e/flow.spec.ts:4:1 › two isolated browser contexts play a duel, resume, and rematch

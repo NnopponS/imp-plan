@@ -1,0 +1,128 @@
+{
+  "id": "S2-04",
+  "game": "auction",
+  "title": "Time Auction",
+  "build": "production",
+  "seed": 20261129,
+  "clock": "Playwright controlled; accelerated ten-minute match cap",
+  "mode": "accountless local practice",
+  "network": "external requests blocked; no room created",
+  "fullGameWin": "not tested by this sweep; see separately mapped game-specific tests",
+  "status": "passed",
+  "screens": [
+    "docs/audit/evidence/production-release/S2-04-setup.png",
+    "docs/audit/evidence/production-release/S2-04-action.png"
+  ],
+  "steps": [
+    {
+      "type": "click",
+      "label": "Browse games"
+    },
+    {
+      "type": "change",
+      "label": "",
+      "value": "Time Auction"
+    },
+    {
+      "type": "click",
+      "label": "Practice Time Auction"
+    },
+    {
+      "type": "click",
+      "label": "Match limitNo limit"
+    },
+    {
+      "type": "change",
+      "label": "",
+      "value": "10"
+    },
+    {
+      "type": "click",
+      "label": "Apply match limit"
+    },
+    {
+      "type": "click",
+      "label": "Start match"
+    },
+    {
+      "type": "keydown",
+      "label": "Board focus",
+      "value": "Enter"
+    },
+    {
+      "type": "click",
+      "label": "Board focus"
+    },
+    {
+      "type": "keydown",
+      "label": "Exit focus",
+      "value": "Escape"
+    },
+    {
+      "type": "keydown",
+      "label": "Lock bid",
+      "value": "Enter"
+    },
+    {
+      "type": "click",
+      "label": "Lock bid"
+    },
+    {
+      "type": "click",
+      "label": "Rematch"
+    },
+    {
+      "type": "click",
+      "label": "Leave room"
+    }
+  ],
+  "layout": [
+    {
+      "width": 320,
+      "height": 568,
+      "documentWidth": 320,
+      "viewport": 320,
+      "tableWidth": 310,
+      "tableScrollWidth": 308
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "documentWidth": 568,
+      "viewport": 568,
+      "tableWidth": 554,
+      "tableScrollWidth": 552
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "documentWidth": 768,
+      "viewport": 768,
+      "tableWidth": 750,
+      "tableScrollWidth": 748
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "documentWidth": 1440,
+      "viewport": 1440,
+      "tableWidth": 1412,
+      "tableScrollWidth": 1410
+    }
+  ],
+  "setupText": "SEASON 2\n\nTime Auction\nBoard preview\nHow to play\nChange game",
+  "seats": "Seats 2/16\nPlayer\nHost · Seat 1\nBot 1\nBot · Seat 2\n×",
+  "objective": "Swipe or drag right for the next page and left to go back. You can also use the arrow keys or choose a page mark.\nStarting time bank\n60 s\nSwipe right\nFIELD GUIDE · 01 / 04\nBank your time\n\nStart with 60 seconds for eight rounds.",
+  "action": {
+    "accepted": "Locked one second in sealed-bid fan mode",
+    "nextPhase": "Second auction; first bid resolved",
+    "disallowed": "Not exercised in this production sweep; see mapped engine tests"
+  },
+  "afterAction": "Match time\n9:59\nSubmit in secret\nSealed round 2 / 8\n2 points\n25 s\nYour time bank\n59 s\n0/2 locked\n1 s\n5 s\n10 s\n15 s\nBid (seconds)\nLock bid\nPass\nPlayer\n0 pts\nLast bid 1 s\nBot 1\n1 pts\nLast bid 2.5 s\nHow to play\nReturn to lobby",
+  "terminal": "MATCH RECORD\nNo winner or league points for this game.\n\nTIME AUCTION\n\nMatch time expired\n\nNo public board snapshot for this game.\n\nShare result\nSave result image\nBrowse games\n(opens in a new tab)\nShared cards use seat numbers, not nicknames.\n\nReturn to lobby\nRematch",
+  "completedLegs": 1,
+  "rematch": "Fresh table visible; prior result removed",
+  "exit": "Returned to originating catalog control with keyboard focus",
+  "url": "http://127.0.0.1:4283/imp-plan/#play",
+  "errors": []
+}

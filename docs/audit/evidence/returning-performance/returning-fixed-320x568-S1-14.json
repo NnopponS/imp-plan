@@ -1,0 +1,45 @@
+{
+  "build": "fixed",
+  "pilot": "S1-14",
+  "title": "Nine Men’s Morris",
+  "mode": "offline practice",
+  "input": "Keyboard board actions with locator-seeded focus; not a complete Tab-only navigation audit",
+  "restart": "Return to lobby and Start match again, not terminal Rematch",
+  "clocks": "Native start/study countdowns accelerated; no performance measurements in this case",
+  "status": "passed",
+  "cycles": [
+    {
+      "iteration": 1,
+      "outcome": "ArrowRight moved Point 1→Point 2; Space placed the stone.",
+      "layout": {
+        "viewport": {
+          "width": 320,
+          "height": 568,
+          "dpr": 1
+        },
+        "documentWidth": 320,
+        "reducedMotion": true
+      },
+      "runningAnimations": []
+    },
+    {
+      "iteration": 2,
+      "outcome": "ArrowRight moved Point 1→Point 2; Space placed the stone.",
+      "layout": {
+        "viewport": {
+          "width": 320,
+          "height": 568,
+          "dpr": 1
+        },
+        "documentWidth": 320,
+        "reducedMotion": true
+      },
+      "runningAnimations": []
+    }
+  ],
+  "url": "http://127.0.0.1:4883/imp-plan/#play",
+  "errors": [],
+  "dialogs": [
+    "End this match and return to the lobby?"
+  ]
+}

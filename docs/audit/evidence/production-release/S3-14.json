@@ -1,0 +1,122 @@
+{
+  "id": "S3-14",
+  "game": "wallGo2",
+  "title": "Wall Go II",
+  "build": "production",
+  "seed": 20261129,
+  "clock": "Playwright controlled; accelerated ten-minute match cap",
+  "mode": "accountless local practice",
+  "network": "external requests blocked; no room created",
+  "fullGameWin": "not tested by this sweep; see separately mapped game-specific tests",
+  "status": "passed",
+  "screens": [
+    "docs/audit/evidence/production-release/S3-14-action.png"
+  ],
+  "steps": [
+    {
+      "type": "click",
+      "label": "Browse games"
+    },
+    {
+      "type": "change",
+      "label": "",
+      "value": "Wall Go II"
+    },
+    {
+      "type": "click",
+      "label": "Practice Wall Go II"
+    },
+    {
+      "type": "click",
+      "label": "Match limitNo limit"
+    },
+    {
+      "type": "change",
+      "label": "",
+      "value": "10"
+    },
+    {
+      "type": "click",
+      "label": "Apply match limit"
+    },
+    {
+      "type": "click",
+      "label": "Start match"
+    },
+    {
+      "type": "keydown",
+      "label": "Board focus",
+      "value": "Enter"
+    },
+    {
+      "type": "click",
+      "label": "Board focus"
+    },
+    {
+      "type": "keydown",
+      "label": "Exit focus",
+      "value": "Escape"
+    },
+    {
+      "type": "click",
+      "label": "A1 · available draft tile"
+    },
+    {
+      "type": "click",
+      "label": "Rematch"
+    },
+    {
+      "type": "click",
+      "label": "Leave room"
+    }
+  ],
+  "layout": [
+    {
+      "width": 320,
+      "height": 568,
+      "documentWidth": 320,
+      "viewport": 320,
+      "tableWidth": 310,
+      "tableScrollWidth": 308
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "documentWidth": 568,
+      "viewport": 568,
+      "tableWidth": 554,
+      "tableScrollWidth": 552
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "documentWidth": 768,
+      "viewport": 768,
+      "tableWidth": 750,
+      "tableScrollWidth": 748
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "documentWidth": 1440,
+      "viewport": 1440,
+      "tableWidth": 1412,
+      "tableScrollWidth": 1410
+    }
+  ],
+  "setupText": "SEASON 3\n\nWall Go II\nBoard preview\nHow to play\nChange game",
+  "seats": "Seats 2/3\nPlayer\nHost · Seat 1\nBot 1\nBot · Seat 2\n×",
+  "objective": "Swipe or drag right for the next page and left to go back. You can also use the arrow keys or choose a page mark.\nSNAKE\nDRAFT\n1→2→3\n3→2→1\nSwipe right\nFIELD GUIDE · 01 / 05\nDraft your crew\n\nThree seats draft one square and one round each. Go around the table once, then back in reverse. In a duel, four round pieces are already in place and you draft only squares.",
+  "action": {
+    "accepted": "Drafted a square stone at visible available tile A1; it is now labeled Player square.",
+    "nextPhase": "Not tested by this first-action adapter.",
+    "disallowed": "Not tested by this first-action adapter."
+  },
+  "afterAction": "Match time\n9:57\nDraft your crew\nPRISON D4 · DUEL\nOpening draft\n90 s\n2 / 4\n1\nPlayer\nNo breach in duels\n0\ntiles · max 0\n2\nBot 1\nNo breach in duels\n0\ntiles · max 0\nA\nB\nC\nD\nE\nF\nG\n1\n2\n3\n4\n5\n6\n7\nUse the arrow keys to inspect cells. Press Enter or Space to select an available cell.\nⅡ\n↳\n↳\n↳\n↳\n\nBot 1’s turn.\n\nⅡ\n1–2 straight\n↳\n1 step, then turn\nTerritory\nHow to play\nReturn to lobby",
+  "terminal": "MATCH RECORD\nNo winner or league points for this game.\n\nWALL GO II\n\nMatch time expired\n\nShare result\nSave result image\nBrowse games\n(opens in a new tab)\nShared cards use seat numbers, not nicknames.\n\nReturn to lobby\nRematch",
+  "completedLegs": 1,
+  "rematch": "Fresh table visible; prior result removed",
+  "exit": "Returned to originating catalog control with keyboard focus",
+  "url": "http://127.0.0.1:4283/imp-plan/#play",
+  "errors": []
+}

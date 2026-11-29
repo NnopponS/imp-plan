@@ -1,0 +1,18 @@
+{
+  "name": "Incomplete solo Knight full result table",
+  "stage": "before",
+  "steps": [
+    "Homepage → Browse games → title search → Practice → Start match → Enter match; count-in accelerated 3.5 seconds",
+    "Two visible legal landings → Undo; incomplete current and best paths recorded",
+    "Accelerated the native three-minute clock to an incomplete result; no optional match cap",
+    "Recorded the match h2, result card and complete table in 320×568 portrait and 568×320 landscape",
+    "Rematch → fresh active board without previous result → Leave room → originating Practice control focused"
+  ],
+  "observations": {
+    "partialBoard": "Trace your tour\n5 × 5 · Open tour\n2:57\nA\nB\nC\nD\nE\n1\n2\n3\n4\n5\n1\n2\n\n2 / 25\nvisited\n\n5 legal landings.\n\nUndo step\n\nBest trail\n3 visited (best)\n\nUse arrow keys, Home or End to inspect squares. Press Enter or Space on a marked landing to move. Each square may only be visited once.\n\nHow to play\nReturn to lobby",
+    "heading": "Player wins",
+    "resultCard": "KNIGHT’S TOUR\n\nTime expired · tour incomplete\n\nNo public board snapshot for this game.\n\nShare result\nSave result image\nBrowse games\n(opens in a new tab)\nShared cards use seat numbers, not nicknames.",
+    "fullMatchTable": "FAN MODE · ROUND 1 OF 1\n\nPlayer wins\n5 × 5 · Open tour\nFinished\nA\nB\nC\nD\nE\n1\n2\n3\n4\n5\n1\n2\n\n2 / 25\nvisited\n\nRound ended. Best trail recorded.\n\nUndo step\n\nBest trail\n3 visited (best)\n\nUse arrow keys, Home or End to inspect squares. Press Enter or Space on a marked landing to move. Each square may only be visited once.\n\nHow to play\nMATCH RECORD\nYour route in order: A1, C2, E1.\n\nKNIGHT’S TOUR\n\nTime expired · tour incomplete\n\nNo public board snapshot for this game.\n\nShare result\nSave result image\nBrowse games\n(opens in a new tab)\nShared cards use seat numbers, not nicknames.\n\nSave image\nRematch\nExport result\nReturn to lobby",
+    "landscapeDocumentWidth": 568
+  }
+}

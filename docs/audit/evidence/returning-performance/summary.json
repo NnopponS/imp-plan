@@ -1,0 +1,522 @@
+{
+  "returning": {
+    "returning-baseline-320x568-S1-13": {
+      "pilot": "S1-13",
+      "title": "Blind Gomoku",
+      "status": "passed",
+      "cycles": 2,
+      "errors": [],
+      "runningAnimationCounts": [
+        0,
+        0
+      ],
+      "dialogs": [
+        "End this match and return to the lobby?"
+      ]
+    },
+    "returning-baseline-320x568-S1-14": {
+      "pilot": "S1-14",
+      "title": "Nine Men\u2019s Morris",
+      "status": "passed",
+      "cycles": 2,
+      "errors": [],
+      "runningAnimationCounts": [
+        0,
+        0
+      ],
+      "dialogs": [
+        "End this match and return to the lobby?"
+      ]
+    },
+    "returning-baseline-320x568-S2-04": {
+      "pilot": "S2-04",
+      "title": "Time Auction",
+      "status": "passed",
+      "cycles": 2,
+      "errors": [],
+      "runningAnimationCounts": [
+        0,
+        0
+      ],
+      "dialogs": [
+        "End this match and return to the lobby?"
+      ]
+    },
+    "returning-baseline-320x568-S2-16": {
+      "pilot": "S2-16",
+      "title": "Knight\u2019s Tour",
+      "status": "passed",
+      "cycles": 2,
+      "errors": [],
+      "runningAnimationCounts": [
+        0,
+        0
+      ],
+      "dialogs": [
+        "End this match and return to the lobby?"
+      ]
+    },
+    "returning-baseline-320x568-S3-05": {
+      "pilot": "S3-05",
+      "title": "Memory Poker",
+      "status": "passed",
+      "cycles": 2,
+      "errors": [],
+      "runningAnimationCounts": [
+        0,
+        0
+      ],
+      "dialogs": [
+        "End this match and return to the lobby?"
+      ]
+    },
+    "returning-baseline-320x568-S3-20": {
+      "pilot": "S3-20",
+      "title": "Loop Fence Puzzle",
+      "status": "passed",
+      "cycles": 2,
+      "errors": [],
+      "runningAnimationCounts": [
+        0,
+        0
+      ],
+      "dialogs": [
+        "End this match and return to the lobby?"
+      ]
+    },
+    "returning-baseline-320x568-S3-28": {
+      "pilot": "S3-28",
+      "title": "Color Link",
+      "status": "passed",
+      "cycles": 2,
+      "errors": [],
+      "runningAnimationCounts": [
+        0,
+        0
+      ],
+      "dialogs": [
+        "End this match and return to the lobby?"
+      ]
+    },
+    "returning-baseline-568x320-S1-13": {
+      "pilot": "S1-13",
+      "title": "Blind Gomoku",
+      "status": "passed",
+      "cycles": 2,
+      "errors": [],
+      "runningAnimationCounts": [
+        0,
+        0
+      ],
+      "dialogs": [
+        "End this match and return to the lobby?"
+      ]
+    },
+    "returning-baseline-568x320-S1-14": {
+      "pilot": "S1-14",
+      "title": "Nine Men\u2019s Morris",
+      "status": "passed",
+      "cycles": 2,
+      "errors": [],
+      "runningAnimationCounts": [
+        0,
+        0
+      ],
+      "dialogs": [
+        "End this match and return to the lobby?"
+      ]
+    },
+    "returning-baseline-568x320-S2-04": {
+      "pilot": "S2-04",
+      "title": "Time Auction",
+      "status": "passed",
+      "cycles": 2,
+      "errors": [],
+      "runningAnimationCounts": [
+        0,
+        0
+      ],
+      "dialogs": [
+        "End this match and return to the lobby?"
+      ]
+    },
+    "returning-baseline-568x320-S2-16": {
+      "pilot": "S2-16",
+      "title": "Knight\u2019s Tour",
+      "status": "passed",
+      "cycles": 2,
+      "errors": [],
+      "runningAnimationCounts": [
+        0,
+        0
+      ],
+      "dialogs": [
+        "End this match and return to the lobby?"
+      ]
+    },
+    "returning-baseline-568x320-S3-05": {
+      "pilot": "S3-05",
+      "title": "Memory Poker",
+      "status": "passed",
+      "cycles": 2,
+      "errors": [],
+      "runningAnimationCounts": [
+        0,
+        0
+      ],
+      "dialogs": [
+        "End this match and return to the lobby?"
+      ]
+    },
+    "returning-baseline-568x320-S3-20": {
+      "pilot": "S3-20",
+      "title": "Loop Fence Puzzle",
+      "status": "passed",
+      "cycles": 2,
+      "errors": [],
+      "runningAnimationCounts": [
+        0,
+        0
+      ],
+      "dialogs": [
+        "End this match and return to the lobby?"
+      ]
+    },
+    "returning-baseline-568x320-S3-28": {
+      "pilot": "S3-28",
+      "title": "Color Link",
+      "status": "passed",
+      "cycles": 2,
+      "errors": [],
+      "runningAnimationCounts": [
+        0,
+        0
+      ],
+      "dialogs": [
+        "End this match and return to the lobby?"
+      ]
+    },
+    "returning-fixed-320x568-S1-13": {
+      "pilot": "S1-13",
+      "title": "Blind Gomoku",
+      "status": "passed",
+      "cycles": 2,
+      "errors": [],
+      "runningAnimationCounts": [
+        0,
+        0
+      ],
+      "dialogs": [
+        "End this match and return to the lobby?"
+      ]
+    },
+    "returning-fixed-320x568-S1-14": {
+      "pilot": "S1-14",
+      "title": "Nine Men\u2019s Morris",
+      "status": "passed",
+      "cycles": 2,
+      "errors": [],
+      "runningAnimationCounts": [
+        0,
+        0
+      ],
+      "dialogs": [
+        "End this match and return to the lobby?"
+      ]
+    },
+    "returning-fixed-320x568-S2-04": {
+      "pilot": "S2-04",
+      "title": "Time Auction",
+      "status": "passed",
+      "cycles": 2,
+      "errors": [],
+      "runningAnimationCounts": [
+        0,
+        0
+      ],
+      "dialogs": [
+        "End this match and return to the lobby?"
+      ]
+    },
+    "returning-fixed-320x568-S2-16": {
+      "pilot": "S2-16",
+      "title": "Knight\u2019s Tour",
+      "status": "passed",
+      "cycles": 2,
+      "errors": [],
+      "runningAnimationCounts": [
+        0,
+        0
+      ],
+      "dialogs": [
+        "End this match and return to the lobby?"
+      ]
+    },
+    "returning-fixed-320x568-S3-05": {
+      "pilot": "S3-05",
+      "title": "Memory Poker",
+      "status": "passed",
+      "cycles": 2,
+      "errors": [],
+      "runningAnimationCounts": [
+        0,
+        0
+      ],
+      "dialogs": [
+        "End this match and return to the lobby?"
+      ]
+    },
+    "returning-fixed-320x568-S3-20": {
+      "pilot": "S3-20",
+      "title": "Loop Fence Puzzle",
+      "status": "passed",
+      "cycles": 2,
+      "errors": [],
+      "runningAnimationCounts": [
+        0,
+        0
+      ],
+      "dialogs": [
+        "End this match and return to the lobby?"
+      ]
+    },
+    "returning-fixed-320x568-S3-28": {
+      "pilot": "S3-28",
+      "title": "Color Link",
+      "status": "passed",
+      "cycles": 2,
+      "errors": [],
+      "runningAnimationCounts": [
+        0,
+        0
+      ],
+      "dialogs": [
+        "End this match and return to the lobby?"
+      ]
+    },
+    "returning-fixed-568x320-S1-13": {
+      "pilot": "S1-13",
+      "title": "Blind Gomoku",
+      "status": "passed",
+      "cycles": 2,
+      "errors": [],
+      "runningAnimationCounts": [
+        0,
+        0
+      ],
+      "dialogs": [
+        "End this match and return to the lobby?"
+      ]
+    },
+    "returning-fixed-568x320-S1-14": {
+      "pilot": "S1-14",
+      "title": "Nine Men\u2019s Morris",
+      "status": "passed",
+      "cycles": 2,
+      "errors": [],
+      "runningAnimationCounts": [
+        0,
+        0
+      ],
+      "dialogs": [
+        "End this match and return to the lobby?"
+      ]
+    },
+    "returning-fixed-568x320-S2-04": {
+      "pilot": "S2-04",
+      "title": "Time Auction",
+      "status": "passed",
+      "cycles": 2,
+      "errors": [],
+      "runningAnimationCounts": [
+        0,
+        0
+      ],
+      "dialogs": [
+        "End this match and return to the lobby?"
+      ]
+    },
+    "returning-fixed-568x320-S2-16": {
+      "pilot": "S2-16",
+      "title": "Knight\u2019s Tour",
+      "status": "passed",
+      "cycles": 2,
+      "errors": [],
+      "runningAnimationCounts": [
+        0,
+        0
+      ],
+      "dialogs": [
+        "End this match and return to the lobby?"
+      ]
+    },
+    "returning-fixed-568x320-S3-05": {
+      "pilot": "S3-05",
+      "title": "Memory Poker",
+      "status": "passed",
+      "cycles": 2,
+      "errors": [],
+      "runningAnimationCounts": [
+        0,
+        0
+      ],
+      "dialogs": [
+        "End this match and return to the lobby?"
+      ]
+    },
+    "returning-fixed-568x320-S3-20": {
+      "pilot": "S3-20",
+      "title": "Loop Fence Puzzle",
+      "status": "passed",
+      "cycles": 2,
+      "errors": [],
+      "runningAnimationCounts": [
+        0,
+        0
+      ],
+      "dialogs": [
+        "End this match and return to the lobby?"
+      ]
+    },
+    "returning-fixed-568x320-S3-28": {
+      "pilot": "S3-28",
+      "title": "Color Link",
+      "status": "passed",
+      "cycles": 2,
+      "errors": [],
+      "runningAnimationCounts": [
+        0,
+        0
+      ],
+      "dialogs": [
+        "End this match and return to the lobby?"
+      ]
+    }
+  },
+  "performance": {
+    "baseline": {
+      "samples": [
+        {
+          "sample": 1,
+          "status": "passed",
+          "homepageReadyMs": 4755.600000000093,
+          "lobbyReadyMs": 5518.200000000186,
+          "firstLegalControlReadyMs": 5859.4000000003725,
+          "firstLegalMoveMs": 6035.4000000003725
+        },
+        {
+          "sample": 2,
+          "status": "passed",
+          "homepageReadyMs": 5274.700000000186,
+          "lobbyReadyMs": 5918.700000000186,
+          "firstLegalControlReadyMs": 6339.899999999907,
+          "firstLegalMoveMs": 6555.399999999907
+        },
+        {
+          "sample": 3,
+          "status": "passed",
+          "homepageReadyMs": 5105.800000000279,
+          "lobbyReadyMs": 6074.200000000186,
+          "firstLegalControlReadyMs": 6521.200000000186,
+          "firstLegalMoveMs": 6695.600000000093
+        }
+      ],
+      "metrics": {
+        "homepageReadyMs": {
+          "median": 5105.800000000279,
+          "min": 4755.600000000093,
+          "max": 5274.700000000186
+        },
+        "lobbyReadyMs": {
+          "median": 5918.700000000186,
+          "min": 5518.200000000186,
+          "max": 6074.200000000186
+        },
+        "firstLegalControlReadyMs": {
+          "median": 6339.899999999907,
+          "min": 5859.4000000003725,
+          "max": 6521.200000000186
+        },
+        "firstLegalMoveMs": {
+          "median": 6555.399999999907,
+          "min": 6035.4000000003725,
+          "max": 6695.600000000093
+        }
+      },
+      "blockedAssets": [
+        {
+          "status": "passed",
+          "requestCount": 36,
+          "homepageReadyMs": 3888.0999999996275,
+          "firstLegalMoveMs": 4952.799999999814,
+          "screenshot": "docs/audit/evidence/returning-performance/performance-baseline-blocked-assets-1-move.png"
+        }
+      ]
+    },
+    "fixed": {
+      "samples": [
+        {
+          "sample": 1,
+          "status": "passed",
+          "homepageReadyMs": 4796.800000000279,
+          "lobbyReadyMs": 5599.700000000186,
+          "firstLegalControlReadyMs": 6088.300000000279,
+          "firstLegalMoveMs": 6278.700000000186
+        },
+        {
+          "sample": 2,
+          "status": "passed",
+          "homepageReadyMs": 5081.399999999907,
+          "lobbyReadyMs": 5919.100000000093,
+          "firstLegalControlReadyMs": 6351.200000000186,
+          "firstLegalMoveMs": 6558.100000000093
+        },
+        {
+          "sample": 3,
+          "status": "passed",
+          "homepageReadyMs": 4992.600000000093,
+          "lobbyReadyMs": 5839.199999999721,
+          "firstLegalControlReadyMs": 6337.899999999907,
+          "firstLegalMoveMs": 6526.100000000093
+        }
+      ],
+      "metrics": {
+        "homepageReadyMs": {
+          "median": 4992.600000000093,
+          "min": 4796.800000000279,
+          "max": 5081.399999999907
+        },
+        "lobbyReadyMs": {
+          "median": 5839.199999999721,
+          "min": 5599.700000000186,
+          "max": 5919.100000000093
+        },
+        "firstLegalControlReadyMs": {
+          "median": 6337.899999999907,
+          "min": 6088.300000000279,
+          "max": 6351.200000000186
+        },
+        "firstLegalMoveMs": {
+          "median": 6526.100000000093,
+          "min": 6278.700000000186,
+          "max": 6558.100000000093
+        }
+      },
+      "blockedAssets": [
+        {
+          "status": "passed",
+          "requestCount": 36,
+          "homepageReadyMs": 4319.5,
+          "firstLegalMoveMs": 5395.600000000093,
+          "screenshot": "docs/audit/evidence/returning-performance/performance-fixed-blocked-assets-1-move.png"
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Fresh browser contexts and disabled network caches; same shared host, not physical low-end devices.",
+    "Three cold-network samples per build; interleaved baseline/fixed; not a statistical regression gate.",
+    "Native countdown and automation time included in first accepted move; no fake browser clock in performance cases."
+  ],
+  "catalogLabelCorrection": "Color Link S3-28; Memory Poker S3-05; Loop Fence Puzzle S3-20. Metadata only, no observation/measurement changes."
+}

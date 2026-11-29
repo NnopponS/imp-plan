@@ -1,0 +1,57 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> mind-arena@0.1.0 test:audit
+> playwright test -c playwright.audit.config.ts tests/audit/catalog-journeys.spec.ts --output=test-results-audit-release-recheck --reporter=line,json
+
+[1A[2K[2m[WebServer] [22m(node:32) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1A[2K[2m[WebServer] [22mnpm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+[1A[2K[2m[WebServer] [22m(node:45) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 1 test using 1 worker
+
+[1A[2K(node:64) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:64) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[1/1] tests/audit/catalog-journeys.spec.ts:29:3 › S2-01 Crooked Cops / Corrupt Police: production controls, timeout, rematch and exit
+[1A[2K  1) tests/audit/catalog-journeys.spec.ts:29:3 › S2-01 Crooked Cops / Corrupt Police: production controls, timeout, rematch and exit 
+
+    TimeoutError: locator.tap: Timeout 8000ms exceeded.
+    Call log:
+    [2m  - waiting for getByRole('region', { name: 'Crooked Cops table', exact: true }).getByRole('button', { name: 'Seal stay', exact: true })[22m
+
+
+       at season2-actions.ts:14
+
+      12 |   await t.getByRole('button',{name:'Open private dossier',exact:true}).tap()
+      13 |   const phase=await t.getAttribute('data-cops-phase')
+    > 14 |   if(phase==='route')await t.getByRole('button',{name:'Seal stay',exact:true}).tap()
+         |                                                                                ^
+      15 |   else if(phase==='patrol')await t.getByRole('button',{name:'Attempt arrest here',exact:true}).tap()
+      16 |   else throw Error('Unexpected initial Cops phase: '+phase)
+      17 |   await p.clock.fastForward(1800)
+        at crookedCops (/workspace/scratch/ca8658f78d55/imp-plan-release/tests/audit/season2-actions.ts:14:80)
+        at /workspace/scratch/ca8658f78d55/imp-plan-release/tests/audit/catalog-journeys.spec.ts:97:15
+
+    Error Context: test-results-audit-release-recheck/catalog-journeys-S2-01-Cro-d595e-ls-timeout-rematch-and-exit/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-audit-release-recheck/catalog-journeys-S2-01-Cro-d595e-ls-timeout-rematch-and-exit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-audit-release-recheck/catalog-journeys-S2-01-Cro-d595e-ls-timeout-rematch-and-exit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[1A[2K  1 failed
+    tests/audit/catalog-journeys.spec.ts:29:3 › S2-01 Crooked Cops / Corrupt Police: production controls, timeout, rematch and exit 

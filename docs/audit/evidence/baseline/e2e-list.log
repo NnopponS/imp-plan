@@ -1,0 +1,388 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> mind-arena@0.1.0 test:e2e
+> playwright test --list
+
+Listing tests:
+  actual-table-preview.spec.ts:5:52 › Balance Mancala previews its real opening artwork without entering a match
+  actual-table-preview.spec.ts:5:52 › Blind Gomoku previews its real opening artwork without entering a match
+  actual-table-preview.spec.ts:5:52 › Big Small previews its real opening artwork without entering a match
+  actual-table-preview.spec.ts:43:1 › a current table preview mirrors each selected episode variant without starting the match
+  archive-graphics.spec.ts:3:1 › chapter bookmarks keep a 44px tap target and navigate to the selected season
+  archive-graphics.spec.ts:32:1 › archive switches shelf and chapter without losing the search
+  archive-graphics.spec.ts:104:1 › venue seals filter in place, can clear, and do not crowd 320px
+  arena-ten.spec.ts:3:1 › Balance Mancala starts with a bot, completes setup and supports previewing and sowing a pit
+  arena-ten.spec.ts:33:1 › Count the Cubes uses three angles and inspectable layers, accepts five answers on a phone
+  art-first-gallery.spec.ts:3:3 › gallery makes the game cover the largest element at 320px
+  art-first-gallery.spec.ts:3:3 › gallery makes the game cover the largest element at 390px
+  art-first-gallery.spec.ts:3:3 › gallery makes the game cover the largest element at 1440px
+  art-first-gallery.spec.ts:44:1 › Details keeps the full venue breadcrumb, rule instructions and source link
+  auction-bingo.spec.ts:23:1 › plays all seven practice rounds from the Season III gallery at 320 px
+  auction-bingo.spec.ts:113:1 › two distinct browsers get private acknowledgments and the same ordered reveal
+  auction-bingo.spec.ts:187:1 › the cover keeps the original still and can pause its gavel, wax seal and coin animation
+  auction-instrument.spec.ts:3:1 › Time Auction’s private bank meter and quick bids are visible and do not lock a draft
+  bagh-carved-board.spec.ts:13:1 › Bagh Chal carved board: touch places, mouse captures, and next leg swaps sides
+  big-small.spec.ts:31:1 › two connected browsers play through hidden steps, alternation, bankruptcy and final match record
+  big-small.spec.ts:107:1 › Season 2 practice has drawn artwork and the accountless bot completes both roles
+  blind-stage.spec.ts:21:1 › engraved table completes a live private duel and only marks the winning line after reveal
+  blind-stage.spec.ts:145:1 › the engraved compact table is full-width and coordinate placement remains usable at 320px
+  brand.spec.ts:2:1 › the decorative home seal loads from the same Pages asset as the favicon
+  briefing-art-parity.spec.ts:2:1 › Fragments teaches with its real cabinet, then shutters it before recall
+  briefing-art-parity.spec.ts:122:3 › point teaches with an instrument from the actual match
+  briefing-art-parity.spec.ts:122:3 › pyramid teaches with an instrument from the actual match
+  briefing-art-parity.spec.ts:122:3 › memoryPoker teaches with an instrument from the actual match
+  briefing-art-parity.spec.ts:122:3 › scale teaches with an instrument from the actual match
+  briefing-art-parity.spec.ts:122:3 › spot teaches with an instrument from the actual match
+  card-gestures.spec.ts:54:3 › card controls in a phone viewport › hold a cover for the game view; dragging across it does not launch anything
+  card-gestures.spec.ts:112:3 › card controls in a phone viewport › hold a party card to inspect without changing the current table
+  card-janggi.spec.ts:44:1 › 320px touch: playable catalog card, readable lesson, private order and real bot reply
+  card-janggi.spec.ts:121:1 › two clients: independent seals, public first cards, board sync, alternating starters and final 2–0
+  chamber-unlock.spec.ts:34:1 › mobile gallery, actual fragment assembly, private number clues and unlock lead to separate Blind Gomoku practice
+  cinematic-narrow.spec.ts:2:1 › at 320 pixels the optional portrait comes before the room form, without widening the page
+  cinematic-narrow.spec.ts:23:1 › narrow ivory briefing keeps its action visible and its rules readable on hover
+  code-lock.spec.ts:23:1 › Secret Code room hides attempts, charges time, and accepts the unique mobile solution
+  code-lock.spec.ts:129:1 › Secret Code keeps its twelve cards and four slots above the 640px fold
+  codex-entry.spec.ts:2:1 › first Home shows its opening over already available content and Escape dismisses
+  codex-entry.spec.ts:27:1 › opening leaves never swallow the first interaction on the actual Home
+  codex-entry.spec.ts:47:1 › sixteen players make four different plays before the 30 second story ends
+  codex-entry.spec.ts:97:3 › touch skip › the first phone viewport exposes the Skip button
+  codex-entry.spec.ts:118:3 › never shows an opening on a direct entry: ./#play
+  codex-entry.spec.ts:118:3 › never shows an opening on a direct entry: ./#room-entry
+  codex-entry.spec.ts:118:3 › never shows an opening on a direct entry: ./#/join?room=ABC234
+  codex-entry.spec.ts:118:3 › never shows an opening on a direct entry: ./season/2/
+  codex-entry.spec.ts:130:3 › opens immediately with OS reduced motion
+  codex-entry.spec.ts:130:3 › opens immediately with saved Motion off
+  codex-entry.spec.ts:144:1 › keyboard skip restores focus to the Home navigation
+  codex-entry.spec.ts:157:1 › blocked session storage fails open to the real Home
+  codex-entry.spec.ts:182:1 › opening brings in the keeper character before the covers part
+  codex-frames.spec.ts:3:3 › codex folios keep the art, entrances and real controls usable at 320px
+  codex-frames.spec.ts:3:3 › codex folios keep the art, entrances and real controls usable at 768px
+  codex-frames.spec.ts:3:3 › codex folios keep the art, entrances and real controls usable at 911px
+  codex-frames.spec.ts:3:3 › codex folios keep the art, entrances and real controls usable at 1440px
+  codex-frames.spec.ts:109:3 › touch on the narrow codex › wardrobe, anchor and room inputs all respond to touch
+  color-link.spec.ts:20:1 › Color Link private duel hides drafts, races on six pairs and completes a rematch-ready series
+  color-link.spec.ts:178:1 › Color Link season practice works on mobile without a room
+  color-link.spec.ts:214:1 › static shells index Color Link without client JavaScript
+  color-link.spec.ts:224:1 › Color Link loops its own painted traces, shows its final venue, and keeps rules behind Details
+  compact-party-lobby.spec.ts:20:1 › mobile Wall Go lobby makes the whole host and guest readiness journey clear
+  compact-party-lobby.spec.ts:163:1 › 320px keyboard setup and tablet/desktop retain distinct practice controls
+  coop-puzzle.spec.ts:8:1 › a 320px solo seat completes a generated frame from just the visible shapes
+  coop-puzzle.spec.ts:56:1 › a 390px mosaic bench puts the placement tools immediately at the board
+  coop-puzzle.spec.ts:91:1 › two peers share a suggestion, commit, undo and expire together
+  cover-hover.spec.ts:3:3 › hover and keyboard keep the Treasure Island artwork visible with motion no-preference
+  cover-hover.spec.ts:3:3 › hover and keyboard keep the Treasure Island artwork visible with motion reduce
+  crooked-cops.spec.ts:10:1 › 320px solo game starts with its curtain closed and completes all phases to the case ledger
+  design.spec.ts:19:1 › fan brand and original art are visible without motion or mobile overflow
+  design.spec.ts:54:1 › each season has a distinct path, accurate index and playable cards
+  design.spec.ts:91:3 › without client JavaScript › static home and season catalogs match the source without hydration
+  design.spec.ts:116:1 › a wardrobe choice takes effect without requiring a nickname
+  dice-poker.spec.ts:38:1 › season entry, mobile read-only preview and keyboard lesson into solo practice
+  dice-poker.spec.ts:141:1 › independent host and guest finish a private ten-round party through invite
+  divine-entry-landscape.spec.ts:3:1 › Divine practice from a scrolled season card gives the lobby focus and restores the card on exit
+  divine-entry-landscape.spec.ts:59:1 › Divine 7×7 exposes its last row and tile tools together in touch landscape
+  divine-instrument.spec.ts:4:1 › Divine solo starter puts the first move, numerical value and key in reach on a short phone
+  divine-instrument.spec.ts:87:1 › Divine online defaults to 7×7 and the on-screen hard rack never decodes its symbols
+  divine-instrument.spec.ts:193:1 › Divine still plays a 5×5 square in solo with the selected time limit
+  doubt-bet.spec.ts:13:1 › original cards are the same in the mobile preview, motion lesson and playable table
+  doubt-bet.spec.ts:121:1 › person and practice bot finish a full match on mobile
+  doubt-bet.spec.ts:207:1 › two seated browsers see no other hands before a call and finish four deals
+  either-or.spec.ts:25:1 › 320px practice: ten decisions, real challenges, clock and final register
+  either-or.spec.ts:248:1 › two isolated clients receive only their own Either Or choices over the room wire
+  engraved-tables.spec.ts:6:5 › engraved in-game art › Blind Gomoku uses its own original engraving on the lacquer table without horizontal spill
+  engraved-tables.spec.ts:6:5 › engraved in-game art › Scale Game uses its own original engraving on the brass table without horizontal spill
+  engraved-tables.spec.ts:6:5 › engraved in-game art › Memory Poker uses its own original engraving on the felt table without horizontal spill
+  engraved-tables.spec.ts:6:5 › engraved in-game art › Piece Puzzle uses its own original engraving on the oak table without horizontal spill
+  engraved-tables.spec.ts:6:5 › engraved in-game art › Color Link uses its own original engraving on the ink table without horizontal spill
+  engraved-tables.spec.ts:6:5 › engraved in-game art › Montage uses its own original engraving on the vellum table without horizontal spill
+  engraved-tables.spec.ts:62:3 › engraved in-game art › the practice gallery covers the entire playable catalog
+  engraved-tables.spec.ts:76:5 › engraved in-game art › actual table engravings: auction, auctionBingo, bagh, bigSmall, blind
+  engraved-tables.spec.ts:76:5 › engraved in-game art › actual table engravings: cardJanggi, chamberUnlock, codeLock, colorLink, coopPuzzle
+  engraved-tables.spec.ts:76:5 › engraved in-game art › actual table engravings: crookedCops, cubes, dicePoker, divine, doubtBet
+  engraved-tables.spec.ts:76:5 › engraved in-game art › actual table engravings: eitherOr, equationHighLow, equationTower, equations, exile
+  engraved-tables.spec.ts:76:5 › engraved in-game art › actual table engravings: fence, flags, fragments, gemMarket, gradation
+  engraved-tables.spec.ts:76:5 › engraved in-game art › actual table engravings: grass1, grass3, halloweenMonster, heavy13, hex
+  engraved-tables.spec.ts:76:5 › engraved in-game art › actual table engravings: hiddenWell, hiddenWord, hitStay, knight, mancala
+  engraved-tables.spec.ts:76:5 › engraved in-game art › actual table engravings: memoryPoker, montage, morris, mysteryMarket, piece
+  engraved-tables.spec.ts:76:5 › engraved in-game art › actual table engravings: piggyBank, point, prisonPuzzle, pyramid, questionTruth
+  engraved-tables.spec.ts:76:5 › engraved in-game art › actual table engravings: rectangles, remove, rulesRace, scale, secret
+  engraved-tables.spec.ts:76:5 › engraved in-game art › actual table engravings: secretVault, sigilDeduction, sniperHoldem, spot, symmetry
+  engraved-tables.spec.ts:76:5 › engraved in-game art › actual table engravings: threeRow, tower, treasureIsland, tripleDice, unknown
+  engraved-tables.spec.ts:76:5 › engraved in-game art › actual table engravings: virusGame, wallGo, wallGo2, zoo
+  entry-ticket.spec.ts:3:3 › entry ticket keeps a clear, aligned form at 320px
+  entry-ticket.spec.ts:3:3 › entry ticket keeps a clear, aligned form at 390px
+  entry-ticket.spec.ts:3:3 › entry ticket keeps a clear, aligned form at 1440px
+  entry-ticket.spec.ts:80:1 › a direct invite has no redundant Create button, still fills the code and accepts a nickname
+  equation-high-low.spec.ts:90:1 › two real browsers wager, privately declare, and play four rounds to a match record
+  equation-high-low.spec.ts:206:1 › illustrated Season 1 cover and five animated lesson cues load before practice
+  equation-tower.spec.ts:41:1 › real 320px touch goes from the gallery through animated art and three solved towers to the result
+  equation-tower.spec.ts:164:1 › two browser contexts: Quick preview matches the selected pace; private draft is invisible; the lower bidder proves
+  equation-tower.spec.ts:246:1 › the party picker previews the 2-seat standard clock before choice and retains Quick for the current card
+  equation-wager-landscape.spec.ts:3:1 › Equation High-Low keeps the hand and wagers together on a short landscape phone
+  equations.spec.ts:4:1 › Equation Lights keeps equations private and gives the guest a final response on mobile
+  equations.spec.ts:86:1 › Equation Lights practice adds a bot that locks and takes a legal turn
+  equations.spec.ts:107:1 › Equation Lights gives its short mobile table readable ink and an inline lock
+  fence.spec.ts:4:1 › Loop Fence solves a private 5×5 board via mobile touch and keyboard
+  first-paint.spec.ts:2:1 › a blocked module leaves the published mobile season fully illustrated
+  first-paint.spec.ts:35:1 › the home page keeps painted navigation even with JavaScript disabled
+  first-paint.spec.ts:68:1 › the painted shell gives way to interactive controls without duplicates
+  first-paint.spec.ts:82:1 › a blocked invite keeps its room code through fallback browsing and retry
+  first-paint.spec.ts:113:1 › retrying the same full-view invite reloads the document
+  flags.spec.ts:25:1 › 320px practice studies named flags, then keyboard seals a correct recall and can focus the board
+  flags.spec.ts:102:1 › room peers receive the same named archive and private lock receipts before results
+  flags.spec.ts:172:1 › Flags cover animates original drawn objects; reduced motion preserves poster
+  flags.spec.ts:204:1 › 320×640: the hand-drawn atlas fits all twelve untouched flags and names at once
+  flow.spec.ts:4:1 › two isolated browser contexts play a duel, resume, and rematch
+  flow.spec.ts:90:1 › mobile keyboard flow and two playable offline engines
+  fragments.spec.ts:4:1 › Fragments of Memory recalls the hidden gallery through all 24 questions
+  fragments.spec.ts:116:34 › the real cabinet has three legible shelves in Preview and live study at 320px
+  fragments.spec.ts:116:34 › the real cabinet has three legible shelves in Preview and live study at 1280px
+  fragments.spec.ts:223:1 › desktop host and touch guest recall the same exhibit without a stale DOM or wire witness
+  gallery-single-character.spec.ts:5:1 › both columns and both visible rows play together on a phone
+  gallery-single-character.spec.ts:35:1 › offscreen and hidden-tab covers return to the original still, then restart on return
+  game-details.spec.ts:2:1 › the home keyboard Details button alone opens Blind Gomoku mechanics and rules
+  game-details.spec.ts:71:1 › a 320px season visitor taps Details and gets a static mechanic under reduced motion
+  game-details.spec.ts:115:1 › the playable catalog also finds original-name aliases and either apostrophe style
+  game-identity.spec.ts:5:1 › all practice cards have distinct game emblems alongside readable show context
+  game-identity.spec.ts:52:1 › a narrow season page can find prison matches by venue without obstructing Practice
+  game-stage.spec.ts:3:3 › a compact gear leaves room for the portrait and buzzer at 320px
+  game-stage.spec.ts:3:3 › a compact gear leaves room for the portrait and buzzer at 390px
+  game-stage.spec.ts:3:3 › a compact gear leaves room for the portrait and buzzer at 1440px
+  game-stage.spec.ts:82:3 › Blind board zoom pans within the game at 390×844
+  game-stage.spec.ts:82:3 › Blind board zoom pans within the game at 844×390
+  game-stage.spec.ts:160:1 › fitting a zoomed Blind Gomoku board keeps keyboard focus on its zoom controls
+  gem-market.spec.ts:2:1 › 320px practice buys one hidden peek and trades twice each round through valuation
+  gradation.spec.ts:4:1 › 320px: enter through Season 3, distribute and swap weights, seal, watch every gate and complete the match
+  gradation.spec.ts:87:1 › two isolated room peers cannot see each other’s sealed allocations or marked gates
+  gradation.spec.ts:155:1 › cabinet poster animates seven local engraved weights only when previews are enabled
+  gradation.spec.ts:182:1 › 320×640: all sculpted gates and physical weights fit with a thumb-sized Seal control
+  grass.spec.ts:4:3 › Laying Grass shows the live board and its main action together, then places a tile on mobile
+  grass.spec.ts:4:3 › Lay the Grass shows the live board and its main action together, then places a tile on mobile
+  guest-briefing.spec.ts:2:1 › invited guests can preview rules before readying and rejoin the match view if the host starts
+  halloween-monster.spec.ts:3:1 › 320px practice makes sealed attacks with two bots through a complete monster match
+  heavy-13.spec.ts:4:1 › private Heavy 13 keeps picks hidden, reverses a pass, counts old zero cubes, and continues across rounds
+  heavy-13.spec.ts:118:1 › Heavy 13 solo starts with one bot, accepts keyboard choices, and reaches the next round at 390px
+  hex-scene.spec.ts:17:3 › illustrated Hexagon chamber keeps real tiles and the lock in reach at 320 × 568
+  hex-scene.spec.ts:17:3 › illustrated Hexagon chamber keeps real tiles and the lock in reach at 844 × 390
+  hex-scene.spec.ts:17:3 › illustrated Hexagon chamber keeps real tiles and the lock in reach at 768 × 1024
+  hex-scene.spec.ts:17:3 › illustrated Hexagon chamber keeps real tiles and the lock in reach at 1440 × 900
+  hidden-well.spec.ts:22:1 › 320px practice follows all twelve object clues, traces the canal, and recovers the virtual key
+  hidden-word.spec.ts:58:1 › 320px accountless practice reads the six-frame lesson and finishes both rotations
+  hidden-word.spec.ts:177:1 › three browsers protect selections and bonus guesses until the joint reveal
+  hidden-word.spec.ts:324:1 › the cover motion and the narrowing lesson are distinct and respect reduced motion
+  hit-stay.spec.ts:28:1 › mobile preview and guide share original cards with play; touch and keys do not start the clock
+  hit-stay.spec.ts:136:1 › touch practice against a bot finishes eight legally played hands
+  hit-stay.spec.ts:217:1 › desktop host and mobile guest keep hands private and finish a complete native loopback match
+  hot-seat.spec.ts:43:1 › two named humans share the 320px Morris board and a mill keeps the capturing seat
+  hot-seat.spec.ts:98:1 › Blind Gomoku hides the table across each handoff, resets the selected cover, reveals a real win and rematches
+  hot-seat.spec.ts:146:1 › Point Gomoku uses the real scored board on the same device
+  hot-seat.spec.ts:166:1 › local Wall Go keeps its native two seats, pauses a hidden handoff clock, and plays to real territory scoring
+  illustrated-decks.spec.ts:11:3 › Remove One prints the same illustrated deck in preview and play at 320px
+  illustrated-decks.spec.ts:11:3 › Remove One prints the same illustrated deck in preview and play at 1280px
+  illustrated-decks.spec.ts:11:3 › Memory Poker prints the same illustrated deck in preview and play at 1280px
+  illustrated-decks.spec.ts:11:3 › Memory Poker prints the same illustrated deck in preview and play at 320px
+  illustrated-decks.spec.ts:75:1 › the lobby preview of the two-human duel opens the same engraved sixteen-card layout
+  invite-flow.spec.ts:70:1 › actual copied invite opens a clean guest, finishes a Memory duel, and restores the guest on reload
+  invite-flow.spec.ts:177:48 › Copy invite provides a selectable URL when clipboard is missing
+  invite-flow.spec.ts:177:48 › Copy invite provides a selectable URL when clipboard is denied
+  invite-flow.spec.ts:202:3 › controlled loopback join failures › signaling registration stalls before a direct connection is attempted
+  invite-flow.spec.ts:220:3 › controlled loopback join failures › room not found is distinct from failure to open a direct channel
+  invite-flow.spec.ts:227:3 › controlled loopback join failures › a registered guest never gets a direct channel
+  invite-flow.spec.ts:248:3 › controlled loopback join failures › an accepted guest gets a bounded first-room-state error and can retry
+  knight-result.spec.ts:41:1 › completed tour shares the actual numbered PNG and can rematch without publishing identities
+  knight-result.spec.ts:117:1 › partial tour saves the highest-scoring route after undo without inventing finish time
+  knight-stage.spec.ts:46:1 › 320px practice traces a full 5×5 route by touch, with genuine undo and end-of-match rematch
+  knight-stage.spec.ts:124:1 › 390px closed tour is navigable by arrow/Home/End, with explicit legal and visited states
+  landing-art.spec.ts:3:3 › illustrated home assets and controls work at 320px
+  landing-art.spec.ts:3:3 › illustrated home assets and controls work at 768px
+  landing-art.spec.ts:3:3 › illustrated home assets and controls work at 1440px
+  landing-art.spec.ts:62:1 › engraved walkthrough illustrates each step without starting the game
+  lesson-lazy-motion.spec.ts:2:1 › swipe cue waits for a cold illustration and its actual ticket motion
+  lesson-lazy-motion.spec.ts:61:1 › reduced-motion readers get a static cue only when a lazy route diagram is available
+  lesson-lazy-motion.spec.ts:94:1 › a cold Equation High-Low guide never cues the next page over its loading message
+  lesson-reader.spec.ts:15:1 › touch pages both ways without turning an ordinary vertical gesture into a page change
+  lesson-reader.spec.ts:108:1 › keyboard navigation preserves boundaries, retains a rule reference, and does not delay entry
+  lesson-reader.spec.ts:161:3 › season 1 practice tables all page through a changing worked example
+  lesson-reader.spec.ts:161:3 › season 2 practice tables all page through a changing worked example
+  lesson-reader.spec.ts:161:3 › season 3 practice tables all page through a changing worked example
+  loading-budget.spec.ts:2:1 › an unopened game does not download its board code on the gallery route
+  mancala-live-ux.spec.ts:3:1 › carved Mancala pits fit a 320px phone and touch/keyboard keep the move separate from its preview
+  match-clock.spec.ts:3:1 › custom match time is enforced in an otherwise untimed practice game
+  match-clock.spec.ts:59:1 › the party host shares the match limit with a read-only guest
+  match-clock.spec.ts:126:1 › Fragments shows separate configured whole-match, study and recall clocks
+  match-experience.spec.ts:2:1 › 320px Fragments briefing, custom match time and full player figure coexist in real play
+  match-focus.spec.ts:31:1 › 320px gives real seats and larger table, with playable touch focus that can be exited
+  match-focus.spec.ts:97:1 › two actual peers see themselves and the opponent, and keyboard Focus does not break play
+  match-focus.spec.ts:174:1 › a solo puzzle has no fictional opponent and its native actions stay in Focus
+  match-focus.spec.ts:197:1 › a 16-seat table keeps the real roster reachable with no page overflow
+  match-focus.spec.ts:250:1 › Remove One keeps its real roster separate from cards, and Focus preserves the in-progress hand
+  match-focus.spec.ts:285:1 › when the Scale timer ends, focus moves from the disappearing toggle to the match record
+  match-focus.spec.ts:306:1 › a Scale timeout does not steal keyboard focus from the surviving room exit
+  match-focus.spec.ts:332:1 › a remote Blind Gomoku win transfers the guest’s disappearing toggle to Chamber record
+  match-focus.spec.ts:380:1 › the incoming full-body figure steps into the lead spot without moving the board
+  match-record.spec.ts:13:1 › 320px puzzle earns four counted seals, exports the result by touch and rematches by key
+  match-record.spec.ts:89:1 › 844×390 Point Gomoku marks live, winning, draw and paused states from actual two-seat play
+  memory-duel-resume.spec.ts:98:57 › Memory duel at 320px: restored seat, sealed picks, keyboard play and fitting grid
+  memory-duel-resume.spec.ts:98:57 › Memory duel at 390px: restored seat, sealed picks, keyboard play and fitting grid
+  memory-duel.spec.ts:48:1 › episode-style two-human duel waits for Enter, seals picks, redeals a tie and reaches an exact result
+  memory-poker.spec.ts:28:1 › two players play four hands, keep locks and assistance private, then review an exact final score
+  memory-poker.spec.ts:178:1 › unnamed mobile solo entry stays offline, starts with no bots and records a hand
+  montage.spec.ts:23:1 › Montage opens host-paced rounds and accepts synchronized keyboard and mobile buzzes over loopback
+  montage.spec.ts:134:1 › Montage solo finishes a slower, unscored gallery at 320 pixels
+  morris-stage.spec.ts:11:1 › the live wooden table fits phone touch play and records accepted stones
+  morris-stage.spec.ts:84:1 › two seats form a mill, capture, and slide only to a legal point
+  morris-stage.spec.ts:230:1 › the same table stays above the fold on a short landscape screen
+  mystery-market.spec.ts:32:1 › 320px accountless practice reads the worked example and completes all eight rounds
+  mystery-market.spec.ts:136:1 › two connected browser contexts keep dossiers and orders private and finish the same final ledger
+  pact-desk.spec.ts:60:1 › Secret Number exchanges an illustrated ticket only after the invited seat agrees
+  pact-desk.spec.ts:156:1 › Lay the Grass uses distinct pact tokens and swaps real draft seats by agreement
+  page-turn.spec.ts:31:1 › native chapter links and Back turn the page without re-opening Home intro
+  page-turn.spec.ts:65:1 › the engraved page turn completes its full cinematic beat without blocking the page
+  page-turn.spec.ts:100:1 › large visible leaf yields to the first tap, preserves anchors and practice focus
+  page-turn.spec.ts:156:1 › same-document invite navigation animates without changing room or typing behavior
+  page-turn.spec.ts:174:41 › chapter and practice transitions honor system reduced motion
+  page-turn.spec.ts:174:41 › chapter and practice transitions honor saved reduced motion
+  painted-hit-layers.spec.ts:61:3 › spot ink stays visible in Preview and after playing a move at 320px
+  painted-hit-layers.spec.ts:61:3 › symmetry ink stays visible in Preview and after playing a move at 320px
+  painted-hit-layers.spec.ts:61:3 › spot ink stays visible in Preview and after playing a move at 1280px
+  painted-hit-layers.spec.ts:61:3 › symmetry ink stays visible in Preview and after playing a move at 1280px
+  party-gallery.spec.ts:22:1 › a keyboard host curates the table and a separate phone guest sees only the shared selection
+  party-gallery.spec.ts:161:1 › a 320px touch host filters the image-first shelf by season and switches games
+  piece-craft.spec.ts:6:3 › Piece Puzzle places a carved piece into its real 7 by 7 destinations at 320×710
+  piece-craft.spec.ts:6:3 › Piece Puzzle places a carved piece into its real 7 by 7 destinations at 844×390
+  piece.spec.ts:6:1 › two players rotate and fit the visible Piece Puzzle, alternating keyboard and touch
+  piggy-bank.spec.ts:14:1 › 320px touch: gallery, same live objects, five swipe lessons, local bots and the result
+  piggy-bank.spec.ts:182:1 › three browser clients: sealed coin selection, first-doubt reveal, and result at five
+  player-seat-looks.spec.ts:6:1 › an untouched wardrobe assigns different portraits for each seat and preserves them on reload
+  player-wardrobe.spec.ts:11:1 › 320×568 wardrobe gives every outfit piece a graphic touch target and only stores validated local choices
+  player-wardrobe.spec.ts:113:1 › 1440px keyboard can change real avatar geometry and skip directly to Blind Gomoku practice
+  player-wardrobe.spec.ts:173:1 › 390×844 local storage denial does not block outfit previews or entering the private party form
+  player-wardrobe.spec.ts:225:1 › the expanded wardrobe shows independent dyes and accessories and carries the exact visual look to a second device
+  player-wardrobe.spec.ts:314:1 › invite guest can dress before joining and the host sees the exact outfit on the actual board
+  point-table.spec.ts:16:3 › Point Gomoku carved table › read-only sample shows all intersections without live instructions or zoom chrome
+  point-table.spec.ts:42:3 › Point Gomoku carved table › empty live plate preserves tap geometry, zoom, keyboard and coordinate placement
+  point-table.spec.ts:120:1 › both room seats paint the same real position and respect the host turn
+  practice-entry.spec.ts:3:1 › a fresh player can open the selected practice game without a nickname
+  practice-entry.spec.ts:28:1 › the gallery opens full practice without using the online nickname or connection options
+  practice-entry.spec.ts:64:1 › only online creation and invite joining require a nickname
+  practice-entry.spec.ts:111:1 › a failed online join can switch to local practice without reusing or clearing the online nickname
+  practice-entry.spec.ts:141:1 › dense seat markers do not intersect or clip at narrow widths
+  preview-motion.spec.ts:16:1 › the painting itself loops; rules remain behind Details
+  preview-motion.spec.ts:63:1 › two covers move different original subjects, respect the mobile artwork and cancel offscreen
+  preview-motion.spec.ts:89:3 › uses only the poster with system reduction
+  preview-motion.spec.ts:89:3 › uses only the poster with saved Motion off
+  preview-motion.spec.ts:89:3 › uses only the poster with no observer
+  preview-motion.spec.ts:113:1 › original covers and mobile crops have dormant authored motion
+  preview-motion.spec.ts:156:1 › gallery gives a mobile visitor a persistent way to pause looping covers
+  preview-motion.spec.ts:185:1 › Doubt and Bet moves its original claim card and wager chip
+  prison-puzzle.spec.ts:47:1 › 320px solo restores the whole stained window using only visible clues
+  prison-puzzle.spec.ts:83:1 › two connected private boards never share placements and publish standings only after both finish
+  puzzles.spec.ts:5:1 › play four rectangle rounds on mobile and start a rematch
+  puzzles.spec.ts:55:1 › hex launches into a 19-tile study phase without a visible target
+  puzzles.spec.ts:74:1 › two players complete the three Exile grids with private answers including mobile
+  puzzles.spec.ts:199:1 › Divine Test solves with keyboard at a phone viewport and keeps its fixed tile
+  puzzles.spec.ts:258:1 › hex instrument veils values and only locks a contiguous three-tile line
+  puzzles.spec.ts:322:1 › cube instrument keeps operating angles, layers and answer visible in landscape
+  pyramid.spec.ts:18:1 › Equation Pyramid completes all eight rounds with keyboard and touch
+  pyramid.spec.ts:130:1 › Equation Pyramid shares carved stones with Preview and marks the exact supports on touch
+  question-truth.spec.ts:30:1 › two connected browser contexts lock privately, trade a truthful clue and a wrong guess, then reveal a complete win
+  question-truth.spec.ts:156:1 › Season 2 art, worked example and accountless mobile solo lead to a clue-only bot victory
+  real-preview-matrix.spec.ts:80:5 › Season 1 previews match live table art: The Virus Game, Cooperative Puzzle, Rules Race, Fragments of Memory, Secret Number
+  real-preview-matrix.spec.ts:80:5 › Season 1 previews match live table art: Word Tower, Zoo, Scale Game, Laying Grass, Montage
+  real-preview-matrix.spec.ts:80:5 › Season 1 previews match live table art: Equation High-Low, Four-Player Three in a Row, Blind Gomoku, Nine Men's Morris, Hexagon
+  real-preview-matrix.spec.ts:80:5 › Season 1 previews match live table art: Dice Poker, Prison Puzzle, Piece / Secret Chamber Unlock
+  real-preview-matrix.spec.ts:80:5 › Season 2 previews match live table art: Crooked Cops / Corrupt Police, Remove One, Unknown, Time Auction, Halloween Monster
+  real-preview-matrix.spec.ts:80:5 › Season 2 previews match live table art: Sniper Hold'em, Treasure Island, Triple Dice, Balance Mancala, Wall Go
+  real-preview-matrix.spec.ts:80:5 › Season 2 previews match live table art: Doubt and Bet, Equation Pyramid, Big Small, Bagh Chal, Question and Truth
+  real-preview-matrix.spec.ts:80:5 › Season 2 previews match live table art: Knight's Tour, Hidden Well / Secret Key Challenge
+  real-preview-matrix.spec.ts:80:5 › Season 3 previews match live table art: Either Or, Count the Cubes, Count the Rectangles, Lay the Grass, Memory Poker
+  real-preview-matrix.spec.ts:80:5 › Season 3 previews match live table art: Mystery Stock Market, Gem Black Market, Auction Bingo, Hidden Word, Hit, Stay
+  real-preview-matrix.spec.ts:80:5 › Season 3 previews match live table art: Heavy 13, Sigil Deduction, Piggy Bank, Wall Go II, Tower of Equations
+  real-preview-matrix.spec.ts:80:5 › Season 3 previews match live table art: Gradation, Piece Puzzle, Spot the Difference, Secret Code, Loop Fence Puzzle
+  real-preview-matrix.spec.ts:80:5 › Season 3 previews match live table art: Symmetrical Puzzle, Flags Around the World, Exile Rectangle Counting, Trial of God / Divine Test, Secret Vault
+  real-preview-matrix.spec.ts:80:5 › Season 3 previews match live table art: Point Gomoku, Card Janggi, Color Link, Equation Traffic Light / Equation Lights
+  rematch-consent.spec.ts:86:1 › declining an online rematch preserves both finished boards
+  rematch-consent.spec.ts:142:1 › accepting a guest rematch starts a fresh board without leaving the room
+  remove-table.spec.ts:8:1 › the sealed archive keeps choices private and reveals the same public cards on both screens
+  result-share.spec.ts:14:1 › finished Wall Go exposes its exact board and shares only anonymous public results
+  result-share.spec.ts:151:1 › puzzle sharing truthfully omits its private board and opens the native share fallback
+  round-count-in.spec.ts:3:1 › Loop Fence opens with a readable count-in and starts its clock only with the board
+  round-count-in.spec.ts:75:1 › both seats see the same host-led Loop Fence opening before either board appears
+  round-count-in.spec.ts:151:1 › Remove One uses identical outfits in the countdown, the match roster and each live seat
+  round-count-in.spec.ts:217:1 › all 16 table seats fit on phone, landscape and desktop with no invented figures
+  rules-race-solo.spec.ts:3:1 › Rules Race can be played from the Season 1 shelf through a solo finish
+  scale-answers.spec.ts:11:1 › the assay ledger keeps one compact token tray and flags duplicate weight assignments
+  scale-stage.spec.ts:4:3 › the assay workshop drafts visibly without guessing weights at 320 × 690
+  scale-stage.spec.ts:4:3 › the assay workshop drafts visibly without guessing weights at 844 × 390
+  scale-stage.spec.ts:4:3 › the assay workshop drafts visibly without guessing weights at 1440 × 900
+  scale.spec.ts:5:1 › two players solve the shared scale with ternary observations and rotating operator
+  season-discovery.spec.ts:17:3 › a playable card leads each season at 320px
+  season-discovery.spec.ts:17:3 › a playable card leads each season at 768px
+  season-discovery.spec.ts:17:3 › a playable card leads each season at 1440px
+  season-discovery.spec.ts:53:1 › a season room shortcut reaches the room form by keyboard
+  season-discovery.spec.ts:71:1 › challenge index opens from the gallery and only playable search results can launch
+  season-discovery.spec.ts:113:1 › two season games can be opened in succession without a nickname
+  season-expansion.spec.ts:3:1 › Bagh Chal solo opens a role-swapping match and responds to goat placement on mobile
+  season-expansion.spec.ts:29:1 › Secret Number requires contact agreement and opens a private clue notebook
+  season-two.spec.ts:4:1 › Remove One solo discards, reveals and ends against two bots
+  season-two.spec.ts:38:1 › Knight’s Tour solo uses no bots, supports keyboard moves and undo
+  seat-rules.spec.ts:3:1 › a two-player room moves to minimum three for Remove One and Secret Number without dropping guests
+  secret-chamber-ux.spec.ts:22:1 › Secret Chamber controls do not wait on an animated entrance
+  secret-chamber-ux.spec.ts:71:3 › Secret Chamber has no overflow and remains playable with reduced motion at 320px
+  secret-chamber-ux.spec.ts:71:3 › Secret Chamber has no overflow and remains playable with reduced motion at 390px
+  secret-chamber.spec.ts:3:1 › chamber turns chosen tile covers into public board marks, not ownership
+  secret-vault.spec.ts:66:1 › 320px solo practice teaches all three steps and finishes from visible clues alone
+  secret-vault.spec.ts:132:1 › independent host and guest investigate the same safe, keep their hints private and register one team prize
+  share-preview.spec.ts:9:1 › an invite hash and Home have the same safe, static share metadata
+  share-preview.spec.ts:25:1 › every share card advertises and serves the current real 1200 × 630 JPEG
+  sigil-deduction.spec.ts:16:1 › mobile solo plays all six rounds with covered glyphs, paid clues, exchanges and a real result
+  sniper-holdem.spec.ts:38:1 › Season 2 artwork, mobile lesson and practice all lead to a real declaration
+  sniper-holdem.spec.ts:136:1 › an invited mobile player and desktop host exchange public turns without exposing private pairs
+  spot.spec.ts:3:1 › spots differences by touch and keyboard across zoom and rotation
+  stage-folio.spec.ts:32:1 › Home, direct chapters and hash invites reveal live content without changing routing
+  stage-folio.spec.ts:72:1 › Practice and briefing use the selected painting, enter by key immediately, and stamp a real result
+  stage-folio.spec.ts:165:1 › an arriving party guest keeps their direct invite and sees the host’s chosen folio
+  stage-folio.spec.ts:219:44 › never starts a stage cue when reduced via system
+  stage-folio.spec.ts:219:44 › never starts a stage cue when reduced via saved
+  symmetry.spec.ts:17:1 › 320px solo practice places and lifts by keyboard, keeps the board in focus and rematches after time
+  symmetry.spec.ts:96:1 › a desktop host and phone guest play the same tray but never receive each other’s placements
+  symmetry.spec.ts:152:1 › the painted cover rotates the real piece and lights its mirror seam on a loop
+  table-briefing.spec.ts:3:1 › gallery search filters playable cards without leaving the season
+  table-briefing.spec.ts:21:1 › briefing counts actual seats, explains the game, and does not start until confirmed
+  table-briefing.spec.ts:68:1 › human-only puzzle has a one-seat intro without a pretend opponent
+  table-briefing.spec.ts:88:1 › sixteen actual seats fit in the mobile briefing and can still be dismissed
+  table-briefing.spec.ts:119:1 › Hexagon briefing animates only the worked example and uses a true contiguous sum
+  table-briefing.spec.ts:184:3 › Hexagon lesson fits 320×568 without autoplay when motion is reduced
+  table-briefing.spec.ts:184:3 › Hexagon lesson fits 844×390 without autoplay when motion is reduced
+  table-briefing.spec.ts:184:3 › Hexagon lesson fits 1440×900 without autoplay when motion is reduced
+  table-briefing.spec.ts:241:3 › Blind Gomoku's briefing has one stage and keeps its actions in reach at 320×568
+  table-briefing.spec.ts:241:3 › Blind Gomoku's briefing has one stage and keeps its actions in reach at 390×844
+  table-briefing.spec.ts:241:3 › Blind Gomoku's briefing has one stage and keeps its actions in reach at 844×390
+  table-instruments.spec.ts:2:1 › party instruments expose the host selection to a read-only phone guest
+  table-instruments.spec.ts:141:1 › 320px practice uses the game shelf and graphical controls without a native dropdown
+  three-row.spec.ts:6:1 › a host and two browser peers place a line, see only their ballot, and reach shared results
+  three-row.spec.ts:86:1 › narrow practice opens without a nickname and offers bot difficulty
+  time-hold.spec.ts:9:1 › optional hold/release is sealed on the wire in both directions until the shared review
+  tower.spec.ts:14:1 › Word Tower passes control between two browsers and clears a complete tower
+  tower.spec.ts:102:1 › Word Tower reflows its playable rack, columns, and compact help without losing a draft
+  tower.spec.ts:176:1 › Word Tower shows the committed board when time expires with edits pending
+  tower.spec.ts:208:1 › stacks do not push the Add buttons off a short landscape display
+  treasure-island.spec.ts:12:1 › same illustrated preview, mobile swipe guide and live chart; solo routes reach a genuine result
+  treasure-island.spec.ts:172:1 › two live browser seats see only their own bids and notebook, then agree on the standings
+  triple-dice.spec.ts:16:1 › accountless 320px practice plays eight illustrated rounds to a real result
+  triple-dice.spec.ts:105:1 › private browsers share only open dice before lock and see the same round result
+  triple-dice.spec.ts:176:1 › the authored cover loops three dice and leaves its still when paused
+  turn-phases.spec.ts:18:1 › practice Grass trade is neutral, then the real draft turn is announced
+  turn-phases.spec.ts:42:1 › practice Piggy claim has an actor but the following doubt is neutral
+  unknown.spec.ts:11:1 › 320px practice uses real shared mosaic and swiped lessons, then completes a race
+  unknown.spec.ts:136:1 › room turn ownership and roll outcomes synchronize in two isolated browser contexts
+  virus-game.spec.ts:2:1 › 320px practice plays The Virus Game from private card to final role register
+  wall-go.spec.ts:19:1 › Wall Go commits on board edges by keyboard, touch and mouse without sharing a draft
+  wall-go.spec.ts:185:33 › Wall Go practice at 320px exposes four usable board edges and plays a hard bot reply
+  wall-go.spec.ts:185:33 › Wall Go practice at 390px exposes four usable board edges and plays a hard bot reply
+  wall-go2.spec.ts:9:1 › Wall Go II reaches the same result across a desktop host and a phone guest
+  zoo.spec.ts:2:1 › 320px touch plays Zoo from the gallery through five lots to the standings
+Total: 377 tests in 125 files
+
+> mind-arena@0.1.0 posttest:e2e
+> node -e "if(process.env.CI==='true')require('node:child_process').execSync('npm run test:e2e:offline',{stdio:'inherit'})"
+

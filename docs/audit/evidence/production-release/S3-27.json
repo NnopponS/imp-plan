@@ -1,0 +1,146 @@
+{
+  "id": "S3-27",
+  "game": "cardJanggi",
+  "title": "Card Janggi",
+  "build": "production",
+  "seed": 20261129,
+  "clock": "Playwright controlled; accelerated ten-minute match cap",
+  "mode": "accountless local practice",
+  "network": "external requests blocked; no room created",
+  "fullGameWin": "not tested by this sweep; see separately mapped game-specific tests",
+  "status": "passed",
+  "screens": [
+    "docs/audit/evidence/production-release/S3-27-action.png"
+  ],
+  "steps": [
+    {
+      "type": "click",
+      "label": "Browse games"
+    },
+    {
+      "type": "change",
+      "label": "",
+      "value": "Card Janggi"
+    },
+    {
+      "type": "click",
+      "label": "Practice Card Janggi"
+    },
+    {
+      "type": "click",
+      "label": "Match limitNo limit"
+    },
+    {
+      "type": "change",
+      "label": "",
+      "value": "10"
+    },
+    {
+      "type": "click",
+      "label": "Apply match limit"
+    },
+    {
+      "type": "click",
+      "label": "Start match"
+    },
+    {
+      "type": "keydown",
+      "label": "Board focus",
+      "value": "Enter"
+    },
+    {
+      "type": "click",
+      "label": "Board focus"
+    },
+    {
+      "type": "keydown",
+      "label": "Exit focus",
+      "value": "Escape"
+    },
+    {
+      "type": "click",
+      "label": "Add Rat"
+    },
+    {
+      "type": "click",
+      "label": "Add Horse"
+    },
+    {
+      "type": "click",
+      "label": "Add Monkey"
+    },
+    {
+      "type": "click",
+      "label": "Add Elephant"
+    },
+    {
+      "type": "click",
+      "label": "Seal card order"
+    },
+    {
+      "type": "click",
+      "label": "c2, Player guard, movable piece"
+    },
+    {
+      "type": "click",
+      "label": "c3, empty, legal destination"
+    },
+    {
+      "type": "click",
+      "label": "Rematch"
+    },
+    {
+      "type": "click",
+      "label": "Leave room"
+    }
+  ],
+  "layout": [
+    {
+      "width": 320,
+      "height": 568,
+      "documentWidth": 320,
+      "viewport": 320,
+      "tableWidth": 310,
+      "tableScrollWidth": 308
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "documentWidth": 568,
+      "viewport": 568,
+      "tableWidth": 554,
+      "tableScrollWidth": 552
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "documentWidth": 768,
+      "viewport": 768,
+      "tableWidth": 750,
+      "tableScrollWidth": 748
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "documentWidth": 1440,
+      "viewport": 1440,
+      "tableWidth": 1412,
+      "tableScrollWidth": 1410
+    }
+  ],
+  "setupText": "SEASON 3\n\nCard Janggi\nBoard preview\nHow to play\nChange game",
+  "seats": "Seats 2/2\nPlayer\nHost · Seat 1\nBot 1\nBot · Seat 2\n×",
+  "objective": "Swipe or drag right for the next page and left to go back. You can also use the arrow keys or choose a page mark.\nSwipe right\nFIELD GUIDE · 01 / 06\nTwo ways to win\n\nTake the rival great piece, or move yours onto the rival home square. The great piece has the 王 seal.",
+  "action": {
+    "accepted": "Sealed a complete animal-card order and made a marked legal move; history records Player.",
+    "nextPhase": "Private layout advanced to board play.",
+    "disallowed": "Seal card order is disabled with an incomplete order."
+  },
+  "afterAction": "Match time\n9:58\nROUND 1 OF 3 · FIRST TO TWO\nBot 1 to move\n\nGiraffe · Jump exactly two squares straight.\n\nMOVE\n1:30\nPlayer\nJade\n0\nBot 1\nVermilion\n0\n5 FILES × 6 RANKS\n囍\nYOUR HOME NEAR YOU\na6\nb6\nc6\nd6\ne6\na5\nb5\nc5\nd5\ne5\na4\nb4\nc4\nd4\ne4\na3\nb3\nc3\nd3\ne3\na2\nb2\nc2\nd2\ne2\na1\nb1\nc1\nd1\ne1\n王 Great piece\n◇ Guard\n⌂ Home square\nFACE-UP CARD\nGiraffe\nJump exactly two squares straight\nYour public rack\nFace up\nHorse\nBot 1’s public rack\nFace up\nGiraffe\nYour sealed order\nResign this round\n\nPlayer · Rat c2 → c3\n\nFAN RECREATION · EPISODE 14\nHow to play\nReturn to lobby",
+  "terminal": "MATCH RECORD\nNo winner or league points for this game.\n\nCARD JANGGI\n\nMatch time expired\n\nNo public board snapshot for this game.\n\nShare result\nSave result image\nBrowse games\n(opens in a new tab)\nShared cards use seat numbers, not nicknames.\n\nReturn to lobby\nRematch",
+  "completedLegs": 1,
+  "rematch": "Fresh table visible; prior result removed",
+  "exit": "Returned to originating catalog control with keyboard focus",
+  "url": "http://127.0.0.1:4283/imp-plan/#play",
+  "errors": []
+}

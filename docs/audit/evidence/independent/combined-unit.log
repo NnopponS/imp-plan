@@ -1,0 +1,17 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+ RUN  v3.2.4 /workspace/scratch/ca8658f78d55/imp-plan-independent-qa
+
+ ✓ tests/player-results.test.tsx > knight: an incomplete solo timeout is recorded without a competitive victory 17ms
+ ✓ tests/player-results.test.tsx > fence: an incomplete solo timeout is recorded without a competitive victory 3ms
+ ✓ tests/player-results.test.tsx > a completed solo tour keeps its success label without inventing an opponent 1ms
+ ✓ tests/player-results.test.tsx > multiplayer ranking and winner wording remain intact 0ms
+ ✓ docs/audit/evidence/independent/reviewer-probe.test.ts > independent review: all ordinary seats lose study faces at the deadline without a ticker 21ms
+ ✓ docs/audit/evidence/independent/reviewer-probe.test.ts > independent review: the fix preserves private peek, sealed hands, reveal, fresh deal and completion 13ms
+ ✓ docs/audit/evidence/independent/reviewer-probe.test.ts > independent review: every declared catalog row matches real Host party boundaries and practice start 252ms
+
+ Test Files  2 passed (2)
+      Tests  7 passed (7)
+   Start at  09:41:39
+   Duration  2.15s (transform 1.31s, setup 0ms, collect 3.11s, tests 310ms, environment 0ms, prepare 210ms)
+

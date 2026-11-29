@@ -1,0 +1,92 @@
+
+ RUN  v3.2.4 /workspace/scratch/ca8658f78d55/imp-plan-engine
+
+ ↓ tests/memory-poker.test.ts > standard five-card poker > ranks Straight flush, including its tiebreak order
+ ↓ tests/memory-poker.test.ts > standard five-card poker > ranks Four of a kind, including its tiebreak order
+ ↓ tests/memory-poker.test.ts > standard five-card poker > ranks Full house, including its tiebreak order
+ ↓ tests/memory-poker.test.ts > standard five-card poker > ranks Flush, including its tiebreak order
+ ↓ tests/memory-poker.test.ts > standard five-card poker > ranks Straight, including its tiebreak order
+ ↓ tests/memory-poker.test.ts > standard five-card poker > ranks Three of a kind, including its tiebreak order
+ ↓ tests/memory-poker.test.ts > standard five-card poker > ranks Two pair, including its tiebreak order
+ ↓ tests/memory-poker.test.ts > standard five-card poker > ranks One pair, including its tiebreak order
+ ↓ tests/memory-poker.test.ts > standard five-card poker > ranks High card, including its tiebreak order
+ ↓ tests/memory-poker.test.ts > standard five-card poker > rejects malformed hands instead of awarding ranks
+ × tests/memory-poker.test.ts > Memory Poker fan game > withholds study faces from room snapshots at the deadline before the host ticker runs 28ms
+   → expected [ 14, 31, 24, 39, 13, 33, 37, …(13) ] to deeply equal [ null, null, null, null, null, …(15) ]
+ ↓ tests/memory-poker.test.ts > Memory Poker fan game > uses reproducible 20-card layouts with unique faces and a fresh layout each round
+ ↓ tests/memory-poker.test.ts > Memory Poker fan game > requires one to sixteen unique occupied seats
+ ↓ tests/memory-poker.test.ts > Memory Poker fan game > shows study faces until the 25s boundary, then never sends unselected faces or seed
+ ↓ tests/memory-poker.test.ts > Memory Poker fan game > locks exactly five distinct in-range positions once; other seats may choose the same cards
+ ↓ tests/memory-poker.test.ts > Memory Poker fan game > shares rank credit across a three-way tie and does not reward a missing hand
+ ↓ tests/memory-poker.test.ts > Memory Poker fan game > uses kicker strength rather than seat order when assigning rank points
+ ↓ tests/memory-poker.test.ts > Memory Poker fan game > peek is off by default, at most one card privately when enabled, and charged once at reveal
+ ↓ tests/memory-poker.test.ts > Memory Poker fan game > advances reveal and all four rounds on the host clock, including after an inactive tab
+ ↓ tests/memory-poker.test.ts > Memory Poker fan game > records meaningful solo hand points and no fictitious opponent over four completed rounds
+ ↓ tests/memory-poker.test.ts > Memory Poker fan game > selects the unique cumulative winner, not seating order, after the fourth round
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/memory-poker.test.ts > Memory Poker fan game > withholds study faces from room snapshots at the deadline before the host ticker runs
+AssertionError: expected [ 14, 31, 24, 39, 13, 33, 37, …(13) ] to deeply equal [ null, null, null, null, null, …(15) ]
+
+- Expected
++ Received
+
+  [
+-   null,
+-   null,
+-   null,
+-   null,
+-   null,
+-   null,
+-   null,
+-   null,
+-   null,
+-   null,
+-   null,
+-   null,
+-   null,
+-   null,
+-   null,
+-   null,
+-   null,
+-   null,
+-   null,
+-   null,
++   14,
++   31,
++   24,
++   39,
++   13,
++   33,
++   37,
++   30,
++   36,
++   49,
++   29,
++   25,
++   17,
++   47,
++   42,
++   41,
++   4,
++   44,
++   45,
++   15,
+  ]
+
+ ❯ tests/memory-poker.test.ts:46:60
+     44|   expect(room.snapshot('guest')!.game!.memoryPoker!.cards.filter(card=…
+     45|   now=26_000
+     46|   expect(room.snapshot('guest')!.game!.memoryPoker!.cards).toEqual(Arr…
+       |                                                            ^
+     47|   expect(room.snapshot('host')!.game!.memoryPoker!.cards).toEqual(Arra…
+     48|   expect(room.game!.memoryPoker!.phase).toBe('study')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 20 skipped (21)
+   Start at  09:29:11
+   Duration  1.74s (transform 1.04s, setup 0ms, collect 1.43s, tests 29ms, environment 2ms, prepare 101ms)

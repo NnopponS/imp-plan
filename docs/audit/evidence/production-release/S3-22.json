@@ -1,0 +1,126 @@
+{
+  "id": "S3-22",
+  "game": "flags",
+  "title": "Flags Around the World",
+  "build": "production",
+  "seed": 20261129,
+  "clock": "Playwright controlled; accelerated ten-minute match cap",
+  "mode": "accountless local practice",
+  "network": "external requests blocked; no room created",
+  "fullGameWin": "not tested by this sweep; see separately mapped game-specific tests",
+  "status": "passed",
+  "screens": [
+    "docs/audit/evidence/production-release/S3-22-action.png"
+  ],
+  "steps": [
+    {
+      "type": "click",
+      "label": "Browse games"
+    },
+    {
+      "type": "change",
+      "label": "",
+      "value": "Flags Around the World"
+    },
+    {
+      "type": "click",
+      "label": "Practice Flags Around the World"
+    },
+    {
+      "type": "click",
+      "label": "Match limitNo limit"
+    },
+    {
+      "type": "change",
+      "label": "",
+      "value": "10"
+    },
+    {
+      "type": "click",
+      "label": "Apply match limit"
+    },
+    {
+      "type": "click",
+      "label": "Start match"
+    },
+    {
+      "type": "keydown",
+      "label": "Board focus",
+      "value": "Enter"
+    },
+    {
+      "type": "click",
+      "label": "Board focus"
+    },
+    {
+      "type": "keydown",
+      "label": "Exit focus",
+      "value": "Escape"
+    },
+    {
+      "type": "click",
+      "label": "13: Five horizontal stripes: red and white outside a double-width navy middle stripe."
+    },
+    {
+      "type": "click",
+      "label": "Seal answer"
+    },
+    {
+      "type": "click",
+      "label": "Rematch"
+    },
+    {
+      "type": "click",
+      "label": "Leave room"
+    }
+  ],
+  "layout": [
+    {
+      "width": 320,
+      "height": 568,
+      "documentWidth": 320,
+      "viewport": 320,
+      "tableWidth": 310,
+      "tableScrollWidth": 308
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "documentWidth": 568,
+      "viewport": 568,
+      "tableWidth": 554,
+      "tableScrollWidth": 552
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "documentWidth": 768,
+      "viewport": 768,
+      "tableWidth": 750,
+      "tableScrollWidth": 748
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "documentWidth": 1440,
+      "viewport": 1440,
+      "tableWidth": 1412,
+      "tableScrollWidth": 1410
+    }
+  ],
+  "setupText": "SEASON 3\n\nFlags Around the World\nBoard preview\nHow to play\nChange game",
+  "seats": "Seats 1/1\nPlayer\nHost · Seat 1",
+  "objective": "Swipe or drag right for the next page and left to go back. You can also use the arrow keys or choose a page mark.\nPreparing the flag archive…\nSwipe right\nFIELD GUIDE · 01 / 04\nStudy the flags\n\nStudy 12 flags and their names for 40 seconds.",
+  "action": {
+    "accepted": "Recalled a flag visible during study and sealed the selected answer; final scores award 1 point.",
+    "nextPhase": "Study advanced to recall and then results.",
+    "disallowed": "Seal answer is disabled with no chosen flag."
+  },
+  "afterAction": "FAN MODE\n\nDispatch results\nEXILE / ATLAS ROOM\nThe register is open\nFILED DISPATCH\nPractice complete\nPlayer\n1 hits · 0 wrong · 0.1s\n1 point\n\nOutlined flags belong to the original register.\n\n13\nIn register ✓\n19\nIn register ✓\n17\n18\nIn register ✓\n05\nIn register ✓\n12\nIn register ✓\n16\nIn register ✓\n14\n06\nIn register ✓\n09\n20\n07\n01\n02\n04\nIn register ✓\n08\n11\nIn register ✓\n10\nIn register ✓\n03\nIn register ✓\n15\nIn register ✓\nARCHIVE CLOSED\nHow to play\nMATCH RECORD\n\nFLAGS AROUND THE WORLD\n\nDispatch complete\n\nNo public board snapshot for this game.\n\nShare result\nSave result image\nBrowse games\n(opens in a new tab)\nShared cards use seat numbers, not nicknames.\n\nExport result\nReturn to lobby\nRematch",
+  "terminal": "MATCH RECORD\n\nFLAGS AROUND THE WORLD\n\nDispatch complete\n\nNo public board snapshot for this game.\n\nShare result\nSave result image\nBrowse games\n(opens in a new tab)\nShared cards use seat numbers, not nicknames.\n\nExport result\nReturn to lobby\nRematch",
+  "completedLegs": 1,
+  "rematch": "Fresh table visible; prior result removed",
+  "exit": "Returned to originating catalog control with keyboard focus",
+  "url": "http://127.0.0.1:4283/imp-plan/#play",
+  "errors": []
+}

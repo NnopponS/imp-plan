@@ -1,0 +1,125 @@
+{
+  "id": "S3-12",
+  "game": "sigilDeduction",
+  "title": "Sigil Deduction",
+  "build": "production",
+  "seed": 20261129,
+  "clock": "Playwright controlled; accelerated ten-minute match cap",
+  "mode": "accountless local practice",
+  "network": "external requests blocked; no room created",
+  "fullGameWin": "not tested by this sweep; see separately mapped game-specific tests",
+  "status": "passed",
+  "screens": [
+    "docs/audit/evidence/season3/S3-12-action.png"
+  ],
+  "steps": [
+    {
+      "type": "click",
+      "label": "Browse games"
+    },
+    {
+      "type": "change",
+      "label": "",
+      "value": "Sigil Deduction"
+    },
+    {
+      "type": "click",
+      "label": "Practice Sigil Deduction"
+    },
+    {
+      "type": "click",
+      "label": "Match limitNo limit"
+    },
+    {
+      "type": "change",
+      "label": "",
+      "value": "10"
+    },
+    {
+      "type": "click",
+      "label": "Apply match limit"
+    },
+    {
+      "type": "click",
+      "label": "Start match"
+    },
+    {
+      "type": "keydown",
+      "label": "Board focus",
+      "value": "Enter"
+    },
+    {
+      "type": "click",
+      "label": "Board focus"
+    },
+    {
+      "type": "keydown",
+      "label": "Exit focus",
+      "value": "Escape"
+    },
+    {
+      "type": "click",
+      "label": "Folio A1"
+    },
+    {
+      "type": "click",
+      "label": "Seal research"
+    },
+    {
+      "type": "click",
+      "label": "Rematch"
+    },
+    {
+      "type": "click",
+      "label": "Leave room"
+    }
+  ],
+  "layout": [
+    {
+      "width": 320,
+      "height": 568,
+      "documentWidth": 320,
+      "viewport": 320,
+      "tableWidth": 310,
+      "tableScrollWidth": 308
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "documentWidth": 568,
+      "viewport": 568,
+      "tableWidth": 554,
+      "tableScrollWidth": 552
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "documentWidth": 768,
+      "viewport": 768,
+      "tableWidth": 750,
+      "tableScrollWidth": 748
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "documentWidth": 1440,
+      "viewport": 1440,
+      "tableWidth": 1412,
+      "tableScrollWidth": 1410
+    }
+  ],
+  "setupText": "SEASON 3\n\nSigil Deduction\nBoard preview\nHow to play\nChange game",
+  "seats": "SEASON 3\n\nSigil Deduction\nBoard preview\nHow to play\nChange game",
+  "objective": "Swipe or drag right for the next page and left to go back. You can also use the arrow keys or choose a page mark.\n→\nInspect · private\nSwipe right\nFIELD GUIDE · 01 / 04\nRead a covered folio\n\nSpend one influence to read a folio privately. The rest of the table does not see its glyph.",
+  "action": {
+    "accepted": "Selected the first covered folio and sealed research; a private observation is displayed.",
+    "nextPhase": "Research advanced to nomination.",
+    "disallowed": "Seal research is disabled before a folio selection."
+  },
+  "afterAction": "Match time\n9:58\n\nSEASON 3 · PRISON D2 · ABSTRACT FAN GAME\n\nSigil Deduction\nROUND\n1 / 6\n1\nResearch\n2\nNominate\n3\nReveal\n24 s\n\nTHE FOLIO WALL\n\nA1\nCrest\nA2\nCovered\nA3\nCovered\nA4\nCovered\nB1\nCovered\nB2\nCovered\nB3\nCovered\nB4\nCovered\nC1\nCovered\nC2\nCovered\nC3\nCovered\nC4\nCovered\n\nNOMINATION SLIP\n\nNominate one folio. Crests add influence; Echoes add suspicion.\n\nNo folio selected\n\nAbstain\nNominate folio\nINFLUENCE · SUSPICION\nLowest suspicion first\nYOU\nPlayer\n15 · 0\nBot 1\n15 · 0\nBot 2\n15 · 0\nPriority: Bot 1\nPrivate note\nA1\nCrest · only you can see this note\nPublic research\nB1 + B2\n0 Echoes · Bot 1 surveyed\nA3 + A4\n1 Echo · Bot 2 surveyed\nHow to play\nReturn to lobby",
+  "terminal": "MATCH RECORD\nNo winner or league points for this game.\n\nSIGIL DEDUCTION\n\nMatch time expired\n\nNo public board snapshot for this game.\n\nShare result\nSave result image\nBrowse games\n(opens in a new tab)\nShared cards use seat numbers, not nicknames.\n\nReturn to lobby\nRematch",
+  "rematch": "Fresh table visible; prior result removed",
+  "exit": "Returned to originating catalog control with keyboard focus",
+  "url": "http://127.0.0.1:4384/imp-plan/#play",
+  "errors": []
+}

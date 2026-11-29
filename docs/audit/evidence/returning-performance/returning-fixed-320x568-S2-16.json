@@ -1,0 +1,45 @@
+{
+  "build": "fixed",
+  "pilot": "S2-16",
+  "title": "Knight’s Tour",
+  "mode": "offline practice",
+  "input": "Keyboard board actions with locator-seeded focus; not a complete Tab-only navigation audit",
+  "restart": "Return to lobby and Start match again, not terminal Rematch",
+  "clocks": "Native start/study countdowns accelerated; no performance measurements in this case",
+  "status": "passed",
+  "cycles": [
+    {
+      "iteration": 1,
+      "outcome": "ArrowRight navigated A1→B1; Enter made a legal jump; Space undid it; Enter repeated a jump.",
+      "layout": {
+        "viewport": {
+          "width": 320,
+          "height": 568,
+          "dpr": 1
+        },
+        "documentWidth": 320,
+        "reducedMotion": true
+      },
+      "runningAnimations": []
+    },
+    {
+      "iteration": 2,
+      "outcome": "ArrowRight navigated A1→B1; Enter made a legal jump; Space undid it; Enter repeated a jump.",
+      "layout": {
+        "viewport": {
+          "width": 320,
+          "height": 568,
+          "dpr": 1
+        },
+        "documentWidth": 320,
+        "reducedMotion": true
+      },
+      "runningAnimations": []
+    }
+  ],
+  "url": "http://127.0.0.1:4883/imp-plan/#play",
+  "errors": [],
+  "dialogs": [
+    "End this match and return to the lobby?"
+  ]
+}

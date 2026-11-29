@@ -1,0 +1,52 @@
+[
+  {
+    "at": 10000,
+    "faces": [
+      20,
+      20,
+      20
+    ],
+    "storedPhase": "study",
+    "revisionUnchanged": true
+  },
+  {
+    "at": 34999,
+    "faces": [
+      20,
+      20,
+      20
+    ],
+    "storedPhase": "study",
+    "revisionUnchanged": true
+  },
+  {
+    "at": 35000,
+    "faces": [
+      0,
+      0,
+      0
+    ],
+    "storedPhase": "study",
+    "revisionUnchanged": true
+  },
+  {
+    "at": 35001,
+    "faces": [
+      0,
+      0,
+      0
+    ],
+    "storedPhase": "study",
+    "revisionUnchanged": true
+  },
+  {
+    "at": 100000,
+    "faces": [
+      0,
+      0,
+      0
+    ],
+    "storedPhase": "study",
+    "revisionUnchanged": true
+  }
+]

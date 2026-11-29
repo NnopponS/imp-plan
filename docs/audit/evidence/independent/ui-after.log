@@ -1,0 +1,165 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[1A[2K[2m[WebServer] [22m(node:32) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1A[2K[2m[WebServer] [22mnpm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+[1A[2K[2m[WebServer] [22m(node:45) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 5 tests using 1 worker
+
+[1A[2K(node:63) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:63) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[1/5] docs/audit/evidence/independent/ui-review.spec.ts:131:1 › independent keyboard practice replay, first legal move, focus and repeat session
+[1A[2K  1) docs/audit/evidence/independent/ui-review.spec.ts:131:1 › independent keyboard practice replay, first legal move, focus and repeat session 
+
+    TimeoutError: locator.evaluate: Timeout 8000ms exceeded.
+    Call log:
+    [2m  - waiting for locator('[data-rendered-table="blind"] button[aria-label$=", open"][tabindex="0"]')[22m
+    [2m    - locator resolved to visible <button tabindex="0" type="button" data-star="true" class="cell legal" aria-disabled="false" aria-label="Row 8, column 8, open">…</button>[22m
+
+
+       9 | async function keyboardTo(page:Page,target:Locator,log:Log){
+      10 |  for(let tabs=0;tabs<180;tabs++){
+    > 11 |   if(await target.evaluate(el=>el===document.activeElement)){
+         |                   ^
+      12 |    log.steps.push(`Keyboard Tab reached ${await target.getAttribute('aria-label')??await target.innerText()} after ${tabs} tabs`)
+      13 |    return
+      14 |   }
+        at keyboardTo (/workspace/scratch/ca8658f78d55/imp-plan-independent-qa/docs/audit/evidence/independent/ui-review.spec.ts:11:19)
+        at /workspace/scratch/ca8658f78d55/imp-plan-independent-qa/docs/audit/evidence/independent/ui-review.spec.ts:96:2
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-independent/ui-review-independent-keyb-ef1d3-ve-focus-and-repeat-session/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-independent/ui-review-independent-keyb-ef1d3-ve-focus-and-repeat-session/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[1A[2K(node:178) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:178) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[2/5] docs/audit/evidence/independent/ui-review.spec.ts:220:1 › independent Color Link reading and touch submission in short landscape
+[1A[2K  2) docs/audit/evidence/independent/ui-review.spec.ts:220:1 › independent Color Link reading and touch submission in short landscape 
+
+    Error: locator.tap: Target crashed 
+    Call log:
+    [2m  - waiting for getByRole('link', { name: 'Browse games', exact: true })[22m
+
+
+      18 | }
+      19 | async function enter(page:Page,title:string,log:Log){
+    > 20 |  await page.getByRole('link',{name:'Browse games',exact:true}).tap()
+         |                                                                ^
+      21 |  await page.getByRole('searchbox',{name:'Find playable games'}).fill(title)
+      22 |  await page.getByRole('button',{name:'Practice '+title,exact:true}).tap()
+      23 |  await expect(page.getByRole('heading',{name:'Practice lobby',exact:true})).toBeVisible()
+        at enter (/workspace/scratch/ca8658f78d55/imp-plan-independent-qa/docs/audit/evidence/independent/ui-review.spec.ts:20:64)
+        at /workspace/scratch/ca8658f78d55/imp-plan-independent-qa/docs/audit/evidence/independent/ui-review.spec.ts:113:8
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-independent/ui-review-independent-Colo-015bc-bmission-in-short-landscape/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-independent/ui-review-independent-Colo-015bc-bmission-in-short-landscape/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[1A[2K(node:255) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:255) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[3/5] docs/audit/evidence/independent/ui-review.spec.ts:299:186 › independent Knight’s Tour native timeout, local share, rematch and exit
+[1A[2K  3) docs/audit/evidence/independent/ui-review.spec.ts:299:186 › independent Knight’s Tour native timeout, local share, rematch and exit 
+
+    Error: locator.tap: Target crashed 
+    Call log:
+    [2m  - waiting for getByRole('link', { name: 'Browse games', exact: true })[22m
+
+
+      18 | }
+      19 | async function enter(page:Page,title:string,log:Log){
+    > 20 |  await page.getByRole('link',{name:'Browse games',exact:true}).tap()
+         |                                                                ^
+      21 |  await page.getByRole('searchbox',{name:'Find playable games'}).fill(title)
+      22 |  await page.getByRole('button',{name:'Practice '+title,exact:true}).tap()
+      23 |  await expect(page.getByRole('heading',{name:'Practice lobby',exact:true})).toBeVisible()
+        at enter (/workspace/scratch/ca8658f78d55/imp-plan-independent-qa/docs/audit/evidence/independent/ui-review.spec.ts:20:64)
+        at /workspace/scratch/ca8658f78d55/imp-plan-independent-qa/docs/audit/evidence/independent/ui-review.spec.ts:149:8
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-independent/ui-review-independent-Knig-48991-ocal-share-rematch-and-exit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-independent/ui-review-independent-Knig-48991-ocal-share-rematch-and-exit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[1A[2K(node:334) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:334) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[4/5] docs/audit/evidence/independent/ui-review.spec.ts:299:186 › independent Loop Fence Puzzle native timeout, local share, rematch and exit
+[1A[2K[5/5] docs/audit/evidence/independent/ui-review.spec.ts:377:1 › independent complete solo Knight tour retains a success result
+[1A[2K  4) docs/audit/evidence/independent/ui-review.spec.ts:377:1 › independent complete solo Knight tour retains a success result 
+
+    Error: locator.tap: Target crashed 
+    Call log:
+    [2m  - waiting for getByRole('button', { name: 'E1, legal move', exact: true })[22m
+    [2m    - locator resolved to <button type="button" tabindex="-1" data-legal="true" data-color="ivory" aria-disabled="false" aria-label="E1, legal move">…</button>[22m
+    [2m  - attempting tap action[22m
+    [2m    - waiting for element to be visible, enabled and stable[22m
+    [2m    - element is visible, enabled and stable[22m
+    [2m    - scrolling into view if needed[22m
+    [2m    - done scrolling[22m
+
+
+      214 |  for(const cell of path.slice(1)){
+      215 |   const target=String.fromCharCode(65+cell%5)+(Math.floor(cell/5)+1)
+    > 216 |   await page.getByRole('button',{name:target+', legal move',exact:true}).tap()
+          |                                                                          ^
+      217 |   log.steps.push('Tapped visible legal landing '+target)
+      218 |  }
+      219 |  const card=page.getByRole('article',{name:'Result card',exact:true})
+        at /workspace/scratch/ca8658f78d55/imp-plan-independent-qa/docs/audit/evidence/independent/ui-review.spec.ts:216:74
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-independent/ui-review-independent-comp-4c78f-ur-retains-a-success-result/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-independent/ui-review-independent-comp-4c78f-ur-retains-a-success-result/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[1A[2K  4 failed
+    docs/audit/evidence/independent/ui-review.spec.ts:131:1 › independent keyboard practice replay, first legal move, focus and repeat session 
+    docs/audit/evidence/independent/ui-review.spec.ts:220:1 › independent Color Link reading and touch submission in short landscape 
+    docs/audit/evidence/independent/ui-review.spec.ts:299:186 › independent Knight’s Tour native timeout, local share, rematch and exit 
+    docs/audit/evidence/independent/ui-review.spec.ts:377:1 › independent complete solo Knight tour retains a success result 
+  1 passed (42.3s)

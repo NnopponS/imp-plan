@@ -1,0 +1,243 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[1A[2K[2m[WebServer] [22m(node:32) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1A[2K[2m[WebServer] [22mnpm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+[1A[2K[2m[WebServer] [22m(node:45) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 5 tests using 1 worker
+
+[1A[2K(node:63) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:63) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[1/5] tests/audit/player-guidance.spec.ts:20:1 › practice rules explain the next step to the player who can start
+[1A[2K  1) tests/audit/player-guidance.spec.ts:20:1 › practice rules explain the next step to the player who can start 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoContainText[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator: getByRole('dialog').locator('footer')
+    Expected substring: [32m"[7mBack to lobby to[27m start [7mw[27mhe[7mn you’re ready[27m."[39m
+    Received string:    [31m"[7mOnly the host can[27m start [7mt[27mhe[7m match[27m."[39m
+    Timeout: 5000ms
+
+    Call log:
+    [2m  - Expect "toContainText" with timeout 5000ms[22m
+    [2m  - waiting for getByRole('dialog').locator('footer')[22m
+    [2m    8 × locator resolved to <footer>…</footer>[22m
+    [2m      - unexpected value "Only the host can start the match."[22m
+
+
+      16 |  const dialog=page.getByRole('dialog')
+      17 |  await dialog.screenshot({path:`${evidence}/practice-rules-${stage}.png`})
+    > 18 |  await expect(dialog.locator('footer')).toContainText('Back to lobby to start when you’re ready.')
+         |                                         ^
+      19 |  await expect(dialog).not.toContainText('Only the host can start')
+      20 |  await dialog.getByRole('button',{name:'Back to lobby',exact:true}).press('Enter')
+      21 |  await page.getByRole('button',{name:'Start match',exact:true}).press('Enter')
+        at /workspace/scratch/ca8658f78d55/imp-plan-ui/tests/audit/player-guidance.spec.ts:18:41
+
+    Error Context: test-results-audit/player-guidance-practice-r-f206f-to-the-player-who-can-start/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-audit/player-guidance-practice-r-f206f-to-the-player-who-can-start/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-audit/player-guidance-practice-r-f206f-to-the-player-who-can-start/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[1A[2K(node:142) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:142) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[2/5] tests/audit/player-guidance.spec.ts:59:1 › Color Link states the six-cell minimum before endpoint placement
+[1A[2K  2) tests/audit/player-guidance.spec.ts:59:1 › Color Link states the six-cell minimum before endpoint placement 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoContainText[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator: getByRole('dialog').locator('.brief-reference')
+    Expected substring: [32m"at least six cells, including both endpoints"[39m
+    Received string:    [31m"Full rulesPlace a matching pair on any two open cells. Accept your opponent’s pair to keep playing, or challenge if the pairs cannot all connect. Routes use horizontal and vertical steps and never share a cell. If you challenge a connectable board, the placer wins the round. Accept six pairs to race; the first complete valid set of paths wins. Win two rounds to take the match.Exactly two seats. Add links without closing the routes your opponent needs. Solo practice adds one bot."[39m
+    Timeout: 5000ms
+
+    Call log:
+    [2m  - Expect "toContainText" with timeout 5000ms[22m
+    [2m  - waiting for getByRole('dialog').locator('.brief-reference')[22m
+    [2m    9 × locator resolved to <details open="" class="brief-reference">…</details>[22m
+    [2m      - unexpected value "Full rulesPlace a matching pair on any two open cells. Accept your opponent’s pair to keep playing, or challenge if the pairs cannot all connect. Routes use horizontal and vertical steps and never share a cell. If you challenge a connectable board, the placer wins the round. Accept six pairs to race; the first complete valid set of paths wins. Win two rounds to take the match.Exactly two seats. Add links without closing the routes your opponent needs. Solo practice adds one bot."[22m
+
+
+      32 |  await dialog.getByText('Full rules',{exact:true}).click()
+      33 |  await dialog.screenshot({path:`${evidence}/color-link-rules-${stage}.png`})
+    > 34 |  await expect(dialog.locator('.brief-reference')).toContainText('at least six cells, including both endpoints')
+         |                                                   ^
+      35 |  await expect(dialog.locator('.brief-page-copy')).toContainText('six-cell route')
+      36 |  await dialog.getByRole('button',{name:'Enter match',exact:true}).tap()
+      37 |  await page.clock.fastForward(3500)
+        at /workspace/scratch/ca8658f78d55/imp-plan-ui/tests/audit/player-guidance.spec.ts:34:51
+
+    Error Context: test-results-audit/player-guidance-Color-Link-b903d-m-before-endpoint-placement/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-audit/player-guidance-Color-Link-b903d-m-before-endpoint-placement/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-audit/player-guidance-Color-Link-b903d-m-before-endpoint-placement/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[1A[2K(node:222) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:222) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[3/5] tests/audit/player-guidance.spec.ts:108:1 › Loop Fence distinguishes its fixed puzzle clock from the optional match cap
+[1A[2K  3) tests/audit/player-guidance.spec.ts:108:1 › Loop Fence distinguishes its fixed puzzle clock from the optional match cap 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoContainText[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator: getByRole('region', { name: 'Table settings', exact: true })
+    Expected substring: [32m"Puzzle clock: 4 minutes"[39m
+    Received string:    [31m"Table settingsMatch limitNo limitApplies to the whole game (each leg in a league), separately from any round or turn clock. Reaching the limit ends unfinished play without a winner.MinutesSeconds1:00–90:00 · A short limit can end later rounds early.Apply match limit"[39m
+    Timeout: 5000ms
+
+    Call log:
+    [2m  - Expect "toContainText" with timeout 5000ms[22m
+    [2m  - waiting for getByRole('region', { name: 'Table settings', exact: true })[22m
+    [2m    9 × locator resolved to <section aria-label="Table settings" class="panel lobby party-settings table-instruments">…</section>[22m
+    [2m      - unexpected value "Table settingsMatch limitNo limitApplies to the whole game (each leg in a league), separately from any round or turn clock. Reaching the limit ends unfinished play without a winner.MinutesSeconds1:00–90:00 · A short limit can end later rounds early.Apply match limit"[22m
+
+
+      48 |  const settings=page.getByRole('region',{name:'Table settings',exact:true})
+      49 |  await settings.screenshot({path:`${evidence}/fence-clock-${stage}.png`})
+    > 50 |  await expect(settings).toContainText('Puzzle clock: 4 minutes')
+         |                         ^
+      51 |  await expect(settings).toContainText('Match limit is an optional extra cap.')
+      52 |  await page.getByRole('button',{name:'Start match',exact:true}).tap()
+      53 |  await page.getByRole('button',{name:'Enter match',exact:true}).tap()
+        at /workspace/scratch/ca8658f78d55/imp-plan-ui/tests/audit/player-guidance.spec.ts:50:25
+
+    Error Context: test-results-audit/player-guidance-Loop-Fence-ff191-from-the-optional-match-cap/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-audit/player-guidance-Loop-Fence-ff191-from-the-optional-match-cap/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-audit/player-guidance-Loop-Fence-ff191-from-the-optional-match-cap/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[1A[2K(node:301) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:301) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[4/5] tests/audit/player-guidance.spec.ts:145:3 › Knight’s Tour does not call an incomplete solo timeout a win
+[1A[2K  4) tests/audit/player-guidance.spec.ts:145:3 › Knight’s Tour does not call an incomplete solo timeout a win 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveText[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator:  getByRole('article', { name: 'Result card', exact: true }).locator('.result-card-headline')
+    Expected: [32m"Time expired · tour incomplete"[39m
+    Received: [31m"Player wins"[39m
+    Timeout:  5000ms
+
+    Call log:
+    [2m  - Expect "toHaveText" with timeout 5000ms[22m
+    [2m  - waiting for getByRole('article', { name: 'Result card', exact: true }).locator('.result-card-headline')[22m
+    [2m    9 × locator resolved to <p class="result-card-headline">Player wins</p>[22m
+    [2m      - unexpected value "Player wins"[22m
+
+
+      71 |   await expect(card).toBeVisible()
+      72 |   await card.screenshot({path:`${evidence}/${name==='Knight’s Tour'?'knight':'fence'}-result-${stage}.png`})
+    > 73 |   await expect(card.locator('.result-card-headline')).toHaveText(label)
+         |                                                       ^
+      74 |   await expect(card).not.toContainText('Player wins')
+      75 |   await page.getByRole('button',{name:'Rematch',exact:true}).tap()
+      76 |   await page.clock.fastForward(3500)
+        at /workspace/scratch/ca8658f78d55/imp-plan-ui/tests/audit/player-guidance.spec.ts:73:55
+
+    Error Context: test-results-audit/player-guidance-Knight’s-T-b8626-complete-solo-timeout-a-win/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-audit/player-guidance-Knight’s-T-b8626-complete-solo-timeout-a-win/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-audit/player-guidance-Knight’s-T-b8626-complete-solo-timeout-a-win/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[1A[2K(node:380) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:380) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[5/5] tests/audit/player-guidance.spec.ts:145:3 › Loop Fence Puzzle does not call an incomplete solo timeout a win
+[1A[2K  5) tests/audit/player-guidance.spec.ts:145:3 › Loop Fence Puzzle does not call an incomplete solo timeout a win 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveText[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator:  getByRole('article', { name: 'Result card', exact: true }).locator('.result-card-headline')
+    Expected: [32m"Time expired · loop incomplete"[39m
+    Received: [31m"Player wins"[39m
+    Timeout:  5000ms
+
+    Call log:
+    [2m  - Expect "toHaveText" with timeout 5000ms[22m
+    [2m  - waiting for getByRole('article', { name: 'Result card', exact: true }).locator('.result-card-headline')[22m
+    [2m    8 × locator resolved to <p class="result-card-headline">Player wins</p>[22m
+    [2m      - unexpected value "Player wins"[22m
+
+
+      71 |   await expect(card).toBeVisible()
+      72 |   await card.screenshot({path:`${evidence}/${name==='Knight’s Tour'?'knight':'fence'}-result-${stage}.png`})
+    > 73 |   await expect(card.locator('.result-card-headline')).toHaveText(label)
+         |                                                       ^
+      74 |   await expect(card).not.toContainText('Player wins')
+      75 |   await page.getByRole('button',{name:'Rematch',exact:true}).tap()
+      76 |   await page.clock.fastForward(3500)
+        at /workspace/scratch/ca8658f78d55/imp-plan-ui/tests/audit/player-guidance.spec.ts:73:55
+
+    Error Context: test-results-audit/player-guidance-Loop-Fence-06eda-complete-solo-timeout-a-win/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-audit/player-guidance-Loop-Fence-06eda-complete-solo-timeout-a-win/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-audit/player-guidance-Loop-Fence-06eda-complete-solo-timeout-a-win/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[1A[2K  5 failed
+    tests/audit/player-guidance.spec.ts:20:1 › practice rules explain the next step to the player who can start 
+    tests/audit/player-guidance.spec.ts:59:1 › Color Link states the six-cell minimum before endpoint placement 
+    tests/audit/player-guidance.spec.ts:108:1 › Loop Fence distinguishes its fixed puzzle clock from the optional match cap 
+    tests/audit/player-guidance.spec.ts:145:3 › Knight’s Tour does not call an incomplete solo timeout a win 
+    tests/audit/player-guidance.spec.ts:145:3 › Loop Fence Puzzle does not call an incomplete solo timeout a win 

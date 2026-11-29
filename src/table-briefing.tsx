@@ -19,7 +19,7 @@ function Seats({seats}:{seats:Seat[]}){
   </div>
  </div>
 }
-export function TableBriefing({game,seats,caption,close,start,variant,mechanic,setupHint,hold=false,motionOff=false}:{game:Game;hold?:boolean;seats:Seat[];caption:string;mechanic?:ReactNode;setupHint?:string;motionOff?:boolean;close:()=>void;start?:{enabled:boolean;confirm:()=>void};variant?:Variant}){
+export function TableBriefing({game,seats,caption,close,start,canStartFromLobby=false,variant,mechanic,setupHint,hold=false,motionOff=false}:{game:Game;hold?:boolean;seats:Seat[];caption:string;mechanic?:ReactNode;setupHint?:string;motionOff?:boolean;canStartFromLobby?:boolean;close:()=>void;start?:{enabled:boolean;confirm:()=>void};variant?:Variant}){
  const dialog=useRef<HTMLDialogElement>(null)
  const [step,setStep]=useState(0)
  const [skipEntrance,setSkipEntrance]=useState(false)
@@ -27,6 +27,7 @@ export function TableBriefing({game,seats,caption,close,start,variant,mechanic,s
  const back=useRef<HTMLButtonElement>(null)
  const enter=useRef<HTMLButtonElement>(null)
  const enterTap=useRef<{id:number;x:number;y:number}|null>(null)
+ const pageTap=useRef<{id:number;x:number;y:number;page:number}|null>(null)
  const skipTouchClick=useRef(false)
  const [reduced,setReduced]=useState(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches)
  const staticScene=motionOff||reduced
@@ -88,14 +89,25 @@ export function TableBriefing({game,seats,caption,close,start,variant,mechanic,s
       <SwipeCue key={step} motionOff={staticScene} finished={step===frames.length-1} canEnter={!!start}/>
      </div>
      <div className="brief-page-copy"><div className="brief-live" aria-live="polite" aria-atomic="true"><span className="brief-scene-title">{lesson?'Field guide':'Rule notes'} · {String(step+1).padStart(2,'0')} / {String(frames.length).padStart(2,'0')}</span><h3>{title}</h3><p>{line}</p></div>
-      {frames.length>1&&<div className="brief-marks" role="group" aria-label="Lesson pages">{frames.map((frame,i)=><button key={i} type="button" aria-label={'Go to lesson page '+(i+1)+': '+frame.title} aria-current={step===i?'step':undefined} title={frame.title} onClick={()=>setStep(i)}><i aria-hidden="true"/></button>)}</div>}
+      {frames.length>1&&<div className="brief-marks" role="group" aria-label="Lesson pages">{frames.map((frame,i)=><button key={i} type="button" aria-label={'Go to lesson page '+(i+1)+': '+frame.title} aria-current={step===i?'step':undefined} title={frame.title}
+       onPointerDown={e=>{pageTap.current=e.pointerType==='touch'&&e.isPrimary?{id:e.pointerId,x:e.clientX,y:e.clientY,page:i}:null}}
+       onPointerCancel={()=>{pageTap.current=null}}
+       onPointerUp={e=>{
+        const tap=pageTap.current;pageTap.current=null
+        if(!tap||tap.id!==e.pointerId||tap.page!==i||Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>12)return
+        const target=e.currentTarget.getBoundingClientRect()
+        if(e.clientX<target.left||e.clientX>target.right||e.clientY<target.top||e.clientY>target.bottom)return
+        // A post-pan touch may omit click. Selecting the same page again is
+        // harmless if the normal mouse/keyboard-compatible click also arrives.
+        setStep(i)
+       }} onClick={()=>setStep(i)}><i aria-hidden="true"/></button>)}</div>}
      </div>
     </div>
    </section>
    <details className="brief-reference"><summary>Full rules</summary><p>{instruction}</p>{caption&&<p>{caption}</p>}{setupHint&&<p>{setupHint}</p>}</details>
    <Seats seats={seats}/>
   </div>
-  <footer><span>{start?'Timers start only after you enter.':'Only the host can start the match.'}</span>{start&&<button ref={enter} className="primary" type="button" disabled={!start.enabled}
+  <footer><span>{start?'Timers start only after you enter.':canStartFromLobby?'Back to lobby to start when you’re ready.':'Only the host can start the match.'}</span>{start&&<button ref={enter} className="primary" type="button" disabled={!start.enabled}
    onPointerDown={e=>{
     skipTouchClick.current=false
     enterTap.current=e.pointerType==='touch'&&e.isPrimary?{id:e.pointerId,x:e.clientX,y:e.clientY}:null

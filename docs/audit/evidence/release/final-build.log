@@ -1,0 +1,140 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> mind-arena@0.1.0 prebuild
+> node scripts/render-pages.mjs
+
+
+> mind-arena@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v7.2.2 building client environment for production...
+transforming...
+✓ 486 modules transformed.
+rendering chunks...
+[plugin vite:reporter] 
+(!) /workspace/scratch/ca8658f78d55/imp-plan-release/src/memory-poker-ui.tsx is dynamically imported by /workspace/scratch/ca8658f78d55/imp-plan-release/src/arena-table.tsx, /workspace/scratch/ca8658f78d55/imp-plan-release/src/instrument-extra-lessons.tsx but also statically imported by /workspace/scratch/ca8658f78d55/imp-plan-release/src/either-or-ui.tsx, /workspace/scratch/ca8658f78d55/imp-plan-release/src/memory-duel-ui.tsx, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter] 
+(!) /workspace/scratch/ca8658f78d55/imp-plan-release/src/big-small-ui.tsx is dynamically imported by /workspace/scratch/ca8658f78d55/imp-plan-release/src/arena-table.tsx but also statically imported by /workspace/scratch/ca8658f78d55/imp-plan-release/src/big-small-extra-lessons.tsx, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter] 
+(!) /workspace/scratch/ca8658f78d55/imp-plan-release/src/gradation-ui.tsx is dynamically imported by /workspace/scratch/ca8658f78d55/imp-plan-release/src/arena-table.tsx but also statically imported by /workspace/scratch/ca8658f78d55/imp-plan-release/src/gradation-extra-lessons.tsx, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter] 
+(!) /workspace/scratch/ca8658f78d55/imp-plan-release/src/question-truth-ui.tsx is dynamically imported by /workspace/scratch/ca8658f78d55/imp-plan-release/src/arena-table.tsx but also statically imported by /workspace/scratch/ca8658f78d55/imp-plan-release/src/question-truth-extra-lessons.tsx, dynamic import will not move module into another chunk.
+
+computing gzip size...
+dist/season/2/index.html                           16.51 kB │ gzip:   4.74 kB
+dist/season/1/index.html                           16.77 kB │ gzip:   4.78 kB
+dist/season/3/index.html                           20.06 kB │ gzip:   5.04 kB
+dist/index.html                                    31.43 kB │ gzip:   6.17 kB
+dist/assets/spot-ui-DpioD0ZD.css                    1.68 kB │ gzip:   0.80 kB
+dist/assets/fragments-ui-Cup7eOtv.css               2.85 kB │ gzip:   1.11 kB
+dist/assets/hot-seat-ui-DhWXtw8s.css                3.41 kB │ gzip:   1.18 kB
+dist/assets/virus-game-ui-CAnSwFdj.css              3.98 kB │ gzip:   1.39 kB
+dist/assets/heavy-13-ui-BYr1SEkI.css                4.16 kB │ gzip:   1.43 kB
+dist/assets/piggy-bank-ui-DRFRBbi1.css              4.32 kB │ gzip:   1.50 kB
+dist/assets/equations-ui-D0IlwoMX.css               4.32 kB │ gzip:   1.43 kB
+dist/assets/mancala-ui-DwGcZuzF.css                 4.64 kB │ gzip:   1.45 kB
+dist/assets/symmetry-ui-CQoAbX0J.css                5.03 kB │ gzip:   1.78 kB
+dist/assets/halloween-monster-ui-fpa4zYaX.css       5.05 kB │ gzip:   1.69 kB
+dist/assets/piece-ui-BBOsna4p.css                   5.10 kB │ gzip:   1.66 kB
+dist/assets/coop-puzzle-ui-D4qU58Zq.css             5.12 kB │ gzip:   1.83 kB
+dist/assets/pact-tokens-85R5uV2t.css                5.24 kB │ gzip:   1.72 kB
+dist/assets/prison-puzzle-ui-BMa8R2gS.css           5.36 kB │ gzip:   1.75 kB
+dist/assets/code-lock-ui-C0TFvHKm.css               5.37 kB │ gzip:   1.82 kB
+dist/assets/treasure-island-B92xNZ5m.css            5.64 kB │ gzip:   1.85 kB
+dist/assets/season-expansion-ui-BYv89Lvg.css        5.86 kB │ gzip:   1.98 kB
+dist/assets/grass-ui-DNdR-8uQ.css                   5.90 kB │ gzip:   1.89 kB
+dist/assets/secret-vault-ui-LyGhpc4q.css            5.94 kB │ gzip:   1.92 kB
+dist/assets/time-hold-ui-B8yk3yzW.css               6.02 kB │ gzip:   1.89 kB
+dist/assets/hidden-word-ui-CFdxcvAi.css             6.33 kB │ gzip:   2.04 kB
+dist/assets/pyramid-ui-0kZz2img.css                 6.56 kB │ gzip:   2.08 kB
+dist/assets/three-row-ui-FRf6N0UX.css               7.17 kB │ gzip:   2.47 kB
+dist/assets/triple-dice-ui-BK2iBEla.css             7.18 kB │ gzip:   2.28 kB
+dist/assets/wall-go2-ui-KU2549cZ.css                7.20 kB │ gzip:   2.35 kB
+dist/assets/fence-ui-DtWXNuOo.css                   7.34 kB │ gzip:   2.37 kB
+dist/assets/color-link-ui-CPEwObgw.css              7.37 kB │ gzip:   2.27 kB
+dist/assets/hidden-well-ui-15XG1O1M.css             7.59 kB │ gzip:   2.36 kB
+dist/assets/auction-bingo-ui-BzM9aNyD.css           7.63 kB │ gzip:   2.54 kB
+dist/assets/crooked-cops-ui-DT4T52QY.css            7.95 kB │ gzip:   2.65 kB
+dist/assets/divine-ui-xo6Ymm5W.css                  8.07 kB │ gzip:   2.57 kB
+dist/assets/morris-ui-DCpwZ3Bi.css                  8.83 kB │ gzip:   2.79 kB
+dist/assets/mystery-market-ui-x53uCDar.css          9.60 kB │ gzip:   3.09 kB
+dist/assets/flags-ui-_1cTHF83.css                  10.47 kB │ gzip:   3.16 kB
+dist/assets/either-or-ui-B_qv3y3W.css              10.77 kB │ gzip:   2.79 kB
+dist/assets/scale-ui-BUo7CSah.css                  11.26 kB │ gzip:   3.19 kB
+dist/assets/equation-high-low-ui-CafWMbwK.css      11.37 kB │ gzip:   3.42 kB
+dist/assets/tower-ui-kHBIBheh.css                  12.67 kB │ gzip:   3.60 kB
+dist/assets/season-two-ui-CTy0S3lp.css             14.22 kB │ gzip:   4.06 kB
+dist/assets/puzzle-instruments-CcPZn8vj.css        22.56 kB │ gzip:   5.71 kB
+dist/assets/main-B2FvtFR_.css                     393.92 kB │ gzip:  90.03 kB
+dist/assets/instrument-picker-BExEKadD.js           0.89 kB │ gzip:   0.51 kB
+dist/assets/treasure-island-lesson-BsUDLgpC.js      0.98 kB │ gzip:   0.47 kB
+dist/assets/pact-tokens-BP8bJOTu.js                 2.66 kB │ gzip:   1.24 kB
+dist/assets/puzzle-instruments-CTxSg4bG.js          2.82 kB │ gzip:   1.25 kB
+dist/assets/mancala-ui-DoMxI9d-.js                  3.79 kB │ gzip:   1.66 kB
+dist/assets/unknown-ui-GMUGug-x.js                  4.10 kB │ gzip:   1.74 kB
+dist/assets/hit-stay-ui-i4NmrapZ.js                 4.17 kB │ gzip:   1.54 kB
+dist/assets/real-table-preview-9hOE0SD1.js          4.39 kB │ gzip:   2.17 kB
+dist/assets/equations-ui-ikWq00ep.js                4.55 kB │ gzip:   2.12 kB
+dist/assets/spot-ui-4AjwaTps.js                     5.20 kB │ gzip:   2.33 kB
+dist/assets/treasure-island-D5xF4iVJ.js             5.64 kB │ gzip:   2.42 kB
+dist/assets/prison-puzzle-ui-CGoJti66.js            5.69 kB │ gzip:   2.43 kB
+dist/assets/equation-tower-ui-CC2xlYdj.js           5.83 kB │ gzip:   2.19 kB
+dist/assets/divine-ui-BwgVPRLx.js                   6.22 kB │ gzip:   2.62 kB
+dist/assets/doubt-bet-ui-CVtbJvyj.js                6.51 kB │ gzip:   2.29 kB
+dist/assets/pyramid-ui-CKj-9goX.js                  6.70 kB │ gzip:   2.72 kB
+dist/assets/sigil-deduction-ui-DiHs9xVF.js          7.13 kB │ gzip:   2.58 kB
+dist/assets/secret-vault-ui-C1AtG1Et.js             7.31 kB │ gzip:   2.91 kB
+dist/assets/code-lock-ui-Dqgpi8Kp.js                7.37 kB │ gzip:   3.07 kB
+dist/assets/hot-seat-ui-DPJ_OiNe.js                 7.43 kB │ gzip:   3.24 kB
+dist/assets/chamber-unlock-ui-jLhuFcSG.js           7.62 kB │ gzip:   2.90 kB
+dist/assets/heavy-13-ui-BCYgvGXV.js                 7.69 kB │ gzip:   2.82 kB
+dist/assets/treasure-island-ui-DvUmH1al.js          7.72 kB │ gzip:   2.72 kB
+dist/assets/virus-game-ui-CrMYQTSO.js               7.74 kB │ gzip:   2.99 kB
+dist/assets/dice-poker-ui-TMm6w_Jy.js               7.83 kB │ gzip:   2.71 kB
+dist/assets/tower-ui-Bo5NidQb.js                    7.94 kB │ gzip:   2.99 kB
+dist/assets/coop-puzzle-ui-IEF0SHYk.js              7.95 kB │ gzip:   3.41 kB
+dist/assets/piggy-bank-ui-CnO6p3TF.js               7.98 kB │ gzip:   2.79 kB
+dist/assets/sniper-holdem-ui-CrTid16K.js            8.01 kB │ gzip:   2.66 kB
+dist/assets/zoo-ui-BF6Yg7Rs.js                      8.03 kB │ gzip:   2.98 kB
+dist/assets/wall-go2-ui-fvkXff77.js                 8.36 kB │ gzip:   3.43 kB
+dist/assets/piece-ui-B_CCZklv.js                    8.71 kB │ gzip:   3.79 kB
+dist/assets/puzzle-ui-CxUUkNqb.js                   8.78 kB │ gzip:   3.73 kB
+dist/assets/gem-market-ui-DYStNrcD.js               9.07 kB │ gzip:   3.36 kB
+dist/assets/halloween-monster-ui-Cd2Heiv8.js        9.11 kB │ gzip:   3.36 kB
+dist/assets/time-hold-ui-D0bsmsOS.js                9.35 kB │ gzip:   3.51 kB
+dist/assets/auction-bingo-ui-z7nLhWDa.js            9.52 kB │ gzip:   3.67 kB
+dist/assets/hidden-well-ui-CnS_4m7P.js              9.55 kB │ gzip:   3.59 kB
+dist/assets/triple-dice-ui-eoWvTmwZ.js              9.57 kB │ gzip:   3.60 kB
+dist/assets/grass-ui-Dgh1R2j8.js                    9.72 kB │ gzip:   3.74 kB
+dist/assets/color-link-ui-CAZGS1yZ.js               9.92 kB │ gzip:   3.87 kB
+dist/assets/three-row-ui-CrRrI2Th.js               10.21 kB │ gzip:   3.99 kB
+dist/assets/hidden-word-ui-BwRyFjb9.js             10.58 kB │ gzip:   3.49 kB
+dist/assets/rules-race-ui-d8znAx1V.js              10.81 kB │ gzip:   3.71 kB
+dist/assets/morris-ui-B1iYE2pe.js                  11.11 kB │ gzip:   4.67 kB
+dist/assets/fence-ui-CilEC_8-.js                   11.12 kB │ gzip:   4.74 kB
+dist/assets/card-janggi-ui-BBzdDlOn.js             11.17 kB │ gzip:   4.18 kB
+dist/assets/equation-high-low-ui-DhUDN4Fr.js       11.96 kB │ gzip:   4.19 kB
+dist/assets/scale-ui-BFb4qVSC.js                   12.04 kB │ gzip:   4.75 kB
+dist/assets/fragments-ui-_cwgbeHT.js               12.27 kB │ gzip:   4.52 kB
+dist/assets/season-expansion-ui-Bk4l9JFc.js        12.42 kB │ gzip:   4.77 kB
+dist/assets/season-two-ui-DNJwqTab.js              12.48 kB │ gzip:   4.68 kB
+dist/assets/symmetry-ui-DTqMgK99.js                12.76 kB │ gzip:   5.57 kB
+dist/assets/mystery-market-ui-B8Mgqa81.js          12.94 kB │ gzip:   4.75 kB
+dist/assets/crooked-cops-ui-B8-1FSyn.js            14.09 kB │ gzip:   5.09 kB
+dist/assets/flags-ui-b56ZwS7u.js                   14.12 kB │ gzip:   5.45 kB
+dist/assets/either-or-ui-D1rWt8bB.js               14.34 kB │ gzip:   5.10 kB
+dist/assets/bundler-CVuJgYl7.js                    88.83 kB │ gzip:  24.14 kB
+dist/assets/main-xjoDpBt6.js                    1,241.27 kB │ gzip: 402.29 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 4.04s
+
+> mind-arena@0.1.0 postbuild
+> node scripts/build-offline.mjs
+

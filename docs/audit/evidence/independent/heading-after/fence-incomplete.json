@@ -1,0 +1,17 @@
+{
+  "name": "Incomplete solo Fence full result table",
+  "stage": "after",
+  "steps": [
+    "Homepage → Browse games → title search → Practice → Start match → Enter match; count-in accelerated 3.5 seconds",
+    "Tapped one ordinary edge control; accepted line leaves the loop incomplete",
+    "Accelerated the native four-minute clock to an incomplete result; no optional match cap",
+    "Recorded the match h2, result card and complete table in 320×568 portrait and 568×320 landscape",
+    "Rematch → fresh active board without previous result → Leave room → originating Practice control focused"
+  ],
+  "observations": {
+    "heading": "Time expired · loop incomplete",
+    "resultCard": "LOOP FENCE PUZZLE\n\nTime expired · loop incomplete\n\nNo public board snapshot for this game.\n\nShare result\nSave result image\nBrowse games\n(opens in a new tab)\nShared cards use seat numbers, not nicknames.",
+    "fullMatchTable": "FAN MODE\n\nTime expired · loop incomplete\n5 × 5 slate\nFinished\n\nRound finished.\n\nShow solution\nClues matched\n4/17\n\nUse arrow keys to move between edges, then Enter or Space to mark one.\n\n2\n2\n1\n1\n1\n2\n1\n0\n2\n2\n0\n0\n2\n2\n0\n1\n3\nRead clues as text\nPlayer\n2 net clues\nHow to play\nMATCH RECORD\n\nLOOP FENCE PUZZLE\n\nTime expired · loop incomplete\n\nNo public board snapshot for this game.\n\nShare result\nSave result image\nBrowse games\n(opens in a new tab)\nShared cards use seat numbers, not nicknames.\n\nExport result\nReturn to lobby\nRematch",
+    "landscapeDocumentWidth": 568
+  }
+}

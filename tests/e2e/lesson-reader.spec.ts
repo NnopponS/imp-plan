@@ -46,6 +46,37 @@ test('touch pages both ways without turning an ordinary vertical gesture into a 
  }finally{await ctx.close()}
 })
 
+test('lesson page marks accept deliberate touch when the compatibility click is omitted',async({browser,baseURL},info)=>{
+ const ctx=await browser.newContext({baseURL,hasTouch:true,isMobile:true,viewport:{width:390,height:844},reducedMotion:'reduce'})
+ try{
+  const page=await ctx.newPage()
+  const dialog=await open(page,'bagh')
+  const fourth=dialog.getByRole('button',{name:/^Go to lesson page 4:/})
+  // Model the missing compatibility click observed after a pan. Pointer/touch
+  // input still comes from the browser; no component or game state is injected.
+  await page.evaluate(()=>{
+   const marks=document.querySelector('.brief-marks')!
+   marks.setAttribute('data-test-clicks','0')
+   marks.addEventListener('touchend',event=>event.preventDefault(),{passive:false})
+   marks.addEventListener('click',()=>marks.setAttribute('data-test-clicks',String(Number(marks.getAttribute('data-test-clicks'))+1)))
+  })
+  await fourth.tap()
+  await dialog.screenshot({path:info.outputPath('lesson-mark-after-touch.png')})
+  await expect(dialog.locator('.brief-marks')).toHaveAttribute('data-test-clicks','0')
+  await expect(dialog.getByRole('heading',{name:'Jump to capture'})).toBeVisible()
+  const first=dialog.getByRole('button',{name:/^Go to lesson page 1:/})
+  await first.press('Enter')
+  await expect(dialog.getByRole('heading',{name:'Four corners'})).toBeVisible()
+  const second=await dialog.getByRole('button',{name:/^Go to lesson page 2:/}).boundingBox()
+  const x=second!.x+second!.width/2,y=second!.y+second!.height/2
+  const cdp=await ctx.newCDPSession(page)
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]})
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x,y:y-48}]})
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
+  await expect(dialog.getByRole('heading',{name:'Four corners'})).toBeVisible()
+ }finally{await ctx.close()}
+})
+
 test('keyboard navigation preserves boundaries, retains a rule reference, and does not delay entry',async({page},info)=>{
  await page.setViewportSize({width:1366,height:768})
  const dialog=await open(page,'equations')

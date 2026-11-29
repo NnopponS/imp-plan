@@ -1,0 +1,32 @@
+[
+  {
+    "at": 10000,
+    "faces": [
+      20,
+      20,
+      20
+    ],
+    "storedPhase": "study",
+    "revisionUnchanged": true
+  },
+  {
+    "at": 34999,
+    "faces": [
+      20,
+      20,
+      20
+    ],
+    "storedPhase": "study",
+    "revisionUnchanged": true
+  },
+  {
+    "at": 35000,
+    "faces": [
+      20,
+      20,
+      20
+    ],
+    "storedPhase": "study",
+    "revisionUnchanged": true
+  }
+]

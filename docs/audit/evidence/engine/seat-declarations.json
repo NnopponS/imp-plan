@@ -1,0 +1,1697 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-11-29T02:32:46.079Z",
+  "baseCommit": "dfe2c99c7f98fdbfbeb0646c6fbad4b46dfc7330",
+  "method": "Executed seatRules for every catalog game and both solo/Party modes; compared declarations against PLAYER_COUNTS and relevant exact sheets. Existing Host roster-boundary test was executed with the full baseline suite. Actor notes are source analysis, not a 64-game playthrough.",
+  "catalogEntries": 64,
+  "broadcastVerified": false,
+  "publicNetworkTested": false,
+  "rows": [
+    {
+      "id": "S1-01",
+      "title": "The Virus Game",
+      "game": "virusGame",
+      "catalogCounts": "6–16 party; practice with five bots",
+      "party": {
+        "min": 6,
+        "max": 16
+      },
+      "practice": {
+        "min": 6,
+        "max": 6
+      },
+      "humanOnlyDefault": false,
+      "modeQualifier": null,
+      "activeActorNotes": "Native roster participates through game-specific public turns or private submissions; no generic duel league wrapper.",
+      "issues": [],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S1-01.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S1-02",
+      "title": "Cooperative Puzzle",
+      "game": "coopPuzzle",
+      "catalogCounts": "1–16",
+      "party": {
+        "min": 2,
+        "max": 16
+      },
+      "practice": {
+        "min": 1,
+        "max": 1
+      },
+      "humanOnlyDefault": true,
+      "modeQualifier": "The lower bound includes one-person practice; Party still requires two humans.",
+      "activeActorNotes": "Shared cooperative mosaic rotates editor; private suggestions do not transfer authority. Early completion/timeout can end before a full rotation.",
+      "issues": [],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S1-02.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S1-03",
+      "title": "Rules Race",
+      "game": "rulesRace",
+      "catalogCounts": "3–12",
+      "party": {
+        "min": 3,
+        "max": 12
+      },
+      "practice": {
+        "min": 3,
+        "max": 12
+      },
+      "humanOnlyDefault": false,
+      "modeQualifier": null,
+      "activeActorNotes": "Native roster participates through game-specific public turns or private submissions; no generic duel league wrapper.",
+      "issues": [],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S1-03.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S1-04",
+      "title": "Fragments of Memory",
+      "game": "fragments",
+      "catalogCounts": "1–16",
+      "party": {
+        "min": 2,
+        "max": 8
+      },
+      "practice": {
+        "min": 1,
+        "max": 1
+      },
+      "humanOnlyDefault": true,
+      "modeQualifier": "The lower bound includes one-person practice; Party still requires two humans.",
+      "activeActorNotes": "Shared cooperative recall with one respondent per question. Up to eight seats and at least eight configured questions; every seat gets an opportunity if the game completes the question schedule. Strict failure can end earlier.",
+      "issues": [
+        {
+          "classification": "confirmed bug",
+          "kind": "stale documentation",
+          "detail": "Catalog says 1–16, but room allows solo 1 and party 2–8; exact rule sheet also retains the stale upper limit."
+        }
+      ],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S1-04.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S1-05",
+      "title": "Secret Number",
+      "game": "secret",
+      "catalogCounts": "3–16",
+      "party": {
+        "min": 3,
+        "max": 16
+      },
+      "practice": {
+        "min": 3,
+        "max": 16
+      },
+      "humanOnlyDefault": false,
+      "modeQualifier": null,
+      "activeActorNotes": "Native roster participates through game-specific public turns or private submissions; no generic duel league wrapper.",
+      "issues": [],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S1-05.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S1-06",
+      "title": "Word Tower",
+      "game": "tower",
+      "catalogCounts": "1–16",
+      "party": {
+        "min": 2,
+        "max": 8
+      },
+      "practice": {
+        "min": 1,
+        "max": 1
+      },
+      "humanOnlyDefault": true,
+      "modeQualifier": "The lower bound includes one-person practice; Party still requires two humans.",
+      "activeActorNotes": "Shared word board with rotating editor, up to two edits per turn. Up to eight party seats, four-minute cap and a 3*seats+18 turn limit. Completion can end before all potential turns.",
+      "issues": [
+        {
+          "classification": "confirmed bug",
+          "kind": "stale documentation",
+          "detail": "Catalog says 1–16, but room allows solo 1 and party 2–8; exact rule sheet also retains the stale upper limit."
+        }
+      ],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S1-06.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S1-07",
+      "title": "Zoo",
+      "game": "zoo",
+      "catalogCounts": "3–10 players • solo with two bots",
+      "party": {
+        "min": 3,
+        "max": 10
+      },
+      "practice": {
+        "min": 3,
+        "max": 3
+      },
+      "humanOnlyDefault": false,
+      "modeQualifier": null,
+      "activeActorNotes": "All seats lock trails and auction plans; only the unique winning high bidder controls the selected placement, while every seat participates in bids and scoring.",
+      "issues": [],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S1-07.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S1-08",
+      "title": "Scale Game",
+      "game": "scale",
+      "catalogCounts": "1–16",
+      "party": {
+        "min": 2,
+        "max": 6
+      },
+      "practice": {
+        "min": 1,
+        "max": 1
+      },
+      "humanOnlyDefault": true,
+      "modeQualifier": "The lower bound includes one-person practice; Party still requires two humans.",
+      "activeActorNotes": "Shared cooperative table rotates operators. Up to six seats and twelve weighing uses provide two potential readings per seat if all are used. A final answer or time expiry can end earlier.",
+      "issues": [
+        {
+          "classification": "confirmed bug",
+          "kind": "stale documentation",
+          "detail": "Catalog says 1–16, but room allows solo 1 and party 2–6; exact rule sheet also retains the stale upper limit."
+        }
+      ],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S1-08.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S1-09",
+      "title": "Laying Grass",
+      "game": "grass1",
+      "catalogCounts": "2–12",
+      "party": {
+        "min": 2,
+        "max": 12
+      },
+      "practice": {
+        "min": 2,
+        "max": 12
+      },
+      "humanOnlyDefault": false,
+      "modeQualifier": null,
+      "activeActorNotes": "Native roster participates through game-specific public turns or private submissions; no generic duel league wrapper.",
+      "issues": [],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S1-09.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S1-10",
+      "title": "Montage",
+      "game": "montage",
+      "catalogCounts": "2–16 (solo practice)",
+      "party": {
+        "min": 2,
+        "max": 16
+      },
+      "practice": {
+        "min": 1,
+        "max": 1
+      },
+      "humanOnlyDefault": true,
+      "modeQualifier": null,
+      "activeActorNotes": "All humans may buzz on the shared gallery; one first correct buzz can clear a round. Solo is a separate unscored practice.",
+      "issues": [],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S1-10.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S1-11",
+      "title": "Equation High-Low",
+      "game": "equationHighLow",
+      "catalogCounts": "2–8 (bot practice)",
+      "party": {
+        "min": 2,
+        "max": 8
+      },
+      "practice": {
+        "min": 2,
+        "max": 8
+      },
+      "humanOnlyDefault": false,
+      "modeQualifier": null,
+      "activeActorNotes": "Native roster participates through game-specific public turns or private submissions; no generic duel league wrapper.",
+      "issues": [],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S1-11.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S1-12",
+      "title": "Four-Player Three in a Row",
+      "game": "threeRow",
+      "catalogCounts": "3–4",
+      "party": {
+        "min": 3,
+        "max": 4
+      },
+      "practice": {
+        "min": 3,
+        "max": 4
+      },
+      "humanOnlyDefault": false,
+      "modeQualifier": null,
+      "activeActorNotes": "Native roster participates through game-specific public turns or private submissions; no generic duel league wrapper.",
+      "issues": [],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S1-12.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S1-13",
+      "title": "Blind Gomoku",
+      "game": "blind",
+      "catalogCounts": "Duel (1–2 with bot)",
+      "party": {
+        "min": 2,
+        "max": 4,
+        "fixtureSize": 2
+      },
+      "practice": {
+        "min": 2,
+        "max": 2,
+        "fixtureSize": 2
+      },
+      "humanOnlyDefault": false,
+      "modeQualifier": null,
+      "activeActorNotes": "Two active seats per board; three/four-seat party rosters rotate two legs per pair. No points for byes.",
+      "issues": [
+        {
+          "classification": "intentional fan adaptation",
+          "kind": "wrapper omitted by short label",
+          "detail": "Native two-seat board label does not enumerate party roster up to 4; documented wrapper/team mode supplies those extra seats."
+        }
+      ],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S1-13.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S1-14",
+      "title": "Nine Men's Morris",
+      "game": "morris",
+      "catalogCounts": "Duel",
+      "party": {
+        "min": 2,
+        "max": 4,
+        "fixtureSize": 2
+      },
+      "practice": {
+        "min": 2,
+        "max": 2,
+        "fixtureSize": 2
+      },
+      "humanOnlyDefault": false,
+      "modeQualifier": null,
+      "activeActorNotes": "Two active seats per board; three/four-seat party rosters rotate two legs per pair. No points for byes.",
+      "issues": [
+        {
+          "classification": "intentional fan adaptation",
+          "kind": "wrapper omitted by short label",
+          "detail": "Native two-seat board label does not enumerate party roster up to 4; documented wrapper/team mode supplies those extra seats."
+        }
+      ],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S1-14.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S1-15",
+      "title": "Hexagon",
+      "game": "hex",
+      "catalogCounts": "1–16",
+      "party": {
+        "min": 2,
+        "max": 16
+      },
+      "practice": {
+        "min": 1,
+        "max": 1
+      },
+      "humanOnlyDefault": true,
+      "modeQualifier": "The lower bound includes one-person practice; Party still requires two humans.",
+      "activeActorNotes": "Independent/simultaneous human puzzle inputs; no artificial opponents.",
+      "issues": [],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S1-15.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S1-16",
+      "title": "Dice Poker",
+      "game": "dicePoker",
+      "catalogCounts": "2–8",
+      "party": {
+        "min": 2,
+        "max": 8
+      },
+      "practice": {
+        "min": 2,
+        "max": 2
+      },
+      "humanOnlyDefault": false,
+      "modeQualifier": null,
+      "activeActorNotes": "Native roster participates through game-specific public turns or private submissions; no generic duel league wrapper.",
+      "issues": [],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S1-16.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S1-17",
+      "title": "Prison Puzzle",
+      "game": "prisonPuzzle",
+      "catalogCounts": "1–16",
+      "party": {
+        "min": 1,
+        "max": 16
+      },
+      "practice": {
+        "min": 1,
+        "max": 1
+      },
+      "humanOnlyDefault": true,
+      "modeQualifier": null,
+      "activeActorNotes": "Either independent private boards or a shared rotating puzzle; selected mode determines current actor.",
+      "issues": [],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S1-17.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S1-18",
+      "title": "Piece / Secret Chamber Unlock",
+      "game": "chamberUnlock",
+      "catalogCounts": "1–16",
+      "party": {
+        "min": 2,
+        "max": 16
+      },
+      "practice": {
+        "min": 1,
+        "max": 1
+      },
+      "humanOnlyDefault": true,
+      "modeQualifier": "The lower bound includes one-person practice; Party still requires two humans.",
+      "activeActorNotes": "Independent/simultaneous human puzzle inputs; no artificial opponents.",
+      "issues": [],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S1-18.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S2-01",
+      "title": "Crooked Cops / Corrupt Police",
+      "game": "crookedCops",
+      "catalogCounts": null,
+      "party": {
+        "min": 6,
+        "max": 16
+      },
+      "practice": {
+        "min": 6,
+        "max": 16
+      },
+      "humanOnlyDefault": false,
+      "modeQualifier": null,
+      "activeActorNotes": "Native roster participates through game-specific public turns or private submissions; no generic duel league wrapper.",
+      "issues": [
+        {
+          "classification": "confirmed bug",
+          "kind": "missing catalog declaration",
+          "detail": "Catalog counts field is absent; room and PLAYER_COUNTS define 6–16 party."
+        }
+      ],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S2-01.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S2-02",
+      "title": "Remove One",
+      "game": "remove",
+      "catalogCounts": "3–16",
+      "party": {
+        "min": 3,
+        "max": 16
+      },
+      "practice": {
+        "min": 3,
+        "max": 16
+      },
+      "humanOnlyDefault": false,
+      "modeQualifier": null,
+      "activeActorNotes": "Native roster participates through game-specific public turns or private submissions; no generic duel league wrapper.",
+      "issues": [],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S2-02.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S2-03",
+      "title": "Unknown",
+      "game": "unknown",
+      "catalogCounts": "2–12 seats; solo with a bot",
+      "party": {
+        "min": 2,
+        "max": 12
+      },
+      "practice": {
+        "min": 2,
+        "max": 12
+      },
+      "humanOnlyDefault": false,
+      "modeQualifier": null,
+      "activeActorNotes": "Native roster participates through game-specific public turns or private submissions; no generic duel league wrapper.",
+      "issues": [],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S2-03.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S2-04",
+      "title": "Time Auction",
+      "game": "auction",
+      "catalogCounts": "2–16",
+      "party": {
+        "min": 2,
+        "max": 16
+      },
+      "practice": {
+        "min": 2,
+        "max": 16
+      },
+      "humanOnlyDefault": false,
+      "modeQualifier": null,
+      "activeActorNotes": "Sealed: every seat submits privately each round. Hold/release is a separate human-only 2–16 mode.",
+      "issues": [],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S2-04.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S2-05",
+      "title": "Halloween Monster",
+      "game": "halloweenMonster",
+      "catalogCounts": "3–16",
+      "party": {
+        "min": 3,
+        "max": 16
+      },
+      "practice": {
+        "min": 3,
+        "max": 3
+      },
+      "humanOnlyDefault": false,
+      "modeQualifier": null,
+      "activeActorNotes": "Native roster participates through game-specific public turns or private submissions; no generic duel league wrapper.",
+      "issues": [],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S2-05.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S2-06",
+      "title": "Sniper Hold'em",
+      "game": "sniperHoldem",
+      "catalogCounts": "2–8",
+      "party": {
+        "min": 2,
+        "max": 8
+      },
+      "practice": {
+        "min": 2,
+        "max": 2
+      },
+      "humanOnlyDefault": false,
+      "modeQualifier": null,
+      "activeActorNotes": "Native roster participates through game-specific public turns or private submissions; no generic duel league wrapper.",
+      "issues": [],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S2-06.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S2-07",
+      "title": "Treasure Island",
+      "game": "treasureIsland",
+      "catalogCounts": "1 solo · 2–16 party",
+      "party": {
+        "min": 2,
+        "max": 16
+      },
+      "practice": {
+        "min": 1,
+        "max": 4
+      },
+      "humanOnlyDefault": false,
+      "modeQualifier": null,
+      "activeActorNotes": "Native roster participates through game-specific public turns or private submissions; no generic duel league wrapper.",
+      "issues": [],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S2-07.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S2-08",
+      "title": "Triple Dice",
+      "game": "tripleDice",
+      "catalogCounts": "2–8",
+      "party": {
+        "min": 2,
+        "max": 8
+      },
+      "practice": {
+        "min": 2,
+        "max": 8
+      },
+      "humanOnlyDefault": false,
+      "modeQualifier": null,
+      "activeActorNotes": "Native roster participates through game-specific public turns or private submissions; no generic duel league wrapper.",
+      "issues": [],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S2-08.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S2-09",
+      "title": "Balance Mancala",
+      "game": "mancala",
+      "catalogCounts": "2–8",
+      "party": {
+        "min": 2,
+        "max": 8
+      },
+      "practice": {
+        "min": 2,
+        "max": 8
+      },
+      "humanOnlyDefault": false,
+      "modeQualifier": null,
+      "activeActorNotes": "Native roster participates through game-specific public turns or private submissions; no generic duel league wrapper.",
+      "issues": [],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S2-09.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S2-10",
+      "title": "Wall Go",
+      "game": "wallGo",
+      "catalogCounts": "Duel",
+      "party": {
+        "min": 2,
+        "max": 4,
+        "fixtureSize": 2
+      },
+      "practice": {
+        "min": 2,
+        "max": 2,
+        "fixtureSize": 2
+      },
+      "humanOnlyDefault": false,
+      "modeQualifier": null,
+      "activeActorNotes": "Two active seats per board; three/four-seat party rosters rotate two legs per pair. No points for byes.",
+      "issues": [
+        {
+          "classification": "intentional fan adaptation",
+          "kind": "wrapper omitted by short label",
+          "detail": "Native two-seat board label does not enumerate party roster up to 4; documented wrapper/team mode supplies those extra seats."
+        }
+      ],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S2-10.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S2-11",
+      "title": "Doubt and Bet",
+      "game": "doubtBet",
+      "catalogCounts": "2–10",
+      "party": {
+        "min": 2,
+        "max": 10
+      },
+      "practice": {
+        "min": 2,
+        "max": 10
+      },
+      "humanOnlyDefault": false,
+      "modeQualifier": null,
+      "activeActorNotes": "Native roster participates through game-specific public turns or private submissions; no generic duel league wrapper.",
+      "issues": [],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S2-11.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S2-12",
+      "title": "Equation Pyramid",
+      "game": "pyramid",
+      "catalogCounts": "1–16",
+      "party": {
+        "min": 2,
+        "max": 16
+      },
+      "practice": {
+        "min": 1,
+        "max": 1
+      },
+      "humanOnlyDefault": true,
+      "modeQualifier": "The lower bound includes one-person practice; Party still requires two humans.",
+      "activeActorNotes": "Independent/simultaneous human puzzle inputs; no artificial opponents.",
+      "issues": [],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S2-12.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S2-13",
+      "title": "Big Small",
+      "game": "bigSmall",
+      "catalogCounts": "2",
+      "party": {
+        "min": 2,
+        "max": 2,
+        "fixtureSize": 2
+      },
+      "practice": {
+        "min": 2,
+        "max": 2,
+        "fixtureSize": 2
+      },
+      "humanOnlyDefault": false,
+      "modeQualifier": null,
+      "activeActorNotes": "Native roster participates through game-specific public turns or private submissions; no generic duel league wrapper.",
+      "issues": [],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S2-13.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S2-14",
+      "title": "Bagh Chal",
+      "game": "bagh",
+      "catalogCounts": "Duel",
+      "party": {
+        "min": 2,
+        "max": 2,
+        "fixtureSize": 2
+      },
+      "practice": {
+        "min": 2,
+        "max": 2,
+        "fixtureSize": 2
+      },
+      "humanOnlyDefault": false,
+      "modeQualifier": null,
+      "activeActorNotes": "Two seats play both roles in two fixtures.",
+      "issues": [],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S2-14.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S2-15",
+      "title": "Question and Truth",
+      "game": "questionTruth",
+      "catalogCounts": "2",
+      "party": {
+        "min": 2,
+        "max": 2,
+        "fixtureSize": 2
+      },
+      "practice": {
+        "min": 2,
+        "max": 2,
+        "fixtureSize": 2
+      },
+      "humanOnlyDefault": false,
+      "modeQualifier": null,
+      "activeActorNotes": "Native roster participates through game-specific public turns or private submissions; no generic duel league wrapper.",
+      "issues": [],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S2-15.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S2-16",
+      "title": "Knight's Tour",
+      "game": "knight",
+      "catalogCounts": "1–16",
+      "party": {
+        "min": 2,
+        "max": 16
+      },
+      "practice": {
+        "min": 1,
+        "max": 1
+      },
+      "humanOnlyDefault": true,
+      "modeQualifier": "The lower bound includes one-person practice; Party still requires two humans.",
+      "activeActorNotes": "Independent/simultaneous human puzzle inputs; no artificial opponents.",
+      "issues": [],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S2-16.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S2-17",
+      "title": "Hidden Well / Secret Key Challenge",
+      "game": "hiddenWell",
+      "catalogCounts": "1–16",
+      "party": {
+        "min": 1,
+        "max": 16
+      },
+      "practice": {
+        "min": 1,
+        "max": 1
+      },
+      "humanOnlyDefault": true,
+      "modeQualifier": null,
+      "activeActorNotes": "Either independent private boards or shared rotating cooperative descent; selected mode determines current actor.",
+      "issues": [],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S2-17.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S3-01",
+      "title": "Either Or",
+      "game": "eitherOr",
+      "catalogCounts": "4–16",
+      "party": {
+        "min": 4,
+        "max": 16
+      },
+      "practice": {
+        "min": 4,
+        "max": 4
+      },
+      "humanOnlyDefault": false,
+      "modeQualifier": null,
+      "activeActorNotes": "All seats participate across four connected activities; active actor/duel varies by stage, and Memory Poker is a ladder component.",
+      "issues": [],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S3-01.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S3-02",
+      "title": "Count the Cubes",
+      "game": "cubes",
+      "catalogCounts": "1–16",
+      "party": {
+        "min": 2,
+        "max": 16
+      },
+      "practice": {
+        "min": 1,
+        "max": 1
+      },
+      "humanOnlyDefault": true,
+      "modeQualifier": "The lower bound includes one-person practice; Party still requires two humans.",
+      "activeActorNotes": "Independent/simultaneous human puzzle inputs; no artificial opponents.",
+      "issues": [],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S3-02.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S3-03",
+      "title": "Count the Rectangles",
+      "game": "rectangles",
+      "catalogCounts": "1–16",
+      "party": {
+        "min": 2,
+        "max": 16
+      },
+      "practice": {
+        "min": 1,
+        "max": 1
+      },
+      "humanOnlyDefault": true,
+      "modeQualifier": "The lower bound includes one-person practice; Party still requires two humans.",
+      "activeActorNotes": "Independent/simultaneous human puzzle inputs; no artificial opponents.",
+      "issues": [],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S3-03.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S3-04",
+      "title": "Lay the Grass",
+      "game": "grass3",
+      "catalogCounts": "2–16",
+      "party": {
+        "min": 2,
+        "max": 16
+      },
+      "practice": {
+        "min": 2,
+        "max": 16
+      },
+      "humanOnlyDefault": false,
+      "modeQualifier": null,
+      "activeActorNotes": "Native roster participates through game-specific public turns or private submissions; no generic duel league wrapper.",
+      "issues": [],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S3-04.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S3-05",
+      "title": "Memory Poker",
+      "game": "memoryPoker",
+      "catalogCounts": "1–16",
+      "party": {
+        "min": 2,
+        "max": 16
+      },
+      "practice": {
+        "min": 1,
+        "max": 1
+      },
+      "humanOnlyDefault": true,
+      "modeQualifier": "The lower bound includes one-person practice; Party still requires two humans.",
+      "activeActorNotes": "Fan table: all seats study and lock private hands. Episode-style is a separate exactly-two-human duel.",
+      "issues": [],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S3-05.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S3-06",
+      "title": "Mystery Stock Market",
+      "game": "mysteryMarket",
+      "catalogCounts": "2–16",
+      "party": {
+        "min": 2,
+        "max": 16
+      },
+      "practice": {
+        "min": 2,
+        "max": 16
+      },
+      "humanOnlyDefault": false,
+      "modeQualifier": null,
+      "activeActorNotes": "Native roster participates through game-specific public turns or private submissions; no generic duel league wrapper.",
+      "issues": [],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S3-06.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S3-07",
+      "title": "Gem Black Market",
+      "game": "gemMarket",
+      "catalogCounts": "3–9",
+      "party": {
+        "min": 3,
+        "max": 9
+      },
+      "practice": {
+        "min": 3,
+        "max": 3
+      },
+      "humanOnlyDefault": false,
+      "modeQualifier": null,
+      "activeActorNotes": "All seats submit virtual bids and may participate in compulsory swaps; each auction winner initiates the exchange. Auction wins are not rotated by seat.",
+      "issues": [],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S3-07.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S3-08",
+      "title": "Auction Bingo",
+      "game": "auctionBingo",
+      "catalogCounts": "2–16",
+      "party": {
+        "min": 2,
+        "max": 16
+      },
+      "practice": {
+        "min": 2,
+        "max": 16
+      },
+      "humanOnlyDefault": false,
+      "modeQualifier": null,
+      "activeActorNotes": "Native roster participates through game-specific public turns or private submissions; no generic duel league wrapper.",
+      "issues": [],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S3-08.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S3-09",
+      "title": "Hidden Word",
+      "game": "hiddenWord",
+      "catalogCounts": "3–16",
+      "party": {
+        "min": 3,
+        "max": 16
+      },
+      "practice": {
+        "min": 3,
+        "max": 16
+      },
+      "humanOnlyDefault": false,
+      "modeQualifier": null,
+      "activeActorNotes": "Every seat becomes setter twice in a completed normal schedule; other seats make private guesses.",
+      "issues": [],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S3-09.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S3-10",
+      "title": "Hit, Stay",
+      "game": "hitStay",
+      "catalogCounts": "2–8",
+      "party": {
+        "min": 2,
+        "max": 8
+      },
+      "practice": {
+        "min": 2,
+        "max": 2
+      },
+      "humanOnlyDefault": false,
+      "modeQualifier": null,
+      "activeActorNotes": "Native roster participates through game-specific public turns or private submissions; no generic duel league wrapper.",
+      "issues": [],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S3-10.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S3-11",
+      "title": "Heavy 13",
+      "game": "heavy13",
+      "catalogCounts": "2–7",
+      "party": {
+        "min": 2,
+        "max": 7
+      },
+      "practice": {
+        "min": 2,
+        "max": 7
+      },
+      "humanOnlyDefault": false,
+      "modeQualifier": null,
+      "activeActorNotes": "Native roster participates through game-specific public turns or private submissions; no generic duel league wrapper.",
+      "issues": [],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S3-11.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S3-12",
+      "title": "Sigil Deduction",
+      "game": "sigilDeduction",
+      "catalogCounts": "3–16",
+      "party": {
+        "min": 3,
+        "max": 16
+      },
+      "practice": {
+        "min": 3,
+        "max": 3
+      },
+      "humanOnlyDefault": false,
+      "modeQualifier": null,
+      "activeActorNotes": "Native roster participates through game-specific public turns or private submissions; no generic duel league wrapper.",
+      "issues": [],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S3-12.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S3-13",
+      "title": "Piggy Bank",
+      "game": "piggyBank",
+      "catalogCounts": "3–8",
+      "party": {
+        "min": 3,
+        "max": 8
+      },
+      "practice": {
+        "min": 4,
+        "max": 4
+      },
+      "humanOnlyDefault": false,
+      "modeQualifier": null,
+      "activeActorNotes": "Depositor/receiver authority rotates through chosen exchanges; other seats have challenge/refresh decisions. No guarantee that every seat is receiver before an early win.",
+      "issues": [],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S3-13.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S3-14",
+      "title": "Wall Go II",
+      "game": "wallGo2",
+      "catalogCounts": "2–3",
+      "party": {
+        "min": 2,
+        "max": 3
+      },
+      "practice": {
+        "min": 2,
+        "max": 3
+      },
+      "humanOnlyDefault": false,
+      "modeQualifier": null,
+      "activeActorNotes": "Native roster participates through game-specific public turns or private submissions; no generic duel league wrapper.",
+      "issues": [],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S3-14.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S3-15",
+      "title": "Tower of Equations",
+      "game": "equationTower",
+      "catalogCounts": "Solo workshop; 2–8 party seats",
+      "party": {
+        "min": 2,
+        "max": 8
+      },
+      "practice": {
+        "min": 1,
+        "max": 1
+      },
+      "humanOnlyDefault": false,
+      "modeQualifier": null,
+      "activeActorNotes": "Native roster participates through game-specific public turns or private submissions; no generic duel league wrapper.",
+      "issues": [],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S3-15.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S3-16",
+      "title": "Gradation",
+      "game": "gradation",
+      "catalogCounts": "Duel",
+      "party": {
+        "min": 2,
+        "max": 16
+      },
+      "practice": {
+        "min": 2,
+        "max": 2
+      },
+      "humanOnlyDefault": false,
+      "modeQualifier": null,
+      "activeActorNotes": "Two alternating teams; one allocator per side each round. Five regular rounds allow at most ten distinct allocators; a tied sixth allows at most twelve. At sixteen seats, at least six cannot allocate in regular play and at least four cannot allocate even with overtime.",
+      "issues": [
+        {
+          "classification": "intentional fan adaptation",
+          "kind": "wrapper omitted by short label",
+          "detail": "Native two-side allocation label does not enumerate party roster up to 16; documented wrapper/team mode supplies those extra seats."
+        }
+      ],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S3-16.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S3-17",
+      "title": "Piece Puzzle",
+      "game": "piece",
+      "catalogCounts": "1–16",
+      "party": {
+        "min": 2,
+        "max": 4
+      },
+      "practice": {
+        "min": 1,
+        "max": 1
+      },
+      "humanOnlyDefault": true,
+      "modeQualifier": "The lower bound includes one-person practice; Party still requires two humans.",
+      "activeActorNotes": "Shared tray rotates after each action. Up to four seats, eight pieces, no bots. A clue/pass/return also uses a turn. Disconnected seats are skipped.",
+      "issues": [
+        {
+          "classification": "confirmed bug",
+          "kind": "stale documentation",
+          "detail": "Catalog says 1–16, but room allows solo 1 and party 2–4; exact rule sheet also retains the stale upper limit."
+        }
+      ],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S3-17.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S3-18",
+      "title": "Spot the Difference",
+      "game": "spot",
+      "catalogCounts": "1–16",
+      "party": {
+        "min": 2,
+        "max": 16
+      },
+      "practice": {
+        "min": 1,
+        "max": 1
+      },
+      "humanOnlyDefault": true,
+      "modeQualifier": "The lower bound includes one-person practice; Party still requires two humans.",
+      "activeActorNotes": "Independent/simultaneous human puzzle inputs; no artificial opponents.",
+      "issues": [],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S3-18.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S3-19",
+      "title": "Secret Code",
+      "game": "codeLock",
+      "catalogCounts": "1–16",
+      "party": {
+        "min": 2,
+        "max": 16
+      },
+      "practice": {
+        "min": 1,
+        "max": 1
+      },
+      "humanOnlyDefault": true,
+      "modeQualifier": "The lower bound includes one-person practice; Party still requires two humans.",
+      "activeActorNotes": "Independent/simultaneous human puzzle inputs; no artificial opponents.",
+      "issues": [],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S3-19.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S3-20",
+      "title": "Loop Fence Puzzle",
+      "game": "fence",
+      "catalogCounts": "1–16",
+      "party": {
+        "min": 2,
+        "max": 16
+      },
+      "practice": {
+        "min": 1,
+        "max": 1
+      },
+      "humanOnlyDefault": true,
+      "modeQualifier": "The lower bound includes one-person practice; Party still requires two humans.",
+      "activeActorNotes": "Independent/simultaneous human puzzle inputs; no artificial opponents.",
+      "issues": [],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S3-20.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S3-21",
+      "title": "Symmetrical Puzzle",
+      "game": "symmetry",
+      "catalogCounts": "1–16",
+      "party": {
+        "min": 2,
+        "max": 16
+      },
+      "practice": {
+        "min": 1,
+        "max": 1
+      },
+      "humanOnlyDefault": true,
+      "modeQualifier": "The lower bound includes one-person practice; Party still requires two humans.",
+      "activeActorNotes": "Independent/simultaneous human puzzle inputs; no artificial opponents.",
+      "issues": [],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S3-21.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S3-22",
+      "title": "Flags Around the World",
+      "game": "flags",
+      "catalogCounts": "1–16",
+      "party": {
+        "min": 2,
+        "max": 16
+      },
+      "practice": {
+        "min": 1,
+        "max": 1
+      },
+      "humanOnlyDefault": true,
+      "modeQualifier": "The lower bound includes one-person practice; Party still requires two humans.",
+      "activeActorNotes": "Independent/simultaneous human puzzle inputs; no artificial opponents.",
+      "issues": [],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S3-22.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S3-23",
+      "title": "Exile Rectangle Counting",
+      "game": "exile",
+      "catalogCounts": "1–16",
+      "party": {
+        "min": 2,
+        "max": 16
+      },
+      "practice": {
+        "min": 1,
+        "max": 1
+      },
+      "humanOnlyDefault": true,
+      "modeQualifier": "The lower bound includes one-person practice; Party still requires two humans.",
+      "activeActorNotes": "Independent/simultaneous human puzzle inputs; no artificial opponents.",
+      "issues": [],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S3-23.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S3-24",
+      "title": "Trial of God / Divine Test",
+      "game": "divine",
+      "catalogCounts": "1–16",
+      "party": {
+        "min": 2,
+        "max": 16
+      },
+      "practice": {
+        "min": 1,
+        "max": 1
+      },
+      "humanOnlyDefault": true,
+      "modeQualifier": "The lower bound includes one-person practice; Party still requires two humans.",
+      "activeActorNotes": "Independent/simultaneous human puzzle inputs; no artificial opponents.",
+      "issues": [],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S3-24.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S3-25",
+      "title": "Secret Vault",
+      "game": "secretVault",
+      "catalogCounts": "1–16",
+      "party": {
+        "min": 1,
+        "max": 16
+      },
+      "practice": {
+        "min": 1,
+        "max": 1
+      },
+      "humanOnlyDefault": true,
+      "modeQualifier": null,
+      "activeActorNotes": "One shared cabinet with private per-seat clue views and a team result; all connected seats may participate, not separate competitive boards.",
+      "issues": [],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S3-25.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S3-26",
+      "title": "Point Gomoku",
+      "game": "point",
+      "catalogCounts": "Duel",
+      "party": {
+        "min": 2,
+        "max": 4,
+        "fixtureSize": 2
+      },
+      "practice": {
+        "min": 2,
+        "max": 2,
+        "fixtureSize": 2
+      },
+      "humanOnlyDefault": false,
+      "modeQualifier": null,
+      "activeActorNotes": "Two active seats per board; three/four-seat party rosters rotate two legs per pair. No points for byes.",
+      "issues": [
+        {
+          "classification": "intentional fan adaptation",
+          "kind": "wrapper omitted by short label",
+          "detail": "Native two-seat board label does not enumerate party roster up to 4; documented wrapper/team mode supplies those extra seats."
+        }
+      ],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S3-26.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S3-27",
+      "title": "Card Janggi",
+      "game": "cardJanggi",
+      "catalogCounts": "2 players • solo with a bot",
+      "party": {
+        "min": 2,
+        "max": 2,
+        "fixtureSize": 2
+      },
+      "practice": {
+        "min": 2,
+        "max": 2,
+        "fixtureSize": 2
+      },
+      "humanOnlyDefault": false,
+      "modeQualifier": null,
+      "activeActorNotes": "Native roster participates through game-specific public turns or private submissions; no generic duel league wrapper.",
+      "issues": [],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S3-27.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S3-28",
+      "title": "Color Link",
+      "game": "colorLink",
+      "catalogCounts": "Duel",
+      "party": {
+        "min": 2,
+        "max": 2,
+        "fixtureSize": 2
+      },
+      "practice": {
+        "min": 2,
+        "max": 2,
+        "fixtureSize": 2
+      },
+      "humanOnlyDefault": false,
+      "modeQualifier": null,
+      "activeActorNotes": "Exactly two seats own alternating placements, responses, and simultaneous proof submissions.",
+      "issues": [],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S3-28.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    },
+    {
+      "id": "S3-29",
+      "title": "Equation Traffic Light / Equation Lights",
+      "game": "equations",
+      "catalogCounts": "Duel",
+      "party": {
+        "min": 2,
+        "max": 4,
+        "fixtureSize": 2
+      },
+      "practice": {
+        "min": 2,
+        "max": 2,
+        "fixtureSize": 2
+      },
+      "humanOnlyDefault": false,
+      "modeQualifier": null,
+      "activeActorNotes": "Two active seats per board; three/four-seat party rosters rotate two legs per pair. No points for byes.",
+      "issues": [
+        {
+          "classification": "intentional fan adaptation",
+          "kind": "wrapper omitted by short label",
+          "detail": "Native two-seat board label does not enumerate party roster up to 4; documented wrapper/team mode supplies those extra seats."
+        }
+      ],
+      "evidence": [
+        "src/catalog.json",
+        "src/room.ts:seatRules",
+        "docs/PLAYER_COUNTS.md",
+        "docs/rules/S3-29.md",
+        "tests/host.test.ts:matches audited table limits for all choices"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "id": "S1-10",
+  "game": "montage",
+  "title": "Montage",
+  "build": "production",
+  "seed": 20261129,
+  "clock": "Playwright controlled; accelerated ten-minute match cap",
+  "mode": "accountless local practice",
+  "network": "external requests blocked; no room created",
+  "fullGameWin": "not tested by this sweep; see separately mapped game-specific tests",
+  "status": "passed",
+  "screens": [
+    "docs/audit/evidence/production-release/S1-10-action.png"
+  ],
+  "steps": [
+    {
+      "type": "click",
+      "label": "Browse games"
+    },
+    {
+      "type": "change",
+      "label": "",
+      "value": "Montage"
+    },
+    {
+      "type": "click",
+      "label": "Practice Montage"
+    },
+    {
+      "type": "click",
+      "label": "Match limitNo limit"
+    },
+    {
+      "type": "change",
+      "label": "",
+      "value": "10"
+    },
+    {
+      "type": "click",
+      "label": "Apply match limit"
+    },
+    {
+      "type": "click",
+      "label": "Start match"
+    },
+    {
+      "type": "keydown",
+      "label": "Board focus",
+      "value": "Enter"
+    },
+    {
+      "type": "click",
+      "label": "Board focus"
+    },
+    {
+      "type": "keydown",
+      "label": "Exit focus",
+      "value": "Escape"
+    },
+    {
+      "type": "click",
+      "label": "Start round 1"
+    },
+    {
+      "type": "click",
+      "label": "◎ Buzz: I saw this face B"
+    },
+    {
+      "type": "click",
+      "label": "Rematch"
+    },
+    {
+      "type": "click",
+      "label": "Leave room"
+    }
+  ],
+  "layout": [
+    {
+      "width": 320,
+      "height": 568,
+      "documentWidth": 320,
+      "viewport": 320,
+      "tableWidth": 310,
+      "tableScrollWidth": 308
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "documentWidth": 568,
+      "viewport": 568,
+      "tableWidth": 554,
+      "tableScrollWidth": 552
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "documentWidth": 768,
+      "viewport": 768,
+      "tableWidth": 750,
+      "tableScrollWidth": 748
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "documentWidth": 1440,
+      "viewport": 1440,
+      "tableWidth": 1412,
+      "tableScrollWidth": 1410
+    }
+  ],
+  "setupText": "SEASON 1\n\nMontage\nBoard preview\nHow to play\nChange game",
+  "seats": "Seats 1/1\nPlayer\nHost · Seat 1",
+  "objective": "Swipe or drag right for the next page and left to go back. You can also use the arrow keys or choose a page mark.\nSwipe right\nFIELD GUIDE · 01 / 02\nWatch the faces\n\nRemember each portrait as it passes.",
+  "action": {
+    "accepted": "An intentionally premature buzz on the first visible portrait registered: Portrait with a curly bob, an oval face, low curved brows, heavy-lidded eyes, a broad nose, a slight frown, and round glasses.",
+    "nextPhase": "Incorrect-buzz feedback and one team error displayed",
+    "disallowed": "Buzz disabled during countdown and again after one buzz on that frame"
+  },
+  "afterAction": "Match time\n9:57\nRecognize the repeat\nSOLO PRACTICE\nRound 1 / 1\n1\nPortrait with a curly bob, an oval face, low curved brows, heavy-lidded eyes, a broad nose, a slight frown, and round glasses.\n3 s\n\nPlayer buzzed on a new portrait.\n\n◎\nBuzz: I saw this face\nGallery progress\n0 / 1 rounds cleared\nTeam errors\n1 / 10\nHow to play\nReturn to lobby",
+  "terminal": "MATCH RECORD\nNo winner or league points for this game.\n\nMONTAGE\n\nMatch time expired\n\nNo public board snapshot for this game.\n\nShare result\nSave result image\nBrowse games\n(opens in a new tab)\nShared cards use seat numbers, not nicknames.\n\nReturn to lobby\nRematch",
+  "completedLegs": 1,
+  "rematch": "Fresh table visible; prior result removed",
+  "exit": "Returned to originating catalog control with keyboard focus",
+  "url": "http://127.0.0.1:4283/imp-plan/#play",
+  "errors": []
+}

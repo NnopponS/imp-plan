@@ -1,0 +1,911 @@
+{
+  "rows": [
+    {
+      "id": "S1-01",
+      "game": "virusGame",
+      "declaredParty": {
+        "min": 6,
+        "max": 16
+      },
+      "actualPartyRoster": 16,
+      "firstFixtureActors": 16,
+      "practiceRoster": 6,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S1-02",
+      "game": "coopPuzzle",
+      "declaredParty": {
+        "min": 2,
+        "max": 16
+      },
+      "actualPartyRoster": 16,
+      "firstFixtureActors": 16,
+      "practiceRoster": 1,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S1-03",
+      "game": "rulesRace",
+      "declaredParty": {
+        "min": 3,
+        "max": 12
+      },
+      "actualPartyRoster": 12,
+      "firstFixtureActors": 12,
+      "practiceRoster": 3,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S1-04",
+      "game": "fragments",
+      "declaredParty": {
+        "min": 2,
+        "max": 8
+      },
+      "actualPartyRoster": 8,
+      "firstFixtureActors": 8,
+      "practiceRoster": 1,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S1-05",
+      "game": "secret",
+      "declaredParty": {
+        "min": 3,
+        "max": 16
+      },
+      "actualPartyRoster": 16,
+      "firstFixtureActors": 16,
+      "practiceRoster": 3,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S1-06",
+      "game": "tower",
+      "declaredParty": {
+        "min": 2,
+        "max": 8
+      },
+      "actualPartyRoster": 8,
+      "firstFixtureActors": 8,
+      "practiceRoster": 1,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S1-07",
+      "game": "zoo",
+      "declaredParty": {
+        "min": 3,
+        "max": 10
+      },
+      "actualPartyRoster": 10,
+      "firstFixtureActors": 10,
+      "practiceRoster": 3,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S1-08",
+      "game": "scale",
+      "declaredParty": {
+        "min": 2,
+        "max": 6
+      },
+      "actualPartyRoster": 6,
+      "firstFixtureActors": 6,
+      "practiceRoster": 1,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S1-09",
+      "game": "grass1",
+      "declaredParty": {
+        "min": 2,
+        "max": 12
+      },
+      "actualPartyRoster": 12,
+      "firstFixtureActors": 12,
+      "practiceRoster": 2,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S1-10",
+      "game": "montage",
+      "declaredParty": {
+        "min": 2,
+        "max": 16
+      },
+      "actualPartyRoster": 16,
+      "firstFixtureActors": 16,
+      "practiceRoster": 1,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S1-11",
+      "game": "equationHighLow",
+      "declaredParty": {
+        "min": 2,
+        "max": 8
+      },
+      "actualPartyRoster": 8,
+      "firstFixtureActors": 8,
+      "practiceRoster": 2,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S1-12",
+      "game": "threeRow",
+      "declaredParty": {
+        "min": 3,
+        "max": 4
+      },
+      "actualPartyRoster": 4,
+      "firstFixtureActors": 4,
+      "practiceRoster": 3,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S1-13",
+      "game": "blind",
+      "declaredParty": {
+        "min": 2,
+        "max": 4,
+        "fixtureSize": 2
+      },
+      "actualPartyRoster": 4,
+      "firstFixtureActors": 2,
+      "practiceRoster": 2,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S1-14",
+      "game": "morris",
+      "declaredParty": {
+        "min": 2,
+        "max": 4,
+        "fixtureSize": 2
+      },
+      "actualPartyRoster": 4,
+      "firstFixtureActors": 2,
+      "practiceRoster": 2,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S1-15",
+      "game": "hex",
+      "declaredParty": {
+        "min": 2,
+        "max": 16
+      },
+      "actualPartyRoster": 16,
+      "firstFixtureActors": 16,
+      "practiceRoster": 1,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S1-16",
+      "game": "dicePoker",
+      "declaredParty": {
+        "min": 2,
+        "max": 8
+      },
+      "actualPartyRoster": 8,
+      "firstFixtureActors": 8,
+      "practiceRoster": 2,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S1-17",
+      "game": "prisonPuzzle",
+      "declaredParty": {
+        "min": 1,
+        "max": 16
+      },
+      "actualPartyRoster": 16,
+      "firstFixtureActors": 16,
+      "practiceRoster": 1,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S1-18",
+      "game": "chamberUnlock",
+      "declaredParty": {
+        "min": 2,
+        "max": 16
+      },
+      "actualPartyRoster": 16,
+      "firstFixtureActors": 16,
+      "practiceRoster": 1,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S2-01",
+      "game": "crookedCops",
+      "declaredParty": {
+        "min": 6,
+        "max": 16
+      },
+      "actualPartyRoster": 16,
+      "firstFixtureActors": 16,
+      "practiceRoster": 6,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S2-02",
+      "game": "remove",
+      "declaredParty": {
+        "min": 3,
+        "max": 16
+      },
+      "actualPartyRoster": 16,
+      "firstFixtureActors": 16,
+      "practiceRoster": 3,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S2-03",
+      "game": "unknown",
+      "declaredParty": {
+        "min": 2,
+        "max": 12
+      },
+      "actualPartyRoster": 12,
+      "firstFixtureActors": 12,
+      "practiceRoster": 2,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S2-04",
+      "game": "auction",
+      "declaredParty": {
+        "min": 2,
+        "max": 16
+      },
+      "actualPartyRoster": 16,
+      "firstFixtureActors": 16,
+      "practiceRoster": 2,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S2-05",
+      "game": "halloweenMonster",
+      "declaredParty": {
+        "min": 3,
+        "max": 16
+      },
+      "actualPartyRoster": 16,
+      "firstFixtureActors": 16,
+      "practiceRoster": 3,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S2-06",
+      "game": "sniperHoldem",
+      "declaredParty": {
+        "min": 2,
+        "max": 8
+      },
+      "actualPartyRoster": 8,
+      "firstFixtureActors": 8,
+      "practiceRoster": 2,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S2-07",
+      "game": "treasureIsland",
+      "declaredParty": {
+        "min": 2,
+        "max": 16
+      },
+      "actualPartyRoster": 16,
+      "firstFixtureActors": 16,
+      "practiceRoster": 1,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S2-08",
+      "game": "tripleDice",
+      "declaredParty": {
+        "min": 2,
+        "max": 8
+      },
+      "actualPartyRoster": 8,
+      "firstFixtureActors": 8,
+      "practiceRoster": 2,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S2-09",
+      "game": "mancala",
+      "declaredParty": {
+        "min": 2,
+        "max": 8
+      },
+      "actualPartyRoster": 8,
+      "firstFixtureActors": 8,
+      "practiceRoster": 2,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S2-10",
+      "game": "wallGo",
+      "declaredParty": {
+        "min": 2,
+        "max": 4,
+        "fixtureSize": 2
+      },
+      "actualPartyRoster": 4,
+      "firstFixtureActors": 2,
+      "practiceRoster": 2,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S2-11",
+      "game": "doubtBet",
+      "declaredParty": {
+        "min": 2,
+        "max": 10
+      },
+      "actualPartyRoster": 10,
+      "firstFixtureActors": 10,
+      "practiceRoster": 2,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S2-12",
+      "game": "pyramid",
+      "declaredParty": {
+        "min": 2,
+        "max": 16
+      },
+      "actualPartyRoster": 16,
+      "firstFixtureActors": 16,
+      "practiceRoster": 1,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S2-13",
+      "game": "bigSmall",
+      "declaredParty": {
+        "min": 2,
+        "max": 2,
+        "fixtureSize": 2
+      },
+      "actualPartyRoster": 2,
+      "firstFixtureActors": 2,
+      "practiceRoster": 2,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S2-14",
+      "game": "bagh",
+      "declaredParty": {
+        "min": 2,
+        "max": 2,
+        "fixtureSize": 2
+      },
+      "actualPartyRoster": 2,
+      "firstFixtureActors": 2,
+      "practiceRoster": 2,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S2-15",
+      "game": "questionTruth",
+      "declaredParty": {
+        "min": 2,
+        "max": 2,
+        "fixtureSize": 2
+      },
+      "actualPartyRoster": 2,
+      "firstFixtureActors": 2,
+      "practiceRoster": 2,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S2-16",
+      "game": "knight",
+      "declaredParty": {
+        "min": 2,
+        "max": 16
+      },
+      "actualPartyRoster": 16,
+      "firstFixtureActors": 16,
+      "practiceRoster": 1,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S2-17",
+      "game": "hiddenWell",
+      "declaredParty": {
+        "min": 1,
+        "max": 16
+      },
+      "actualPartyRoster": 16,
+      "firstFixtureActors": 16,
+      "practiceRoster": 1,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S3-01",
+      "game": "eitherOr",
+      "declaredParty": {
+        "min": 4,
+        "max": 16
+      },
+      "actualPartyRoster": 16,
+      "firstFixtureActors": 16,
+      "practiceRoster": 4,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S3-02",
+      "game": "cubes",
+      "declaredParty": {
+        "min": 2,
+        "max": 16
+      },
+      "actualPartyRoster": 16,
+      "firstFixtureActors": 16,
+      "practiceRoster": 1,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S3-03",
+      "game": "rectangles",
+      "declaredParty": {
+        "min": 2,
+        "max": 16
+      },
+      "actualPartyRoster": 16,
+      "firstFixtureActors": 16,
+      "practiceRoster": 1,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S3-04",
+      "game": "grass3",
+      "declaredParty": {
+        "min": 2,
+        "max": 16
+      },
+      "actualPartyRoster": 16,
+      "firstFixtureActors": 16,
+      "practiceRoster": 2,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S3-05",
+      "game": "memoryPoker",
+      "declaredParty": {
+        "min": 2,
+        "max": 16
+      },
+      "actualPartyRoster": 16,
+      "firstFixtureActors": 16,
+      "practiceRoster": 1,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S3-06",
+      "game": "mysteryMarket",
+      "declaredParty": {
+        "min": 2,
+        "max": 16
+      },
+      "actualPartyRoster": 16,
+      "firstFixtureActors": 16,
+      "practiceRoster": 2,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S3-07",
+      "game": "gemMarket",
+      "declaredParty": {
+        "min": 3,
+        "max": 9
+      },
+      "actualPartyRoster": 9,
+      "firstFixtureActors": 9,
+      "practiceRoster": 3,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S3-08",
+      "game": "auctionBingo",
+      "declaredParty": {
+        "min": 2,
+        "max": 16
+      },
+      "actualPartyRoster": 16,
+      "firstFixtureActors": 16,
+      "practiceRoster": 2,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S3-09",
+      "game": "hiddenWord",
+      "declaredParty": {
+        "min": 3,
+        "max": 16
+      },
+      "actualPartyRoster": 16,
+      "firstFixtureActors": 16,
+      "practiceRoster": 3,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S3-10",
+      "game": "hitStay",
+      "declaredParty": {
+        "min": 2,
+        "max": 8
+      },
+      "actualPartyRoster": 8,
+      "firstFixtureActors": 8,
+      "practiceRoster": 2,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S3-11",
+      "game": "heavy13",
+      "declaredParty": {
+        "min": 2,
+        "max": 7
+      },
+      "actualPartyRoster": 7,
+      "firstFixtureActors": 7,
+      "practiceRoster": 2,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S3-12",
+      "game": "sigilDeduction",
+      "declaredParty": {
+        "min": 3,
+        "max": 16
+      },
+      "actualPartyRoster": 16,
+      "firstFixtureActors": 16,
+      "practiceRoster": 3,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S3-13",
+      "game": "piggyBank",
+      "declaredParty": {
+        "min": 3,
+        "max": 8
+      },
+      "actualPartyRoster": 8,
+      "firstFixtureActors": 8,
+      "practiceRoster": 4,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S3-14",
+      "game": "wallGo2",
+      "declaredParty": {
+        "min": 2,
+        "max": 3
+      },
+      "actualPartyRoster": 3,
+      "firstFixtureActors": 3,
+      "practiceRoster": 2,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S3-15",
+      "game": "equationTower",
+      "declaredParty": {
+        "min": 2,
+        "max": 8
+      },
+      "actualPartyRoster": 8,
+      "firstFixtureActors": 8,
+      "practiceRoster": 1,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S3-16",
+      "game": "gradation",
+      "declaredParty": {
+        "min": 2,
+        "max": 16
+      },
+      "actualPartyRoster": 16,
+      "firstFixtureActors": 16,
+      "practiceRoster": 2,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S3-17",
+      "game": "piece",
+      "declaredParty": {
+        "min": 2,
+        "max": 4
+      },
+      "actualPartyRoster": 4,
+      "firstFixtureActors": 4,
+      "practiceRoster": 1,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S3-18",
+      "game": "spot",
+      "declaredParty": {
+        "min": 2,
+        "max": 16
+      },
+      "actualPartyRoster": 16,
+      "firstFixtureActors": 16,
+      "practiceRoster": 1,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S3-19",
+      "game": "codeLock",
+      "declaredParty": {
+        "min": 2,
+        "max": 16
+      },
+      "actualPartyRoster": 16,
+      "firstFixtureActors": 16,
+      "practiceRoster": 1,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S3-20",
+      "game": "fence",
+      "declaredParty": {
+        "min": 2,
+        "max": 16
+      },
+      "actualPartyRoster": 16,
+      "firstFixtureActors": 16,
+      "practiceRoster": 1,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S3-21",
+      "game": "symmetry",
+      "declaredParty": {
+        "min": 2,
+        "max": 16
+      },
+      "actualPartyRoster": 16,
+      "firstFixtureActors": 16,
+      "practiceRoster": 1,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S3-22",
+      "game": "flags",
+      "declaredParty": {
+        "min": 2,
+        "max": 16
+      },
+      "actualPartyRoster": 16,
+      "firstFixtureActors": 16,
+      "practiceRoster": 1,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S3-23",
+      "game": "exile",
+      "declaredParty": {
+        "min": 2,
+        "max": 16
+      },
+      "actualPartyRoster": 16,
+      "firstFixtureActors": 16,
+      "practiceRoster": 1,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S3-24",
+      "game": "divine",
+      "declaredParty": {
+        "min": 2,
+        "max": 16
+      },
+      "actualPartyRoster": 16,
+      "firstFixtureActors": 16,
+      "practiceRoster": 1,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S3-25",
+      "game": "secretVault",
+      "declaredParty": {
+        "min": 1,
+        "max": 16
+      },
+      "actualPartyRoster": 16,
+      "firstFixtureActors": 16,
+      "practiceRoster": 1,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S3-26",
+      "game": "point",
+      "declaredParty": {
+        "min": 2,
+        "max": 4,
+        "fixtureSize": 2
+      },
+      "actualPartyRoster": 4,
+      "firstFixtureActors": 2,
+      "practiceRoster": 2,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S3-27",
+      "game": "cardJanggi",
+      "declaredParty": {
+        "min": 2,
+        "max": 2,
+        "fixtureSize": 2
+      },
+      "actualPartyRoster": 2,
+      "firstFixtureActors": 2,
+      "practiceRoster": 2,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S3-28",
+      "game": "colorLink",
+      "declaredParty": {
+        "min": 2,
+        "max": 2,
+        "fixtureSize": 2
+      },
+      "actualPartyRoster": 2,
+      "firstFixtureActors": 2,
+      "practiceRoster": 2,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    },
+    {
+      "id": "S3-29",
+      "game": "equations",
+      "declaredParty": {
+        "min": 2,
+        "max": 4,
+        "fixtureSize": 2
+      },
+      "actualPartyRoster": 4,
+      "firstFixtureActors": 2,
+      "practiceRoster": 2,
+      "practiceHumanSeats": 1,
+      "overflowRejected": true,
+      "started": true
+    }
+  ],
+  "limitation": "Starting a full roster and a first fixture is not proof that every party seat receives a meaningful action."
+}

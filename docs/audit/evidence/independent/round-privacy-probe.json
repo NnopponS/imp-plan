@@ -1,0 +1,26 @@
+{
+  "rounds": [
+    {
+      "round": 1,
+      "reveal": true,
+      "results": 1
+    },
+    {
+      "round": 2,
+      "reveal": true,
+      "results": 2
+    },
+    {
+      "round": 3,
+      "reveal": true,
+      "results": 3
+    },
+    {
+      "round": 4,
+      "reveal": true,
+      "results": 4
+    }
+  ],
+  "completed": true,
+  "transport": "local Host, no network"
+}

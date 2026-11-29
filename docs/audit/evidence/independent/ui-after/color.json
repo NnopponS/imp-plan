@@ -1,0 +1,14 @@
+{
+  "name": "Color Link guidance and first pair",
+  "stage": "after",
+  "viewport": "320×568 portrait; 568×320 landscape",
+  "steps": [
+    "Homepage → Browse games → search Color Link → Practice",
+    "Place pair disabled at zero and one endpoints → A1 and F1 → Place pair A → opponent response → Challenge available"
+  ],
+  "observations": {
+    "firstLesson": "FIELD GUIDE · 01 / 04\nPlace a pair\n\nChoose two open cells for matching endpoints. Plan a six-cell route, including both ends.",
+    "fullRules": "Full rules\n\nPlace a matching pair on any two open cells. Accept your opponent’s pair to keep playing, or challenge if the pairs cannot all connect. Every route needs at least six cells, including both endpoints. Routes use horizontal and vertical steps and never share a cell. If you challenge a connectable board, the placer wins the round. Accept six pairs to race; the first complete valid set of paths wins. Win two rounds to take the match.\n\nExactly two seats. Add links without closing the routes your opponent needs. Solo practice adds one bot.",
+    "nextPhase": "Player\n0\nBot 1\n0\n1/3\n45 s\n\nYour call. Can each pair connect in 6+ cells?\n\n+\nA\nB\nC\nD\nE\nF\n1\n2\n3\n4\n5\n6\nA\nA\nB\nB\nAccept\nChallenge"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Knight’s Tour",
+  "stage": "after",
+  "viewport": "320×568 portrait; 568×320 landscape",
+  "steps": [
+    "Homepage → Browse games → search Knight’s Tour → Practice",
+    "Start match → Enter match → accelerated count-in",
+    "Two legal knight moves → Undo once; partial best/current path retained",
+    "Keyboard Tab reached Board focus after 6 tabs",
+    "Keyboard Board focus → landscape 568×320 → Escape restores Board focus",
+    "Native puzzle clock accelerated to expiry → result card → Share result copied to isolated browser clipboard; no message sent",
+    "Rematch → new active board with no previous result",
+    "Leave room → originating catalog Practice control regained focus"
+  ],
+  "observations": {
+    "partialBoard": "Trace your tour\n5 × 5 · Open tour\n2:56\nA\nB\nC\nD\nE\n1\n2\n3\n4\n5\n1\n2\n\n2 / 25\nvisited\n\n5 legal landings.\n\nUndo step\n\nBest trail\n3 visited (best)\n\nUse arrow keys, Home or End to inspect squares. Press Enter or Space on a marked landing to move. Each square may only be visited once.\n\nHow to play\nReturn to lobby",
+    "result": "KNIGHT’S TOUR\n\nTime expired · tour incomplete\n\nNo public board snapshot for this game.\n\nShare result\nSave result image\nBrowse games\n(opens in a new tab)\nShared cards use seat numbers, not nicknames.",
+    "localClipboard": "Knight’s Tour · Imp Plan\nTime expired · tour incomplete\nhttp://127.0.0.1:4883/imp-plan/season/2/#play"
+  }
+}

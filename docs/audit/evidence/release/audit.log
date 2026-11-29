@@ -1,0 +1,134 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> mind-arena@0.1.0 test:audit
+> playwright test -c playwright.audit.config.ts --output=test-results-audit-release --reporter=line,json
+
+[1A[2K[2m[WebServer] [22m(node:676) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1A[2K[2m[WebServer] [22mnpm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+[1A[2K[2m[WebServer] [22m(node:689) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 69 tests using 1 worker
+
+[1A[2K(node:708) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:708) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[1/69] tests/audit/catalog-journeys.spec.ts:29:3 › S1-01 The Virus Game: production controls, timeout, rematch and exit
+[1A[2K[2/69] tests/audit/catalog-journeys.spec.ts:29:3 › S1-02 Cooperative Puzzle: production controls, timeout, rematch and exit
+[1A[2K[3/69] tests/audit/catalog-journeys.spec.ts:29:3 › S1-03 Rules Race: production controls, timeout, rematch and exit
+[1A[2K[4/69] tests/audit/catalog-journeys.spec.ts:29:3 › S1-04 Fragments of Memory: production controls, timeout, rematch and exit
+[1A[2K[5/69] tests/audit/catalog-journeys.spec.ts:29:3 › S1-05 Secret Number: production controls, timeout, rematch and exit
+[1A[2K[6/69] tests/audit/catalog-journeys.spec.ts:29:3 › S1-06 Word Tower: production controls, timeout, rematch and exit
+[1A[2K[7/69] tests/audit/catalog-journeys.spec.ts:29:3 › S1-07 Zoo: production controls, timeout, rematch and exit
+[1A[2K[8/69] tests/audit/catalog-journeys.spec.ts:29:3 › S1-08 Scale Game: production controls, timeout, rematch and exit
+[1A[2K[9/69] tests/audit/catalog-journeys.spec.ts:29:3 › S1-09 Laying Grass: production controls, timeout, rematch and exit
+[1A[2K[10/69] tests/audit/catalog-journeys.spec.ts:29:3 › S1-10 Montage: production controls, timeout, rematch and exit
+[1A[2K[11/69] tests/audit/catalog-journeys.spec.ts:29:3 › S1-11 Equation High-Low: production controls, timeout, rematch and exit
+[1A[2K[12/69] tests/audit/catalog-journeys.spec.ts:29:3 › S1-12 Four-Player Three in a Row: production controls, timeout, rematch and exit
+[1A[2K[13/69] tests/audit/catalog-journeys.spec.ts:29:3 › S1-13 Blind Gomoku: production controls, timeout, rematch and exit
+[1A[2K[14/69] tests/audit/catalog-journeys.spec.ts:29:3 › S1-14 Nine Men's Morris: production controls, timeout, rematch and exit
+[1A[2K[15/69] tests/audit/catalog-journeys.spec.ts:29:3 › S1-15 Hexagon: production controls, timeout, rematch and exit
+[1A[2K[16/69] tests/audit/catalog-journeys.spec.ts:29:3 › S1-16 Dice Poker: production controls, timeout, rematch and exit
+[1A[2K[17/69] tests/audit/catalog-journeys.spec.ts:29:3 › S1-17 Prison Puzzle: production controls, timeout, rematch and exit
+[1A[2K[18/69] tests/audit/catalog-journeys.spec.ts:29:3 › S1-18 Piece / Secret Chamber Unlock: production controls, timeout, rematch and exit
+[1A[2K[19/69] tests/audit/catalog-journeys.spec.ts:29:3 › S2-01 Crooked Cops / Corrupt Police: production controls, timeout, rematch and exit
+[1A[2K  1) tests/audit/catalog-journeys.spec.ts:29:3 › S2-01 Crooked Cops / Corrupt Police: production controls, timeout, rematch and exit 
+
+    TimeoutError: locator.tap: Timeout 8000ms exceeded.
+    Call log:
+    [2m  - waiting for getByRole('region', { name: 'Crooked Cops table', exact: true }).getByRole('button', { name: 'Seal stay', exact: true })[22m
+
+
+       at season2-actions.ts:14
+
+      12 |   await t.getByRole('button',{name:'Open private dossier',exact:true}).tap()
+      13 |   const phase=await t.getAttribute('data-cops-phase')
+    > 14 |   if(phase==='route')await t.getByRole('button',{name:'Seal stay',exact:true}).tap()
+         |                                                                                ^
+      15 |   else if(phase==='patrol')await t.getByRole('button',{name:'Attempt arrest here',exact:true}).tap()
+      16 |   else throw Error('Unexpected initial Cops phase: '+phase)
+      17 |   await p.clock.fastForward(1800)
+        at crookedCops (/workspace/scratch/ca8658f78d55/imp-plan-release/tests/audit/season2-actions.ts:14:80)
+        at /workspace/scratch/ca8658f78d55/imp-plan-release/tests/audit/catalog-journeys.spec.ts:97:15
+
+    Error Context: test-results-audit-release/catalog-journeys-S2-01-Cro-d595e-ls-timeout-rematch-and-exit/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-audit-release/catalog-journeys-S2-01-Cro-d595e-ls-timeout-rematch-and-exit/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-audit-release/catalog-journeys-S2-01-Cro-d595e-ls-timeout-rematch-and-exit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[1A[2K(node:1055) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:1055) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[20/69] tests/audit/catalog-journeys.spec.ts:29:3 › S2-02 Remove One: production controls, timeout, rematch and exit
+[1A[2K[21/69] tests/audit/catalog-journeys.spec.ts:29:3 › S2-03 Unknown: production controls, timeout, rematch and exit
+[1A[2K[22/69] tests/audit/catalog-journeys.spec.ts:29:3 › S2-04 Time Auction: production controls, timeout, rematch and exit
+[1A[2K[23/69] tests/audit/catalog-journeys.spec.ts:29:3 › S2-05 Halloween Monster: production controls, timeout, rematch and exit
+[1A[2K[24/69] tests/audit/catalog-journeys.spec.ts:29:3 › S2-06 Sniper Hold'em: production controls, timeout, rematch and exit
+[1A[2K[25/69] tests/audit/catalog-journeys.spec.ts:29:3 › S2-07 Treasure Island: production controls, timeout, rematch and exit
+[1A[2K[26/69] tests/audit/catalog-journeys.spec.ts:29:3 › S2-08 Triple Dice: production controls, timeout, rematch and exit
+[1A[2K[27/69] tests/audit/catalog-journeys.spec.ts:29:3 › S2-09 Balance Mancala: production controls, timeout, rematch and exit
+[1A[2K[28/69] tests/audit/catalog-journeys.spec.ts:29:3 › S2-10 Wall Go: production controls, timeout, rematch and exit
+[1A[2K[29/69] tests/audit/catalog-journeys.spec.ts:29:3 › S2-11 Doubt and Bet: production controls, timeout, rematch and exit
+[1A[2K[30/69] tests/audit/catalog-journeys.spec.ts:29:3 › S2-12 Equation Pyramid: production controls, timeout, rematch and exit
+[1A[2K[31/69] tests/audit/catalog-journeys.spec.ts:29:3 › S2-13 Big Small: production controls, timeout, rematch and exit
+[1A[2K[32/69] tests/audit/catalog-journeys.spec.ts:29:3 › S2-14 Bagh Chal: production controls, timeout, rematch and exit
+[1A[2K[33/69] tests/audit/catalog-journeys.spec.ts:29:3 › S2-15 Question and Truth: production controls, timeout, rematch and exit
+[1A[2K[34/69] tests/audit/catalog-journeys.spec.ts:29:3 › S2-16 Knight's Tour: production controls, timeout, rematch and exit
+[1A[2K[35/69] tests/audit/catalog-journeys.spec.ts:29:3 › S2-17 Hidden Well / Secret Key Challenge: production controls, timeout, rematch and exit
+[1A[2K[36/69] tests/audit/catalog-journeys.spec.ts:29:3 › S3-01 Either Or: production controls, timeout, rematch and exit
+[1A[2K[37/69] tests/audit/catalog-journeys.spec.ts:29:3 › S3-02 Count the Cubes: production controls, timeout, rematch and exit
+[1A[2K[38/69] tests/audit/catalog-journeys.spec.ts:29:3 › S3-03 Count the Rectangles: production controls, timeout, rematch and exit
+[1A[2K[39/69] tests/audit/catalog-journeys.spec.ts:29:3 › S3-04 Lay the Grass: production controls, timeout, rematch and exit
+[1A[2K[40/69] tests/audit/catalog-journeys.spec.ts:29:3 › S3-05 Memory Poker: production controls, timeout, rematch and exit
+[1A[2K[41/69] tests/audit/catalog-journeys.spec.ts:29:3 › S3-06 Mystery Stock Market: production controls, timeout, rematch and exit
+[1A[2K[42/69] tests/audit/catalog-journeys.spec.ts:29:3 › S3-07 Gem Black Market: production controls, timeout, rematch and exit
+[1A[2K[43/69] tests/audit/catalog-journeys.spec.ts:29:3 › S3-08 Auction Bingo: production controls, timeout, rematch and exit
+[1A[2K[44/69] tests/audit/catalog-journeys.spec.ts:29:3 › S3-09 Hidden Word: production controls, timeout, rematch and exit
+[1A[2K[45/69] tests/audit/catalog-journeys.spec.ts:29:3 › S3-10 Hit, Stay: production controls, timeout, rematch and exit
+[1A[2K[46/69] tests/audit/catalog-journeys.spec.ts:29:3 › S3-11 Heavy 13: production controls, timeout, rematch and exit
+[1A[2K[47/69] tests/audit/catalog-journeys.spec.ts:29:3 › S3-12 Sigil Deduction: production controls, timeout, rematch and exit
+[1A[2K[48/69] tests/audit/catalog-journeys.spec.ts:29:3 › S3-13 Piggy Bank: production controls, timeout, rematch and exit
+[1A[2K[49/69] tests/audit/catalog-journeys.spec.ts:29:3 › S3-14 Wall Go II: production controls, timeout, rematch and exit
+[1A[2K[50/69] tests/audit/catalog-journeys.spec.ts:29:3 › S3-15 Tower of Equations: production controls, timeout, rematch and exit
+[1A[2K[51/69] tests/audit/catalog-journeys.spec.ts:29:3 › S3-16 Gradation: production controls, timeout, rematch and exit
+[1A[2K[52/69] tests/audit/catalog-journeys.spec.ts:29:3 › S3-17 Piece Puzzle: production controls, timeout, rematch and exit
+[1A[2K[53/69] tests/audit/catalog-journeys.spec.ts:29:3 › S3-18 Spot the Difference: production controls, timeout, rematch and exit
+[1A[2K[54/69] tests/audit/catalog-journeys.spec.ts:29:3 › S3-19 Secret Code: production controls, timeout, rematch and exit
+[1A[2K[55/69] tests/audit/catalog-journeys.spec.ts:29:3 › S3-20 Loop Fence Puzzle: production controls, timeout, rematch and exit
+[1A[2K[56/69] tests/audit/catalog-journeys.spec.ts:29:3 › S3-21 Symmetrical Puzzle: production controls, timeout, rematch and exit
+[1A[2K[57/69] tests/audit/catalog-journeys.spec.ts:29:3 › S3-22 Flags Around the World: production controls, timeout, rematch and exit
+[1A[2K[58/69] tests/audit/catalog-journeys.spec.ts:29:3 › S3-23 Exile Rectangle Counting: production controls, timeout, rematch and exit
+[1A[2K[59/69] tests/audit/catalog-journeys.spec.ts:29:3 › S3-24 Trial of God / Divine Test: production controls, timeout, rematch and exit
+[1A[2K[60/69] tests/audit/catalog-journeys.spec.ts:29:3 › S3-25 Secret Vault: production controls, timeout, rematch and exit
+[1A[2K[61/69] tests/audit/catalog-journeys.spec.ts:29:3 › S3-26 Point Gomoku: production controls, timeout, rematch and exit
+[1A[2K[62/69] tests/audit/catalog-journeys.spec.ts:29:3 › S3-27 Card Janggi: production controls, timeout, rematch and exit
+[1A[2K[63/69] tests/audit/catalog-journeys.spec.ts:29:3 › S3-28 Color Link: production controls, timeout, rematch and exit
+[1A[2K[64/69] tests/audit/catalog-journeys.spec.ts:29:3 › S3-29 Equation Traffic Light / Equation Lights: production controls, timeout, rematch and exit
+[1A[2K[65/69] tests/audit/player-guidance.spec.ts:20:1 › practice rules explain the next step to the player who can start
+[1A[2K[66/69] tests/audit/player-guidance.spec.ts:59:1 › Color Link states the six-cell minimum before endpoint placement
+[1A[2K[67/69] tests/audit/player-guidance.spec.ts:108:1 › Loop Fence distinguishes its fixed puzzle clock from the optional match cap
+[1A[2K[68/69] tests/audit/player-guidance.spec.ts:145:3 › Knight’s Tour does not call an incomplete solo timeout a win
+[1A[2K[69/69] tests/audit/player-guidance.spec.ts:145:3 › Loop Fence Puzzle does not call an incomplete solo timeout a win
+[1A[2K  1 failed
+    tests/audit/catalog-journeys.spec.ts:29:3 › S2-01 Crooked Cops / Corrupt Police: production controls, timeout, rematch and exit 
+  68 passed (2.8m)
