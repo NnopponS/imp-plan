@@ -1,3 +1,4 @@
+import {LocalizedText} from './i18n'
 import {useEffect,useRef,useState,type CSSProperties} from 'react'
 import {fits,footprint,orient,owners,relayFilled,type Cell,type Relay,type RelayAction} from './coop-puzzle'
 import './coop-puzzle.css'
@@ -93,7 +94,7 @@ export function RelayBoard({state:g,you,name,active,hostNow,submit}:Props){
  <button type="button" aria-label="Rotate 90°" title="Rotate 90°" disabled={!canAct||!!g.fits[piece]} onClick={()=>setOrientation(o=>4*Math.floor(o/4)+(o+1)%4)}><MosaicMark tool="rotate"/></button>
  {g.reflect&&<button type="button" aria-label="Mirror tile" title="Mirror tile" disabled={!canAct||!!g.fits[piece]} onClick={()=>setOrientation(o=>(8-o%4)%4+(o<4?4:0))}><MosaicMark tool="mirror"/></button>}
  <button type="button" aria-label="Suggest fit" title="Suggest fit" disabled={!canAct||!ok} onClick={()=>submit({kind:'mark',...attempt})}><MosaicMark tool="suggest"/></button>
- {g.fits[piece]?<button type="button" aria-label={'Undo tile '+(piece+1)} title="Undo tile" disabled={!canAct||!mine} onClick={()=>submit({kind:'undo',piece})}><MosaicMark tool="undo"/>Undo</button>:
+ {g.fits[piece]?<button type="button" aria-label={'Undo tile '+(piece+1)} title="Undo tile" disabled={!canAct||!mine} onClick={()=>submit({kind:'undo',piece})}><MosaicMark tool="undo"/><LocalizedText source="Undo"/></button>:
  <button type="button" className="primary" aria-label="Place tile" disabled={!canAct||!mine||!ok} onClick={()=>submit({kind:'place',...attempt})}><MosaicMark tool="place"/>Place</button>}
  </div>
  <div className="relay-readout">{g.fits[piece]?'Tile '+(piece+1)+' placed':'Tile '+(piece+1)+' · '+(orientation%4*90)+'°'+(orientation>=4?' mirrored':'')+(anchor!==null?' · '+coordinate(anchor)+(ok?' fits':' blocked'):' · Choose a square')}</div>

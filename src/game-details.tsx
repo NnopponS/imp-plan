@@ -1,3 +1,4 @@
+import {LocalizedText,LocalizedGameGuide,gameGuideSummary,useI18n as useActionI18n,type GameGuideVariant} from './i18n'
 import {Fragment,lazy,Suspense,useEffect,useId,useLayoutEffect,useRef,useState,type ReactNode} from 'react'
 import {createPortal} from 'react-dom'
 import {ArenaGamePreview,clipFormats,previewClipURL,previewDialogIsActive,previewStartupMs,watchPreview,watchPreviewDialogs,type SaveDataConnection} from './arena-preview'
@@ -76,7 +77,7 @@ function RecordedRulePreview({game,motionOff=false}:{game:Game;motionOff?:boolea
   }
  },[game,motionOff])
  return <figure className="game-rule-preview" data-preview-motion={motionOff?'off':undefined} data-preview-loop={ready&&!motionOff?'playing':'paused'}>
-  <figcaption>Worked rules example</figcaption>
+  <figcaption><LocalizedText source="Worked rules example"/></figcaption>
   <div ref={art} className="game-rule-illustration">
    <div className="recorded-rule-clip" data-rule-playing={ready&&!motionOff||undefined}>
     <ArenaGamePreview game={game} motionOff/>
@@ -131,18 +132,20 @@ function CustomRulePreview({game,motionOff,illustration}:{game:Game;motionOff?:b
   }
  },[period,game,motionOff])
  return <figure className="game-rule-preview" data-preview-motion={motionOff?'off':undefined} data-preview-loop={playing?'playing':'paused'} data-preview-cycle={cycle}>
-  <figcaption>Worked rules example</figcaption>
+  <figcaption><LocalizedText source="Worked rules example"/></figcaption>
   <div ref={art} className="game-rule-illustration"><Fragment key={cycle}>{illustration}</Fragment></div>
  </figure>
 }
 
 export function GameDetailsDialog({game,motionOff,source,context,close,restore,compact,action,settings,illustration,party}:{game:Game;settings?:Settings;party?:boolean;illustration?:ReactNode;motionOff?:boolean;source?:string;context?:ReactNode;close:()=>void;restore:()=>void;compact?:boolean;action?:{verb:'Practice'|'Choose';run:()=>void}}){
+ const {text:_actionText,gameTitle}=useActionI18n()
  const node=useRef<HTMLDialogElement>(null)
  const closeButton=useRef<HTMLButtonElement>(null)
  const returnTo=useRef(restore)
  const title=useId()
  const [illustrated,setIllustrated]=useState(false)
- const rule=game==='auction'&&settings&&isHoldAuction(settings)?holdAuctionRules:game==='memoryPoker'&&settings?.memoryPokerMode==='episode'?episodePokerRules:tutorials[game]
+ const guideVariant:GameGuideVariant|undefined=game==='auction'&&settings&&isHoldAuction(settings)?'hold':game==='memoryPoker'&&settings?.memoryPokerMode==='episode'?'episode':game==='montage'&&!party?'practice':undefined
+ const rule=game==='auction'&&settings&&isHoldAuction(settings)?holdAuctionRules:game==='memoryPoker'&&settings?.memoryPokerMode==='episode'?episodePokerRules:game==='montage'&&!party?gameGuideSummary(game,'en','practice'):tutorials[game]
  useLayoutEffect(()=>{
   const dialog=node.current
   dialog?.showModal()
@@ -152,28 +155,28 @@ export function GameDetailsDialog({game,motionOff,source,context,close,restore,c
  return createPortal(<dialog className="game-details-modal" data-cover-sheet={compact||undefined} ref={node} aria-labelledby={title} onCancel={e=>{e.stopPropagation();e.preventDefault();close()}}>
   <header className="game-details-head">
    <GameToken game={game}/>
-   <div>{!compact&&<p className="eyebrow">Game details</p>}<h2 id={title}>{titles[game]}</h2></div>
-   <button type="button" ref={closeButton} onClick={close} aria-label="Close details">{compact?<CardMark kind="close"/>:"Close"}</button>
+   <div>{!compact&&<p className="eyebrow"><LocalizedText source="Game details"/></p>}<h2 id={title}>{gameTitle(game)}</h2></div>
+   <button type="button" ref={closeButton} onClick={close} aria-label={_actionText("Close details")}>{compact?<CardMark kind="close"/>:_actionText("Close")}</button>
   </header>
-  <TableLoadBoundary key={game} title={titles[game]}>
-   <Suspense fallback={<p className="game-details-pending" role="status">Opening the table preview…</p>}>
+  <TableLoadBoundary key={game} title={gameTitle(game)}>
+   <Suspense fallback={<p className="game-details-pending" role="status"><LocalizedText source="Opening the table preview…"/></p>}>
     <RealTablePreview game={game} motionOff={motionOff} settings={settings} party={party}/>
    </Suspense>
   </TableLoadBoundary>
-  {action&&<footer className="game-details-action"><button type="button" className="primary" aria-label={action.verb+' '+titles[game]} onClick={action.run}><CardMark kind={action.verb==='Practice'?'play':'choose'}/>{action.verb}</button></footer>}
-  {compact?<details className="game-details-rules"><summary aria-label="Rules"><CardMark kind="rules"/> How to play</summary><RuleCopy rule={rule} context={context} source={source}/></details>:
-   <section className="game-details-rules"><RuleCopy rule={rule} context={context} source={source}/></section>}
+  {action&&<footer className="game-details-action"><button type="button" className="primary" aria-label={_actionText(action.verb+' {game}',{game:gameTitle(game)})} onClick={action.run}><CardMark kind={action.verb==='Practice'?'play':'choose'}/>{_actionText(action.verb)}</button></footer>}
+  {compact?<details className="game-details-rules"><summary aria-label={_actionText("Rules")}><CardMark kind="rules"/> <LocalizedText source="How to play"/></summary><RuleCopy game={game} variant={guideVariant} rule={rule} context={context} source={source}/></details>:
+   <section className="game-details-rules"><RuleCopy game={game} variant={guideVariant} rule={rule} context={context} source={source}/></section>}
   <details className="example-rules" onToggle={event=>setIllustrated(event.currentTarget.open)}>
-   <summary><CardMark kind="rules"/> Illustrated rules</summary>
+   <summary><CardMark kind="rules"/> <LocalizedText source="Illustrated rules"/></summary>
    {illustrated&&<GameRulePreview game={game} motionOff={motionOff} illustration={illustration}/>}
   </details>
  </dialog>,document.body)
 }
 
-function RuleCopy({rule,context,source}:{rule:string;context?:ReactNode;source?:string}){
+function RuleCopy({game,variant,rule,context,source}:{game:Game;variant?:GameGuideVariant;rule:string;context?:ReactNode;source?:string}){
  return <>{context&&<div className="game-details-context">{context}</div>}
-  <h3>Rules</h3><p>{rule}</p>
-  {source&&<a className="game-context-source" href={source} target="_blank" rel="noreferrer">Show context reference</a>}</>
+  <h3><LocalizedText source="Rules"/></h3><LocalizedGameGuide game={game} variant={variant} englishRules={rule}/>
+  {source&&<a className="game-context-source" href={source} target="_blank" rel="noreferrer"><LocalizedText source="Show context reference"/></a>}</>
 }
 
 export function CardMark({kind}:{kind:'play'|'inspect'|'close'|'choose'|'rules'}){

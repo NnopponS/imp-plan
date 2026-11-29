@@ -1,3 +1,5 @@
+import {useI18n as useActionI18n} from './i18n'
+import {LocalizedText} from './i18n'
 import {useEffect,useRef,useState,type KeyboardEvent} from 'react'
 import {memoryPokerGrid,memoryPokerPeekAction,memoryPokerRounds,packMemoryPoker,rankPokerHand} from './memory-poker'
 import type {Snapshot} from './room'
@@ -89,6 +91,7 @@ export function MemoryPokerLesson({step}:{step:number}){
 }
 
 export function MemoryPokerBoard({snap,active,name,submit}:{snap:Snapshot;active:boolean;name:(id:string)=>string;submit:(action:number)=>void}){
+ const {text:_actionText}=useActionI18n()
  const poker=snap.game!.memoryPoker!
  const [selection,setSelection]=useState<number[]>([])
  const [peek,setPeek]=useState(false)
@@ -148,12 +151,12 @@ export function MemoryPokerBoard({snap,active,name,submit}:{snap:Snapshot;active
    </button>)}
   </div></div>}
   {selecting&&<div className="memory-actions">
-   <button className="primary" type="button" disabled={!interact||peekMode||choices.length!==5} onClick={lock}>Lock hand</button>
-   <button type="button" disabled={!interact||!selection.length} onClick={()=>setSelection([])}>Clear selection</button>
+   <button className="primary" type="button" disabled={!interact||peekMode||choices.length!==5} onClick={lock}><LocalizedText source="Lock hand"/></button>
+   <button type="button" disabled={!interact||!selection.length} onClick={()=>setSelection([])}><LocalizedText source="Clear selection"/></button>
    {poker.canPeek&&<button type="button" aria-pressed={peekMode} disabled={!interact} onClick={()=>setPeek(p=>!p)}>{peekMode?'Cancel peek':'Peek at one card (−1 point)'}</button>}
    <span className="memory-lock-log">{poker.submitted} / {snap.game!.seats.length} hands locked</span>
   </div>}
-  {poker.phase==='finished'&&<ul className="memory-score" aria-label="Final scores">{total.map(row=><li key={row.id}><strong>{name(row.id)}</strong><span>{scoreText(row.score)}</span></li>)}</ul>}
+  {poker.phase==='finished'&&<ul className="memory-score" aria-label={_actionText("Final scores")}>{total.map(row=><li key={row.id}><strong>{name(row.id)}</strong><span>{scoreText(row.score)}</span></li>)}</ul>}
   {current&&results(current)}
   {history.length>0&&<details className="memory-history"><summary>Earlier hands ({history.length})</summary>{[...history].reverse().map(results)}</details>}
  </section>

@@ -1,3 +1,4 @@
+import {LocalizedText} from './i18n'
 import {TableToolMark} from './engraved-tables'
 import {useEffect,useId,useState,type CSSProperties} from 'react'
 import type {Snapshot} from './room'
@@ -101,7 +102,7 @@ function ScaleAssay({menu,answer,enabled,setWeight,submit}:{menu:number[];answer
   <summary>Lock one team answer</summary>
   <div className="scale-answer-minerals" role="group" aria-label="Choose a mineral">
    <div className="scale-answer-reference">
-    <MineralIcon index={0}/><span>Brass</span><b aria-label={answer[0]+' units'}>{answer[0]}</b><small>Reference</small>
+    <MineralIcon index={0}/><span>Brass</span><b aria-label={answer[0]+' units'}>{answer[0]}</b><small><LocalizedText source="Reference"/></small>
    </div>
    {scaleNames.slice(1).map((mineral,index)=>{
     const i=index+1,value=answer[i],repeated=duplicate(value)
@@ -117,7 +118,7 @@ function ScaleAssay({menu,answer,enabled,setWeight,submit}:{menu:number[];answer
    <div className="scale-weight-heading">
     <p><strong>{activeMineral}</strong> <small>Weight tokens</small></p>
     <button type="button" className="scale-clear-weight" aria-label={`Clear ${activeMineral} weight`}
-     disabled={!enabled||!answer[selected]} onClick={()=>setWeight(selected,0)}>Clear</button>
+     disabled={!enabled||!answer[selected]} onClick={()=>setWeight(selected,0)}><LocalizedText source="Clear"/></button>
    </div>
    <div role="group" aria-label={`Weight tokens for ${activeMineral}`} className="scale-weight-tokens">
     {menu.map(value=>{

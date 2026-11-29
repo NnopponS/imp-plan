@@ -1,3 +1,4 @@
+import {LocalizedText} from './i18n'
 import {useEffect,useState} from 'react'
 import {pokerCategories,pokerRules,type PokerAction,type PokerView} from './dice-poker'
 import {PokerChip,PokerExampleDice,PokerFace,PokerFelt,PokerSeal} from './dice-poker-art'
@@ -49,10 +50,10 @@ function PrivateTray({view:v,preview,available,submit}:{view:PokerView;preview:b
    {v.phase==='draw'&&!locked&&<div className="poker-buttons">
     {legalDraw&&<button className="poker-alt" type="button" disabled={!available||!mask}
       onClick={()=>submit({kind:'reroll',mask})}>{count===1?'Reroll 1 die':count?'Reroll '+count+' dice':'Reroll selected'}</button>}
-    <button className="poker-primary" type="button" disabled={!available||!v.legal.includes('lock')} onClick={()=>submit({kind:'lock'})}>Lock hand</button>
+    <button className="poker-primary" type="button" disabled={!available||!v.legal.includes('lock')} onClick={()=>submit({kind:'lock'})}><LocalizedText source="Lock hand"/></button>
    </div>}
    {v.phase==='wager'&&!sealed&&<div className="poker-buttons">
-    <button className="poker-alt" type="button" disabled={!available||!v.legal.includes('fold')} onClick={()=>submit({kind:'fold'})}>Fold</button>
+    <button className="poker-alt" type="button" disabled={!available||!v.legal.includes('fold')} onClick={()=>submit({kind:'fold'})}><LocalizedText source="Fold"/></button>
     <button className="poker-primary" type="button" disabled={!available||(!v.legal.includes('wager')&&!v.legal.includes('ante'))}
      onClick={()=>submit({kind:v.legal.includes('ante')?'ante':'wager'})}>{v.legal.includes('ante')?'Play for your ante':'Wager 2 chips'}</button>
    </div>}
@@ -71,7 +72,7 @@ export function DicePokerBoard({view:v,you,name,active,preview=false,hostNow,rec
  return <section className="poker-table" aria-label="Dice Poker table" data-poker-phase={v.phase} data-poker-round={v.round}>
   <header className="poker-mast">
    <div><p>Original fan variant · unaired slot</p><h2>Dice Poker</h2></div>
-   <div className="poker-serial"><span>ROUND</span><strong>{number(v.round)}<sup> / {pokerRules.rounds}</sup></strong></div>
+   <div className="poker-serial"><span><LocalizedText source="ROUND"/></span><strong>{number(v.round)}<sup> / {pokerRules.rounds}</sup></strong></div>
   </header>
   <div className="poker-bar">
    <ol className="poker-steps" aria-label="Round phases">{steps.map((text,i)=><li key={text} aria-current={i===stage?'step':undefined} data-done={i<stage||undefined}><span>{i+1}</span>{text}</li>)}</ol>
@@ -90,7 +91,7 @@ export function DicePokerBoard({view:v,you,name,active,preview=false,hostNow,rec
      <p className="poker-next-note">The host can deal early. The next round also starts automatically.</p>)}
    </div>
    <aside className="poker-ledger" aria-label="Table stacks">
-    <header><small>Fictional chips only</small><Chips amount={live?v.pot:reveal?.pot??0} label={live?'in pot':reveal?.refunded?'returned':'settled'}/></header>
+    <header><small><LocalizedText source="Fictional chips only"/></small><Chips amount={live?v.pot:reveal?.pot??0} label={live?'in pot':reveal?.refunded?'returned':'settled'}/></header>
     {live?<ul>{v.seats.map((seat,i)=><li key={seat.id} data-you={seat.id===you||undefined}>
       <span className="poker-seat-number">{number(i+1)}</span><span><strong>{name(seat.id)}</strong><small>{seat.id===you?'You':seat.active?'Hand private':'Sitting out'}</small></span><Chips amount={seat.chips}/>
      </li>)}</ul>:v.standings.length>0?<section aria-label="Final chip standings"><ol>{v.standings.map(s=><li key={s.id} data-you={s.id===you||undefined}>

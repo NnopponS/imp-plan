@@ -1,40 +1,42 @@
 import {writeFileSync,mkdirSync} from 'node:fs'
-import {escapeHtml as e,firstPaint,firstPaintStyle,firstPaintRecovery} from './first-paint.mjs'
-import {entries,guidePaths,site as canonical} from './game-guides.mjs'
-const name='Imp Plan'
-const shareDescription="The Devil's Plan Fan Games"
-const shareImage=canonical+'art/imp-plan-social-v1.jpg'
-const shareImageAlt='A masked keeper at a candlelit game table, beside the Imp Plan book seal and the label Unofficial Fan Project.'
-const seasons=[['The First Plan',1],['Death Room',2],['Dead Again',3]]
-const pages=[
- {title:name+' – Unofficial The Devil’s Plan Games Online',path:'',heading:name,description:'Play '+entries.filter(g=>g.game).length+' free games inspired by The Devil’s Plan, from Blind Gomoku to Color Link. Read fan rules, practice solo, or open a private room. No account needed.'},
- ...seasons.map(([subtitle,n])=>({title:'Season '+n+': '+subtitle+' | '+name,path:'season/'+n+'/',heading:'Season '+n+': '+subtitle,description:'Explore '+name+' Season '+n+' challenges, playable fan games, and the rule index.',season:n}))
-]
-for(const {title,path,season,description} of pages){
- const data=season?entries.filter(g=>g.season===season):entries
- const content=firstPaint({data,description,season,seasons,entries})
- const location=canonical+path
- const shareTitle=season?title:name
- const html=`<!doctype html>
-<html lang="en"><head>
+import {firstPaint,firstPaintStyle,firstPaintRecovery,orderedCards} from './first-paint.mjs'
+import {appPaths,entries,games,gameSlug,guidePaths,locales,localGame,localizedPath,metadata,seasonNames,site,textFor} from './site-data.mjs'
+
+const seasons=seasonNames.map((title,i)=>[title,i+1])
+const runtimeMetadata={}
+for(const locale of locales){
+ runtimeMetadata[locale.id]={}
+ const t=(key,values)=>textFor(locale.id,key,values)
+ for(const season of [undefined,1,2,3]){
+  const path=season?'season/'+season+'/':''
+  const data=season?entries.filter(game=>game.season===season):entries
+  const count=data.filter(game=>game.game).length
+  const title=season?t('seasonTitle',{n:season,title:seasonNames[season-1]}):t('homeTitle')
+  const examples=orderedCards(data).slice(0,3).map(game=>localGame(game,locale.id).title).join(', ')
+  const description=season?t('seasonDescription',{n:season,count,examples}):t('homeDescription',{count:games.length})
+  const location=site+localizedPath(locale.id,path)
+  runtimeMetadata[locale.id][path]={title,description,url:location,language:locale.lang,og:locale.og}
+  const graph=[
+   {'@type':'WebSite','@id':site+'#website',url:site,name:'Imp Plan',inLanguage:locales.map(item=>item.lang)},
+   {'@type':'CollectionPage','@id':location+'#page',url:location,name:title,description,inLanguage:locale.lang,isPartOf:{'@id':site+'#website'},mainEntity:{'@id':location+'#games'}},
+   {'@type':'ItemList','@id':location+'#games',name:t(season?'playSeason':'pickGame'),numberOfItems:count,itemListElement:orderedCards(data).map((game,i)=>({'@type':'ListItem',position:i+1,name:localGame(game,locale.id).title,url:site+localizedPath(locale.id,'games/'+gameSlug(game)+'/')}))},
+  ]
+  const content=firstPaint({data,description,season,seasons,entries,locale:locale.id})
+  const html=`<!doctype html>
+<html lang="${locale.lang}"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${e(title)}</title><meta name="description" content="${e(description)}"><meta name="theme-color" content="#f5eee2">
-<link rel="icon" href="/art/imp-plan-mark.svg" type="image/svg+xml">
-<link rel="canonical" href="${location}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="${e(name)}">
-<meta property="og:title" content="${e(shareTitle)}"><meta property="og:description" content="${e(shareDescription)}">
-<meta property="og:url" content="${location}"><meta property="og:image" content="${shareImage}">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${e(shareImageAlt)}">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${e(shareTitle)}"><meta name="twitter:description" content="${e(shareDescription)}">
-<meta name="twitter:image" content="${shareImage}"><meta name="twitter:image:alt" content="${e(shareImageAlt)}">
+${metadata({locale:locale.id,path,title,description,graph})}
+<meta name="theme-color" content="#251d17"><link rel="icon" href="/art/imp-plan-mark.svg" type="image/svg+xml">
 <style id="imp-first-paint">
 ${firstPaintStyle}</style>
 </head><body><div id="root">${content}</div><script>${firstPaintRecovery}</script><script type="module" src="/src/main.tsx"></script></body></html>
 `
- const dir=new URL('../'+path,import.meta.url)
- mkdirSync(dir,{recursive:true});writeFileSync(new URL('index.html',dir),html)
+  const dir=new URL('../'+localizedPath(locale.id,path),import.meta.url)
+  mkdirSync(dir,{recursive:true})
+  writeFileSync(new URL('index.html',dir),html)
+ }
 }
-writeFileSync(new URL('../public/sitemap.xml',import.meta.url),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[...pages.map(p=>p.path),...guidePaths].map(path=>'  <url><loc>'+canonical+path+'</loc></url>').join('\n')+'\n</urlset>\n')
+writeFileSync(new URL('../src/locales/page-meta.json',import.meta.url),JSON.stringify(runtimeMetadata,null,2)+'\n')
+// Only canonical, published pages belong here. Avoid fabricated lastmod dates:
+// build time does not tell us when a page's substantive content last changed.
+writeFileSync(new URL('../public/sitemap.xml',import.meta.url),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[...appPaths,...guidePaths].map(path=>'  <url><loc>'+site+path+'</loc></url>').join('\n')+'\n</urlset>\n')

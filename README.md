@@ -7,8 +7,9 @@ Play solo, share a screen, or invite friends to a private table. Free, no accoun
 
 [**Play Imp Plan**](https://nnoppons.github.io/imp-plan/#play) · [Game guides](https://nnoppons.github.io/imp-plan/games/) · [Report an issue](https://github.com/NnopponS/imp-plan/issues)
 
-[![Verify on main](https://github.com/NnopponS/imp-plan/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/NnopponS/imp-plan/actions/workflows/ci.yml?query=branch%3Amain)
-[![GitHub Pages on main](https://github.com/NnopponS/imp-plan/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/NnopponS/imp-plan/actions/workflows/pages.yml?query=branch%3Amain)
+[English](https://nnoppons.github.io/imp-plan/) · [ภาษาไทย](https://nnoppons.github.io/imp-plan/th/) · [한국어](https://nnoppons.github.io/imp-plan/ko/) · [日本語](https://nnoppons.github.io/imp-plan/ja/) · [简体中文](https://nnoppons.github.io/imp-plan/zh/)
+
+[![Verification and GitHub Pages](https://github.com/NnopponS/imp-plan/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/NnopponS/imp-plan/actions/workflows/pages.yml?query=branch%3Amain)
 
 </div>
 
@@ -22,12 +23,27 @@ Play solo, share a screen, or invite friends to a private table. Free, no accoun
 
 | Mode | How to start |
 | --- | --- |
-| **Solo practice** | Find a game, choose **Practice**, then **Start match**. No nickname needed. For games with bots, choose Easy, Standard, or Hard. |
+| **Solo practice** | Find a game, choose **Play**, then **Start match**. No nickname needed. For games with bots, choose Easy, Standard, or Hard. |
 | **Private party** | Choose **Create party** and share the invite link or six-character code. Friends join with a nickname. Seat counts and bot support vary by game. |
 | **Same-device play** | Choose **Same-device play** to pass one screen between two players in Blind Gomoku, Nine Men’s Morris, Point Gomoku, or Wall Go. |
 | **Offline practice** | Open the site online once and wait for **Ready for offline practice**. Use the same browser next time. Clearing its site storage removes the saved files. |
 
-Use the [game library](https://nnoppons.github.io/imp-plan/#play) to search by title or mechanic and filter by season or venue. Open a game’s **Details** to see a worked example and its show context. Select **Pause previews** to stop gallery motion, or use your browser’s reduced-motion setting. During a match, **Board focus** hides the player rail without interrupting play. The first-visit intro is optional: choose **Skip intro** or press Escape.
+Use the [game library](https://nnoppons.github.io/imp-plan/#play) to search by English or translated title and filter by season or venue. Every card shows its supported room count and three explicit actions: **Play**, **Watch**, and **Rules**. Its title opens a shareable game guide. **Start here** offers four short introductions before the full collection, while room setup and avatar customization remain available below it.
+
+**Watch** opens an optional three-chapter preview built from the game's original art and existing rule animation, with pause, replay, chapter selection and a direct Play action. You can play without watching it. Select **Pause previews** to stop motion, or use your browser’s reduced-motion setting. Data-saving devices keep the preview still. During a match, **Board focus** hides the player rail without interrupting play. The first-visit intro is optional: choose **Skip intro** or press Escape.
+
+## Languages
+
+English, Thai, Korean, Japanese and Simplified Chinese have native language selection, localized game names and game-specific quick rules for all 64 games, shared controls, translated search aliases and individual search-readable pages. Use the language menu in the header or the in-game settings gear, including during same-device play. Your choice stays on this device; changing it does not restart your current room. Detailed worked examples and some specialist in-game text still use English and are identified as such. Word-bank games retain their current English vocabulary.
+
+- ภาษาไทย · เกมวางแผนและปริศนาที่เล่นผ่านเบราว์เซอร์ได้ ไม่ต้องสมัครบัญชี
+- 한국어 · 가입 없이 즐기는 브라우저 전략 게임과 퍼즐
+- 日本語 · 登録なしで遊べるブラウザーの戦略ゲームとパズル
+- 简体中文 · 无需注册的浏览器策略游戏与益智游戏
+
+## Stronger opponents
+
+Hard opponents in **Nine Men’s Morris**, **Unknown** and **Wall Go II** use additional tactical lookahead. Morris resolves captures before judging a position; Unknown considers public clues and immediate rival wins; Wall Go II checks the opponent’s reply, blocked positions and the room-size tiebreak. These are bounded, public-information policies, not claims of unbeatable play.
 
 ## Games by season
 
@@ -62,7 +78,11 @@ npm run test:e2e:offline
 
 Build before running the offline browser tests. Default browser tests use a controlled loopback transport. `REAL_WEBRTC=1 npm run test:e2e` attempts native WebRTC on a local signaling server; neither mode proves connections across different networks.
 
+Pull requests run type checks, the unit suite, a production build, four isolated browser-test shards and the complete offline suite. Each browser runner retains a single worker. GitHub Pages requires this same reusable verification workflow to pass before building and publishing the live site.
+
 [Architecture](docs/ARCHITECTURE.md) · [Catalog data](src/catalog.json) · [Engine](src/engine.ts) · [Test evidence](docs/PROGRESS.md) · [Preview pipeline](docs/PREVIEW-CLIPS.md)
+
+[Search and sharing](docs/DISCOVERABILITY.md) · [Broadcast differences](docs/BROADCAST_GAPS.md)
 
 ---
 

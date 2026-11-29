@@ -1,3 +1,4 @@
+import {LocalizedText,useI18n as useActionI18n} from './i18n'
 import {useRef,useState,type CSSProperties,type KeyboardEvent} from 'react'
 import {canPlace,footprint,grassRank,orient,placeCode,redraw,tradeAccept,tradeCode,tradeDecline,tradeDone,type Grass} from './grass'
 import type {GameView} from './engine'
@@ -48,6 +49,7 @@ function FieldPiece({cells,variant}:{cells:ReturnType<typeof orient>;variant:num
  </svg>
 }
 export function GrassBoard({g,you,active,name,submit}:{g:GameView;you:string;active:boolean;name:(id:string)=>string;submit:(a:number)=>void}){
+ const {text:_actionText}=useActionI18n()
  const s=g.grass as Grass,i=g.seats.indexOf(you),working=active&&!s.done&&i>=0,turn=working&&s.order[s.position]===i&&s.phase==='draft'
  const trading=!s.done&&s.phase==='trade',mayNegotiate=working&&!s.passed.includes(i)
  const [picked,setPicked]=useState(0),[spin,setSpin]=useState(0),[anchor,setAnchor]=useState<number|null>(null)
@@ -76,7 +78,7 @@ export function GrassBoard({g,you,active,name,submit}:{g:GameView;you:string;act
  </>
  return <section className="grass-table" data-grass-phase={s.done?'done':s.phase}>
   <div className="grass-phase">
-   <div className="grass-phase-copy"><span>Round <b>{s.round}</b> / {roundCount}</span>
+   <div className="grass-phase-copy"><span><LocalizedText source="Round"/> <b>{s.round}</b> / {roundCount}</span>
     <p role="status">{s.done?'Draft complete':trading?(s.passed.includes(i)?'Waiting on the table':'Trade or draft'):name(g.seats[s.order[s.position]])+' drafts next'}</p>
    </div>
    {trading&&<button className="primary grass-ready" type="button" disabled={!mayNegotiate} onClick={()=>submit(tradeDone)}><GrassIcon kind="ready"/>Ready to draft</button>}
@@ -86,7 +88,7 @@ export function GrassBoard({g,you,active,name,submit}:{g:GameView;you:string;act
     <SeatMark seat={offer.from} color={palette[offer.from]}/>{name(g.seats[offer.from])} <span aria-hidden="true">↔</span>
     <SeatMark seat={offer.to} color={palette[offer.to]}/>{name(g.seats[offer.to])} <CoinMark points={offer.points}/>{offer.points}
    </p>
-   {offer.to===i&&<div className="pact-actions"><button type="button" className="primary" disabled={!mayNegotiate} onClick={()=>submit(tradeAccept)}>Accept swap</button><button type="button" disabled={!mayNegotiate} onClick={()=>submit(tradeDecline)}>Decline swap</button></div>}
+   {offer.to===i&&<div className="pact-actions"><button type="button" className="primary" disabled={!mayNegotiate} onClick={()=>submit(tradeAccept)}><LocalizedText source="Accept swap"/></button><button type="button" disabled={!mayNegotiate} onClick={()=>submit(tradeDecline)}><LocalizedText source="Decline swap"/></button></div>}
   </div>}
   <div className="grass-scroll">
    <div className="grass-grid" role="group" aria-label="Territory board" style={{gridTemplateColumns:`repeat(${n}, minmax(24px,1fr))`}}>
@@ -114,7 +116,7 @@ export function GrassBoard({g,you,active,name,submit}:{g:GameView;you:string;act
      }])}/>
     <PactChoices label="Points offered" kind="coins" value={String(points)} choose={value=>setPoints(Number(value))}
      choices={[0,1,2].map(n=>({value:String(n),label:n+' '+(n===1?'point':'points'),face:String(n),disabled:n>(s.bonus[i]??0),art:<CoinMark points={n}/>}))}/>
-    <div className="pact-actions"><button type="button" disabled={!canOffer} onClick={()=>{if(canOffer)submit(tradeCode(targetSeat,points))}}>Offer swap</button></div>
+    <div className="pact-actions"><button type="button" disabled={!canOffer} onClick={()=>{if(canOffer)submit(tradeCode(targetSeat,points))}}><LocalizedText source="Offer swap"/></button></div>
    </fieldset>
   </details>}
   {!s.done&&s.phase==='draft'&&<>
@@ -127,14 +129,14 @@ export function GrassBoard({g,you,active,name,submit}:{g:GameView;you:string;act
    </fieldset>
    {turn&&<>
     <div className="grass-controls" role="group" aria-label="Place a tile">
-     <button type="button" aria-label="Rotate" title="Rotate" onClick={()=>setSpin(v=>Math.floor(v/4)*4+(v+1)%4)}><GrassIcon kind="rotate"/></button>
+     <button type="button" aria-label={_actionText("Rotate")} title={_actionText("Rotate")} onClick={()=>setSpin(v=>Math.floor(v/4)*4+(v+1)%4)}><GrassIcon kind="rotate"/></button>
      <button type="button" aria-label="Mirror" title="Mirror" onClick={()=>setSpin(v=>v^4)}><GrassIcon kind="mirror"/></button>
      <button className="primary grass-place" type="button" disabled={!legal||anchor===null} onClick={()=>{if(anchor!==null&&legal){submit(placeCode(tile,spin,anchor));setAnchor(null)}}}><GrassIcon kind="place"/>Place tile</button>
     </div>
     <p className="grass-placement-note" role="status">{anchor===null?'':legal?'Legal placement':'Tile must fit beside your territory without overlap.'}</p>
-    <details className="grass-disclosure grass-address"><summary>Place by coordinates</summary><div className="grass-address-fields">
-     <label>Row <select value={anchor===null?'':Math.floor(anchor/n)} onChange={e=>setAnchor(Number(e.target.value)*n+(anchor===null?0:anchor%n))}><option disabled value="">Row</option>{Array.from({length:n},(_,r)=><option key={r} value={r}>{r+1}</option>)}</select></label>
-     <label>Column <select value={anchor===null?'':anchor%n} onChange={e=>setAnchor((anchor===null?0:Math.floor(anchor/n)*n)+Number(e.target.value))}><option disabled value="">Column</option>{Array.from({length:n},(_,r)=><option key={r} value={r}>{r+1}</option>)}</select></label>
+    <details className="grass-disclosure grass-address"><summary><LocalizedText source="Place by coordinates"/></summary><div className="grass-address-fields">
+     <label><LocalizedText source="Row"/> <select value={anchor===null?'':Math.floor(anchor/n)} onChange={e=>setAnchor(Number(e.target.value)*n+(anchor===null?0:anchor%n))}><option disabled value=""><LocalizedText source="Row"/></option>{Array.from({length:n},(_,r)=><option key={r} value={r}>{r+1}</option>)}</select></label>
+     <label><LocalizedText source="Column"/> <select value={anchor===null?'':anchor%n} onChange={e=>setAnchor((anchor===null?0:Math.floor(anchor/n)*n)+Number(e.target.value))}><option disabled value=""><LocalizedText source="Column"/></option>{Array.from({length:n},(_,r)=><option key={r} value={r}>{r+1}</option>)}</select></label>
      </div></details>
     <details className="grass-disclosure grass-options"><summary>Draft options</summary>
      <div className="pact-actions">

@@ -1,3 +1,5 @@
+import {useI18n as useActionI18n} from './i18n'
+import {LocalizedText} from './i18n'
 import type {ReactNode} from 'react'
 import {isDuel,type GameView} from './engine'
 import type {Snapshot} from './room'
@@ -30,15 +32,16 @@ function TableMark({kind}:{kind:RoundMark|ActionMark}){
 
 // Give existing turn captions a quiet marker without adding another row to the board.
 export function RoundHeading({game,you,active,children}:{game:GameView,you:string,active:boolean,children:ReactNode}){
- if(game.done&&game.seats.length===1&&(game.game==='knight'||game.fence))return <h2>{resultLabel(game).label}</h2>
+ const {text}=useActionI18n()
+ if(game.done&&game.seats.length===1&&(game.game==='knight'||game.fence))return <h2>{text(resultLabel(game).label)}</h2>
  const hasTurn=['point','morris','bagh','mancala'].includes(game.game)
  if(!hasTurn||game.done)return <h2>{children}</h2>
  const mark:RoundMark=!active?'paused':!game.seats.includes(you)?'watch':game.turn===you?'move':'wait'
- return <h2 className="round-heading" aria-live="polite" aria-atomic="true"><span data-round-mark={mark}><TableMark kind={mark}/></span><span>{active?children:'Controls paused'}</span></h2>
+ return <h2 className="round-heading" aria-live="polite" aria-atomic="true"><span data-round-mark={mark}><TableMark kind={mark}/></span><span>{active?typeof children==='string'?text(children):children:text('Controls paused')}</span></h2>
 }
 
 export function ReturnToLobby({active,onReturn}:{active:boolean,onReturn:()=>void}){
- return <button className="match-action match-return" type="button" disabled={!active} onClick={onReturn}><TableMark kind="lobby"/>Return to lobby</button>
+ return <button className="match-action match-return" type="button" disabled={!active} onClick={onReturn}><TableMark kind="lobby"/><LocalizedText source="Return to lobby"/></button>
 }
 
 function TableSeal({kind}:{kind:ResultMark}){
@@ -112,44 +115,47 @@ function resultLabel(g:GameView):{mark:ResultMark,label:string}{
 }
 
 export function PointScores({game,name,active}:{game:GameView,name:SeatName,active:boolean}){
- return <ul className="point-scoreboard" role="list" aria-label="Point Gomoku scores">{game.seats.map((seat,i)=><li key={seat} data-side={i} data-current={active&&!game.done&&seat===game.turn||undefined}>
-  <PointBowl side={i}/><span>{name(seat)}</span><strong>{scoreFormat.format(game.scores[i])} <small>pts</small></strong>
+ const {text:_actionText}=useActionI18n()
+ return <ul className="point-scoreboard" role="list" aria-label={_actionText("Point Gomoku scores")}>{game.seats.map((seat,i)=><li key={seat} data-side={i} data-current={active&&!game.done&&seat===game.turn||undefined}>
+  <PointBowl side={i}/><span>{name(seat)}</span><strong>{scoreFormat.format(game.scores[i])} <small><LocalizedText source="pts"/></small></strong>
  </li>)}</ul>
 }
 
 export function LeagueStandings({snap,name}:{snap:Snapshot,name:SeatName}){
+ const {text:_actionText}=useActionI18n()
  if(snap.game?.game==='auction'||snap.fixtures.length<2||!snap.seriesDone)return null
  const scores=snap.seats.map(s=>({id:s.id,played:0,points:0}))
  for(const f of snap.fixtures)if(!f.expired)for(const s of scores)if(f.sides.includes(s.id)){s.played++;if(f.winner===s.id)s.points++;else if(!f.winner)s.points+=0.5}
  const rows=scores.filter(s=>s.played>0).map(s=>({...s,average:s.points/s.played})).sort((a,b)=>b.average-a.average)
  if(rows.length===0)return null
- return <section className="league-ledger" aria-label="League standings"><h3>League standings</h3>
+ return <section className="league-ledger" aria-label={_actionText("League standings")}><h3><LocalizedText source="League standings"/></h3>
   <ol role="list">{rows.map(s=>{
    const rank=rows.findIndex(r=>r.average===s.average)+1
-   return <li key={s.id}><b className="league-rank"><span className="sr">Rank </span>{rank}</b><span>{name(s.id)}</span><strong>{scoreFormat.format(s.average)} <small>pts / leg</small></strong></li>
+   return <li key={s.id}><b className="league-rank"><span className="sr"><LocalizedText source="Rank"/> </span>{rank}</b><span>{name(s.id)}</span><strong>{scoreFormat.format(s.average)} <small><LocalizedText source="pts / leg"/></small></strong></li>
   })}</ol>
  </section>
 }
 
 export function MatchRecord({snap,name,active,onExport,onReturn,onNext,folio}:{snap:Snapshot,name:SeatName,active:boolean,onExport?:()=>void,onReturn?:()=>void,onNext?:()=>void;folio?:ReactNode}){
+ const {text:_actionText,t}=useActionI18n()
  if(!snap.game?.done)return null
  const expired=snap.matchClock?.expired
  const {mark,label}=expired?{mark:'closed' as const,label:'Match time expired'}:resultLabel(snap.game)
  const knight=expired?null:knightPrintData(snap.game)
- const repeat=onNext&&<button className="match-action primary" type="button" disabled={!active} onClick={onNext}><TableMark kind={snap.seriesDone?'rematch':'next'}/>{snap.seriesDone?'Rematch':'Next leg'}</button>
- return <section className={'match-record'+(knight?' knight-match-record':'')} aria-label="Match record" data-board-result tabIndex={-1}>
-  {knight?<><div className="match-record-imprint"><TableSeal kind={mark}/><h3>Match record{folio}</h3></div><KnightResultPrint result={knight}/></>:<div className="match-record-imprint"><TableSeal kind={mark}/><div><h3>Match record{folio}</h3>{expired&&<small>No winner or league points for this game.</small>}</div></div>}
+ const repeat=onNext&&<button className="match-action primary" type="button" disabled={!active} onClick={onNext}><TableMark kind={snap.seriesDone?'rematch':'next'}/>{_actionText(snap.seriesDone?'Rematch':'Next leg')}</button>
+ return <section className={'match-record'+(knight?' knight-match-record':'')} aria-label={_actionText("Match record")} data-board-result tabIndex={-1}>
+  {knight?<><div className="match-record-imprint"><TableSeal kind={mark}/><h3><LocalizedText source="Match record"/>{folio}</h3></div><KnightResultPrint result={knight}/></>:<div className="match-record-imprint"><TableSeal kind={mark}/><div><h3><LocalizedText source="Match record"/>{folio}</h3>{expired&&<small><LocalizedText source="No winner or league points for this game."/></small>}</div></div>}
   <ResultPresentation key={snap.match} game={snap.game} name={name} label={label} expired={expired}/>
-  {!expired&&snap.game.symmetry?.results&&<section className="league-ledger" aria-label="Symmetrical Puzzle standings"><h4>Standings</h4>
+  {!expired&&snap.game.symmetry?.results&&<section className="league-ledger" aria-label={_actionText("Symmetrical Puzzle standings")}><h4><LocalizedText source="Standings"/></h4>
    <ol role="list">{snap.game.symmetry.results.map(({seat,rank,score})=><li key={seat}>
-    <b className="league-rank"><span className="sr">Rank </span>{rank}</b><span>{name(seat)}</span>
-    <strong>{score.solved?'Solved · '+symmetryTimeFormat.format((score.elapsedMs??0)/1000)+' s':score.partial+' matching '+(score.partial===1?'tile':'tiles')}</strong>
+    <b className="league-rank"><span className="sr"><LocalizedText source="Rank"/> </span>{rank}</b><span>{name(seat)}</span>
+    <strong>{score.solved?t('Solved · {time} s',{time:symmetryTimeFormat.format((score.elapsedMs??0)/1000)}):t('{count} matching tiles',{count:score.partial})}</strong>
    </li>)}</ol>
   </section>}
   <LeagueStandings snap={snap} name={name}/>
   <div className="match-record-actions">
    {knight&&<><KnightResultImageActions key={snap.match} result={knight}/>{repeat}</>}
-   {!expired&&onExport&&<button className="match-action" type="button" aria-description="Save a detailed local JSON file, including player names." onClick={onExport}><TableMark kind="export"/>Export result</button>}
+   {!expired&&onExport&&<button className="match-action" type="button" aria-description={t("Save a detailed local JSON file, including player names.")} onClick={onExport}><TableMark kind="export"/><LocalizedText source="Export result"/></button>}
    {onReturn&&<ReturnToLobby active={active} onReturn={onReturn}/>}
    {!knight&&repeat}
   </div>

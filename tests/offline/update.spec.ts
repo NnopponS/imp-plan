@@ -5,7 +5,7 @@ import {preview} from 'vite'
 
 const dist=new URL('../../dist/',import.meta.url)
 const scopePath='/imp-plan/'
-const pages=['index.html',...[1,2,3].map(n=>'season/'+n+'/index.html')]
+const pages=['','th/','ko/','ja/','zh/'].flatMap(locale=>[locale+'index.html',...[1,2,3].map(n=>locale+'season/'+n+'/index.html')])
 const releaseTag=/<meta name="imp-plan-release" content="[0-9a-f]{64}">/
 const digest=(s:string)=>createHash('sha256').update(s)
 const read=(asset:string)=>readFileSync(new URL(asset,dist),'utf8')

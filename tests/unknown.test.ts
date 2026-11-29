@@ -157,3 +157,50 @@ it('awards the center to a legally pushed rival rather than the mover',()=>{
  expect(next.cubes.map(c=>c.cell)).toEqual([23,24])
  expect(next.trace.at(-1)).toMatchObject({pushed:{seat:'1',stop:24,exiled:false}})
 })
+
+it('hard cube play avoids giving a pushed rival an immediate winning turn',()=>{
+ const s=unknownStart(['a','b'],3,0,20_000)
+ s.round=7
+ s.cubes=s.cubes.map((cube,i)=>({...cube,cell:i===0?37:30,
+  faces:i===0?['violet','green','gold','blue','red','white']:['blue','gold','red','white','green','violet']}))
+ const rivalWins=(state:UnknownState):boolean=>state.end?state.winner==='b':state.seats[state.turn]!=='b'?false:
+  unknownChoices(state,'b').some(action=>{
+   const after=unknownAct(state,'b',action,0)!
+   return after.end?after.winner==='b':after.seats[after.turn]==='b'&&rivalWins(after)
+  })
+ // Advancing north pushes B from 30 to 23: B can then roll into 24.
+ expect(rivalWins(unknownAct(s,'a','north',0)!)).toBe(true)
+ const projection=unknownView(s,'a'),before=structuredClone(s)
+ const action=unknownBot(projection,19,'hard')
+ expect(action).toBe('east')
+ expect(rivalWins(unknownAct(s,'a',action,0)!)).toBe(false)
+ expect(unknownBot(projection,19,'hard')).toBe(action)
+ expect(s).toEqual(before)
+})
+
+it('hard cube decisions do not depend on laws absent from the player projection',()=>{
+ const first=unknownStart(['a','b'],17,0,20_000,()=>0)
+ const other=unknownStart(['a','b'],17,0,20_000,()=>1)
+ const a=unknownView(first,'a'),b=unknownView(other,'a')
+ expect(first.laws).not.toEqual(other.laws)
+ expect(a).toEqual(b)
+ expect(unknownBot(a,733,'hard')).toBe(unknownBot(b,733,'hard'))
+})
+
+it.each([2,6,12])('finishes hard cube play at %i seats without duplicate cells or illegal rolls',count=>{
+ for(let deal=0;deal<8;deal++){
+  let selector=0
+  let s=unknownStart(Array.from({length:count},(_,i)=>'seat'+i),17,0,20_000,n=>(deal>>>selector++)%n)
+  for(let step=0;!s.end&&step<=count*20;step++){
+   const seat=s.seats[s.turn],projected=unknownView(s,seat)
+   const action=unknownBot(projected,733,'hard')
+   expect(projected.allowed).toContain(action)
+   const next=unknownAct(s,seat,action,0)
+   expect(next).not.toBeNull()
+   s=next!
+   expect(new Set(s.cubes.map(c=>c.cell)).size).toBe(count)
+   expect(s.cubes.every(c=>new Set(c.faces).size===6)).toBe(true)
+  }
+  expect(s.end).not.toBeNull()
+ }
+})

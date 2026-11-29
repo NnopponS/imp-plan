@@ -1,9 +1,11 @@
+import {LocalizedText,useI18n as useActionI18n} from './i18n'
 import React,{useEffect,useState} from 'react'
 import {buyer,candidates,contactAction,guessAction,ticketNames} from './secret'
 import {PactChoices,SeatMark,TicketMark,type PactChoice} from './pact-tokens'
 import type {Snapshot} from './room'
 export {BaghBoard} from './bagh-ui'
 export function SecretBoard({snap,active,submit,name}:{snap:Snapshot,active:boolean,submit:(a:number)=>void,name:(s:string)=>string}){
+ const {text:_actionText}=useActionI18n()
  const g=snap.game!,v=g.secret!,i=g.seats.indexOf(snap.you)
  const [other,setOther]=useState('')
  const [ticket,setTicket]=useState(0)
@@ -46,7 +48,7 @@ export function SecretBoard({snap,active,submit,name}:{snap:Snapshot,active:bool
    </form>
    {v.offers.length>0&&<div className="pact-offers" aria-label="Contact offers">{v.offers.map(o=>o.to===i?
     <button className="pact-offer-button" key={o.from+':'+o.to} type="button" disabled={!seated||!v.tickets[o.ticket]} onClick={()=>submit(contactAction(i,o.from,o.ticket))}>
-     <TicketMark ticket={o.ticket}/> Accept {ticketNames[o.ticket]} from {name(g.seats[o.from])}
+     <TicketMark ticket={o.ticket}/> <LocalizedText source="Accept"/> {ticketNames[o.ticket]} from {name(g.seats[o.from])}
     </button>:<span className="pact-thread" key={o.from+':'+o.to}><TicketMark ticket={o.ticket}/> Awaiting {name(g.seats[o.to])} · {ticketNames[o.ticket]}</span>)}</div>}
   </section>}
   {!g.done&&v.phase==='guess'&&<>{v.locked?<p role="status">Guesses locked · {v.submitted}/{g.seats.length} submitted.</p>:<section className="pact-board" data-pact="secret" aria-label="Final guesses">
@@ -66,7 +68,7 @@ export function SecretBoard({snap,active,submit,name}:{snap:Snapshot,active:bool
     <div className="pact-actions"><button type="submit" className="primary" disabled={!canGuess}>Lock guesses</button></div>
    </form>
   </section>}</>}
-  <section className="secret-notebook" aria-label="Private notebook"><h3>Private notebook</h3>{v.clues.length?<ul>{v.clues.map(c=><li key={c.round+':'+c.other}>Round {c.round} · {name(g.seats[c.other])} · {ticketNames[c.ticket]} = <strong>{c.result}</strong></li>)}</ul>:<p>No contacts yet.</p>}
+  <section className="secret-notebook" aria-label={_actionText("Private notebook")}><h3><LocalizedText source="Private notebook"/></h3>{v.clues.length?<ul>{v.clues.map(c=><li key={c.round+':'+c.other}><LocalizedText source="Round"/> {c.round} · {name(g.seats[c.other])} · {ticketNames[c.ticket]} = <strong>{c.result}</strong></li>)}</ul>:<p>No contacts yet.</p>}
    <details><summary>{q.length} possible own numbers before considering all players jointly</summary><p>{q.join(', ')||'None'}</p></details></section>
   {v.reveal&&<div className="scores">{g.seats.map((s,j)=><div key={s}><span>{name(s)}</span><strong>{g.scores[j]} points</strong><small>Number: {v.reveal![j]}</small></div>)}</div>}
  </div>

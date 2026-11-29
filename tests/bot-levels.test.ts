@@ -26,9 +26,9 @@ import {bigSmallBot} from '../src/big-small'
 import {diceBot} from '../src/triple-dice'
 import {botThreeRow} from '../src/three-row'
 import {expect,it} from 'vitest'
-import {botAction,minSeats,playGemMarket,playZoo,playVirus,playCrookedCops,playRulesRace,playQuestionTruth,playEitherOr,playCardJanggi,playMysteryMarket,playDicePoker,playSniper,playHitStay,playTreasureIsland,playPiggy,playHiddenWord,playUnknown,playDoubtBet,playEquationTower,playGradation,move,playBigSmall,playEquationHighLow,playColorLink,playHeavy13,playThreeRow,playTripleDice,playAuctionBingo,start,titles,view,type BotLevel,type Game} from '../src/engine'
+import {botAction,minSeats,playGemMarket,playZoo,playVirus,playCrookedCops,playRulesRace,playQuestionTruth,playEitherOr,playCardJanggi,playMysteryMarket,playDicePoker,playSniper,playHitStay,playTreasureIsland,playPiggy,playHiddenWord,playUnknown,playDoubtBet,playEquationTower,playGradation,move,playBigSmall,playEquationHighLow,playColorLink,playHeavy13,playThreeRow,playTripleDice,playAuctionBingo,start,titles,view,type BotLevel,type Game,type State} from '../src/engine'
 import {colorLinkBot} from '../src/color-link'
-import {Host,decode,defaults,humanOnly} from '../src/room'
+import {Host,decode,defaults,humanOnly,type Command} from '../src/room'
 import {buyer,contactAction,guessAction} from "../src/secret"
 
 const levels:BotLevel[]=['easy','normal','hard']
@@ -60,6 +60,68 @@ it('hard Blind Gomoku reconstructs a threat from public moves rather than readin
  expect(botAction(v,'b',g.publicMoves,711,'normal')).not.toBe(4)
  expect(g.board[4]).toBe('')
 })
+
+it('hard Morris blocks a lethal sliding mill before pursuing its own flying threat',()=>{
+ const g=start('morris',['a','b'],25_000,0)
+ g.placed=[9,9]
+ for(const cell of [0,7,13])g.board[cell]='a'
+ for(const cell of [12,15,17,19])g.board[cell]='b'
+ const winsThisTurn=(s:State,seat:string):boolean=>s.done?s.winner===seat:view(s,seat).legal.some(action=>{
+  const after=move(s,seat,action,0)!
+  return after.done?after.winner===seat:after.capture&&after.seats[after.turn]===seat&&winsThisTurn(after,seat)
+ })
+ // The old one-move policy flew to 8. B then slides 19→16 and removes A's
+ // third stone. Search must see both the mill and its mandatory capture.
+ const exposed=move(g,'a',{from:0,to:8},0)!
+ expect(winsThisTurn(exposed,'b')).toBe(true)
+ const before=structuredClone(g),projected=view(g,'a')
+ const action=botAction(projected,'a',[],7,'hard')!
+ expect(action).toMatchObject({to:16})
+ expect(winsThisTurn(move(g,'a',action,0)!,'b')).toBe(false)
+ expect(botAction(projected,'a',[],7,'hard')).toEqual(action)
+ expect(g).toEqual(before)
+})
+
+it('projects Morris placement and draw counters as independent public data',()=>{
+ const g=start('morris',['a','b'],25_000,0)
+ g.placed=[7,8];g.quiet=49;g.history={once:1,twice:2}
+ const own=view(g,'a').morris!,observer=view(g,'observer').morris!
+ expect(own).toEqual({placed:[7,8],quiet:49,repetitions:{twice:2}})
+ expect(observer).toEqual(own)
+ own.placed[0]=9;own.repetitions.twice=3
+ expect(g.placed).toEqual([7,8])
+ expect(g.history).toEqual({once:1,twice:2})
+ expect(view(start('blind',['a','b'],25_000,0),'a').morris).toBeNull()
+})
+
+it('completes host-driven hard-bot replays for every AI-capable catalog table',()=>{
+ const games=(Object.keys(titles) as Game[]).filter(game=>!humanOnly(game))
+ expect(games).toHaveLength(41)
+ for(const game of games){
+  let clock=1000,request=0
+  // Tower's one-person workshop is deliberately human controlled. Exercise
+  // its competitive bot mode with two seats instead of inventing solo AI.
+  const h=new Host('Replay',()=>clock,game!=='equationTower')
+  const send=(command:Command)=>h.command('host','replay-'+request++,h.rev,command)
+  expect(send({kind:'config',settings:{...h.settings,game,botLevel:'hard'}}),game).toBeNull()
+  if(game==='equationTower')expect(send({kind:'bot'}),game).toBeNull()
+  // White-box replay setup: simulate the host's normally human seat with its
+  // bot policy. Keep this fixture seam out of the production room API.
+  const replaySeats=Reflect.get(h,'seats') as {id:string;bot:boolean;ready:boolean}[]
+  expect(replaySeats.map(seat=>seat.id)).toEqual(h.snapshot('host')!.seats.map(seat=>seat.id))
+  for(const seat of replaySeats){seat.bot=true;seat.ready=true}
+  expect(send({kind:'start'}),game).toBeNull()
+  for(let tick=0;tick<1600&&!h.game?.done;tick++){
+   clock+=1000
+   // Big Small deliberately waits for a human to acknowledge each reveal.
+   if(h.game?.bigSmall?.stage.phase==='reveal')expect(send({kind:'big-small',match:h.match,
+    step:h.game.bigSmall.step,action:{kind:'advance'}}),game).toBeNull()
+   h.tick()
+  }
+  expect(h.game?.done,game).toBe(true)
+  expect(h.game?.scores.every(Number.isFinite),game).toBe(true)
+ }
+},20_000)
 
 it('the selected level actually changes host-driven auction bids, not only the label',()=>{
  const host=(botLevel:BotLevel)=>{

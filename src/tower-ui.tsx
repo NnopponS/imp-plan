@@ -1,3 +1,4 @@
+import {LocalizedText} from './i18n'
 import {useEffect,useState,type CSSProperties} from 'react'
 import {applyTowerStep,packTower,towerHeight,type TowerEdit} from './tower'
 import type {Snapshot} from './room'
@@ -63,7 +64,7 @@ export function TowerBoard({snap,active,name,submit}:{snap:Snapshot,active:boole
   <header className="tower-mast">
    <TowerEngraving/>
    <div className="tower-mast-copy">
-    <p className="tower-imprint"><span aria-hidden="true">◆</span> Season I <i aria-hidden="true"/> Fan mode</p>
+    <p className="tower-imprint"><span aria-hidden="true">◆</span> Season I <i aria-hidden="true"/> <LocalizedText source="Fan mode"/></p>
     <h2>{g.done?t.score.passed?'Tower cleared':'Tower closed':'Build the word tower'}</h2>
    </div>
    <div className="tower-metrics">
@@ -75,11 +76,11 @@ export function TowerBoard({snap,active,name,submit}:{snap:Snapshot,active:boole
   <div className="tower-console">
    <p className="tower-turn" role="status" data-active={enabled}>
     {g.done?<>Team score: <strong>{t.score.valid} / {t.columns.length} words</strong> · {t.score.used} / {t.tiles.length} tiles used.</>:
-     enabled?<><strong>Your turn.</strong> <span>{edits.length} / 2 edits staged.</span></>:<strong>{name(g.turn)}’s turn.</strong>}
+     enabled?<><strong><LocalizedText source="Your turn."/></strong> <span>{edits.length} / 2 edits staged.</span></>:<strong>{name(g.turn)}’s turn.</strong>}
    </p>
    {!g.done&&<div className="tower-actions">
-    <button type="button" disabled={!can(0)} onClick={()=>put(0)}>Return tile</button>
-    <button type="button" disabled={!enabled||(!edits.length&&selected===null)} onClick={()=>{setEdits([]);setSelected(null)}}>Clear edits</button>
+    <button type="button" disabled={!can(0)} onClick={()=>put(0)}><LocalizedText source="Return tile"/></button>
+    <button type="button" disabled={!enabled||(!edits.length&&selected===null)} onClick={()=>{setEdits([]);setSelected(null)}}><LocalizedText source="Clear edits"/></button>
     <button type="button" className="primary" disabled={!enabled} onClick={()=>{submit(packTower(edits));setSelected(null);setEdits([])}}>{edits.length?'Commit turn':'Pass turn'}</button>
    </div>}
   </div>
@@ -91,7 +92,7 @@ export function TowerBoard({snap,active,name,submit}:{snap:Snapshot,active:boole
     </div>
    </section>
    <section className="tower-board" aria-label="Word towers">
-    <header className="tower-station"><h3><TowerGlyph kind="tower"/>Word towers</h3><span>Read top to bottom</span></header>
+    <header className="tower-station"><h3><TowerGlyph kind="tower"/>Word towers</h3><span><LocalizedText source="Read top to bottom"/></span></header>
     <div className="tower-columns" data-dense={columns.length>3} style={{'--tower-count':columns.length} as CSSProperties}>
      {columns.map((col,i)=><section className="tower-column" aria-label={'Word column '+(i+1)} key={i}>
       <h3>{String(i+1).padStart(2,'0')} <span>{col.length} / {towerHeight}</span></h3>
@@ -105,9 +106,9 @@ export function TowerBoard({snap,active,name,submit}:{snap:Snapshot,active:boole
    {!g.done&&<ul className="tower-moves" aria-label="Available edits">
     <li><TowerGlyph kind="add"/><span>Tile + tower</span></li>
     <li><TowerGlyph kind="swap"/><span>Two tiles swap</span></li>
-    <li><TowerGlyph kind="return"/><span>Return to rack</span></li>
+    <li><TowerGlyph kind="return"/><span><LocalizedText source="Return to rack"/></span></li>
    </ul>}
-   <details><summary>How to play</summary>
+   <details><summary><LocalizedText source="How to play"/></summary>
     <p>Build distinct words in the given theme and use every letter. Read each word from top to bottom. You share four minutes and a limited number of turns.</p>
     <p>On your turn, choose a tile, then select a tower’s + to add it, another tile to swap, or Return tile to put a tower tile back in the rack. You can stage up to two edits. Nothing is shared until you commit.</p>
    </details>

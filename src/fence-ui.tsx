@@ -1,3 +1,4 @@
+import {LocalizedText} from './i18n'
 import {useEffect,useMemo,useRef,useState} from 'react'
 import {fenceGeometry,fenceSide} from './fence'
 import type {Snapshot} from './room'
@@ -109,7 +110,7 @@ export function FenceBoard({snap,active,name,submit}:{snap:Snapshot,active:boole
   </div>
   <details className="fence-clues"><summary><Glyph kind="ledger"/>Read clues as text</summary>
    <p>Use arrow keys to move between edges, then Enter or Space to mark one.</p>
-   <ol>{Array.from({length:fenceSide},(_,r)=><li key={r}>Row {r+1}: {f.clues.slice(fenceSide*r,fenceSide*(r+1)).map((n,c)=>'Column '+(c+1)+' '+(n??'blank')).join(', ')}</li>)}</ol>
+   <ol>{Array.from({length:fenceSide},(_,r)=><li key={r}><LocalizedText source="Row"/> {r+1}: {f.clues.slice(fenceSide*r,fenceSide*(r+1)).map((n,c)=>'Column '+(c+1)+' '+(n??'blank')).join(', ')}</li>)}</ol>
   </details>
   {results&&<ol className="fence-results">{results.map(({id,points,elapsed})=><li key={id}><strong>{name(id)}</strong><span>{elapsed===null?points+' net clues':(elapsed/1000).toFixed(2)+' s · solved'}</span></li>)}</ol>}
  </section>

@@ -1,3 +1,4 @@
+import {LocalizedText,useI18n as useActionI18n} from './i18n'
 import {useEffect,useState} from 'react'
 import {virusActionNames,virusRoleNames,virusRoleRules,virusRules,type VirusAction,type VirusView} from './virus-game'
 import './virus-game.css'
@@ -26,8 +27,8 @@ export function VirusBoard(props:Props){
    {left!==null&&<div className="virus-clock" role="timer" aria-label="Order time remaining" data-urgent={left<=5||undefined}>{String(Math.floor(left/60)).padStart(2,'0')}:{String(left%60).padStart(2,'0')}</div>}
   </header>
   {t.phase==='done'?<section className="virus-results" aria-label="Result and Pieces"><p role="status">{t.report.at(-1)?.detail}</p>
-   <h4>Fictional Pieces</h4>
-   <table><thead><tr><th scope="col">Seat</th><th scope="col">Role revealed</th><th scope="col">Pieces</th></tr></thead>
+   <h4><LocalizedText source="Fictional Pieces"/></h4>
+   <table><thead><tr><th scope="col"><LocalizedText source="Seat"/></th><th scope="col"><LocalizedText source="Role revealed"/></th><th scope="col">Pieces</th></tr></thead>
     <tbody>{t.results?.map(r=><tr key={r.seat} data-you={r.seat===you||undefined}><th scope="row">{r.number}. {name(r.seat)}</th><td>{virusRoleNames[r.role]}{r.key?' · Key':''}</td><td>{r.pieces}</td></tr>)}</tbody>
    </table>
   </section>:<div className="virus-columns">
@@ -69,6 +70,7 @@ function Ring({t,you,name}:{t:VirusView;you:string;name:Props['name']}){
  </svg>
 }
 function Orders({table:t,you,name,send,active}:Props){
+ const {text:_actionText}=useActionI18n()
  const [mode,setMode]=useState<VirusAction['kind']|null>(null)
  const [target,setTarget]=useState<number|null>(null)
  const mine=t.mine
@@ -92,12 +94,12 @@ function Orders({table:t,you,name,send,active}:Props){
     onClick={()=>{setMode(kind);setTarget(null)}}>{virusActionNames[kind]}</button>)}</div>
    {option&&needs&&<fieldset><legend>Choose a numbered seat</legend><div className="virus-targets">{option.targets.map(({seat,index})=><button type="button" key={seat} aria-pressed={index===target} disabled={!active}
     aria-label={'Seat '+(index+1)+': '+name(seat)} onClick={()=>setTarget(index)}><b>{index+1}</b> {name(seat)}</button>)}</div></fieldset>}
-   <button type="button" className="primary" disabled={!canSend} onClick={lock}>Seal order</button>
+   <button type="button" className="primary" disabled={!canSend} onClick={lock}><LocalizedText source="Seal order"/></button>
   </div>}
   {mine.order&&<p className="virus-status" role="status">Sealed: {virusActionNames[mine.order.kind]}. Waiting for the table.</p>}
   {!mine.options.length&&!mine.order&&<p className="virus-status" role="status">{t.board.find(r=>r.id===you)?.exit?'Your seat retired. Watch the rest of the match.':'The council is resolving orders.'}</p>}
-  {(mine.check||mine.leads.length>0)&&<div className="virus-findings" aria-label="Private findings"><h4>Private findings</h4>
-   {mine.check&&<p>Round {mine.check.round} · Status check: <b>{mine.check.marked?'Marked':'Clear'}</b></p>}
-   {mine.leads.slice().reverse().map(({seat,role,round})=><p key={round}>Round {round} · {name(seat)}: <b>{virusRoleNames[role]}</b></p>)}</div>}
+  {(mine.check||mine.leads.length>0)&&<div className="virus-findings" aria-label={_actionText("Private findings")}><h4><LocalizedText source="Private findings"/></h4>
+   {mine.check&&<p><LocalizedText source="Round"/> {mine.check.round} · Status check: <b>{mine.check.marked?'Marked':'Clear'}</b></p>}
+   {mine.leads.slice().reverse().map(({seat,role,round})=><p key={round}><LocalizedText source="Round"/> {round} · {name(seat)}: <b>{virusRoleNames[role]}</b></p>)}</div>}
  </section>
 }

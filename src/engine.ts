@@ -63,7 +63,11 @@ export const titles={gemMarket:'Gem Black Market',zoo:'Zoo',sigilDeduction:'Sigi
 export const tutorials=tutorialCopy
 export const mills=[[0,1,2],[3,4,5],[6,7,8],[9,10,11],[12,13,14],[15,16,17],[18,19,20],[21,22,23],[0,9,21],[3,10,18],[6,11,15],[1,4,7],[16,19,22],[8,12,17],[5,13,20],[2,14,23]]
 export const points=[[0,0],[3,0],[6,0],[1,1],[3,1],[5,1],[2,2],[3,2],[4,2],[0,3],[1,3],[2,3],[4,3],[5,3],[6,3],[2,4],[3,4],[4,4],[1,5],[3,5],[5,5],[0,6],[3,6],[6,6]]
-const neighbors=(a:number,b:number)=>mills.some(m=>Math.abs(m.indexOf(a)-m.indexOf(b))===1&&m.includes(a)&&m.includes(b))
+const morrisNeighbors=Array.from({length:24},(_,a)=>[...new Set(mills.flatMap(line=>{
+ const at=line.indexOf(a)
+ return at<0?[]:[line[at-1],line[at+1]].filter((b):b is number=>b!==undefined)
+}))])
+const neighbors=(a:number,b:number)=>morrisNeighbors[a]?.includes(b)??false
 export type State={game:Game,gemMarket:GemMarketState|null,zoo:ZooState|null,sigilDeduction:SigilState|null,halloweenMonster:MonsterMatch|null,crookedCops:CopsState|null,virusGame:VirusState|null,rulesRace:Race|null,chamberUnlock:ChamberState|null,hiddenWell:Well|null,questionTruth:TruthState|null,mysteryMarket:MarketState|null,eitherOr:EitherState|null,sniperHoldem:SniperState|null,prisonPuzzle:Prison|null,cardJanggi:JanggiState|null,dicePoker:PokerState|null,secretVault:Vault|null,hitStay:HitState|null,treasureIsland:IslandState|null,piggyBank:PiggyBank|null,doubtBet:DoubtState|null,equationTower:EquationTower|null,coopPuzzle:Relay|null,gradation:Gradation|null,bigSmall:BigSmallState|null,auctionBingo:BingoState|null,tripleDice:DiceState|null,hiddenWord:HiddenState|null,unknown:UnknownState|null,flags:FlagsState|null,threeRow:ThreeRowState|null,timeHold:TimeHold|null,equationHighLow:EquationState|null,seats:string[],board:string[],blindCovers:(BlindCover|null)[]|null,turn:number,capture:boolean,placed:number[],winner:string|null,done:boolean,round:number,deadline:number,window:number,bids:Record<string,number>,scores:number[],credits:number[],last:number[]|null,plies:number,quiet:number,history:Record<string,number>,publicMoves:number[],hands:Record<string,Card[]>,seed:number,paths:Record<string,number[]>,knightBestPaths:Record<string,number[]>,tour:number[],size:TourSize,closed:boolean,reached:Record<string,number>,reveal:{round:number,winner:string|null}|null,puzzleStage:'study'|'answer',spent:number[],opened:number,mancala:Mancala|null,bagh:Bagh|null,secret:Secret|null,grass:Grass|null,divine:Divine|null,equations:Equations|null,codeLock:CodeLock|null,pyramid:Pyramid|null,fragments:Fragments|null,spot:Spot|null,scale:Scale|null,fence:Fence|null,tower:Tower|null,piece:Piece|null,memoryPoker:MemoryPoker|null,memoryDuel:MemoryDuelState|null,wallGo:WallGo|null,wallGo2:WallGo2|null,montage:Montage|null,heavy13:Heavy13|null,colorLink:ColorLink|null,symmetry:Readonly<Record<string,SymmetryBoard>>|null}
 type BoardAction=number|{from:number,to:number}
 export type Action=BoardAction|string
@@ -949,7 +953,7 @@ export function view(g:State,seat:string,now=g.timeHold?.lastHostAt??g.memoryDue
  const flagView=g.flags?flagsView(g.flags,seat):null
  if(flagView?.phase==='study'&&flagView.deadline!==null&&now>=flagView.deadline)flagView.study=[]
  const hiddenWell=g.hiddenWell?wellView(g.hiddenWell,seat):null
-  return {gemMarket:g.gemMarket?gemView(g.gemMarket,seat):null,zoo:g.zoo?zooView(g.zoo,seat):null,sigilDeduction:g.sigilDeduction?sigilView(g.sigilDeduction,seat,host):null,halloweenMonster:g.halloweenMonster?monsterView(g.halloweenMonster,seat):null,crookedCops:g.crookedCops?copsView(g.crookedCops,seat):null,virusGame:g.virusGame?virusView(g.virusGame,seat):null,rulesRace:g.rulesRace?raceView(g.rulesRace,seat):null,chamberUnlock:g.chamberUnlock?chamberView(g.chamberUnlock,seat):null,hiddenWell,questionTruth:g.questionTruth?truthView(g.questionTruth,seat):null,mysteryMarket:g.mysteryMarket?marketView(g.mysteryMarket,seat):null,eitherOr:g.eitherOr?eitherView(g.eitherOr,seat,now):null,sniperHoldem:g.sniperHoldem?sniperView(g.sniperHoldem,seat,host):null,prisonPuzzle:g.prisonPuzzle?prisonView(g.prisonPuzzle,seat):null,cardJanggi:g.cardJanggi?janggiView(g.cardJanggi,seat):null,dicePoker:g.dicePoker?pokerView(g.dicePoker,seat,host):null,secretVault:g.secretVault?vaultView(g.secretVault,seat):null,hitStay:g.hitStay?hitView(g.hitStay,seat):null,treasureIsland:g.treasureIsland?islandView(g.treasureIsland,seat):null,piggyBank:g.piggyBank?piggyView(g.piggyBank,seat):null,equationTower:g.equationTower?equationTowerView(g.equationTower,seat):null,doubtBet:g.doubtBet?doubtView(g.doubtBet,seat):null,equationHighLow:g.equationHighLow?highLowView(g.equationHighLow,seat):null,coopPuzzle:g.coopPuzzle,gradation:g.gradation?gradationView(g.gradation,seat):null,bigSmall:g.bigSmall?bigSmallView(g.bigSmall,seat):null,auctionBingo:g.auctionBingo?bingoView(g.auctionBingo,seat):null,tripleDice:g.tripleDice?diceView(g.tripleDice,seat):null,hiddenWord:g.hiddenWord?hiddenView(g.hiddenWord,seat):null,unknown:g.unknown?unknownView(g.unknown,seat):null,flags:flagView,threeRow:g.threeRow?threeRowView(g.threeRow,seat):null,symmetry,...(knightResultPath===undefined?{}:{knightResultPath}),...(knightElapsedMs===undefined?{}:{knightElapsedMs}),colorLink:g.colorLink?colorLinkView(g.colorLink):null,heavy13:g.heavy13?{...heavy13View(g.heavy13,seat),slot:heavy13Slot(g.heavy13)}:null,timeHold:g.timeHold?timeHoldView(g.timeHold,seat,now):null,puzzle,montage:g.montage?montageView(g.montage,seat):null,wallGo:g.wallGo?wallGoView(g.wallGo):null,wallGo2:g.wallGo2?wallGo2View(g.wallGo2,seat):null,memoryDuel:g.memoryDuel?memoryDuelView(g.memoryDuel,seat,now):null,memoryPoker:g.memoryPoker?memoryPokerView(g.memoryPoker,seat,now):null,piece:g.piece?pieceView(g.piece):null,tower:g.tower?towerView(g.tower,g.done):null,fence:g.fence?fenceView(g.fence,seat,g.done):null,scale:g.scale?scaleView(g.scale,g.done):null,spot:g.spot?spotView(g.spot,seat,g.done):null,fragments:g.fragments?fragmentView(g.fragments,g.round,g.done,now>=g.deadline):null,pyramid:g.pyramid?pyramidView(g.pyramid,seat):null,codeLock:g.codeLock?codeView(g.codeLock,g.seats.indexOf(seat),g.done):null,equations:g.equations?equationView(g.equations,g.seats.indexOf(seat)):null,divine:g.divine?divineView(g.divine,seat):null,grass:g.grass,bagh:g.bagh,secret:g.secret?secretView(g.secret,g.seats.indexOf(seat),g.done):null,mancala:g.mancala,game:g.game,seats:g.seats,board:g.board.map(v=>g.game==='blind'&&!g.done&&v?'?':v),blindCovers:g.blindCovers?.slice()??null,turn:g.seats[g.turn],capture:g.capture,done:g.done,winner:g.winner,round:g.round,deadline:g.gemMarket?g.gemMarket.deadline:g.sigilDeduction?('deadline' in g.sigilDeduction.phase?g.sigilDeduction.phase.deadline:null):g.halloweenMonster?g.halloweenMonster.deadline:g.crookedCops?g.crookedCops.phase==='done'?null:g.crookedCops.deadline:g.rulesRace?g.rulesRace.deadline:g.secretVault?(g.done?null:g.deadline):g.hitStay?(g.hitStay.phase.kind==='turn'?g.hitStay.phase.deadline:null):g.unknown?g.unknown.end?null:g.unknown.deadline:g.auctionBingo?g.auctionBingo.deadline:g.gradation?g.gradation.deadline:g.heavy13?g.heavy13.deadline:g.montage?g.montage.nextAt:!g.timeHold&&(simultaneous(g.game)||g.game==='piece'||(g.wallGo||g.wallGo2)&&!g.done)?g.deadline:null,mine:g.timeHold?null:g.bids[seat]??null,submitted:g.timeHold?0:Object.keys(g.bids).length,credits:g.timeHold?[]:g.credits,scores:scores.map(s=>s/720720),last:g.timeHold?null:g.last,legal:legal(g,seat),hand:g.game==='remove'&&!g.done?g.hands[seat]??[]:[],path:g.game==='knight'?g.paths[seat]??[]:[],size:g.size,closed:g.closed,reveal:g.reveal}
+  return {morris:g.game==='morris'?{placed:[...g.placed],quiet:g.quiet,repetitions:Object.fromEntries(Object.entries(g.history).filter(([,count])=>count>1))}:null,gemMarket:g.gemMarket?gemView(g.gemMarket,seat):null,zoo:g.zoo?zooView(g.zoo,seat):null,sigilDeduction:g.sigilDeduction?sigilView(g.sigilDeduction,seat,host):null,halloweenMonster:g.halloweenMonster?monsterView(g.halloweenMonster,seat):null,crookedCops:g.crookedCops?copsView(g.crookedCops,seat):null,virusGame:g.virusGame?virusView(g.virusGame,seat):null,rulesRace:g.rulesRace?raceView(g.rulesRace,seat):null,chamberUnlock:g.chamberUnlock?chamberView(g.chamberUnlock,seat):null,hiddenWell,questionTruth:g.questionTruth?truthView(g.questionTruth,seat):null,mysteryMarket:g.mysteryMarket?marketView(g.mysteryMarket,seat):null,eitherOr:g.eitherOr?eitherView(g.eitherOr,seat,now):null,sniperHoldem:g.sniperHoldem?sniperView(g.sniperHoldem,seat,host):null,prisonPuzzle:g.prisonPuzzle?prisonView(g.prisonPuzzle,seat):null,cardJanggi:g.cardJanggi?janggiView(g.cardJanggi,seat):null,dicePoker:g.dicePoker?pokerView(g.dicePoker,seat,host):null,secretVault:g.secretVault?vaultView(g.secretVault,seat):null,hitStay:g.hitStay?hitView(g.hitStay,seat):null,treasureIsland:g.treasureIsland?islandView(g.treasureIsland,seat):null,piggyBank:g.piggyBank?piggyView(g.piggyBank,seat):null,equationTower:g.equationTower?equationTowerView(g.equationTower,seat):null,doubtBet:g.doubtBet?doubtView(g.doubtBet,seat):null,equationHighLow:g.equationHighLow?highLowView(g.equationHighLow,seat):null,coopPuzzle:g.coopPuzzle,gradation:g.gradation?gradationView(g.gradation,seat):null,bigSmall:g.bigSmall?bigSmallView(g.bigSmall,seat):null,auctionBingo:g.auctionBingo?bingoView(g.auctionBingo,seat):null,tripleDice:g.tripleDice?diceView(g.tripleDice,seat):null,hiddenWord:g.hiddenWord?hiddenView(g.hiddenWord,seat):null,unknown:g.unknown?unknownView(g.unknown,seat):null,flags:flagView,threeRow:g.threeRow?threeRowView(g.threeRow,seat):null,symmetry,...(knightResultPath===undefined?{}:{knightResultPath}),...(knightElapsedMs===undefined?{}:{knightElapsedMs}),colorLink:g.colorLink?colorLinkView(g.colorLink):null,heavy13:g.heavy13?{...heavy13View(g.heavy13,seat),slot:heavy13Slot(g.heavy13)}:null,timeHold:g.timeHold?timeHoldView(g.timeHold,seat,now):null,puzzle,montage:g.montage?montageView(g.montage,seat):null,wallGo:g.wallGo?wallGoView(g.wallGo):null,wallGo2:g.wallGo2?wallGo2View(g.wallGo2,seat):null,memoryDuel:g.memoryDuel?memoryDuelView(g.memoryDuel,seat,now):null,memoryPoker:g.memoryPoker?memoryPokerView(g.memoryPoker,seat,now):null,piece:g.piece?pieceView(g.piece):null,tower:g.tower?towerView(g.tower,g.done):null,fence:g.fence?fenceView(g.fence,seat,g.done):null,scale:g.scale?scaleView(g.scale,g.done):null,spot:g.spot?spotView(g.spot,seat,g.done):null,fragments:g.fragments?fragmentView(g.fragments,g.round,g.done,now>=g.deadline):null,pyramid:g.pyramid?pyramidView(g.pyramid,seat):null,codeLock:g.codeLock?codeView(g.codeLock,g.seats.indexOf(seat),g.done):null,equations:g.equations?equationView(g.equations,g.seats.indexOf(seat)):null,divine:g.divine?divineView(g.divine,seat):null,grass:g.grass,bagh:g.bagh,secret:g.secret?secretView(g.secret,g.seats.indexOf(seat),g.done):null,mancala:g.mancala,game:g.game,seats:g.seats,board:g.board.map(v=>g.game==='blind'&&!g.done&&v?'?':v),blindCovers:g.blindCovers?.slice()??null,turn:g.seats[g.turn],capture:g.capture,done:g.done,winner:g.winner,round:g.round,deadline:g.gemMarket?g.gemMarket.deadline:g.sigilDeduction?('deadline' in g.sigilDeduction.phase?g.sigilDeduction.phase.deadline:null):g.halloweenMonster?g.halloweenMonster.deadline:g.crookedCops?g.crookedCops.phase==='done'?null:g.crookedCops.deadline:g.rulesRace?g.rulesRace.deadline:g.secretVault?(g.done?null:g.deadline):g.hitStay?(g.hitStay.phase.kind==='turn'?g.hitStay.phase.deadline:null):g.unknown?g.unknown.end?null:g.unknown.deadline:g.auctionBingo?g.auctionBingo.deadline:g.gradation?g.gradation.deadline:g.heavy13?g.heavy13.deadline:g.montage?g.montage.nextAt:!g.timeHold&&(simultaneous(g.game)||g.game==='piece'||(g.wallGo||g.wallGo2)&&!g.done)?g.deadline:null,mine:g.timeHold?null:g.bids[seat]??null,submitted:g.timeHold?0:Object.keys(g.bids).length,credits:g.timeHold?[]:g.credits,scores:scores.map(s=>s/720720),last:g.timeHold?null:g.last,legal:legal(g,seat),hand:g.game==='remove'&&!g.done?g.hands[seat]??[]:[],path:g.game==='knight'?g.paths[seat]??[]:[],size:g.size,closed:g.closed,reveal:g.reveal}
 }
 export type GameView=ReturnType<typeof view>
 /** Uses the current seat's view, public move order, and a dedicated policy seed.
@@ -1026,7 +1030,7 @@ export function botAction(v:GameView,seat:string,observed:number[]=[],seed=0,lev
   const i=a as number
   return 100*pointGain(v.board,i,seat)+93*pointGain(v.board,i,v.seats[1-index])+pointWeight(i,v,seat)
  })
- if(v.game==='morris')return bestAction(v.legal,a=>morrisAdvanced(a,v,seat))
+ if(v.game==='morris')return morrisSearch(v,seat)
  return
 }
 function normalBotAction(v:GameView,seat:string,observed:number[],seed:number):Action|undefined{
@@ -1135,21 +1139,64 @@ function pointGain(board:string[],i:number,seat:string){
  }
  return score
 }
-function morrisAdvanced(a:BoardAction,v:GameView,seat:string){
- const board=[...v.board], other=v.seats.find(s=>s!==seat)!
- const i=typeof a==='number'?a:a.to
- if(v.capture)board[i]=''
- else{
-  if(typeof a==='object')board[a.from]=''
-  board[i]=seat
+/** Hard Morris searches whole turns, including the compulsory capture after a
+ * mill. Forecasts use the actual move reducer, so flying, protected mills,
+ * immobility and the quiet-turn draw are adjudicated exactly as in play.
+ * Only public board/counter information enters the reconstructed position.
+ * Iterative deepening retains the last fully searched horizon; a fixed 8,000
+ * generated-position budget bounds browser work without clock cutoffs. */
+function morrisSearch(v:GameView,seat:string):BoardAction|undefined{
+ const side=v.seats.indexOf(seat),other=v.seats[1-side]
+ const counters=v.morris
+ if(!counters)return v.legal[0]
+ const initial:State={...start('morris',v.seats,0,0),board:[...v.board],turn:side,
+  placed:[...counters.placed],capture:v.capture,quiet:counters.quiet,history:{...counters.repetitions}}
+ const evaluate=(s:State)=>{
+  if(s.done)return s.winner===null?0:s.winner===seat?100_000:-100_000
+  const mine=own(s,seat),theirs=own(s,other)
+  const lines=(player:string,rival:string)=>mills.reduce((score,line)=>{
+   if(line.some(i=>s.board[i]===rival))return score
+   return score+[0,1,10,18][line.filter(i=>s.board[i]===player).length]
+  },0)
+  const mobility=(pieces:number[],player:number)=>s.placed[player]<9?0:pieces.reduce((n,from)=>
+   n+s.board.filter((cell,to)=>!cell&&(pieces.length===3||neighbors(from,to))).length,0)
+  return 100*((mine.length+9-s.placed[side])-(theirs.length+9-s.placed[1-side]))+
+   lines(seat,other)-lines(other,seat)+2*(mobility(mine,side)-mobility(theirs,1-side))
  }
- const lineScore=(player:string,rival:string)=>mills.reduce((score,m)=>{
-  if(m.some(j=>board[j]===rival))return score
-  const n=m.filter(j=>board[j]===player).length
-  return score+[0,1,14,0][n]
- },0)
- const newMill=!v.capture&&inMill(board,i)
- return Number(newMill)*100+lineScore(seat,other)-2*lineScore(other,seat)+morrisWeight(a,v,seat)/100
+ const exhausted=Symbol('morris-search-budget')
+ let nodes=0
+ const ordered=(s:State)=>legal(s,s.seats[s.turn]).map(action=>{
+  if(++nodes>8_000)throw exhausted
+  const state=move(s,s.seats[s.turn],action,0)!
+  return {action,state,value:evaluate(state)}
+ }).sort((a,b)=>(s.turn===side?b.value-a.value:a.value-b.value))
+ const search=(s:State,depth:number,alpha:number,beta:number,ply:number):number=>{
+  if(s.done){const value=evaluate(s);return value===0?0:value-Math.sign(value)*ply}
+  // A horizon never cuts a mill before its mandatory capture is resolved.
+  if(depth<=0&&!s.capture)return evaluate(s)
+  const maximize=s.turn===side
+  let score=maximize?-Infinity:Infinity
+  for(const {state} of ordered(s)){
+   const result=search(state,depth-Number(state.turn!==s.turn),alpha,beta,ply+1)
+   if(maximize){score=Math.max(score,result);alpha=Math.max(alpha,score)}
+   else{score=Math.min(score,result);beta=Math.min(beta,score)}
+   if(alpha>=beta)break
+  }
+  return Number.isFinite(score)?score:evaluate(s)
+ }
+ let choice=v.legal[0]
+ for(let depth=1;depth<=4;depth++){
+  let best=-Infinity,candidate=choice
+  try{
+   for(const {action,state} of ordered(initial)){
+    const score=search(state,depth-Number(state.turn!==side),best,Infinity,1)
+    if(score>best){best=score;candidate=action}
+   }
+   choice=candidate
+   if(best>99_000)break
+  }catch(error){if(error!==exhausted)throw error;break}
+ }
+ return choice
 }
 function mancalaAdvanced(s:Mancala,seat:number,legal:BoardAction[]){
  const n=s.points.length,len=s.pits.length

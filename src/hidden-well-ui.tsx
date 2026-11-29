@@ -1,3 +1,4 @@
+import {LocalizedText,useI18n as useActionI18n} from './i18n'
 import {useEffect,useId,useState} from 'react'
 import {base} from './brand'
 import {MatchCountdown} from './match-countdown'
@@ -44,6 +45,7 @@ function CanalChart({route,enabled,send}:{route:NonNullable<WellView['route']>;e
 }
 
 export function HiddenWellBoard({view,you,name,active,preview,hostNow,receivedAt,submit}:{view:WellView;you:string;name:(id:string)=>string;active:boolean;preview?:boolean;hostNow:number;receivedAt?:number;submit:(a:WellAction)=>void}){
+ const {text:_actionText}=useActionI18n()
  const title=useId(),levelKey=useId(),flowKey=useId()
  const [order,setOrder]=useState<Glyph[]>([]),[level,setLevel]=useState('1'),[flow,setFlow]=useState('1')
  const {phase,route}=view
@@ -53,7 +55,7 @@ export function HiddenWellBoard({view,you,name,active,preview,hostNow,receivedAt
  const range=(v:string)=>/^[1-9]$/.test(v)
  const hintOk=can&&view.hintAvailable&&view.deadline!==null&&view.deadline-hostNow>wellRules.hintCostMs
  return <section className="hidden-well" aria-labelledby={title} data-well-phase={phase}>
-  <header className="well-head"><div><p className="well-kicker">Fan puzzle <span aria-hidden="true">✦</span> Atlas descent</p><h2 id={title}>Hidden Well descent</h2></div>
+  <header className="well-head"><div><p className="well-kicker"><LocalizedText source="Fan puzzle"/> <span aria-hidden="true">✦</span> Atlas descent</p><h2 id={title}>Hidden Well descent</h2></div>
    {!preview&&view.deadline!==null&&<MatchCountdown deadline={view.deadline} hostNow={hostNow} receivedAt={receivedAt} active={active}/>}</header>
   <ol className="well-stages" aria-label="Galleries">{['Sigils','Gauges','Canals','Key'].map((s,i)=><li key={s} data-cleared={i<phase} aria-current={i===phase?'step':undefined}><b>{i+1}</b>{s}</li>)}</ol>
   {view.closed?<div className="well-finish">
@@ -97,8 +99,8 @@ export function HiddenWellBoard({view,you,name,active,preview,hostNow,receivedAt
      {view.hint&&<p role="note" aria-label="Private hint" aria-live="polite">{view.hint}</p>}</div>}
    </div>
   </div>}
-  {!view.closed&&view.coop&&view.actor&&!preview&&<div className="well-turn"><span>{view.actor===you?'Your shared turn':name(view.actor)+' is acting'}</span>{view.turnDeadline!==null&&<TurnTimer deadline={view.turnDeadline} hostNow={hostNow} receivedAt={receivedAt}/>}<button type="button" disabled={!can} onClick={()=>submit({kind:'pass'})}>Pass turn</button></div>}
-  {view.results&&!view.coop&&view.results.length>1&&<div className="well-standing" role="group" aria-label="Final standings"><h3>Final standings</h3><ol>
+  {!view.closed&&view.coop&&view.actor&&!preview&&<div className="well-turn"><span>{view.actor===you?'Your shared turn':name(view.actor)+' is acting'}</span>{view.turnDeadline!==null&&<TurnTimer deadline={view.turnDeadline} hostNow={hostNow} receivedAt={receivedAt}/>}<button type="button" disabled={!can} onClick={()=>submit({kind:'pass'})}><LocalizedText source="Pass turn"/></button></div>}
+  {view.results&&!view.coop&&view.results.length>1&&<div className="well-standing" role="group" aria-label={_actionText("Final standings")}><h3><LocalizedText source="Final standings"/></h3><ol>
    {view.results.map(r=><li key={r.seat}><b>#{r.rank} {name(r.seat)}</b><span>{r.stages===4?'Key recovered':r.stages+' galleries cleared'}{r.adjustedMs!==null?' · '+(r.adjustedMs/1000).toFixed(2)+' s':''}</span></li>)}
   </ol></div>}
  </section>

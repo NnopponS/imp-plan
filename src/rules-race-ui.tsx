@@ -1,3 +1,4 @@
+import {LocalizedText} from './i18n'
 import {useEffect,useState} from 'react'
 import {describeRaceRule,raceEffects,raceEffectLabels,racePublic,racePublicLabels,racePublicRules,racePieces,raceRules,raceSubjects,raceSubjectLabels,raceTriggers,raceTriggerLabels,type RaceRule,type RaceView,type RaceAction} from './rules-race'
 import './rules-race.css'
@@ -20,7 +21,7 @@ function Clock({deadline,hostNow,receivedAt,preview,active}:Pick<Props,'hostNow'
  },[active,preview,deadline])
  if(deadline===null)return null
  const seconds=Math.max(0,Math.ceil((deadline-hostNow-(preview?0:Math.max(0,now-(receivedAt??origin))))/1000))
- return <div className="rr-clock" role="timer" aria-label="Phase seconds remaining"><small>PHASE CLOCK</small><strong>{active?seconds+'s':'Paused'}</strong></div>
+ return <div className="rr-clock" role="timer" aria-label="Phase seconds remaining"><small><LocalizedText source="PHASE CLOCK"/></small><strong>{active?seconds+'s':'Paused'}</strong></div>
 }
 function Track({v,name,you}:{v:RaceView;name:Props['name'];you:string}){
  return <section className="rr-track" aria-label="Race track">
@@ -59,12 +60,12 @@ function Actions({v,you,name,disabled,submit}:{v:RaceView;you:string;name:Props[
  if(v.phase==='market')return <fieldset className="rr-actions" disabled={disabled}>
   <legend>02 · Personal rule exchange</legend>
   <p>Offer your rule for theirs. They can see your offer before choosing; nobody else sees the text.</p>
-  <div className="rr-action-row">{choose}<button type="button" className="rr-primary" disabled={selected<0} onClick={()=>submit({kind:'offer',to:selected})}>Offer swap</button><button type="button" onClick={()=>submit({kind:'skip'})}>Skip exchange</button></div>
+  <div className="rr-action-row">{choose}<button type="button" className="rr-primary" disabled={selected<0} onClick={()=>submit({kind:'offer',to:selected})}><LocalizedText source="Offer swap"/></button><button type="button" onClick={()=>submit({kind:'skip'})}>Skip exchange</button></div>
  </fieldset>
  if(v.phase==='reply')return <fieldset className="rr-actions" disabled={disabled}>
   <legend>02 · Reply to a swap</legend>
   <p>{v.offer?.rule?describeRaceRule(v.offer.rule):'An offer is waiting.'}</p>
-  <div className="rr-action-row"><button type="button" className="rr-primary" onClick={()=>submit({kind:'reply',accept:true})}>Accept swap</button><button type="button" onClick={()=>submit({kind:'reply',accept:false})}>Decline swap</button></div>
+  <div className="rr-action-row"><button type="button" className="rr-primary" onClick={()=>submit({kind:'reply',accept:true})}><LocalizedText source="Accept swap"/></button><button type="button" onClick={()=>submit({kind:'reply',accept:false})}><LocalizedText source="Decline swap"/></button></div>
  </fieldset>
  if(v.phase==='office')return <fieldset className="rr-actions" disabled={disabled}>
   <legend>04 · Office on space {r.pos}</legend>

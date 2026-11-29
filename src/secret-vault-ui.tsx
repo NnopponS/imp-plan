@@ -1,3 +1,4 @@
+import {LocalizedText} from './i18n'
 import {useId,useRef,useState} from 'react'
 import {base} from './brand'
 import {MatchCountdown} from './match-countdown'
@@ -38,7 +39,7 @@ export function SecretVaultBoard({view,active,preview,hostNow,receivedAt,submit}
  const result=view.result
  return <section className="secret-vault" aria-labelledby={title} data-vault-phase={view.phase} data-vault-result={result??undefined}>
   <header className="vault-head">
-   <div><p className="vault-overline">Fan puzzle <span aria-hidden="true">◆</span> Hidden stage</p><h2 id={title}>Secret Vault chamber</h2></div>
+   <div><p className="vault-overline"><LocalizedText source="Fan puzzle"/> <span aria-hidden="true">◆</span> Hidden stage</p><h2 id={title}>Secret Vault chamber</h2></div>
    {!preview&&view.deadline!==null&&<MatchCountdown deadline={view.deadline} hostNow={hostNow} receivedAt={receivedAt} active={active}/>}
   </header>
   {result?<div className="vault-finale">
@@ -80,7 +81,7 @@ export function SecretVaultBoard({view,active,preview,hostNow,receivedAt,submit}
       setGuess('')
       codeField.current?.focus()
      }}>
-      <label htmlFor={codeLabel}>Four-digit code</label>
+      <label htmlFor={codeLabel}><LocalizedText source="Four-digit code"/></label>
       <input ref={codeField} id={codeLabel} inputMode="numeric" autoComplete="off" maxLength={4} pattern="[0-9]{4}" disabled={!open} value={guess} placeholder="····"
        onChange={event=>setGuess(event.target.value.replace(/[^0-9]/g,'').slice(0,4))}/>
       <button type="submit" disabled={!open||needsMarks||guess.length!==4} className="vault-primary">Unlock cabinet</button>

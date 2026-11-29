@@ -1,3 +1,4 @@
+import {LocalizedText,useI18n} from './i18n'
 import {useId,useLayoutEffect,useRef} from 'react'
 import type {Command,RematchView} from './room'
 import './rematch-consent.css'
@@ -12,6 +13,7 @@ function ReplayMark(){
 }
 
 function RematchInvitation({name,table,reply}:{name:string,table:string,reply:(vote:Reply)=>void}){
+ const {t}=useI18n()
  const element=useRef<HTMLDialogElement>(null),title=useId(),description=useId()
  useLayoutEffect(()=>{
   const node=element.current
@@ -26,13 +28,13 @@ function RematchInvitation({name,table,reply}:{name:string,table:string,reply:(v
  return <dialog ref={element} className="rematch-dialog" aria-labelledby={title} aria-describedby={description}
    onCancel={event=>{event.preventDefault();reply('decline')}}>
   <header className="rematch-heading">
-   <ReplayMark/><div><p>{name}</p><h2 id={title}>Rematch invitation</h2></div>
+   <ReplayMark/><div><p>{name}</p><h2 id={title}><LocalizedText source="Rematch invitation"/></h2></div>
   </header>
   <div className="rematch-message">
-   <p id={description}>Play {table} again in this room? The board resets only if everyone agrees.</p>
+   <p id={description}>{t('Play {table} again in this room? The board resets only if everyone agrees.',{table})}</p>
    <div className="rematch-choices">
-    <button type="button" autoFocus onClick={()=>reply('decline')}>Decline</button>
-    <button type="button" className="primary" onClick={()=>reply('accept')}>Accept</button>
+    <button type="button" autoFocus onClick={()=>reply('decline')}><LocalizedText source="Decline"/></button>
+    <button type="button" className="primary" onClick={()=>reply('accept')}><LocalizedText source="Accept"/></button>
    </div>
   </div>
  </dialog>
@@ -40,19 +42,20 @@ function RematchInvitation({name,table,reply}:{name:string,table:string,reply:(v
 
 export function RematchConsent({match,view,active,you,table,name,send}:{match:string,view:RematchView|undefined,active:boolean,you:string,
  table:string,name:(id:string)=>string,send:(command:Command)=>void}){
+ const {t,text:translate}=useI18n()
  if(!active||view?.status==='ready')return null
  if(view?.status==='pending'){
   const vote=(answer:Reply)=>send({kind:'rematch-vote',match,offer:view.offer,answer})
   if(!view.yours)return <RematchInvitation key={view.offer} name={name(view.from)} table={table} reply={vote}/>
   return <div className="rematch-note">
-   <p role="status">Waiting for consent · {view.accepted} of {view.total} accepted.</p>
-   {view.from===you&&<button type="button" onClick={()=>vote('cancel')}>Cancel request</button>}
+   <p role="status">{t('Waiting for consent · {accepted} of {total} accepted.',{accepted:view.accepted,total:view.total})}</p>
+   {view.from===you&&<button type="button" onClick={()=>vote('cancel')}><LocalizedText source="Cancel request"/></button>}
   </div>
  }
  const text=view?.status==='offline'?'A player is offline. Wait for everyone to reconnect before asking for a rematch.':
-  view?.status==='closed'?view.reason==='declined'&&view.by?name(view.by)+' declined the rematch.':
+  view?.status==='closed'?view.reason==='declined'&&view.by?t('{name} declined the rematch.',{name:name(view.by)}):
    view.reason==='roster'?'A connection changed. The rematch was cancelled.':
    view.reason==='expired'?'The rematch invitation expired.':'The rematch invitation was cancelled.':
    'Rematch invitations need everyone to use a current version of the game.'
- return <div className="rematch-note"><p role="status">{text}</p></div>
+ return <div className="rematch-note"><p role="status">{translate(text)}</p></div>
 }

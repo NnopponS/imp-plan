@@ -1,3 +1,4 @@
+import {LocalizedText} from './i18n'
 import {useEffect,useState} from 'react'
 import type {GradationView} from './gradation'
 import {GradationGauge,GradationSluice,GradationWeight as Weight} from './gradation-figures'
@@ -17,7 +18,7 @@ function Register({row,compact=false}:{row:Round;compact?:boolean}){
    {g?<><div className="grad-public-pair" role="img" aria-label={'Copper '+g.values[0]+', Jade '+g.values[1]}>
      <Weight value={g.values[0]} small/><Weight value={g.values[1]} small metal="jade"/>
     </div><small>{g.winner===null?'Tie':sides[g.winner]}</small>
-    <em>{g.bonus!==null?'Streak +1':''}{g.bonus!==null&&g.double?' · ':''}{g.double?'Mark +1':''}</em></>:<span className="sr">Sealed</span>}
+    <em>{g.bonus!==null?'Streak +1':''}{g.bonus!==null&&g.double?' · ':''}{g.double?'Mark +1':''}</em></>:<span className="sr"><LocalizedText source="Sealed"/></span>}
   </div>})}</div>
  </div>
 }
@@ -72,13 +73,13 @@ export function GradationBoard({view:v,you,name,active,hostNow,send}:Props){
   <p className="grad-caption">Allocators this round: {name(v.allocators[0])} (Copper) and {name(v.allocators[1])} (Jade).</p>
   {v.teams.map((t,i)=><p key={i}>{sides[i]}: {t.map(name).join(', ')}</p>)}
  </details>}
- {v.history.length>0&&<details className="grad-history"><summary>Round ledger ({v.history.length})</summary>{v.history.map(r=><section key={r.round}><h4>Round {r.round} · Copper {r.points[0]} : {r.points[1]} Jade</h4><Register row={r} compact/></section>)}</details>}
+ {v.history.length>0&&<details className="grad-history"><summary>Round ledger ({v.history.length})</summary>{v.history.map(r=><section key={r.round}><h4><LocalizedText source="Round"/> {r.round} · Copper {r.points[0]} : {r.points[1]} <LocalizedText source="Jade"/></h4><Register row={r} compact/></section>)}</details>}
  </section>
 }
 const lessonText=['Distribute 1 to 7. Each number fits exactly one gate.','Copper 6 beats Jade 3 at the first gate.','Three Copper wins in a row pay one extra point.','Mark gate 2 for a bonus if your own weight wins there.','Five rounds decide the match. If tied, one final round can settle it.']
 export function GradationLesson({step,caption=true}:{step:number;caption?:boolean}){
  const i=Math.min(4,Math.max(0,step))
  return <div className="grad-lesson" data-grad-lesson={i}><span className="grad-kicker">THE TIDE CABINET · FIELD NOTES</span>
- {i===4?<div className="grad-ledger-scene" aria-hidden="true"><span>ROUND</span><b>COPPER</b><b>JADE</b>{[[5,3],[3,5],[5,3],[3,5],[5,3]].map(([a,b],j)=><div key={j}><span>{j+1}</span><b>{a}</b><b>{b}</b></div>)}<footer><span>Total</span><b>21</b><b>19</b></footer></div>:<div key={i} aria-hidden="true" className="grad-lesson-row">{(i===0?[1,4,2,7,5,6,3]:[6,4,5,1,2,7,3]).map((n,k)=><div key={k} data-lit={i===1?k===0:i===2?k<3:i===3?k===1:false}><GradationSluice gate={k+1}/><Weight value={n} small/>{i>0&&<small>{[3,2,1,4,7,5,6][k]}</small>}{i===3&&k===1&&<i className="grad-lesson-mark">×2</i>}</div>)}</div>}
+ {i===4?<div className="grad-ledger-scene" aria-hidden="true"><span><LocalizedText source="ROUND"/></span><b>COPPER</b><b>JADE</b>{[[5,3],[3,5],[5,3],[3,5],[5,3]].map(([a,b],j)=><div key={j}><span>{j+1}</span><b>{a}</b><b>{b}</b></div>)}<footer><span>Total</span><b>21</b><b>19</b></footer></div>:<div key={i} aria-hidden="true" className="grad-lesson-row">{(i===0?[1,4,2,7,5,6,3]:[6,4,5,1,2,7,3]).map((n,k)=><div key={k} data-lit={i===1?k===0:i===2?k<3:i===3?k===1:false}><GradationSluice gate={k+1}/><Weight value={n} small/>{i>0&&<small>{[3,2,1,4,7,5,6][k]}</small>}{i===3&&k===1&&<i className="grad-lesson-mark">×2</i>}</div>)}</div>}
  {caption&&<p>{lessonText[i]}</p>}</div>
 }

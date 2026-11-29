@@ -1,3 +1,4 @@
+import {LocalizedText} from './i18n'
 import {useEffect,useState} from 'react'
 import {equationTowerRules,matchedTower,shiftTower,type EquationTowerView,type TowerCommand,type TowerStacks} from './equation-tower'
 import {TowerPedestals,inscription,standNames} from './equation-tower-figures'
@@ -33,7 +34,7 @@ export function EquationTowerBoard({view:g,you,name,active,preview,hostNow,recei
  const report=matching===null?null:inscription(stacks[matching])
  return <section className="et-atelier" aria-label="Tower of Equations table" data-equation-tower={g.phase} data-equation-pace={solo?'workshop':g.mode}>
   <div className="et-plinth" aria-label="Round target">
-   <div className="et-target"><span>Target</span><strong data-equation-target={g.target.value}>{g.target.value}</strong></div>
+   <div className="et-target"><span><LocalizedText source="Target"/></span><strong data-equation-target={g.target.value}>{g.target.value}</strong></div>
    <div className="et-target et-height"><span>Floors</span><strong data-equation-height={g.target.height}>{g.target.height}</strong></div>
    <div className="et-clock"><small>{solo?'Workshop':g.mode==='quick'?'Quick clock':'Standard clock'}</small><b>{g.round}/{g.maxRounds}</b>{clock!==null&&<span aria-label="Seconds remaining">{clock}s</span>}</div>
   </div>
@@ -54,8 +55,8 @@ export function EquationTowerBoard({view:g,you,name,active,preview,hostNow,recei
     {canCall&&<div className="et-tools">
      {best>0&&<><span className="et-count"><button type="button" aria-label="Decrease declared moves" disabled={value<=1} onClick={()=>setChoice(value-1)}>−</button>
       <output aria-label="Declared moves">{value}</output><button type="button" aria-label="Increase declared moves" disabled={value>=best} onClick={()=>setChoice(value+1)}>+</button></span>
-      <button type="button" className="primary" onClick={()=>send({kind:'call',moves:value})}>Call {value} {value===1?'move':'moves'}</button></>}
-     <button type="button" onClick={()=>send({kind:'pass'})}>Pass</button>
+      <button type="button" className="primary" onClick={()=>send({kind:'call',moves:value})}><LocalizedText source="Call"/> {value} {value===1?'move':'moves'}</button></>}
+     <button type="button" onClick={()=>send({kind:'pass'})}><LocalizedText source="Pass"/></button>
     </div>}
     {control&&plan&&<button type="button" onClick={()=>{setScratch(null);setSelection(null)}}>Clear private draft</button>}
    </div>}

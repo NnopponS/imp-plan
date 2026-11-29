@@ -1,50 +1,77 @@
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
-import {escapeHtml as e,cover,venue} from './first-paint.mjs'
+import {cover,localVenue} from './first-paint.mjs'
+import {gameFacts} from './game-facts.mjs'
+import {breadcrumbs,escapeHtml as e,games,languageLinks,locales,localGame,localizedPath,metadata,repository,seasonNames,site,stepsFor,textFor} from './site-data.mjs'
 
-export const site='https://nnoppons.github.io/imp-plan/'
-const read=path=>JSON.parse(readFileSync(new URL(path,import.meta.url),'utf8'))
-export const entries=read('../src/catalog.json')
-const rules=read('../src/tutorials.json')
-const dirs=entries.filter(g=>g.game).map(g=>({...g,slug:g.title.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}))
-if(new Set(dirs.map(g=>g.slug)).size!==dirs.length||dirs.some(g=>!g.slug||!Object.hasOwn(rules,g.game)))throw Error('Game guides need unique slugs and published rules.')
-export const guidePaths=['games/',...dirs.map(g=>'games/'+g.slug+'/')]
+export {entries,guidePaths,site} from './site-data.mjs'
+const rules=JSON.parse(readFileSync(new URL('../src/tutorials.json',import.meta.url),'utf8'))
+if(games.some(game=>!Object.hasOwn(rules,game.game)))throw Error('Every game guide needs published rules.')
 const guideCss=readFileSync(new URL('./game-guides.css',import.meta.url),'utf8')
 const dist=new URL('../dist/',import.meta.url)
-const coverFile=g=>cover(g).slice('/art/'.length)
-const guideTitle='Game guides | Imp Plan'
-const directoryDescription='Browse '+dirs.length+' game guides for Imp Plan, a free, unofficial browser collection inspired by The Devil’s Plan Seasons 1–3.'
-const seasonNames=['The First Plan','Death Room','Dead Again']
-function write(path,{root,title,description,main}){
- const url=site+path
- const dir=new URL(path,dist)
+const coverFile=game=>cover(game).slice('/art/'.length)
+function write(locale,path,{title,description,main,graph}){
+ const published=localizedPath(locale.id,path)
+ const root='../'.repeat(published.split('/').filter(Boolean).length)
+ const t=(key,values)=>textFor(locale.id,key,values)
+ const dir=new URL(published,dist)
  mkdirSync(dir,{recursive:true})
  writeFileSync(new URL('index.html',dir),`<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${e(title)}</title><meta name="description" content="${e(description)}"><link rel="canonical" href="${url}">
-<link rel="icon" href="${root}art/imp-plan-mark.svg" type="image/svg+xml">
-<meta property="og:site_name" content="Imp Plan"><meta property="og:type" content="website"><meta property="og:title" content="${e(title)}">
-<meta property="og:description" content="${e(description)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${site}art/imp-plan-social-v1.jpg"><meta name="twitter:card" content="summary_large_image">
+<html lang="${locale.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+${metadata({locale:locale.id,path,title,description,graph})}
+<meta name="theme-color" content="#251d17"><link rel="icon" href="${root}art/imp-plan-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${root}games/guide.css"></head>
-<body><header><nav class="wrap" aria-label="Imp Plan"><a href="${root}"><img src="${root}art/imp-plan-mark.svg" alt="" width="32" height="32">Imp Plan</a><a href="${root}games/">Game guides</a></nav></header>
-<main class="wrap">${main}</main><footer><div class="wrap">Imp Plan is an unofficial fan project, not affiliated with Netflix. No real stakes.</div></footer></body></html>
+<body><header><nav class="wrap main-nav" aria-label="Imp Plan"><a href="${root}${localizedPath(locale.id)}${locale.id==='en'?'?lang=en':''}"><img src="${root}art/imp-plan-mark.svg" alt="" width="32" height="32">Imp Plan</a><a href="${root}${localizedPath(locale.id,'games/')}">${t('guides')}</a></nav><div class="wrap">${languageLinks(locale.id,path,root)}</div></header>
+<main class="wrap">${main}</main><footer><div class="wrap"><p>${t('footer')}</p><a href="${repository}">${t('repository')}</a></div></footer></body></html>
 `)
 }
 export function publishGuides(){
- const list=seasonNames.map((name,i)=>`<section><h2>Season ${i+1}</h2><p>${name}</p><ul>${dirs.filter(g=>g.season===i+1).map(g=>`<li><a data-game-guide href="./${g.slug}/">${e(g.title)}</a></li>`).join('')}</ul></section>`).join('')
- write('games/',{root:'../',title:guideTitle,description:directoryDescription,main:`<h1>Game guides</h1><p class="intro">${e(directoryDescription)} Read the rules, then open solo practice without an account.</p><div class="season-list">${list}</div>`})
- writeFileSync(new URL('games/guide.css',dist),guideCss)
- for(const g of dirs){
-  const description=`${g.title}: ${g.genre.toLowerCase()} game guide and free browser practice on Imp Plan. Unofficial fan rules, Season ${g.season} collection.`
-  const related=dirs.filter(other=>other.season===g.season&&other.slug!==g.slug)
-  const offset=dirs.filter(other=>other.season===g.season).findIndex(other=>other.slug===g.slug)
-  const next=[related[offset%related.length],related[(offset+1)%related.length]]
-  write('games/'+g.slug+'/',{root:'../../',title:g.title+' rules and online practice | Imp Plan',description,main:`
-  <div class="game-hero"><div><p class="kicker">Season ${g.season} · ${e(venue(g)[0])}</p>
-  <h1>${e(g.title)}</h1><p class="intro">${e(g.genre)} · ${g.original==='unaired'?'Unaired slot, original fan game':'Unofficial fan rules'}</p>
-  <a class="play" href="../../season/${g.season}/?practice=${g.game}">Practice ${e(g.title)}</a></div>
-  <img src="../../art/${coverFile(g)}" alt="" width="960" height="540"></div>
-  <section class="guide-rules"><h2>How to play</h2><p>${e(rules[g.game])}</p></section>
-  <section class="guide-rules"><h2>More from Season ${g.season}</h2><ul>${next.map(other=>`<li><a href="../${other.slug}/">${e(other.title)}</a></li>`).join('')}<li><a href="../../season/${g.season}/">Play the Season ${g.season} collection</a></li></ul></section>`})
+ for(const locale of locales){
+  const t=(key,values)=>textFor(locale.id,key,values)
+  const root=locale.id==='en'?'../../':'../../../'
+  const local=path=>root+localizedPath(locale.id,path)
+  const directoryUrl=site+localizedPath(locale.id,'games/')
+  const directoryTitle=t('directoryTitle')
+  const directoryDescription=t('directoryDescription',{count:games.length})
+  const list=seasonNames.map((name,i)=>`<section><h2>${t('season',{n:i+1})}</h2><p lang="en">${name}</p><ul>${games.filter(game=>game.season===i+1).map(game=>`<li><a data-game-guide href="./${game.slug}/">${e(localGame(game,locale.id).title)}</a></li>`).join('')}</ul></section>`).join('')
+  write(locale,'games/',{
+   title:directoryTitle,description:directoryDescription,
+   main:`<h1>${t('guides')}</h1><p class="intro">${e(directoryDescription)}</p><p>${t('directoryIntro')}</p>${locale.id==='en'?'':`<p class="language-note">${t('languageNote')}</p>`}<div class="season-list">${list}</div>`,
+   graph:[
+    {'@type':'CollectionPage','@id':directoryUrl+'#page',url:directoryUrl,name:directoryTitle,description:directoryDescription,inLanguage:locale.lang,mainEntity:{'@id':directoryUrl+'#games'}},
+    {'@type':'ItemList','@id':directoryUrl+'#games',name:t('guides'),numberOfItems:games.length,itemListElement:games.map((game,i)=>({'@type':'ListItem',position:i+1,name:localGame(game,locale.id).title,url:directoryUrl+game.slug+'/'}))},
+   ],
+  })
+  for(const game of games){
+   const translated=localGame(game,locale.id)
+   const facts=gameFacts(game,locale.id)
+   const path='games/'+game.slug+'/'
+   const url=site+localizedPath(locale.id,path)
+   const title=t('guideTitle',{title:translated.title})
+   const description=t('guideDescription',{title:translated.title,summary:translated.summary})
+   const sameSeason=games.filter(other=>other.season===game.season&&other.slug!==game.slug)
+   // Offer a genuinely related mechanic first, then the neighboring season games.
+   const related=[...sameSeason].sort((a,b)=>Number(b.genre.split('/')[0]===game.genre.split('/')[0])-Number(a.genre.split('/')[0]===game.genre.split('/')[0])).slice(0,3)
+   const trail=[['Imp Plan',site+localizedPath(locale.id)],[t('guides'),directoryUrl],[translated.title,url]]
+   const graph=[
+    {'@type':'WebPage','@id':url+'#page',url,name:title,description,inLanguage:locale.lang,breadcrumb:{'@id':url+'#breadcrumb'},mainEntity:{'@id':url+'#game'}},
+    {...breadcrumbs(trail),'@id':url+'#breadcrumb'},
+    {'@type':'VideoGame','@id':url+'#game',name:translated.title,...(translated.title===game.title?{}:{alternateName:game.title}),description:translated.summary,url,image:site+'art/'+coverFile(game),gamePlatform:'Web browser',isAccessibleForFree:true},
+   ]
+   write(locale,path,{title,description,graph,main:`
+   <nav class="breadcrumbs" aria-label="${t('home')}"><ol><li><a href="${local('')}${locale.id==='en'?'?lang=en':''}">Imp Plan</a></li><li><a href="${local('games/')}">${t('guides')}</a></li><li aria-current="page">${e(translated.title)}</li></ol></nav>
+   <div class="game-hero"><div><p class="kicker">${t('season',{n:game.season})} · ${e(localVenue(game,locale.id))}</p>
+   <h1>${e(translated.title)}</h1>${translated.title===game.title?'':`<p class="original-title" lang="en">${e(game.title)}</p>`}
+   <p class="intro">${t(game.original==='unaired'?'unaired':'fanRules')}</p>
+   <a class="play" href="${local('season/'+game.season+'/')}?practice=${game.game}${locale.id==='en'?'&amp;lang=en':''}">${e(t('practice',{title:translated.title}))}</a></div>
+   <img src="${root}art/${coverFile(game)}" alt="" width="960" height="540"></div>
+   <section class="guide-rules"><h2>${t('quickRules')}</h2><p>${e(translated.summary)}</p>
+   <dl class="game-facts"><div><dt>${t('players')}</dt><dd>${e(facts.counts)}</dd></div><div><dt>${t('type')}</dt><dd>${e(facts.genre)}</dd></div></dl></section>
+   ${locale.id==='en'?`<section class="guide-rules"><h2>${t('howToPlay')}</h2><p>${e(rules[game.game])}</p></section>`:`<p class="language-note">${t('languageNote')} <a href="${root}${path}" hreflang="en" lang="${locale.lang}">${t('englishRules')}</a></p>`}
+   <section class="guide-rules"><h2>${t('gettingStarted')}</h2><ol>${stepsFor(locale.id).map(step=>`<li>${e(step)}</li>`).join('')}</ol></section>
+   <section class="guide-rules"><h2>${t('source')}</h2><p>${t('sourceNote')}</p><p><a href="${repository}/blob/main/docs/rules/${game.id}.md" hreflang="en">${t('source')} <span lang="en">(${game.id} · English)</span></a></p></section>
+   <section class="guide-rules"><h2>${t('related')}</h2><ul>${related.map(other=>`<li><a href="../${other.slug}/">${e(localGame(other,locale.id).title)}</a></li>`).join('')}<li><a href="${local('season/'+game.season+'/')}${locale.id==='en'?'?lang=en':''}">${t('seasonCollection',{n:game.season})}</a></li></ul></section>`})
+  }
  }
+ writeFileSync(new URL('games/guide.css',dist),guideCss)
 }
 if(process.argv.includes('--publish'))publishGuides()

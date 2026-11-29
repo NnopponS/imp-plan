@@ -1,3 +1,4 @@
+import {LocalizedText,useI18n as useActionI18n} from './i18n'
 import {useEffect,useState} from 'react'
 import {sniperCategories,sniperRules,sniperTarget,type SniperAction,type SniperView} from './sniper-holdem'
 import {SniperFolio,SniperInstrument,SniperStrip} from './sniper-holdem-art'
@@ -29,11 +30,12 @@ function Declare({enabled,submit}:{enabled:boolean;submit:Props['submit']}){
     <option value="">Choose rank</option>{Array.from({length:10},(_,i)=>i+1).filter(n=>category!==''&&sniperTarget(Number(category),n)).map(n=><option value={n} key={n}>{n}</option>)}
    </select></label>
   </div>
-  <div className="sniper-actions"><button className="sniper-secondary" disabled={!enabled} type="button" onClick={()=>submit({kind:'pass'})}>Pass</button>
+  <div className="sniper-actions"><button className="sniper-secondary" disabled={!enabled} type="button" onClick={()=>submit({kind:'pass'})}><LocalizedText source="Pass"/></button>
    <button className="sniper-primary" disabled={!enabled||!valid} type="button" onClick={()=>submit({kind:'snipe',category:Number(category),rank:Number(rank)})}>Declare snipe</button></div>
  </div>
 }
 export function SniperHoldemBoard({view:v,you,name,active,preview=false,hostNow,receivedAt,submit}:Props){
+ const {text:_actionText}=useActionI18n()
  const seconds=useSeconds(v.deadline,hostNow,receivedAt,active&&!preview)
  const alive=v.phase==='bet'||v.phase==='snipe',yours=v.actor===you
  const enabled=active&&!preview&&yours&&seconds>0
@@ -47,7 +49,7 @@ export function SniperHoldemBoard({view:v,you,name,active,preview=false,hostNow,
   <header className="sniper-mast"><div><p>Prison D3 · Browser adaptation</p><h2>Sniper Hold’em</h2></div>
    <div className="sniper-id"><small>DEAL</small><strong>{two(v.round)} <sup>/ {two(sniperRules.rounds)}</sup></strong></div></header>
   <div className="sniper-progress"><ol aria-label="Hand stages">{phaseNames.map((x,i)=><li key={x} data-done={i<order||undefined} aria-current={i===order?'step':undefined}><i>{i+1}</i>{x}</li>)}</ol>
-   {alive&&active&&!preview&&<span className="sniper-clock" role="timer" aria-label="Turn clock" data-urgent={seconds<=5||undefined}>{seconds} s</span>}</div>
+   {alive&&active&&!preview&&<span className="sniper-clock" role="timer" aria-label={_actionText("Turn clock")} data-urgent={seconds<=5||undefined}>{seconds} s</span>}</div>
   <div className="sniper-board-grid"><div>
    <SniperFolio>
     <span className="sniper-overline">COMMUNITY · {v.community.length}/4</span>
@@ -63,15 +65,15 @@ export function SniperHoldemBoard({view:v,you,name,active,preview=false,hostNow,
    {v.phase==='bet'&&yours&&<div className="sniper-controls">
     <p>{legal.call?'Matching the current bet costs '+legal.call+' '+(legal.call===1?'chip.':'chips.'):'Check to stay in without adding chips.'}</p>
     <div className="sniper-actions">
-     {legal.check&&<button type="button" className="sniper-primary" disabled={!enabled} onClick={()=>submit({kind:'check'})}>Check</button>}
-     {legal.call&&<button type="button" className="sniper-primary" disabled={!enabled} onClick={()=>submit({kind:'call'})}>Call {legal.call}</button>}
+     {legal.check&&<button type="button" className="sniper-primary" disabled={!enabled} onClick={()=>submit({kind:'check'})}><LocalizedText source="Check"/></button>}
+     {legal.call&&<button type="button" className="sniper-primary" disabled={!enabled} onClick={()=>submit({kind:'call'})}><LocalizedText source="Call"/> {legal.call}</button>}
      {bet&&Array.from({length:bet[1]-bet[0]+1},(_,i)=>bet[0]+i).map(to=><button type="button" className="sniper-secondary" key={to} disabled={!enabled} onClick={()=>submit({kind:'bet',to})}>{legal.call?'Raise to':'Bet'} {to}</button>)}
-     {legal.fold&&<button type="button" className="sniper-fold" disabled={!enabled} onClick={()=>submit({kind:'fold'})}>Fold</button>}
+     {legal.fold&&<button type="button" className="sniper-fold" disabled={!enabled} onClick={()=>submit({kind:'fold'})}><LocalizedText source="Fold"/></button>}
     </div></div>}
    {v.phase==='snipe'&&yours&&legal.snipe&&<Declare key={v.step} enabled={enabled} submit={submit}/>}
-   {v.phase==='review'&&(legal.next?<button className="sniper-primary sniper-next" disabled={!active||preview} type="button" onClick={()=>submit({kind:'next'})}>Deal next hand</button>:<p className="sniper-turn">The next hand starts automatically.</p>)}
-   </div><aside aria-label="Chip ledger" className="sniper-ledger"><header><p>Fictional chips only</p><strong>{alive?v.pot:reveal?.pot??0} <small>{alive?'in pot':'settled'}</small></strong></header>
-    {v.standings.length?<section aria-label="Final standings"><ol>{v.standings.map(s=><li key={s.id}><i>#{s.rank}</i><strong>{name(s.id)}</strong><span>{s.chips}</span></li>)}</ol></section>:
+   {v.phase==='review'&&(legal.next?<button className="sniper-primary sniper-next" disabled={!active||preview} type="button" onClick={()=>submit({kind:'next'})}><LocalizedText source="Deal next hand"/></button>:<p className="sniper-turn">The next hand starts automatically.</p>)}
+   </div><aside aria-label="Chip ledger" className="sniper-ledger"><header><p><LocalizedText source="Fictional chips only"/></p><strong>{alive?v.pot:reveal?.pot??0} <small>{alive?'in pot':'settled'}</small></strong></header>
+    {v.standings.length?<section aria-label={_actionText("Final standings")}><ol>{v.standings.map(s=><li key={s.id}><i>#{s.rank}</i><strong>{name(s.id)}</strong><span>{s.chips}</span></li>)}</ol></section>:
      <ul>{v.seats.map((s,i)=><li key={s.id} data-active={v.actor===s.id||undefined}><i>{two(i+1)}</i><div><strong>{name(s.id)}</strong><small>{s.folded?'Out of hand':s.id===you?'You':s.id===v.actor?'To act':'In hand'}</small></div><span>{s.chips}</span></li>)}</ul>}
     <details className="sniper-rank-reference"><summary>Rank reference</summary><ol>{[...sniperCategories].reverse().map(x=><li key={x}>{x}</li>)}</ol></details>
    </aside></div>

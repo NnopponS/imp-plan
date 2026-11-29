@@ -1,3 +1,4 @@
+import {LocalizedText} from './i18n'
 import {useId,useState} from 'react'
 import {MatchCountdown} from './match-countdown'
 import {monsterNames,monsterRules,type MonsterAction,type MonsterCard,type MonsterView,type Weapon} from './halloween-monster'
@@ -54,7 +55,7 @@ function MonsterDecisions({v,name,active,host,submit}:{v:MonsterView;name:(id:st
     </>:<p role="status">{m.proposal.length===1?'Playing solo.':'Alliance request sealed.'} Waiting for the table.</p>}
    </>}
    {v.phase==='offers'&&m&&((v.alliance?.length??0)>1?!m.offer?<>
-    <label htmlFor={targetId}>Teammate</label><select id={targetId} value={giftTo} onChange={event=>setGiftTo(event.target.value)} disabled={!active}>
+    <label htmlFor={targetId}><LocalizedText source="Teammate"/></label><select id={targetId} value={giftTo} onChange={event=>setGiftTo(event.target.value)} disabled={!active}>
      <option value="">Choose ally</option>{v.alliance!.filter(id=>id!==m.id).map(id=><option value={id} key={id}>{name(id)}</option>)}
     </select>
     <label htmlFor={amountId}>Victory points to offer</label><input id={amountId} type="number" min={1} max={m.points-1} value={gift} onChange={event=>setGift(event.target.value)} disabled={!active}/>
@@ -97,7 +98,7 @@ export function HalloweenMonsterBoard({view,name,active,host,preview,hostNow,rec
  return <section className="monster-table" aria-labelledby={id} data-monster-phase={view.phase}>
   <header className="monster-head"><div><p className="monster-kicker">Fan rules <span aria-hidden="true">◆</span> All Hallows table</p><h2 id={id}>Halloween Monster battlefield</h2></div>
    {!preview&&view.deadline!==null&&<MatchCountdown deadline={view.deadline} hostNow={hostNow} receivedAt={receivedAt} active={active}/>}</header>
-  <div className="monster-round"><span>Round <b>{view.round} / {monsterRules.rounds}</b></span><span>Reserve <b>{view.reserveCount}</b></span><span>{title[view.phase]}</span></div>
+  <div className="monster-round"><span><LocalizedText source="Round"/> <b>{view.round} / {monsterRules.rounds}</b></span><span>Reserve <b>{view.reserveCount}</b></span><span>{title[view.phase]}</span></div>
   <MonsterDecisions key={view.step} v={view} name={name} active={active&&!preview} host={host&&!preview} submit={submit}/>
  </section>
 }

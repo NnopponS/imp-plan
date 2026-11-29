@@ -1,3 +1,4 @@
+import {LocalizedText} from './i18n'
 import {useEffect,useId,useRef,useState,type KeyboardEvent} from 'react'
 import type {ThreeRowAction,ThreeRowMark,ThreeRowRole,ThreeRowView} from './three-row'
 import './three-row.css'
@@ -81,7 +82,7 @@ export function ThreeRowBoard({view:v,you,names,hostNow,active=true,submit}:Prop
  return <section className="tr-bench" aria-label="Three in a Row table" data-tr-phase={v.phase}>
   <Dies id={id}/>
   <header className="tr-top"><div><span className="tr-small">THE SIGNET TABLE</span><strong role="status">{turnText}</strong></div><div className="tr-figures"><span>Turn {v.phase==='place'?Math.min(12,v.turns+1):v.turns}/12</span>{v.phase!=='done'&&<Clock deadline={v.deadline} hostNow={hostNow} onExpiry={()=>setExpired(v.deadline)}/>}</div></header>
-  {v.role?<div className="tr-private" data-tr-private><span>Your role: <b>{prettyRole(v.role)}</b></span><span>{v.role==='ally'?'Make a Laurel line':'Block the Laurel line'}</span></div>:<p className="tr-private">Spectating</p>}
+  {v.role?<div className="tr-private" data-tr-private><span>Your role: <b>{prettyRole(v.role)}</b></span><span>{v.role==='ally'?'Make a Laurel line':'Block the Laurel line'}</span></div>:<p className="tr-private"><LocalizedText source="Spectating"/></p>}
   <div className="tr-play">
    <div className="tr-boardwrap"><Rail/><div className="tr-grid" role="group" aria-label="Five by five board. Use arrow keys to explore. Press Enter or Space to place.">
     {v.board.map((stone,c)=>{

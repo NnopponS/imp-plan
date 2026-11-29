@@ -1,3 +1,4 @@
+import {LocalizedText,useI18n as useActionI18n} from './i18n'
 import {useEffect,useState,type CSSProperties} from 'react'
 import {copsNeighbors,copsRounds,type CopsAction,type CopsMap,type CopsRole,type CopsView} from './crooked-cops'
 import './crooked-cops.css'
@@ -53,6 +54,7 @@ function CityMap({v,name,privateOpen,canChoose,trace,selected,select}:{v:CopsVie
  </figure>
 }
 function Operations({view:v,name,you,active,hostNow,receivedAt,preview,send,open}:Props&{open:boolean}){
+ const {text:_actionText}=useActionI18n()
  const me=v.mine,[path,setPath]=useState<number[]>([]),[station,setStation]=useState<number|null>(null),[suspect,setSuspect]=useState<string|null>(null)
  const seconds=usePhaseTimer(v.deadline,hostNow,receivedAt,preview)
  const canAct=active&&!preview&&seconds>0&&open&&!!me&&!me.locked
@@ -110,9 +112,9 @@ function Operations({view:v,name,you,active,hostNow,receivedAt,preview,send,open
     </div>}
     {v.results&&<>
      <p className="cc-note"><strong>{v.outcome?outcomes[v.outcome]:'The chase has ended'}.</strong> Roles and scores are now public. The case file does not list individual ballots.</p>
-     <ol className="cc-standings" role="list" aria-label="Final standings">{v.results.map(r=><li key={r.id}>
+     <ol className="cc-standings" role="list" aria-label={_actionText("Final standings")}>{v.results.map(r=><li key={r.id}>
       <b>#{r.rank}</b><div><strong>{name(r.id)}{r.id===you?' (you)':''}</strong><small>{roles[r.role]}{r.exposed?' · accused':''}{r.captured?' · arrested':''}</small>
-       <small>{r.role==='officer'?'Arrests '+r.credit+' · ballot '+(r.ballot>0?'+':'')+r.ballot:'Loot share '+r.share}</small></div><strong>{r.score} pts</strong>
+       <small>{r.role==='officer'?'Arrests '+r.credit+' · ballot '+(r.ballot>0?'+':'')+r.ballot:'Loot share '+r.share}</small></div><strong>{r.score} <LocalizedText source="pts"/></strong>
      </li>)}</ol>
     </>}
    </section>
@@ -131,7 +133,7 @@ export function CrookedCopsBoard({view:v,...props}:Props){
   <div className="cc-bulletin">
    <span>ARRESTED <strong>{arrested}/{v.thieves.length}</strong></span>
    <span>ESCAPE GOAL <strong>{v.target}</strong></span>
-   <span>LOOT BULLETIN <strong>{v.bulletin?v.bulletin.loot+'/'+v.target:'Sealed'}</strong>{v.bulletin&&<small> Round {v.bulletin.round}</small>}</span>
+   <span>LOOT BULLETIN <strong>{v.bulletin?v.bulletin.loot+'/'+v.target:'Sealed'}</strong>{v.bulletin&&<small> <LocalizedText source="Round"/> {v.bulletin.round}</small>}</span>
   </div>
   {mine&&v.phase!=='done'&&<div className="cc-curtain" data-open={open||undefined}>
    <div><small>PRIVATE DOSSIER</small>{open?<><strong>{roles[mine.role]}{mine.team!==null?' · '+precincts[mine.team]:''}</strong>

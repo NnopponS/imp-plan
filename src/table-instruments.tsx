@@ -1,3 +1,4 @@
+import {LocalizedText,useI18n as useActionI18n} from './i18n'
 import {fenceSide,fenceTime} from './fence'
 import {prisonSizes,type PrisonSize} from './prison-puzzle'
 import {symmetryAxes} from './symmetry'
@@ -11,6 +12,7 @@ type Instrument={value:string;label:string;face?:string;art?:ReactNode;unavailab
 type Wire=(settings:Partial<Settings>)=>void
 
 function Choices({name,caption,value,choices,readOnly,choose,dial}:{name:string;caption?:string;value:string;choices:Instrument[];readOnly:boolean;choose:(value:string)=>void;dial?:ReactNode}){
+ const {text}=useActionI18n()
  const label=useId(),nodes=useRef(new Map<string,HTMLButtonElement>())
  const visible=readOnly?choices.filter(c=>c.value===value):choices
  const enabled=visible.filter(c=>!c.unavailable)
@@ -26,17 +28,17 @@ function Choices({name,caption,value,choices,readOnly,choose,dial}:{name:string;
  }
  const tabbable=enabled.some(c=>c.value===value)?value:enabled[0]?.value
  return <section className="instrument" data-dial={!!dial||undefined} role="radiogroup" aria-labelledby={label} aria-disabled={readOnly||undefined}>
-  <span id={label} className="instrument-name">{caption?<><span aria-hidden="true">{caption}</span><span className="sr">{name}</span></>:name}</span>
+  <span id={label} className="instrument-name">{caption?<><span aria-hidden="true">{text(caption)}</span><span className="sr">{text(name)}</span></>:text(name)}</span>
   <div className="instrument-face">
    {!readOnly&&dial}
    <div className="instrument-choices" data-length={visible.length} style={{'--instrument-count':Math.min(visible.length,3)} as CSSProperties}>
-    {visible.map(choice=><button type="button" key={choice.value} role="radio" aria-label={choice.label} aria-checked={choice.value===value}
-      aria-disabled={readOnly||!!choice.unavailable||undefined} aria-description={choice.unavailable??choice.description} title={choice.unavailable??choice.description}
+    {visible.map(choice=><button type="button" key={choice.value} role="radio" aria-label={text(choice.label)} aria-checked={choice.value===value}
+      aria-disabled={readOnly||!!choice.unavailable||undefined} aria-description={choice.unavailable||choice.description?text(choice.unavailable??choice.description!):undefined} title={choice.unavailable||choice.description?text(choice.unavailable??choice.description!):undefined}
       tabIndex={!readOnly&&tabbable===choice.value?0:-1}
       ref={node=>{if(node)nodes.current.set(choice.value,node);else nodes.current.delete(choice.value)}}
       onKeyDown={event=>step(event,choice.value)}
       onClick={()=>{if(!readOnly&&!choice.unavailable&&choice.value!==value)choose(choice.value)}}>
-      {readOnly&&dial?dial:<>{choice.art}<span className="instrument-choice-label">{choice.face??choice.label}</span></>}
+      {readOnly&&dial?dial:<>{choice.art}<span className="instrument-choice-label">{text(choice.face??choice.label)}</span></>}
     </button>)}
    </div>
   </div>
@@ -56,31 +58,33 @@ function Clock({numeral,unit,fraction}:{numeral:number;unit:string;fraction:numb
 }
 
 function Timer({name,caption,seconds,presets,readOnly,minutes=false,config}:{name:string;caption?:string;seconds:number;presets:number[];readOnly:boolean;minutes?:boolean;config:Wire}){
+ const {t}=useActionI18n()
  const ordered=[...new Set([...presets,seconds])].sort((a,b)=>a-b)
  const displayed=(n:number)=>minutes&&n%60===0?n/60:n
  return <Choices name={name} caption={caption} value={String(seconds)} readOnly={readOnly} choose={n=>config({seconds:Number(n)})}
   dial={<Clock numeral={displayed(seconds)} unit={minutes&&seconds%60===0?'MIN':'SEC'} fraction={seconds/ordered.at(-1)!}/>}
-  choices={ordered.map(n=>({value:String(n),label:displayed(n)+(minutes&&n%60===0?' minutes':' seconds'),face:displayed(n)+(minutes&&n%60===0?'m':'s')}))}/>
+  choices={ordered.map(n=>({value:String(n),label:t(minutes&&n%60===0?'{count} minutes':'{count} seconds',{count:displayed(n)}),face:displayed(n)+(minutes&&n%60===0?'m':'s')}))}/>
 }
 
 function MatchLimit({seconds,readOnly,config,nativePuzzleClock}:{seconds:number;readOnly:boolean;config:Wire;nativePuzzleClock?:string}){
+ const {t}=useActionI18n()
  const [minutes,setMinutes]=useState(String(seconds?Math.floor(seconds/60):5))
  const [remainder,setRemainder]=useState(String(seconds%60))
  const total=Number(minutes)*60+Number(remainder)
  const valid=/^\d+$/.test(minutes)&&/^\d+$/.test(remainder)&&Number(remainder)<60&&total>=matchLimitMin&&total<=matchLimitMax
  return <details className="instrument match-limit">
-  <summary><span className="instrument-name">Match limit</span><strong>{seconds?formatMatchTime(seconds):nativePuzzleClock?'No additional limit':'No limit'}</strong></summary>
-  <p>{readOnly?'Only the host can change this. ':''}Applies to the whole game (each leg in a league), separately from any round or turn clock. Reaching the limit ends unfinished play without a winner.</p>
+  <summary><span className="instrument-name"><LocalizedText source="Match limit"/></span><strong>{seconds?formatMatchTime(seconds):t(nativePuzzleClock?'No additional limit':'No limit')}</strong></summary>
+  <p>{readOnly?t('Only the host can change this.')+' ':''}<LocalizedText source="Applies to the whole game (each leg in a league), separately from any round or turn clock. Reaching the limit ends unfinished play without a winner."/></p>
   {nativePuzzleClock&&<p>{nativePuzzleClock}</p>}
   {!readOnly&&<form onSubmit={event=>{event.preventDefault();if(valid)config({matchLimitSeconds:total})}}>
    <div className="match-limit-fields">
-    <label>Minutes<input type="number" inputMode="numeric" required min={0} max={matchLimitMax/60} step={1} value={minutes} onChange={e=>setMinutes(e.target.value)}/></label>
-    <label>Seconds<input type="number" inputMode="numeric" required min={0} max={59} step={1} value={remainder} onChange={e=>setRemainder(e.target.value)}/></label>
+    <label><LocalizedText source="Minutes"/><input type="number" inputMode="numeric" required min={0} max={matchLimitMax/60} step={1} value={minutes} onChange={e=>setMinutes(e.target.value)}/></label>
+    <label><LocalizedText source="Seconds"/><input type="number" inputMode="numeric" required min={0} max={59} step={1} value={remainder} onChange={e=>setRemainder(e.target.value)}/></label>
    </div>
-   <small>1:00–90:00 · A short limit can end later rounds early.</small>
+   <small><LocalizedText source="1:00–90:00 · A short limit can end later rounds early."/></small>
    <div className="match-limit-actions">
-    <button type="submit" disabled={!valid||total===seconds}>Apply match limit</button>
-    {seconds>0&&<button type="button" onClick={()=>config({matchLimitSeconds:0})}>Remove limit</button>}
+    <button type="submit" disabled={!valid||total===seconds}><LocalizedText source="Apply match limit"/></button>
+    {seconds>0&&<button type="button" onClick={()=>config({matchLimitSeconds:0})}><LocalizedText source="Remove limit"/></button>}
    </div>
   </form>}
  </details>
@@ -124,32 +128,34 @@ function Pips({count}:{count:number}){
 }
 
 function Latch({label,face,mark,checked,readOnly,change}:{label:string;face?:string;mark:keyof typeof icons;checked:boolean;readOnly:boolean;change:()=>void}){
- return <button className="instrument-latch" type="button" role="switch" aria-label={label} aria-checked={checked} aria-disabled={readOnly||undefined} tabIndex={readOnly?-1:undefined} onClick={()=>{if(!readOnly)change()}}>
-  <Mark name={mark}/><span>{face??label}</span><span className="instrument-latch-track" aria-hidden="true"><i/></span>
+ const {text}=useActionI18n()
+ return <button className="instrument-latch" type="button" role="switch" aria-label={text(label)} aria-checked={checked} aria-disabled={readOnly||undefined} tabIndex={readOnly?-1:undefined} onClick={()=>{if(!readOnly)change()}}>
+  <Mark name={mark}/><span>{text(face??label)}</span><span className="instrument-latch-track" aria-hidden="true"><i/></span>
  </button>
 }
 
 function SeatLimit({snap,readOnly,episode,config}:{snap:Snapshot;readOnly:boolean;episode:boolean;config:Wire}){
+ const {text:_actionText}=useActionI18n()
  const {min:floor,max,fixtureSize}=seatRules(snap.settings)
  const league=fixtureSize===2&&max>2
  const value=seatCapacity(snap.settings)
  const tournament=league&&value>2
  const min=Math.max(floor,snap.seats.length,tournament?3:0)
 
- return <section className="instrument instrument-seats" aria-label="Seat limit">
-  {league&&<div className="instrument-seat-layout" role="group" aria-label="Table format">
-   <button type="button" aria-pressed={!tournament} disabled={readOnly||snap.seats.length>2} onClick={()=>config({capacity:2})}><Mark name="duel"/> Duel</button>
-   <button type="button" aria-pressed={tournament} disabled={readOnly} onClick={()=>config({capacity:Math.max(3,snap.seats.length)})}><Mark name="fan"/> Tournament</button>
+ return <section className="instrument instrument-seats" aria-label={_actionText("Seat limit")}>
+  {league&&<div className="instrument-seat-layout" role="group" aria-label={_actionText("Table format")}>
+   <button type="button" aria-pressed={!tournament} disabled={readOnly||snap.seats.length>2} onClick={()=>config({capacity:2})}><Mark name="duel"/> <LocalizedText source="Duel"/></button>
+   <button type="button" aria-pressed={tournament} disabled={readOnly} onClick={()=>config({capacity:Math.max(3,snap.seats.length)})}><Mark name="fan"/> <LocalizedText source="Tournament"/></button>
   </div>}
   <div className="instrument-seat-top">
-   <span className="instrument-name">Seat limit</span>
+   <span className="instrument-name"><LocalizedText source="Seat limit"/></span>
    <div className="instrument-stepper">
-    {!readOnly&&!episode&&(!league||tournament)&&<button type="button" aria-label="Decrease seat limit" disabled={value<=min} onClick={()=>config({capacity:value-1})}>−</button>}
-    <strong aria-label={value+' seats allowed'}>{value}</strong>
-    {!readOnly&&!episode&&(!league||tournament)&&<button type="button" aria-label="Increase seat limit" disabled={value>=max} onClick={()=>config({capacity:value+1})}>+</button>}
+    {!readOnly&&!episode&&(!league||tournament)&&<button type="button" aria-label={_actionText("Decrease seat limit")} disabled={value<=min} onClick={()=>config({capacity:value-1})}>−</button>}
+    <strong aria-label={_actionText('{count} seats allowed',{count:value})}>{value}</strong>
+    {!readOnly&&!episode&&(!league||tournament)&&<button type="button" aria-label={_actionText("Increase seat limit")} disabled={value>=max} onClick={()=>config({capacity:value+1})}>+</button>}
    </div>
   </div>
-  {tournament&&<small>2 on each board · up to {value*(value-1)} legs</small>}
+  {tournament&&<small>{_actionText('2 on each board · up to {count} legs',{count:value*(value-1)})}</small>}
   <div className="instrument-seat-marks" aria-hidden="true">{Array.from({length:max},(_,i)=>{
    const seat=snap.seats[i]
    return <i key={i} data-mark={seat?(seat.bot?'bot':'occupied'):i<value?'open':'closed'}/>
@@ -158,6 +164,7 @@ function SeatLimit({snap,readOnly,episode,config}:{snap:Snapshot;readOnly:boolea
 }
 
 export function TableInstruments({snap,solo,readOnly,config}:{snap:Snapshot;solo:boolean;readOnly:boolean;config:Wire}){
+ const {text:_actionText}=useActionI18n()
  const s=snap.settings
  const hold=isHoldAuction(s)
  const episode=s.game==='memoryPoker'&&s.memoryPokerMode==='episode'
@@ -176,8 +183,8 @@ export function TableInstruments({snap,solo,readOnly,config}:{snap:Snapshot;solo
   ...(s.game==='memoryPoker'&&!episode?[{label:'Allow one-card peek (−1 point)',face:'One-card peek',mark:'peek' as const,checked:s.memoryPokerPeek??false,change:()=>config({memoryPokerPeek:!s.memoryPokerPeek})}]:[]),
   ...(!solo?[{label:'Lock new joins',face:'Lock room',mark:'lock' as const,checked:s.locked,change:()=>config({locked:!s.locked})}]:[]),
  ]
- return <section className="panel lobby party-settings table-instruments" aria-label="Table settings" data-read-only={readOnly||undefined}>
-  <h2 className="party-setting-title">Table settings</h2>
+ return <section className="panel lobby party-settings table-instruments" aria-label={_actionText("Table settings")} data-read-only={readOnly||undefined}>
+  <h2 className="party-setting-title"><LocalizedText source="Table settings"/></h2>
   <div className="instrument-bank">
    {dualGame&&<Choices name={s.game==='divine'?'Square size':'Board size'} value={String(s.game==='divine'?s.divineSide??7:s.size??5)} readOnly={readOnly}
     choices={(s.game==='divine'?[3,5,7]:[5,6,8]).map(n=>({value:String(n),label:n+' × '+n,description:s.game==='divine'&&solo&&n===3?'Starter board':undefined,art:<GridMark side={n}/>}))}
@@ -204,7 +211,7 @@ export function TableInstruments({snap,solo,readOnly,config}:{snap:Snapshot;solo
     <Timer name="Exhibit study time" caption="Study clock" seconds={s.fragmentStudySeconds??45} presets={[20,30,45,60,90]} readOnly={readOnly} config={({seconds})=>config({fragmentStudySeconds:seconds})}/>
     <Timer name="Seconds per recall question" caption="Recall clock" seconds={s.fragmentRecallSeconds??20} presets={[10,15,20,30,45,60]} readOnly={readOnly} config={({seconds})=>config({fragmentRecallSeconds:seconds})}/>
     <Choices name="Questions" value={String(s.fragmentCount??12)} readOnly={readOnly} choose={v=>config({fragmentCount:Number(v) as FragmentCount})}
-     choices={fragmentCounts.map(n=>({value:String(n),label:n+' questions',face:String(n),art:<Pips count={n}/>}))}/>
+     choices={fragmentCounts.map(n=>({value:String(n),label:_actionText('{count} questions',{count:n}),face:String(n),art:<Pips count={n}/>}))}/>
     <Choices name="Memory mode" value={s.fragmentStrict?'strict':'casual'} readOnly={readOnly} choose={v=>config({fragmentStrict:v==='strict'})}
      choices={[{value:'casual',label:'Casual · team discussion',face:'Casual',art:<Mark name="casual"/>},{value:'strict',label:'Strict · no discussion',face:'Strict',art:<Mark name="strict"/>}]}/>
    </>}
@@ -214,7 +221,7 @@ export function TableInstruments({snap,solo,readOnly,config}:{snap:Snapshot;solo
    {!noBots&&<Choices name="Bot difficulty" value={s.botLevel??'normal'} readOnly={readOnly} choose={v=>config({botLevel:v as 'easy'|'normal'|'hard'})}
     choices={[{value:'easy',label:'Easy',art:<Stones count={1}/>},{value:'normal',label:'Standard',art:<Stones count={2}/>},{value:'hard',label:'Hard',art:<Stones count={3}/>}]}/>}
    {switches.length>0&&<div className="instrument-latches">{switches.map(item=><Latch key={item.label} {...item} readOnly={readOnly||!!('disabled'in item&&item.disabled)}/>)}</div>}
-   {s.game==='secretVault'&&<p className="instrument-caption">Shared 5-minute timer · 5 code attempts</p>}
+   {s.game==='secretVault'&&<p className="instrument-caption"><LocalizedText source="Shared 5-minute timer · 5 code attempts"/></p>}
    {s.game==='fence'&&<p className="instrument-caption">Puzzle clock: {fenceTime/60000} minutes · {fenceSide} × {fenceSide} board. Match limit is an optional extra cap.</p>}
    <MatchLimit key={s.game} nativePuzzleClock={s.game==='fence'?fenceSide+' × '+fenceSide+' puzzle · Native clock '+formatMatchTime(fenceTime/1000)+'. This clock still applies without an additional limit.':undefined} seconds={s.matchLimitSeconds??0} readOnly={readOnly} config={config}/>
   </div>

@@ -1,3 +1,4 @@
+import {LocalizedText,useI18n as useActionI18n} from './i18n'
 import {useEffect,useState,type CSSProperties} from 'react'
 import {bingoCard,bingoCoinFaces,bingoCoinValue,bingoLines,bingoRounds,bingoShapes,type BingoAction,type BingoShape,type BingoView} from './auction-bingo'
 import {base} from './brand'
@@ -24,6 +25,7 @@ function Card({mask}:{mask:number|null}){
 
 type Props={view:BingoView;you:string;name:(seat:string)=>string;hostNow:number;active:boolean;send:(action:BingoAction)=>void}
 export function AuctionBingoBoard({view:v,you,name,hostNow,active,send}:Props){
+ const {text:_actionText}=useActionI18n()
  const [draft,setDraft]=useState<BingoShape|null>(null)
  const [selectedCoins,setCoins]=useState(0)
  const [resultSeat,setResult]=useState(you)
@@ -47,7 +49,7 @@ export function AuctionBingoBoard({view:v,you,name,hostNow,active,send}:Props){
  const stageLabel={select:'Shape tickets',bid:'Closed bids',review:'Clearing prices',done:'Final ledger'}[v.phase]
  return <section className="ab-board" aria-label="Auction Bingo table" data-bingo-phase={v.phase}>
   <header className="ab-banner">
-   <div><p>Lot exchange / private auction</p><strong>Round {v.round} / {bingoRounds}</strong></div>
+   <div><p>Lot exchange / private auction</p><strong><LocalizedText source="Round"/> {v.round} / {bingoRounds}</strong></div>
    <div className="ab-round-stamps" aria-hidden="true">{Array.from({length:bingoRounds},(_,i)=><i key={i} data-round={i+1<v.round?'passed':i+1===v.round?'current':undefined}/>)}</div>
    {v.deadline!==null&&<span className="ab-time" role="timer" aria-label={stageLabel+": "+seconds+" seconds left"}>{seconds}<small>s</small></span>}
   </header>
@@ -77,7 +79,7 @@ export function AuctionBingoBoard({view:v,you,name,hostNow,active,send}:Props){
       return <li key={i}>{(mine.coins&bit)!==0?<button type="button" data-coin-index={i} aria-label={value+' coin, token '+(i+1)} aria-pressed={!!(selectedCoins&bit)} onClick={()=>setCoins(selectedCoins^bit)}>{value}</button>:<span aria-hidden="true">·</span>}</li>
      })}</ul>
      <div className="ab-actions">
-      <button type="button" className="ab-primary" disabled={!selectedCoins} onClick={()=>send({kind:'bid',coins:selectedCoins})}>Seal bid{selectedCoins?' · '+bingoCoinValue(selectedCoins):''}</button>
+      <button type="button" className="ab-primary" disabled={!selectedCoins} onClick={()=>send({kind:'bid',coins:selectedCoins})}><LocalizedText source="Seal bid"/>{selectedCoins?' · '+bingoCoinValue(selectedCoins):''}</button>
       <button type="button" onClick={()=>send({kind:'bid',coins:0})}>Pass this round</button>
      </div>
      <p className="ab-footnote">Win or lose, every bid is spent. Pass to spend nothing.</p>
@@ -87,7 +89,7 @@ export function AuctionBingoBoard({view:v,you,name,hostNow,active,send}:Props){
      !mine?'Watching the exchange.':v.phase==='select'?(submitted?'Your shape ticket is sealed.':'Choose a shape, then seal the ticket.'):
      !mine.choice?'No shape submitted. Wait for the next round.':submitted?(mine.bid?'Your bid is sealed.':'You passed this round.'):'Only you can see your purse and bid.'}</p>}
     {v.results&&<><p>Ranked by lines, then filled cells, then coins left. Select a seat to inspect its card.</p>
-     <ol className="ab-standings" role="list" aria-label="Final standings">{v.results.map(row=><li key={row.seat}><button type="button" aria-pressed={row.seat===cardResult?.seat} onClick={()=>setResult(row.seat)}>
+     <ol className="ab-standings" role="list" aria-label={_actionText("Final standings")}>{v.results.map(row=><li key={row.seat}><button type="button" aria-pressed={row.seat===cardResult?.seat} onClick={()=>setResult(row.seat)}>
       <span><b>#{row.rank}</b> {name(row.seat)}{row.seat===you?' (you)':''}</span><span>{row.lines} {row.lines===1?'line':'lines'} · {row.cells} filled · {row.bank} coins</span>
      </button></li>)}</ol></>}
    </div>

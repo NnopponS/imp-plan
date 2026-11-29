@@ -1,3 +1,4 @@
+import {LocalizedText,useI18n as useActionI18n} from './i18n'
 import {TableToolMark} from './engraved-tables'
 import {useEffect,useRef,useState,type KeyboardEvent} from 'react'
 import {linkAdjacent,linkCells,linkMinRouteCells,linkPairLimit,linkSide,type LinkPaths,type LinkView} from './color-link'
@@ -47,6 +48,7 @@ function roundMessage(review:NonNullable<LinkView['review']>,name:(id:string)=>s
 }
 
 export function ColorLinkBoard({snap,name,active,receivedAt,submit}:{snap:Snapshot;name:(id:string)=>string;active:boolean;receivedAt?:number;submit:(a:LinkCommand)=>void}){
+ const {text:_actionText}=useActionI18n()
  const v=snap.game!.colorLink!, me=snap.you, pair=v.pairs.length
  const [staged,setStaged]=useState(()=>emptyDraft(v.step))
  const [focus,setFocus]=useState(0)
@@ -166,7 +168,7 @@ export function ColorLinkBoard({snap,name,active,receivedAt,submit}:{snap:Snapsh
     <button className="primary" type="button" disabled={!canPlace||draft.placement.length!==2} onClick={()=>send({type:'place',cells:[draft.placement[0],draft.placement[1]]})}>Place pair {letters[pair]}</button>
    </div>}
    {v.phase==='respond'&&v.actor===me&&<div className="cl-actions">
-    <button className="primary" type="button" disabled={!canRespond} onClick={()=>send({type:'accept'})}>Accept</button>
+    <button className="primary" type="button" disabled={!canRespond} onClick={()=>send({type:'accept'})}><LocalizedText source="Accept"/></button>
     <button type="button" disabled={!canRespond} onClick={()=>send({type:'challenge'})}>Challenge</button>
    </div>}
    {v.phase==='race'&&<div className="cl-race">
@@ -177,7 +179,7 @@ export function ColorLinkBoard({snap,name,active,receivedAt,submit}:{snap:Snapsh
      select={i=>writeRoute(i,draft.paths[i].length?draft.paths[i]:[v.pairs[i].cells[0]])}/>
     <div className="cl-actions">
      <button type="button" aria-label="Undo step" title="Undo step" disabled={!canRoute||selected.length<2} onClick={()=>writeRoute(draft.route!,selected.slice(0,-1))}><TableToolMark mark="return"/></button>
-     <button type="button" aria-label="Clear route" title="Clear route" disabled={!canRoute||selected.length===0} onClick={()=>writeRoute(draft.route!,[])}><TableToolMark mark="rotate"/></button>
+     <button type="button" aria-label={_actionText("Clear route")} title={_actionText("Clear route")} disabled={!canRoute||selected.length===0} onClick={()=>writeRoute(draft.route!,[])}><TableToolMark mark="rotate"/></button>
     </div>
     <button className="primary" type="button" disabled={!canRoute||completed!==linkPairLimit} onClick={()=>send({type:'proof',paths:draft.paths})}><TableToolMark mark="proof"/>Submit proof</button>
    </div>}

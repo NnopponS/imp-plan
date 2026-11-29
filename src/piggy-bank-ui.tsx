@@ -1,3 +1,4 @@
+import {LocalizedText} from './i18n'
 import {useEffect,useState,type FormEvent} from 'react'
 import {piggyCountMax,piggyRules,type PiggyCoins,type PiggyColor,type PiggyCommand,type PiggyView} from './piggy-bank'
 import {PiggyCoin,PiggyFigure,PiggyShelf} from './piggy-bank-art'
@@ -83,7 +84,7 @@ function PiggyPosition({g,you,name,active,preview,left,send}:{
   </form>}
   {g.phase==='claim'&&myTurn&&<form className="piggy-controls piggy-actions" onSubmit={e=>{if(valid(count))submit(e,{kind:'claim',count:+count});else e.preventDefault()}}>
    <label className="piggy-count"><PiggyCoin color={g.color}/><span>{capitalize(g.color)} coins</span><input inputMode="numeric" type="text" pattern="[0-9]{1,3}" maxLength={3} value={count} onChange={e=>setCount(e.target.value)} disabled={!canClaim}/></label>
-   <button className="primary" type="submit" disabled={!canClaim||!valid(count)}>Claim count</button>
+   <button className="primary" type="submit" disabled={!canClaim||!valid(count)}><LocalizedText source="Claim count"/></button>
   </form>}
   {g.phase==='doubt'&&g.canDoubt&&<div className="piggy-controls piggy-actions"><button className="primary" type="button" onClick={()=>send({kind:'doubt'})} disabled={!active}>Doubt claim</button><button type="button" onClick={()=>send({kind:'accept'})} disabled={!active}>Let it pass</button></div>}
   {g.phase==='challenge'&&myTurn&&<form className="piggy-controls" onSubmit={e=>{

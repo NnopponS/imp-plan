@@ -1,0 +1,1410 @@
+{
+  "virusGame": {
+    "en": {
+      "title": "The Virus Game",
+      "summary": "Read your secret role and lock one order each round. Watch the public marker totals and work toward your role’s goal; citizens can cooperate on two workshop steps. Roles and events are fictional."
+    },
+    "th": {
+      "title": "เกมไวรัส",
+      "summary": "อ่านบทบาทลับของคุณ แล้วล็อกคำสั่งหนึ่งครั้งต่อรอบ สังเกตจำนวนตัวหมายที่เปิดเผยและทำเป้าหมายของบทบาทให้สำเร็จ พลเมืองร่วมมือกันทำงานสองขั้นตอนได้ บทบาทและเหตุการณ์เป็นเรื่องสมมติ"
+    },
+    "ko": {
+      "title": "바이러스 게임",
+      "summary": "비밀 역할을 읽고 라운드마다 명령 하나를 확정하세요. 공개된 표식 합계를 살피며 역할의 목표를 달성하세요. 시민은 두 단계의 작업을 함께 진행할 수 있습니다. 역할과 사건은 허구입니다."
+    },
+    "ja": {
+      "title": "ウイルスゲーム",
+      "summary": "秘密の役割を確認し、毎ラウンド一つの命令を確定します。公開されたマーカーの合計を手掛かりに、自分の役割の目標を目指しましょう。市民は二段階の作業に協力できます。役割と出来事は架空です。"
+    },
+    "zh": {
+      "title": "病毒游戏",
+      "summary": "查看你的秘密身份，每轮锁定一个指令。观察公开的标记总数，完成身份目标；市民可以合作完成两步工坊任务。身份和事件均为虚构。"
+    }
+  },
+  "coopPuzzle": {
+    "en": {
+      "title": "Cooperative Puzzle",
+      "summary": "Fill the rectangular frame together. On your turn, rotate and place one piece without overlap, or remove a placed piece. Flips require the setup option. Cover every square before the five-minute or shared turn limit."
+    },
+    "th": {
+      "title": "ปริศนาร่วมมือ",
+      "summary": "ช่วยกันเติมกรอบสี่เหลี่ยมให้เต็ม ในตาคุณ หมุนและวางชิ้นส่วนหนึ่งชิ้นโดยไม่ซ้อนกัน หรือยกชิ้นที่วางแล้วออก พลิกได้เมื่อเปิดตัวเลือกไว้ เติมทุกช่องก่อนหมดเวลาห้านาทีหรือจำนวนตารวม"
+    },
+    "ko": {
+      "title": "협동 퍼즐",
+      "summary": "직사각형 틀을 함께 채우세요. 자기 차례에 조각 하나를 돌려 겹치지 않게 놓거나 놓인 조각을 제거합니다. 뒤집기는 설정에서 허용해야 합니다. 5분 또는 공동 턴 제한 전에 모든 칸을 채우세요."
+    },
+    "ja": {
+      "title": "協力パズル",
+      "summary": "長方形の枠を協力して埋めます。自分の手番では、一つのピースを回して重ならないように置くか、置いたピースを取り除きます。反転は設定で許可された場合のみ可能です。5分または共有手数の上限までに完成させましょう。"
+    },
+    "zh": {
+      "title": "合作拼图",
+      "summary": "合作填满长方形框。轮到你时，可旋转并放置一块不重叠的拼块，或移除一块已放置的拼块。翻面须在设置中启用。在五分钟或共享回合上限内填满所有格子。"
+    }
+  },
+  "rulesRace": {
+    "en": {
+      "title": "Rules Race",
+      "summary": "Choose a private condition and reward, then race along 32 spaces. Roll, escape jail and use offices to take tickets, roll again or add a shared rule. First to finish wins. Rule-building blocks currently use English."
+    },
+    "th": {
+      "title": "แข่งสร้างกฎ",
+      "summary": "เลือกเงื่อนไขและรางวัลส่วนตัว แล้วแข่งบนเส้นทาง 32 ช่อง ทอยเต๋า ออกจากคุก และใช้สำนักงานเพื่อรับตั๋ว ทอยเพิ่ม หรือเพิ่มกฎส่วนกลาง ถึงเส้นชัยก่อนเป็นผู้ชนะ ข้อความชิ้นส่วนสร้างกฎยังเป็นภาษาอังกฤษ"
+    },
+    "ko": {
+      "title": "룰 레이스",
+      "summary": "개인 조건과 보상을 고르고 32칸 경주를 시작하세요. 주사위를 굴리고 감옥에서 탈출하며 사무실에서 티켓, 추가 굴림, 공통 규칙을 선택합니다. 먼저 완주하면 승리합니다. 규칙 조합 문구는 현재 영어입니다."
+    },
+    "ja": {
+      "title": "ルールレース",
+      "summary": "個人用の条件と報酬を選び、32マスのコースを進みます。サイコロや脱獄、オフィスでのチケット獲得・追加ロール・共通ルールを使い、最初のゴールを目指しましょう。ルールを組み立てる文面は現在英語です。"
+    },
+    "zh": {
+      "title": "规则竞速",
+      "summary": "选择个人条件与奖励，沿32格赛道竞速。掷骰、越狱，并利用办公室领取票券、再次掷骰或添加公共规则。最先到达终点者获胜。规则组合词块目前使用英语。"
+    }
+  },
+  "fragments": {
+    "en": {
+      "title": "Fragments of Memory",
+      "summary": "Study the exhibit, then take turns answering from memory. The default study time is 45 seconds, with 20 seconds per question. Casual teams need five of six correct; strict mode ends at the first mistake."
+    },
+    "th": {
+      "title": "เศษเสี้ยวความทรงจำ",
+      "summary": "จำรายละเอียดของนิทรรศการ แล้วผลัดกันตอบจากความจำ ค่าเริ่มต้นให้ดู 45 วินาทีและตอบข้อละ 20 วินาที โหมดสบายต้องถูกห้าจากหกข้อ ส่วนโหมดเคร่งครัดจบเมื่อผิดครั้งแรก"
+    },
+    "ko": {
+      "title": "기억의 조각",
+      "summary": "전시물을 외운 뒤 차례로 기억 문제에 답하세요. 기본 관찰 시간은 45초, 문제당 답변 시간은 20초입니다. 일반 모드는 6문제 중 5문제 정답이 필요하며, 엄격 모드는 한 번 틀리면 끝납니다."
+    },
+    "ja": {
+      "title": "記憶のかけら",
+      "summary": "展示を覚え、消えた後に順番に答えます。標準の観察時間は45秒、回答は一問20秒です。カジュアルでは6問中5問正解で成功、厳格モードでは一度の誤答で終了します。"
+    },
+    "zh": {
+      "title": "记忆碎片",
+      "summary": "记住展品，随后轮流凭记忆作答。默认观察45秒，每题回答20秒。休闲模式需答对六题中的五题；严格模式第一次答错即结束。"
+    }
+  },
+  "secret": {
+    "en": {
+      "title": "Secret Number",
+      "summary": "Nobody can see their own number. Agree on matching tickets with another player to learn a private mathematical clue. After four contact rounds, guess your number and optionally two others: your own correct answer earns four points."
+    },
+    "th": {
+      "title": "ตัวเลขลับ",
+      "summary": "ไม่มีใครเห็นแม้แต่เลขของตัวเอง ตกลงใช้ตั๋วที่ตรงกันกับผู้เล่นอื่นเพื่อรับคำใบ้คณิตศาสตร์ส่วนตัว หลังติดต่อสี่รอบ ให้ทายเลขตัวเองและเลือกทายของคนอื่นได้อีกสองคน ทายของตัวเองถูกได้สี่คะแนน"
+    },
+    "ko": {
+      "title": "비밀 숫자",
+      "summary": "자기 숫자도 볼 수 없습니다. 다른 플레이어와 같은 티켓 사용에 합의해 비공개 수학 단서를 얻으세요. 네 차례의 접촉 후 자기 숫자와 선택적으로 다른 두 명의 숫자를 추측합니다. 자기 숫자 정답은 4점입니다."
+    },
+    "ja": {
+      "title": "秘密の数字",
+      "summary": "自分の数字も見えません。他のプレイヤーと同じチケットを使うことに合意し、非公開の数学ヒントを得ます。4回の接触後に自分の数字を予想し、任意で他の二人も予想できます。自分の数字の正解は4点です。"
+    },
+    "zh": {
+      "title": "秘密数字",
+      "summary": "谁也看不到自己的数字。与另一名玩家约定使用相同票券，获得私密数学线索。四轮交流后猜自己的数字，也可额外猜两人的数字；猜对自己的数字得四分。"
+    }
+  },
+  "tower": {
+    "en": {
+      "title": "Word Tower",
+      "summary": "Build different words that match the theme. Read each column from top to bottom and use every letter. Take turns adding, returning or swapping up to two tiles before four minutes or the shared turn limit. Word tiles use English."
+    },
+    "th": {
+      "title": "หอคำศัพท์",
+      "summary": "สร้างคำที่แตกต่างกันตามหัวข้อ อ่านแต่ละคอลัมน์จากบนลงล่างและใช้ตัวอักษรให้ครบ ผลัดกันเพิ่ม คืน หรือสลับได้ไม่เกินสองแผ่น ภายในสี่นาทีหรือจำนวนตารวม ตัวอักษรและคำในเกมเป็นภาษาอังกฤษ"
+    },
+    "ko": {
+      "title": "단어 탑",
+      "summary": "주제에 맞는 서로 다른 단어를 만드세요. 각 열은 위에서 아래로 읽고 모든 글자를 사용합니다. 차례마다 최대 두 타일을 추가·반환·교환하며 4분 또는 공동 턴 제한 안에 완성하세요. 단어 타일은 영어입니다."
+    },
+    "ja": {
+      "title": "ワードタワー",
+      "summary": "テーマに合う異なる単語を作ります。各列を上から読み、すべての文字を使いましょう。順番に最大二枚のタイルを追加・返却・交換し、4分または共有手数の上限までに完成させます。単語タイルは英語です。"
+    },
+    "zh": {
+      "title": "单词塔",
+      "summary": "按主题组成不同单词。每列从上往下读，并使用所有字母。轮流添加、退回或交换最多两块字母，在四分钟或共享回合上限内完成。单词字母使用英语。"
+    }
+  },
+  "zoo": {
+    "en": {
+      "title": "Zoo",
+      "summary": "Arrange a secret three-animal trail and bid on animal lots. The lower total bid wins; its unique highest bidder places the lot on the shared reserve. Score straight trails matching your order. Your private count condition can double the result."
+    },
+    "th": {
+      "title": "สวนสัตว์",
+      "summary": "จัดลำดับสัตว์สามชนิดเป็นเส้นทางลับ แล้วประมูลชุดสัตว์ ฝั่งที่มียอดรวมต่ำกว่าชนะ โดยผู้เสนอสูงสุดเพียงคนเดียวของฝั่งนั้นเป็นผู้วางชุดลงพื้นที่ร่วม ทำแนวตรงตามลำดับเพื่อได้คะแนน เงื่อนไขจำนวนส่วนตัวอาจเพิ่มคะแนนเป็นสองเท่า"
+    },
+    "ko": {
+      "title": "동물원",
+      "summary": "세 동물의 비밀 순서를 정하고 동물 묶음에 입찰하세요. 합계가 낮은 쪽이 이기며, 그쪽의 단독 최고 입찰자가 공용 보호구역에 배치합니다. 순서에 맞는 직선으로 점수를 얻고 개인 수량 조건으로 점수를 두 배로 만들 수 있습니다."
+    },
+    "ja": {
+      "title": "動物園",
+      "summary": "三種類の動物の秘密の順番を決め、動物セットに入札します。入札合計の低い側が勝ち、その側で単独最高額を出した人が共有の保護区に配置します。順番どおりの直線で得点し、秘密の個数条件で得点を倍にできます。"
+    },
+    "zh": {
+      "title": "动物园",
+      "summary": "秘密排列三种动物，并竞拍动物组。总出价较低的一组获胜，由该组唯一最高出价者放到共享保护区。按你的顺序连成直线得分；私人数量条件可让分数翻倍。"
+    }
+  },
+  "scale": {
+    "en": {
+      "title": "Scale Game",
+      "summary": "Find the four hidden mineral weights. Use the balance to compare minerals with a brass reference, then submit one shared answer. Your team has five minutes and no more than twelve weighings."
+    },
+    "th": {
+      "title": "เกมตาชั่ง",
+      "summary": "หาน้ำหนักลับของแร่ทั้งสี่ชนิด ใช้ตาชั่งเปรียบเทียบแร่กับตุ้มทองเหลือง แล้วส่งคำตอบร่วมกันหนึ่งชุด ทีมมีเวลาห้านาทีและชั่งได้ไม่เกินสิบสองครั้ง"
+    },
+    "ko": {
+      "title": "저울 게임",
+      "summary": "숨겨진 네 광물의 무게를 알아내세요. 황동 기준추와 광물을 저울로 비교한 뒤 팀의 답 하나를 제출합니다. 제한 시간은 5분이며 최대 12번 잴 수 있습니다."
+    },
+    "ja": {
+      "title": "天秤ゲーム",
+      "summary": "四種類の鉱物の隠れた重さを求めます。天秤で鉱物と真ちゅうの基準分銅を比べ、チームで一つの答えを提出しましょう。制限は5分、計量は最大12回です。"
+    },
+    "zh": {
+      "title": "天平游戏",
+      "summary": "推算四种矿物的隐藏重量。用天平将矿物与黄铜砝码比较，最终提交一份团队答案。时间为五分钟，最多称量十二次。"
+    }
+  },
+  "grass1": {
+    "en": {
+      "title": "Laying Grass",
+      "summary": "Draft a grass tile, rotate it and place it to build the largest solid square. Plan around the shapes you receive. You have one redraw across nine rounds."
+    },
+    "th": {
+      "title": "ปูสนามหญ้า",
+      "summary": "เลือกแผ่นหญ้า หมุนและวางเพื่อสร้างสี่เหลี่ยมจัตุรัสที่เต็มพื้นที่ให้ใหญ่ที่สุด วางแผนตามรูปทรงที่ได้รับ เล่นเก้ารอบและเปลี่ยนแผ่นใหม่ได้หนึ่งครั้ง"
+    },
+    "ko": {
+      "title": "잔디 깔기",
+      "summary": "잔디 타일을 골라 돌려 놓고 빈틈없는 가장 큰 정사각형을 만드세요. 받는 모양에 맞춰 계획해야 합니다. 아홉 라운드 동안 다시 뽑기는 한 번만 가능합니다."
+    },
+    "ja": {
+      "title": "芝生を敷こう",
+      "summary": "芝生タイルを選んで回し、隙間のない大きな正方形を作ります。受け取る形を考えて配置しましょう。全9ラウンドで引き直しは一度だけです。"
+    },
+    "zh": {
+      "title": "铺草坪",
+      "summary": "选择草坪拼块，旋转并放置，拼出最大的实心正方形。根据获得的形状规划位置。九轮中有一次重抽机会。"
+    }
+  },
+  "montage": {
+    "en": {
+      "title": "Montage",
+      "summary": "Watch the portraits and buzz when one repeats within the current round. A correct buzz clears the round. A missed repeat or the eleventh team error ends the match. Work together to clear all five rounds."
+    },
+    "th": {
+      "title": "ภาพซ้ำในความจำ",
+      "summary": "ดูภาพบุคคลและกดตอบเมื่อเห็นภาพซ้ำภายในรอบเดียวกัน ตอบถูกผ่านรอบ หากพลาดภาพซ้ำหรือทีมตอบผิดครั้งที่สิบเอ็ด เกมจบทันที ร่วมมือกันผ่านทั้งห้ารอบ"
+    },
+    "ko": {
+      "title": "몽타주",
+      "summary": "초상화를 보고 이번 라운드에 나온 얼굴이 반복되면 버저를 누르세요. 정답이면 라운드를 통과합니다. 반복을 놓치거나 팀이 11번 틀리면 종료됩니다. 함께 다섯 라운드를 통과하세요."
+    },
+    "ja": {
+      "title": "モンタージュ",
+      "summary": "肖像画を見て、そのラウンドですでに見た顔が出たら早押しします。正解でラウンド突破。繰り返しを見逃すか、チームの誤答が11回になると終了です。協力して5ラウンドを突破しましょう。"
+    },
+    "zh": {
+      "title": "肖像记忆",
+      "summary": "观察肖像，在同一轮中再次看到相同面孔时抢答。答对即可过关。漏掉重复肖像或团队累计十一次错误即结束。合作通过全部五轮。"
+    }
+  },
+  "equationHighLow": {
+    "en": {
+      "title": "Equation High-Low",
+      "summary": "Bet with fictional chips, then arrange all four numbers using +, − and ÷ once each. Choose Low, closest to 1, High, closest to 20, or Swing to compete for both. Division comes first. The two winning lanes share the pot."
+    },
+    "th": {
+      "title": "สมการสูงต่ำ",
+      "summary": "เดิมพันด้วยชิปสมมติ แล้วเรียงเลขทั้งสี่โดยใช้ +, − และ ÷ อย่างละหนึ่งครั้ง เลือกต่ำให้ใกล้ 1 สูงให้ใกล้ 20 หรือสวิงเพื่อลุ้นทั้งสองฝั่ง คำนวณหารก่อน ผู้ชนะสองฝั่งแบ่งกองกลาง"
+    },
+    "ko": {
+      "title": "수식 하이로우",
+      "summary": "가상 칩으로 베팅한 뒤 네 숫자와 +, −, ÷를 각각 한 번씩 써 수식을 만드세요. 1에 가까운 Low, 20에 가까운 High, 양쪽에 도전하는 Swing을 선택합니다. 나눗셈을 먼저 계산하며 양쪽 승자가 팟을 나눕니다."
+    },
+    "ja": {
+      "title": "数式ハイロー",
+      "summary": "架空のチップで賭けた後、四つの数字と +・−・÷ を一度ずつ使って並べます。1に近いLow、20に近いHigh、両方を狙うSwingを選択。割り算を先に計算し、両部門の勝者でポットを分けます。"
+    },
+    "zh": {
+      "title": "算式高低",
+      "summary": "用虚构筹码下注，再使用四个数字及各一次的 +、−、÷ 组成算式。选择最接近1的低档、最接近20的高档，或双向同时争夺两档。除法优先计算，两档赢家分配底池。"
+    }
+  },
+  "threeRow": {
+    "en": {
+      "title": "Four-Player Three in a Row",
+      "summary": "Stamp an empty square and aim for three Laurels in a row. A hidden Saboteur wants a Thorn line or no Laurel line after twelve turns. Allies may bluff with Thorn twice. Then vote privately to identify the Saboteur."
+    },
+    "th": {
+      "title": "เรียงสามสี่ผู้เล่น",
+      "summary": "ประทับตราช่องว่างเพื่อเรียงลอเรลสามช่อง ผู้ก่อกวนลับต้องการแนวหนามหรือไม่ให้มีแนวลอเรลหลังสิบสองตา ฝ่ายร่วมมือหลอกด้วยหนามได้คนละสองครั้ง จากนั้นลงคะแนนลับหาผู้ก่อกวน"
+    },
+    "ko": {
+      "title": "4인 삼목",
+      "summary": "빈칸에 도장을 찍어 월계수 세 개를 이으세요. 숨어 있는 방해꾼은 가시 줄을 만들거나 12턴 동안 월계수 줄이 생기지 않게 해야 합니다. 협력자도 가시를 두 번 사용할 수 있습니다. 이후 비밀 투표로 방해꾼을 찾으세요."
+    },
+    "ja": {
+      "title": "四人三目並べ",
+      "summary": "空きマスに印を置き、月桂樹を三つ並べます。秘密の妨害役は茨の列、または12手後に月桂樹の列がない状態を狙います。協力側も二度まで茨で惑わせられます。最後に秘密投票で妨害役を探しましょう。"
+    },
+    "zh": {
+      "title": "四人三连",
+      "summary": "在空格盖章，争取将三枚月桂连成一线。隐藏的破坏者希望连成荆棘线，或十二回合后仍无月桂线。盟友各可用两次荆棘进行迷惑，随后秘密投票找出破坏者。"
+    }
+  },
+  "blind": {
+    "en": {
+      "title": "Blind Gomoku",
+      "summary": "Take turns placing stones on a 15 × 15 board. Choose any cover; its visible color does not reveal the stone’s side. Make five in one line to reveal the stones. In solo practice, the bot copies your last cover."
+    },
+    "th": {
+      "title": "โกะห้าตัวปิดบัง",
+      "summary": "ผลัดกันวางหมากบนกระดาน 15 × 15 เลือกฝาครอบใดก็ได้ สีที่เห็นไม่บอกฝ่ายของหมากด้านใต้ เรียงห้าตัวในแนวเดียวเพื่อเปิดเผยหมาก ในโหมดฝึก บอตใช้ฝาแบบที่คุณเพิ่งใช้"
+    },
+    "ko": {
+      "title": "블라인드 오목",
+      "summary": "15 × 15 판에 번갈아 돌을 놓습니다. 덮개는 자유롭게 고르며 보이는 색은 아래 돌의 편을 알려주지 않습니다. 다섯 돌을 한 줄로 만들면 공개됩니다. 혼자 연습할 때 봇은 방금 사용한 덮개를 따라 합니다."
+    },
+    "ja": {
+      "title": "ブラインド五目並べ",
+      "summary": "15 × 15の盤に交互に石を置きます。覆いは自由に選べますが、表の色では中の石の陣営は分かりません。五つ並ぶと石が公開されます。一人練習ではボットが直前の覆いをまねします。"
+    },
+    "zh": {
+      "title": "盲棋五子棋",
+      "summary": "在15 × 15棋盘上轮流落子。可任选遮盖，表面颜色不代表下面棋子的阵营。连成五子后揭开棋子。单人练习中，机器人会使用你上一次选择的遮盖。"
+    }
+  },
+  "morris": {
+    "en": {
+      "title": "Nine Men’s Morris",
+      "summary": "Place nine stones each on the marked points. Complete a line of three to remove an opposing stone. Then slide along the marked lines; with three stones left you may fly to any open point. Fewer than three stones or no legal move loses."
+    },
+    "th": {
+      "title": "หมากเก้าตัว",
+      "summary": "แต่ละฝ่ายวางหมากเก้าตัวบนจุดที่กำหนด เรียงสามตัวเพื่อเอาหมากคู่แข่งออก จากนั้นเลื่อนตามเส้น เมื่อเหลือสามตัวกระโดดไปจุดว่างใดก็ได้ เหลือน้อยกว่าสามตัวหรือเดินไม่ได้เป็นฝ่ายแพ้"
+    },
+    "ko": {
+      "title": "나인 멘스 모리스",
+      "summary": "각자 표시된 점에 돌 아홉 개를 놓습니다. 세 개를 한 줄로 이으면 상대 돌 하나를 제거합니다. 배치 후에는 선을 따라 이동하며 세 개만 남으면 빈 점 어디로든 갈 수 있습니다. 세 개 미만이거나 움직일 수 없으면 패배합니다."
+    },
+    "ja": {
+      "title": "ナインメンズモリス",
+      "summary": "印のある点に九個ずつ石を置きます。三つの列を完成すると相手の石を一つ除去できます。配置後は線に沿って移動し、残り三個なら任意の空点へ飛べます。石が三個未満、または合法手がなければ負けです。"
+    },
+    "zh": {
+      "title": "九子棋",
+      "summary": "双方各在标记点放九枚棋子。连成三子一线即可移除一枚对方棋子。放完后沿线移动；只剩三枚时可飞到任意空点。棋子少于三枚或无合法走法即输。"
+    }
+  },
+  "hex": {
+    "en": {
+      "title": "Hexagon",
+      "summary": "Memorize the numbers for 30 seconds. Then select three neighboring tiles in a straight line whose total matches the target. Each correct answer earns a point; a new board appears halfway through the eight targets."
+    },
+    "th": {
+      "title": "หกเหลี่ยม",
+      "summary": "จำตัวเลขภายใน 30 วินาที จากนั้นเลือกแผ่นติดกันสามแผ่นในเส้นตรงให้ผลรวมตรงเป้าหมาย ตอบถูกได้หนึ่งคะแนน กระดานใหม่ปรากฏเมื่อผ่านครึ่งหนึ่งของแปดเป้าหมาย"
+    },
+    "ko": {
+      "title": "헥사곤",
+      "summary": "30초 동안 숫자를 외우세요. 이후 일직선으로 맞닿은 세 타일을 골라 목표 합을 만듭니다. 정답마다 1점을 얻으며 여덟 목표 중 절반이 끝나면 새 판이 나옵니다."
+    },
+    "ja": {
+      "title": "ヘキサゴン",
+      "summary": "30秒で数字を覚えます。その後、一直線に隣り合う三枚を選び、目標の合計を作りましょう。正解ごとに1点。八つの目標の半分を終えると盤が変わります。"
+    },
+    "zh": {
+      "title": "六边形",
+      "summary": "用30秒记住数字，随后选择直线上相邻的三块，使总和等于目标。每次答对得一分，完成八个目标的一半后换新棋盘。"
+    }
+  },
+  "dicePoker": {
+    "en": {
+      "title": "Dice Poker",
+      "summary": "Start with 20 fictional chips and five private dice. Reroll selected dice once or keep them, then lock your hand. Wager two chips or fold; the strongest dice hand wins the pot. Most chips after ten rounds wins. No real money."
+    },
+    "th": {
+      "title": "โป๊กเกอร์ลูกเต๋า",
+      "summary": "เริ่มด้วยชิปสมมติ 20 ชิปและลูกเต๋าลับห้าลูก เลือกทอยซ้ำได้หนึ่งครั้งหรือเก็บชุดเดิม แล้วล็อกมือ เดิมพันสองชิปหรือหมอบ มือที่แข็งแกร่งที่สุดรับกองกลาง หลังสิบรอบผู้มีชิปมากที่สุดชนะ ไม่มีเงินจริง"
+    },
+    "ko": {
+      "title": "다이스 포커",
+      "summary": "가상 칩 20개와 비공개 주사위 다섯 개로 시작합니다. 원하는 주사위를 한 번 다시 굴리거나 그대로 확정하세요. 2칩을 걸거나 폴드하고, 가장 높은 주사위 족보가 팟을 가져갑니다. 열 라운드 뒤 칩이 가장 많으면 승리합니다. 실제 돈은 없습니다."
+    },
+    "ja": {
+      "title": "ダイスポーカー",
+      "summary": "架空のチップ20枚と秘密のサイコロ五個で開始します。一度だけ選んだサイコロを振り直すか、そのまま手を確定します。2枚を賭けるか降り、最も強い役がポットを獲得。10ラウンド後の最多チップが勝ちます。実際のお金は使いません。"
+    },
+    "zh": {
+      "title": "骰子扑克",
+      "summary": "以20枚虚构筹码和五颗私密骰子开始。可选择骰子重掷一次，或保留并锁定牌型。下注两枚筹码或弃牌，最强骰子牌型赢得底池。十轮后筹码最多者获胜，不涉及真钱。"
+    }
+  },
+  "prisonPuzzle": {
+    "en": {
+      "title": "Prison Puzzle",
+      "summary": "Rotate each piece and cover its matching numbered pin without touching another pin or overlapping a tile. Fill the whole window in three minutes. Play on private boards or share rotating turns. Flips depend on the setup option."
+    },
+    "th": {
+      "title": "ปริศนาคุก",
+      "summary": "หมุนชิ้นส่วนให้ปิดหมุดหมายเลขที่ตรงกัน โดยไม่ปิดหมุดอื่นหรือซ้อนชิ้นส่วน เติมหน้าต่างให้เต็มในสามนาที เล่นบนกระดานส่วนตัวหรือผลัดกันบนกระดานร่วม การพลิกขึ้นอยู่กับตัวเลือกตั้งค่า"
+    },
+    "ko": {
+      "title": "감옥 퍼즐",
+      "summary": "조각을 돌려 같은 번호의 핀을 덮되 다른 핀이나 타일과 겹치지 않게 하세요. 3분 안에 창 전체를 채웁니다. 개인 판 또는 공동 턴으로 플레이하며 뒤집기는 설정에 따릅니다."
+    },
+    "ja": {
+      "title": "監獄パズル",
+      "summary": "ピースを回し、対応する番号のピンを覆います。他のピンを覆ったり、ピースを重ねたりしてはいけません。3分で窓全体を埋めましょう。個人盤か共有の交代制を選べます。反転は設定次第です。"
+    },
+    "zh": {
+      "title": "监狱拼图",
+      "summary": "旋转拼块，覆盖对应编号的定位点，不能盖住其他定位点或与拼块重叠。三分钟内填满整个窗口。可使用个人棋盘，或共享轮流操作。能否翻面取决于设置。"
+    }
+  },
+  "chamberUnlock": {
+    "en": {
+      "title": "Piece / Secret Chamber Unlock",
+      "summary": "Rotate and place the three fragments to fill the outline without overlap. Read the four ordered digit clues and enter them at the safe, keeping an initial zero. You have five minutes and five attempts; a wrong code costs ten seconds."
+    },
+    "th": {
+      "title": "ไขห้องลับ",
+      "summary": "หมุนและวางเศษชิ้นส่วนทั้งสามให้เต็มกรอบโดยไม่ซ้อนกัน อ่านคำใบ้ตัวเลขทั้งสี่ตามลำดับแล้วกรอกที่ตู้เซฟ โดยคงเลขศูนย์นำหน้าไว้ มีเวลาห้านาทีและลองได้ห้าครั้ง รหัสผิดหักสิบวินาที"
+    },
+    "ko": {
+      "title": "비밀 방 해제",
+      "summary": "세 조각을 돌려 겹치지 않게 윤곽을 채우세요. 나타난 네 숫자 단서를 순서대로 금고에 입력하며 앞자리 0도 유지해야 합니다. 5분과 다섯 번의 기회가 있고 오답은 10초를 차감합니다."
+    },
+    "ja": {
+      "title": "秘密の部屋の解錠",
+      "summary": "三つの断片を回して重ならないように枠を埋めます。四つの数字の手掛かりを順に読み、先頭の0も含めて金庫へ入力します。制限は5分、試行は5回。誤ったコードは10秒の減点です。"
+    },
+    "zh": {
+      "title": "密室解锁",
+      "summary": "旋转并放置三块碎片，完整填满轮廓且不重叠。按顺序读取四个数字线索并输入保险箱，保留开头的0。限时五分钟、五次尝试，输错一次扣十秒。"
+    }
+  },
+  "crookedCops": {
+    "en": {
+      "title": "Crooked Cops",
+      "summary": "Read your private dossier. Thieves move secretly and collect caches; officers move and scan traces, or stay and attempt an arrest. Corrupt officers can see thieves but cannot arrest them. After the chase, seal accusations within each precinct."
+    },
+    "th": {
+      "title": "ตำรวจทุจริต",
+      "summary": "อ่านแฟ้มส่วนตัว โจรเคลื่อนที่ลับและเก็บของ ตำรวจเดินพร้อมสแกนร่องรอย หรืออยู่กับที่เพื่อจับกุม ตำรวจทุจริตเห็นโจรแต่จับไม่ได้ เมื่อจบการไล่ล่า แต่ละเขตลงคำกล่าวหาลับ"
+    },
+    "ko": {
+      "title": "부패 경찰",
+      "summary": "개인 기록을 읽으세요. 도둑은 몰래 움직여 물품을 모으고, 경찰은 이동하며 흔적을 조사하거나 제자리에서 체포를 시도합니다. 부패 경찰은 도둑을 볼 수 있지만 체포할 수 없습니다. 추격 뒤 각 관할에서 비밀 고발을 확정하세요."
+    },
+    "ja": {
+      "title": "汚職警官",
+      "summary": "個人の資料を確認します。泥棒は秘密に移動して隠し物を集め、警官は移動して痕跡を調べるか、その場で逮捕を試みます。汚職警官は泥棒を見られますが逮捕できません。追跡後、各署で秘密の告発を行います。"
+    },
+    "zh": {
+      "title": "腐败警察",
+      "summary": "查看个人档案。盗贼秘密移动并收集藏品；警察可移动并扫描痕迹，或留在原地尝试逮捕。腐败警察能看到盗贼但无法逮捕。追逐结束后，各分局秘密提交指控。"
+    }
+  },
+  "remove": {
+    "en": {
+      "title": "Remove One",
+      "summary": "Privately discard one of your two cards. After the reveal, the lowest retained value held by exactly one player earns two chips. Start with five chips and play eight rounds, with up to three extra rounds for a tie."
+    },
+    "th": {
+      "title": "ทิ้งหนึ่งใบ",
+      "summary": "เลือกทิ้งหนึ่งในสองไพ่เป็นความลับ เมื่อเปิดไพ่ ผู้ที่เก็บเลขต่ำสุดซึ่งมีเพียงคนเดียวได้รับสองชิป เริ่มด้วยห้าชิป เล่นแปดรอบ และอาจต่ออีกสามรอบเพื่อแก้เสมอ"
+    },
+    "ko": {
+      "title": "하나 빼기",
+      "summary": "두 카드 중 하나를 비밀리에 버립니다. 공개 후 혼자만 보유한 숫자 중 가장 낮은 숫자를 남긴 사람이 2칩을 얻습니다. 5칩으로 시작해 여덟 라운드를 플레이하며 동점이면 최대 세 라운드를 추가합니다."
+    },
+    "ja": {
+      "title": "一枚捨てる",
+      "summary": "二枚のうち一枚を秘密に捨てます。公開後、一人だけが残した数字の中で最も小さい数字が2チップを獲得します。5チップで開始し、全8ラウンド。同点なら最大3ラウンド追加します。"
+    },
+    "zh": {
+      "title": "弃掉一张",
+      "summary": "秘密弃掉两张牌中的一张。揭晓后，只有一名玩家持有的最小保留值获得两枚筹码。初始五枚筹码，进行八轮；平局时最多追加三轮。"
+    }
+  },
+  "unknown": {
+    "en": {
+      "title": "Unknown",
+      "summary": "Roll your cube toward the center. You may push one adjacent cube if its landing is clear. Observe hidden rules that send cubes home, change their faces or grant another move. First to the center wins; after ten circuits, nearest cubes share the lead."
+    },
+    "th": {
+      "title": "กฎที่ไม่รู้",
+      "summary": "กลิ้งลูกบาศก์เข้าหาจุดกลาง ผลักลูกข้างเคียงได้หนึ่งลูกถ้าปลายทางว่าง สังเกตกฎลับที่ส่งกลับบ้าน เปลี่ยนหน้า หรือให้เดินเพิ่ม ถึงกลางก่อนชนะ หากครบสิบวงรอบ ลูกที่ใกล้ที่สุดชนะร่วมกัน"
+    },
+    "ko": {
+      "title": "언노운",
+      "summary": "큐브를 굴려 중앙으로 가세요. 착지 지점이 비어 있으면 인접 큐브 하나를 밀 수 있습니다. 귀환, 면 변화, 추가 이동을 만드는 숨은 규칙을 관찰하세요. 먼저 중앙에 도착하면 승리하며 열 순환 후에는 가장 가까운 큐브가 공동 선두가 됩니다."
+    },
+    "ja": {
+      "title": "未知のルール",
+      "summary": "キューブを転がして中央を目指します。着地点が空いていれば隣のキューブを一つ押せます。帰還・面の変更・追加移動を起こす隠れた法則を観察しましょう。先に中央へ着けば勝ち。10周後は最も近いキューブが同率首位です。"
+    },
+    "zh": {
+      "title": "未知规则",
+      "summary": "将方块滚向中心。若落点为空，可推动一个相邻方块。观察导致回家、改变朝向或获得额外移动的隐藏规则。最先到中心者获胜；十圈后最近的方块共享领先。"
+    }
+  },
+  "auction": {
+    "en": {
+      "title": "Time Auction",
+      "summary": "Start with a 60-second time bank. In each of eight rounds, secretly bid up to 15 seconds. Everyone pays their own bid. The highest positive bid takes the reward; ties split it. Rank by rewards, then time left."
+    },
+    "th": {
+      "title": "ประมูลเวลา",
+      "summary": "เริ่มด้วยคลังเวลา 60 วินาที ในแต่ละรอบจากแปดรอบ ประมูลลับได้สูงสุด 15 วินาที ทุกคนจ่ายเวลาที่เสนอ ผู้เสนอค่าบวกสูงสุดรับรางวัล ถ้าเสมอแบ่งรางวัล จัดอันดับตามรางวัลแล้วเวลาที่เหลือ"
+    },
+    "ko": {
+      "title": "시간 경매",
+      "summary": "60초의 시간 자산으로 시작합니다. 여덟 라운드마다 최대 15초를 비밀 입찰하고 모두 자기 입찰만큼 지불합니다. 가장 높은 양수 입찰이 보상을 받고 동점은 나눕니다. 보상, 남은 시간 순으로 순위를 정합니다."
+    },
+    "ja": {
+      "title": "時間オークション",
+      "summary": "持ち時間60秒で開始します。全8ラウンド、各回最大15秒を秘密に入札し、全員が自分の入札分を支払います。正の最高入札が報酬を獲得し、同額なら分けます。報酬、残り時間の順に順位を決めます。"
+    },
+    "zh": {
+      "title": "时间拍卖",
+      "summary": "以60秒时间储备开始。八轮中每轮秘密竞价，最多15秒。所有人都支付自己的出价，最高正数出价赢得奖励；同价则平分。先按奖励、再按剩余时间排名。"
+    }
+  },
+  "halloweenMonster": {
+    "en": {
+      "title": "Halloween Monster",
+      "summary": "Form a lasting team by matching invitations, or play alone. Seal a dagger attack or spend your one Moonblade. Higher scores act first; the finishing hit claims a monster’s reward. After six rounds, allies share their exact average score."
+    },
+    "th": {
+      "title": "มอนสเตอร์ฮาโลวีน",
+      "summary": "จับคู่คำเชิญเพื่อสร้างทีมถาวรหรือเล่นคนเดียว ล็อกการโจมตีด้วยมีดสั้นหรือใช้ดาบจันทร์ที่มีครั้งเดียว คะแนนสูงลงมือก่อน ผู้โจมตีปิดฉากรับรางวัลมอนสเตอร์ หลังหกรอบสมาชิกทีมได้คะแนนเฉลี่ยร่วมกัน"
+    },
+    "ko": {
+      "title": "할로윈 몬스터",
+      "summary": "같은 초대를 선택해 고정 팀을 만들거나 혼자 플레이하세요. 단검 공격을 확정하거나 일회용 달빛검을 사용합니다. 점수가 높은 사람부터 공격하며 마지막 타격이 보상을 얻습니다. 여섯 라운드 뒤 동맹은 정확한 평균 점수를 공유합니다."
+    },
+    "ja": {
+      "title": "ハロウィーンモンスター",
+      "summary": "同じ招待を選んで固定チームを作るか、一人で挑みます。短剣の攻撃を確定するか、一度きりの月の剣を使います。高得点から行動し、とどめの一撃が報酬を獲得。6ラウンド後、仲間は正確な平均点を共有します。"
+    },
+    "zh": {
+      "title": "万圣节怪物",
+      "summary": "选择相同邀请组成固定队伍，也可单独行动。锁定匕首攻击，或使用仅有一次的月刃。分数高者先行动，最后一击获得怪物奖励。六轮后盟友共享精确的平均分。"
+    }
+  },
+  "sniperHoldem": {
+    "en": {
+      "title": "Sniper Hold’em",
+      "summary": "Combine two private cards with shared cards, betting with fictional chips. After two betting phases, declare a category and rank to move matching opponents to last place. Strongest surviving hand takes the pot; most chips after eight hands wins."
+    },
+    "th": {
+      "title": "สไนเปอร์โฮลเด็ม",
+      "summary": "รวมไพ่ส่วนตัวสองใบกับไพ่กลาง และเดิมพันด้วยชิปสมมติ หลังเดิมพันสองช่วง ให้ประกาศประเภทและอันดับไพ่เพื่อทำให้คู่แข่งที่ตรงเงื่อนไขอยู่อันดับท้าย มือที่แข็งแกร่งที่สุดที่เหลือรับกองกลาง หลังแปดมือ ชิปมากที่สุดชนะ"
+    },
+    "ko": {
+      "title": "스나이퍼 홀덤",
+      "summary": "개인 카드 두 장과 공용 카드로 족보를 만들고 가상 칩으로 베팅하세요. 두 번의 베팅 단계 후 족보와 숫자를 선언해 해당하는 상대를 최하위로 보낼 수 있습니다. 남은 가장 강한 패가 팟을 얻고 여덟 핸드 뒤 최다 칩이 승리합니다."
+    },
+    "ja": {
+      "title": "スナイパーホールデム",
+      "summary": "秘密の二枚と共有カードを組み合わせ、架空のチップで賭けます。二回のベッティング後、役と数字を宣言して該当する相手を最下位にできます。残った最強の手がポットを獲得し、8ハンド後の最多チップが勝ちます。"
+    },
+    "zh": {
+      "title": "狙击德州扑克",
+      "summary": "用两张私牌和公共牌组成牌型，以虚构筹码下注。两阶段下注后，宣布牌型及点数，将符合条件的对手排到最后。剩余最强牌型获得底池，八手后筹码最多者获胜。"
+    }
+  },
+  "treasureIsland": {
+    "en": {
+      "title": "Treasure Island",
+      "summary": "Bid for arrow tiles, then rotate and join them into an expedition route from E5. Do not cross water, reefs or your own path. Only the endpoint is dug. Collect private clues and find the treasure within five expeditions."
+    },
+    "th": {
+      "title": "เกาะสมบัติ",
+      "summary": "ประมูลแผ่นลูกศร แล้วหมุนและต่อเป็นเส้นทางสำรวจจาก E5 ห้ามข้ามน้ำ แนวปะการัง หรือเส้นทางตัวเอง ขุดได้เฉพาะจุดปลายทาง เก็บคำใบ้ส่วนตัวและหาสมบัติภายในห้าการสำรวจ"
+    },
+    "ko": {
+      "title": "보물섬",
+      "summary": "화살표 타일을 입찰로 얻고 돌려 연결해 E5에서 탐험 경로를 만드세요. 물, 암초, 자기 경로를 가로지를 수 없습니다. 마지막 칸만 발굴합니다. 비공개 단서를 모아 다섯 번의 탐험 안에 보물을 찾으세요."
+    },
+    "ja": {
+      "title": "宝島",
+      "summary": "矢印タイルに入札し、回してつないでE5から探検経路を作ります。水・岩礁・自分の経路は越えられません。掘れるのは終点だけです。秘密のヒントを集め、5回の探検で宝を探しましょう。"
+    },
+    "zh": {
+      "title": "金银岛",
+      "summary": "竞拍箭头拼块，再旋转拼接成从E5出发的探险路线。不能穿过水域、礁石或自己的路径。只能挖掘终点，收集私密线索，在五次探险中找到宝藏。"
+    }
+  },
+  "tripleDice": {
+    "en": {
+      "title": "Triple Dice",
+      "summary": "Choose three dice using the open, private and blind information available. Predict your base score before sealing. Triples beat straights, pairs and high dice. A correct forecast adds three points; a wrong one subtracts one. Highest total after eight rounds wins."
+    },
+    "th": {
+      "title": "ลูกเต๋าสามลูก",
+      "summary": "เลือกลูกเต๋าสามลูกโดยใช้ข้อมูลเปิดเผย ส่วนตัว และที่ยังไม่เห็น ทายคะแนนพื้นฐานก่อนล็อก ตองชนะเรียง คู่ และแต้มสูง ทายถูกเพิ่มสามคะแนน ผิดหักหนึ่ง หลังแปดรอบคะแนนรวมสูงสุดชนะ"
+    },
+    "ko": {
+      "title": "트리플 다이스",
+      "summary": "공개·개인·비공개 정보를 활용해 주사위 세 개를 고르세요. 확정 전에 기본 점수를 예측합니다. 트리플, 스트레이트, 페어, 높은 눈 순입니다. 예측 성공은 3점 추가, 실패는 1점 차감이며 여덟 라운드 뒤 최고 합계가 승리합니다."
+    },
+    "ja": {
+      "title": "トリプルダイス",
+      "summary": "公開・個人・未知の情報を使い、サイコロ三個を選びます。確定前に基本点を予想しましょう。強さは三つ揃い、連番、ペア、高い目の順。予想成功は3点加算、失敗は1点減点。8ラウンド後の合計で競います。"
+    },
+    "zh": {
+      "title": "三重骰子",
+      "summary": "利用公开、私密及未知信息选出三颗骰子。锁定前预测基础得分。三同点强于顺子、对子及高点。预测正确加三分，错误扣一分。八轮后总分最高者获胜。"
+    }
+  },
+  "mancala": {
+    "en": {
+      "title": "Balance Mancala",
+      "summary": "Place your starting stones, then choose a pit containing one of your stones and sow its whole stack clockwise. The last stone scores in the destination color for its owner. Balance all three colors: your lowest color score is compared first."
+    },
+    "th": {
+      "title": "มังคาลาสมดุล",
+      "summary": "วางหมากเริ่มต้น แล้วเลือกหลุมที่มีหมากของคุณ แจกหมากทั้งกองตามเข็มนาฬิกา เจ้าของหมากสุดท้ายได้คะแนนสีของหลุมปลายทาง รักษาสมดุลทั้งสามสี เพราะเปรียบเทียบคะแนนสีที่ต่ำที่สุดก่อน"
+    },
+    "ko": {
+      "title": "밸런스 만칼라",
+      "summary": "시작 돌을 놓은 뒤 자기 돌이 있는 구덩이를 골라 전체를 시계 방향으로 뿌립니다. 마지막 돌의 주인이 도착한 칸 색의 점수를 얻습니다. 가장 낮은 색 점수를 먼저 비교하므로 세 색을 균형 있게 올리세요."
+    },
+    "ja": {
+      "title": "バランスマンカラ",
+      "summary": "最初の石を置き、その後は自分の石がある穴を選んで全体を時計回りに配ります。最後の石の持ち主が到着先の色で得点します。最も低い色の点から比較するため、三色を均等に伸ばしましょう。"
+    },
+    "zh": {
+      "title": "平衡曼卡拉",
+      "summary": "放置初始棋子，然后选择含己方棋子的坑，将整堆顺时针逐个撒放。最后一枚棋子的主人按落点颜色得分。平衡三种颜色：先比较你最低的颜色分数。"
+    }
+  },
+  "wallGo": {
+    "en": {
+      "title": "Wall Go",
+      "summary": "Stay or move up to two open orthogonal steps. Then choose an adjacent marked edge and build a wall. Once the pawns are separated, the larger connected territory wins. Equal areas or a shared board after 40 turns draw."
+    },
+    "th": {
+      "title": "กำแพงล้อมพื้นที่",
+      "summary": "อยู่กับที่หรือเดินแนวตั้งแนวนอนไม่เกินสองช่องว่าง แล้วเลือกขอบที่ทำเครื่องหมายไว้ใกล้ตัวเพื่อสร้างกำแพง เมื่อหมากแยกพื้นที่กัน ฝ่ายที่มีพื้นที่เชื่อมต่อใหญ่กว่าชนะ พื้นที่เท่ากันหรือครบ 40 ตายังร่วมพื้นที่ถือว่าเสมอ"
+    },
+    "ko": {
+      "title": "벽 바둑",
+      "summary": "제자리에 있거나 열린 가로·세로 길로 최대 두 칸 이동하세요. 이어 인접한 표시된 변을 골라 벽을 세웁니다. 말들이 분리되면 연결된 땅이 더 큰 쪽이 승리합니다. 넓이가 같거나 40턴 뒤에도 연결되어 있으면 무승부입니다."
+    },
+    "ja": {
+      "title": "ウォール碁",
+      "summary": "その場に留まるか、縦横の空いた道を最大二歩進みます。その後、隣接する印の辺に壁を置きます。二つの駒が分断されたら、つながった領地が大きい側の勝ちです。同面積、または40手後も分断されなければ引き分けです。"
+    },
+    "zh": {
+      "title": "墙围棋",
+      "summary": "留在原地，或沿上下左右开放路径移动最多两步。随后选择相邻标记边建墙。两枚棋子被隔开后，连通领地较大者获胜。面积相同，或40回合后仍连通则平局。"
+    }
+  },
+  "doubtBet": {
+    "en": {
+      "title": "Doubt and Bet",
+      "summary": "Claim how many cards of one color exist across all hidden hands; wild cards count. In turn, raise the count or doubt it and settle the wager. A matching or greater total supports the claim. Most points plus remaining card slots after four deals wins."
+    },
+    "th": {
+      "title": "ท้าหรือเดิมพัน",
+      "summary": "กล่าวอ้างจำนวนไพ่สีหนึ่งในมือที่ซ่อนอยู่ทั้งหมด โดยไพ่ป่ารวมในสีนั้น ผลัดกันเพิ่มจำนวนหรือท้าแล้วตัดสินเดิมพัน จำนวนจริงที่เท่ากับหรือมากกว่ารองรับคำอ้าง หลังแจกสี่ครั้ง คะแนนรวมช่องไพ่ที่เหลือสูงสุดชนะ"
+    },
+    "ko": {
+      "title": "의심과 베팅",
+      "summary": "모든 비공개 손패에 특정 색 카드가 몇 장인지 주장하세요. 와일드 카드도 포함합니다. 차례마다 수량을 높이거나 의심하고 베팅을 해결합니다. 실제 수가 주장 이상이면 주장이 맞습니다. 네 번의 딜 뒤 점수와 남은 카드 칸의 합이 가장 높으면 승리합니다."
+    },
+    "ja": {
+      "title": "疑いと賭け",
+      "summary": "全員の秘密の手札に特定の色が何枚あるか宣言します。ワイルドも数えます。順に枚数を上げるか疑って賭けを決着させましょう。実際の枚数が宣言以上なら宣言は成立です。4ディール後、得点と残りカード枠の合計で競います。"
+    },
+    "zh": {
+      "title": "质疑与下注",
+      "summary": "宣称所有隐藏手牌中某种颜色的数量，万能牌也计入。轮到你时可提高数量，或质疑并结算赌注。实际数量达到或超过宣称即成立。四次发牌后，分数加剩余牌位最多者获胜。"
+    }
+  },
+  "pyramid": {
+    "en": {
+      "title": "Equation Pyramid",
+      "summary": "Use one tile and its two direct lower neighbors to make the target. Select the three numbers in expression order, choose two operators and a grouping, then submit. Across eight puzzles, first correct earns two points and other correct answers earn one."
+    },
+    "th": {
+      "title": "พีระมิดสมการ",
+      "summary": "ใช้หนึ่งแผ่นกับสองแผ่นที่ติดอยู่ด้านล่างเพื่อสร้างค่าเป้าหมาย เลือกสามตัวเลขตามลำดับนิพจน์ เลือกตัวดำเนินการสองตัวและวงเล็บ แล้วส่งคำตอบ มีแปดโจทย์ คนแรกที่ถูกได้สองคะแนน คนอื่นที่ถูกได้หนึ่ง"
+    },
+    "ko": {
+      "title": "수식 피라미드",
+      "summary": "타일 하나와 바로 아래의 이웃 두 타일로 목표값을 만드세요. 수식 순서대로 세 숫자, 두 연산자, 묶음을 선택해 제출합니다. 여덟 퍼즐에서 첫 정답은 2점, 나머지 정답은 1점입니다."
+    },
+    "ja": {
+      "title": "数式ピラミッド",
+      "summary": "一枚のタイルと直下の隣り合う二枚で目標値を作ります。式の順に三つの数字を選び、二つの演算子と括弧を決めて提出しましょう。全8問で最初の正解は2点、以降の正解は1点です。"
+    },
+    "zh": {
+      "title": "算式金字塔",
+      "summary": "使用一块数字及其正下方相邻两块组成目标值。按算式顺序选择三个数字，再选两个运算符和括号结构并提交。共八题，首位答对得两分，其余答对得一分。"
+    }
+  },
+  "bigSmall": {
+    "en": {
+      "title": "Big Small",
+      "summary": "Compare a hidden card with the dealer’s reference. The duelist seals an unused card and calls Big or Small; the bettor predicts the relation and stakes up to three fictional chips. Swap roles each round. Highest stack after eighteen rounds wins."
+    },
+    "th": {
+      "title": "สูงหรือต่ำ",
+      "summary": "เปรียบเทียบไพ่ลับกับไพ่อ้างอิงของเจ้ามือ ผู้ดวลล็อกไพ่ที่ยังไม่ใช้และบอกสูงหรือต่ำ ผู้เดิมพันทายความสัมพันธ์และลงได้สูงสุดสามชิปสมมติ สลับบทบาททุกรอบ หลังสิบแปดรอบชิปสูงสุดชนะ"
+    },
+    "ko": {
+      "title": "빅 스몰",
+      "summary": "숨긴 카드를 딜러의 기준 카드와 비교합니다. 대결자는 미사용 카드를 확정하고 Big 또는 Small을 외치며, 베터는 관계를 예측해 최대 3개의 가상 칩을 겁니다. 매 라운드 역할을 바꾸고 열여덟 라운드 뒤 최다 칩이 승리합니다."
+    },
+    "ja": {
+      "title": "ビッグスモール",
+      "summary": "秘密のカードをディーラーの基準カードと比べます。対戦者は未使用の一枚とBigかSmallを確定し、賭け手は大小を予想して最大3枚の架空チップを賭けます。毎回役割を交代し、18ラウンド後の最多チップが勝ちます。"
+    },
+    "zh": {
+      "title": "大或小",
+      "summary": "比较隐藏牌与庄家的基准牌。对决者锁定一张未使用的牌并选择大或小；下注者预测大小关系，最多押三枚虚构筹码。每轮交换角色，十八轮后筹码最多者获胜。"
+    }
+  },
+  "bagh": {
+    "en": {
+      "title": "Bagh Chal",
+      "summary": "In this traditional Nepali duel, goats place twenty pieces before moving along the lines. Four tigers move or jump over a goat in a straight line. Tigers win by capturing five goats; goats win by trapping all tigers. The next leg swaps sides."
+    },
+    "th": {
+      "title": "Bagh Chal — เสือและแพะ",
+      "summary": "เกมดวลพื้นเมืองเนปาล ฝ่ายแพะวางหมากยี่สิบตัวก่อนเดินตามเส้น เสือสี่ตัวเดินหรือกระโดดข้ามแพะในแนวตรง เสือชนะเมื่อกินแพะห้าตัว แพะชนะเมื่อล้อมเสือทั้งหมด รอบถัดไปสลับฝ่าย"
+    },
+    "ko": {
+      "title": "바그찰",
+      "summary": "네팔 전통 대결입니다. 염소는 스무 말을 놓은 뒤 선을 따라 움직입니다. 호랑이 네 마리는 이동하거나 일직선으로 염소를 뛰어넘습니다. 호랑이는 다섯 마리 포획, 염소는 모든 호랑이를 가두면 승리합니다. 다음 경기에는 편을 바꿉니다."
+    },
+    "ja": {
+      "title": "バグチャル",
+      "summary": "ネパールの伝統的な対戦です。ヤギは20個の駒を置いてから線上を動きます。四頭のトラは移動するか、一直線にヤギを飛び越えます。トラは五頭捕獲で勝ち、ヤギはすべてのトラを動けなくすると勝ちです。次戦は役割を交代します。"
+    },
+    "zh": {
+      "title": "Bagh Chal 虎羊棋",
+      "summary": "这是一款尼泊尔传统对弈。羊方先放二十枚棋子，再沿线移动。四只虎可移动或直线跳过一只羊。虎吃掉五只羊获胜，羊困住所有虎获胜。下一局交换阵营。"
+    }
+  },
+  "questionTruth": {
+    "en": {
+      "title": "Question & Truth",
+      "summary": "Secretly arrange eight different cards, keeping each suit’s ranks ascending. Both players pay their sealed bids. The higher bidder asks a factual clue or guesses the entire rank order without suits. Solve the rival’s eight-card order to win."
+    },
+    "th": {
+      "title": "คำถามและความจริง",
+      "summary": "เรียงไพ่ต่างกันแปดใบเป็นความลับ โดยแต่ละดอกเรียงค่าจากน้อยไปมาก ทั้งสองฝ่ายจ่ายราคาประมูลลับ ผู้เสนอสูงกว่าถามคำใบ้จริงหรือทายลำดับค่าทั้งหมดโดยไม่ระบุดอก ไขลำดับแปดใบของคู่แข่งเพื่อชนะ"
+    },
+    "ko": {
+      "title": "질문과 진실",
+      "summary": "같은 무늬의 숫자가 오름차순이 되도록 서로 다른 카드 여덟 장을 비밀리에 배열하세요. 양쪽 모두 비밀 입찰액을 지불합니다. 높은 입찰자는 사실 단서를 묻거나 무늬 없이 전체 숫자 순서를 추측합니다. 상대의 여덟 장 순서를 맞히면 승리합니다."
+    },
+    "ja": {
+      "title": "質問と真実",
+      "summary": "異なる八枚を秘密に並べ、同じスート内の数字を昇順にします。両者とも秘密の入札額を支払い、高い側が事実のヒントを質問するか、スートを除く全数字の順を予想します。相手の八枚の順番を解けば勝ちです。"
+    },
+    "zh": {
+      "title": "提问与真相",
+      "summary": "秘密排列八张不同的牌，同花色点数须从左到右递增。双方都支付秘密出价，出价高者可询问事实线索，或猜全部点数顺序而不报花色。解出对手八张牌的顺序即可获胜。"
+    }
+  },
+  "knight": {
+    "en": {
+      "title": "Knight’s Tour",
+      "summary": "Move in a chess knight’s L-shape and visit every square once. Undo to try a different route. Complete the board or build the longest route before time ends. A closed tour must finish one knight move from the start."
+    },
+    "th": {
+      "title": "ทัวร์หมากม้า",
+      "summary": "เดินเป็นรูปตัว L แบบหมากม้าและผ่านทุกช่องครั้งเดียว ย้อนกลับเพื่อลองเส้นทางใหม่ได้ เติมกระดานให้ครบหรือสร้างเส้นทางยาวที่สุดก่อนหมดเวลา ทัวร์ปิดต้องจบห่างจุดเริ่มต้นหนึ่งก้าวของหมากม้า"
+    },
+    "ko": {
+      "title": "나이트 투어",
+      "summary": "체스 나이트의 L자 모양으로 움직여 모든 칸을 한 번씩 방문하세요. 되돌리기로 다른 경로를 시험할 수 있습니다. 제한 시간 전에 완주하거나 가장 긴 경로를 만드세요. 닫힌 투어는 시작점에서 나이트 한 번 이동 거리로 끝나야 합니다."
+    },
+    "ja": {
+      "title": "ナイトツアー",
+      "summary": "チェスのナイトのL字移動で各マスを一度ずつ訪れます。取り消して別の経路も試せます。時間内の全マス達成か最長経路を目指しましょう。閉じたツアーは終点から一手で始点へ戻れる必要があります。"
+    },
+    "zh": {
+      "title": "骑士巡游",
+      "summary": "按国际象棋骑士的L形移动，每格只访问一次。可撤销并尝试其他路线。在限时内走遍棋盘，或建立最长路线。闭合巡游的终点须能用一步骑士步回到起点。"
+    }
+  },
+  "hiddenWell": {
+    "en": {
+      "title": "The Hidden Well",
+      "summary": "Inspect objects in three galleries. Order four sigils, solve the level and flow clues, then trace six channels from A4 to D1 to recover the virtual Atlas Key. You have five minutes; a private hint costs thirty seconds."
+    },
+    "th": {
+      "title": "บ่อน้ำลับ",
+      "summary": "สำรวจสิ่งของในห้องสามห้อง เรียงตราสี่อัน แก้คำใบ้ระดับและการไหล แล้วลากหกช่องทางจาก A4 ถึง D1 เพื่อรับกุญแจ Atlas เสมือน มีเวลาห้านาที คำใบ้ส่วนตัวเสียสามสิบวินาที"
+    },
+    "ko": {
+      "title": "숨겨진 우물",
+      "summary": "세 전시실의 물건을 살펴보세요. 네 문양을 배열하고 수위와 흐름 단서를 푼 뒤 A4에서 D1까지 여섯 수로를 연결해 가상 Atlas 열쇠를 얻습니다. 제한은 5분이며 개인 힌트는 30초를 차감합니다."
+    },
+    "ja": {
+      "title": "隠された井戸",
+      "summary": "三つの展示室の物を調べます。四つの紋章を並べ、水位と流量の手掛かりを解き、A4からD1へ六つの水路をたどって仮想のAtlasの鍵を手に入れましょう。制限は5分、個人ヒントは30秒を消費します。"
+    },
+    "zh": {
+      "title": "隐秘之井",
+      "summary": "检查三个展厅中的物品。排列四枚符号，解出水位与流量，再从A4到D1连接六段水道，取得虚拟Atlas钥匙。限时五分钟，使用私人提示扣三十秒。"
+    }
+  },
+  "eitherOr": {
+    "en": {
+      "title": "Either Or",
+      "summary": "Seal ten private decisions across four linked games. Count cubes for tie priority, buzz on rectangles, place grass and build a Memory Poker hand. Scores and fictional Pieces carry across stages. These browser rounds use fan adaptations."
+    },
+    "th": {
+      "title": "เลือกอย่างใดอย่างหนึ่ง",
+      "summary": "ล็อกการตัดสินใจลับสิบครั้งในสี่เกมที่เชื่อมกัน นับลูกบาศก์เพื่อสิทธิ์เมื่อเสมอ กดตอบสี่เหลี่ยม วางหญ้า และจัดมือโป๊กเกอร์ความจำ คะแนนและ Pieces สมมติต่อเนื่องข้ามด่าน กติกาเบราว์เซอร์ดัดแปลงโดยแฟน"
+    },
+    "ko": {
+      "title": "양자택일",
+      "summary": "연결된 네 게임에서 열 번의 비밀 선택을 확정하세요. 큐브 세기로 동점 우선권을 정하고, 직사각형 버저·잔디 배치·메모리 포커를 진행합니다. 점수와 가상 Pieces는 단계 사이에 이어집니다. 브라우저용 팬 각색 규칙입니다."
+    },
+    "ja": {
+      "title": "二者択一",
+      "summary": "つながった四つのゲームで十回の秘密の選択を確定します。キューブ数えで同点時の優先権を決め、長方形の早押し、芝生配置、メモリーポーカーへ進みます。点数と架空のPiecesは持ち越されます。ブラウザー用のファンアレンジです。"
+    },
+    "zh": {
+      "title": "二选一",
+      "summary": "在四款连贯游戏中锁定十次秘密选择。数方块决定同分优先权，再进行矩形抢答、草坪铺设和记忆扑克。分数与虚构Pieces跨阶段保留，浏览器回合采用粉丝改编规则。"
+    }
+  },
+  "cubes": {
+    "en": {
+      "title": "Count the Cubes",
+      "summary": "Count every unit cube, including hidden supports underneath. Switch between three viewing angles or inspect the numbered layers. Lock one answer within 25 seconds for each of five stacks."
+    },
+    "th": {
+      "title": "นับลูกบาศก์",
+      "summary": "นับลูกบาศก์หน่วยทุกลูก รวมถึงลูกที่ซ่อนเป็นฐานอยู่ด้านล่าง สลับมุมมองสามมุมหรือดูทีละชั้นที่มีหมายเลข ล็อกคำตอบหนึ่งครั้งภายใน 25 วินาทีสำหรับแต่ละกองจากห้ากอง"
+    },
+    "ko": {
+      "title": "큐브 세기",
+      "summary": "아래에 숨겨져 받치는 큐브까지 모든 단위 큐브를 세세요. 세 시점으로 돌려 보거나 번호가 붙은 층을 확인할 수 있습니다. 다섯 쌓기 문제마다 25초 안에 답 하나를 확정하세요."
+    },
+    "ja": {
+      "title": "キューブを数えよう",
+      "summary": "下を支える隠れたキューブも含め、すべての単位キューブを数えます。三方向の視点や番号付きの層を確認できます。五つの積み上げ問題それぞれで25秒以内に一つの答えを確定しましょう。"
+    },
+    "zh": {
+      "title": "数立方体",
+      "summary": "数出所有单位立方体，包括底下被遮住的支撑方块。可切换三个视角，或检查编号分层。共五堆，每堆须在25秒内锁定一次答案。"
+    }
+  },
+  "rectangles": {
+    "en": {
+      "title": "Count the Rectangles",
+      "summary": "Count every axis-aligned rectangle whose numbers total the target. Squares and single cells count too. Highlight tiles to keep track, then submit your count. Each exact answer across four grids earns one point."
+    },
+    "th": {
+      "title": "นับสี่เหลี่ยม",
+      "summary": "นับสี่เหลี่ยมที่วางตามแนวตารางทุกขนาดซึ่งผลรวมตรงเป้าหมาย รวมจัตุรัสและช่องเดี่ยวด้วย ไฮไลต์ช่องช่วยจำแล้วส่งจำนวน ตอบตรงได้หนึ่งคะแนนต่อกระดานจากสี่กระดาน"
+    },
+    "ko": {
+      "title": "직사각형 세기",
+      "summary": "숫자 합이 목표와 같은 모든 가로·세로 직사각형을 세세요. 정사각형과 한 칸도 포함됩니다. 타일을 표시하며 세고 답을 제출하세요. 네 판에서 정확한 답마다 1점을 얻습니다."
+    },
+    "ja": {
+      "title": "長方形を数えよう",
+      "summary": "数字の合計が目標になる、格子に沿ったすべての長方形を数えます。正方形や一マスも含みます。タイルを強調して数を整理し、回答しましょう。四つの盤で正解ごとに1点です。"
+    },
+    "zh": {
+      "title": "数矩形",
+      "summary": "数出数字总和等于目标的所有轴对齐矩形，正方形和单格也算。可高亮格子辅助计数，再提交数量。四张网格中每次完全正确得一分。"
+    }
+  },
+  "grass3": {
+    "en": {
+      "title": "Lay the Grass",
+      "summary": "Keep your draft position or trade it by mutual agreement. Choose tiles, rotate them and expand your grass territory. Cover marked bonus cells as you plan your placements across four rounds."
+    },
+    "th": {
+      "title": "ปูหญ้าแบ่งเขต",
+      "summary": "คงลำดับเลือกของคุณหรือแลกโดยตกลงร่วมกัน เลือกและหมุนแผ่นเพื่อขยายเขตหญ้า วางแผนปิดช่องโบนัสที่ทำเครื่องหมายไว้ตลอดสี่รอบ"
+    },
+    "ko": {
+      "title": "잔디를 깔아라",
+      "summary": "선택 순서를 유지하거나 서로 합의해 바꾸세요. 타일을 고르고 돌려 잔디 영역을 넓힙니다. 네 라운드 동안 표시된 보너스 칸을 덮도록 배치를 계획하세요."
+    },
+    "ja": {
+      "title": "芝生の領地",
+      "summary": "選択順を維持するか、合意して交換します。タイルを選んで回し、芝生の領地を広げましょう。4ラウンドを通して、印の付いたボーナスマスを覆うように計画します。"
+    },
+    "zh": {
+      "title": "草坪领地",
+      "summary": "保留选块顺序，或经双方同意交换。选择并旋转拼块，扩展草坪领地。在四轮中规划落点，覆盖标记的奖励格。"
+    }
+  },
+  "memoryPoker": {
+    "en": {
+      "title": "Memory Poker",
+      "summary": "Memorize twenty cards in 25 seconds. When they turn face down, select five positions and lock your hand within 30 seconds. Poker hand ranks determine points, with tied hands sharing rank points. Play four rounds without betting."
+    },
+    "th": {
+      "title": "โป๊กเกอร์ความจำ",
+      "summary": "จำไพ่ยี่สิบใบภายใน 25 วินาที เมื่อคว่ำไพ่ เลือกห้าตำแหน่งและล็อกมือภายใน 30 วินาที อันดับมือโป๊กเกอร์ตัดสินคะแนน มือเสมอแบ่งคะแนนอันดับ เล่นสี่รอบโดยไม่มีการเดิมพัน"
+    },
+    "ko": {
+      "title": "메모리 포커",
+      "summary": "25초 동안 카드 스무 장을 외우세요. 카드가 뒤집히면 30초 안에 다섯 위치를 골라 확정합니다. 포커 족보로 점수를 정하고 같은 족보는 순위 점수를 나눕니다. 베팅 없이 네 라운드를 진행합니다."
+    },
+    "ja": {
+      "title": "メモリーポーカー",
+      "summary": "25秒で20枚のカードを覚えます。裏返ったら30秒以内に五つの位置を選んで手を確定します。ポーカーの役で得点が決まり、同率の手は順位点を分けます。賭けなしで4ラウンドです。"
+    },
+    "zh": {
+      "title": "记忆扑克",
+      "summary": "用25秒记住二十张牌。翻面后在30秒内选择五个位置并锁定。根据扑克牌型分配排名分，同牌型共享排名分。共四轮，无下注。"
+    }
+  },
+  "mysteryMarket": {
+    "en": {
+      "title": "Mystery Stock Market",
+      "summary": "Use sample prices and round signals to infer five hidden price rules. Seal one buy or sell ticket each round; you may sell only shares you own. After eight rounds, cash plus shares at final prices determines rank. All chips are fictional."
+    },
+    "th": {
+      "title": "ตลาดหุ้นปริศนา",
+      "summary": "ใช้ราคาตัวอย่างและสัญญาณแต่ละรอบอนุมานกฎราคาลับห้าข้อ ล็อกใบซื้อขายหนึ่งใบต่อรอบ ขายได้เฉพาะหุ้นที่มี หลังแปดรอบจัดอันดับจากเงินสดบวกมูลค่าหุ้นราคาสุดท้าย ชิปทั้งหมดเป็นของสมมติ"
+    },
+    "ko": {
+      "title": "미스터리 주식시장",
+      "summary": "예시 가격과 라운드 신호로 다섯 숨은 가격 규칙을 추론하세요. 매 라운드 매수·매도 주문서 하나를 확정하며 보유한 주식만 팔 수 있습니다. 여덟 라운드 후 현금과 최종 가격의 주식 합계로 순위를 정합니다. 모든 칩은 가상입니다."
+    },
+    "ja": {
+      "title": "謎の株式市場",
+      "summary": "価格の例と各ラウンドの信号から五つの隠れた価格ルールを推理します。毎回一つの売買注文を確定し、持っている株だけを売れます。8ラウンド後、現金と最終価格の株の合計で順位を決めます。チップは架空です。"
+    },
+    "zh": {
+      "title": "神秘股市",
+      "summary": "根据样本价格和回合信号推理五条隐藏价格规则。每轮锁定一张买卖订单，只能卖出持有的股票。八轮后，现金加按最终价格计算的股票价值决定排名。筹码均为虚构。"
+    }
+  },
+  "gemMarket": {
+    "en": {
+      "title": "Gem Black Market",
+      "summary": "Bid for the first exchange, then swap your hidden card once in each direction. Gems score by matching the buyer slots. Bombs lose points but reward a holder when someone else takes them. Final score multiplies your total by your secret friend’s total."
+    },
+    "th": {
+      "title": "ตลาดมืดอัญมณี",
+      "summary": "ประมูลสิทธิ์แลกก่อน แล้วแลกไพ่ลับของคุณหนึ่งครั้งในแต่ละทิศ อัญมณีได้คะแนนเมื่อชนิดตรงช่องผู้ซื้อ ระเบิดหักคะแนนแต่ให้รางวัลเจ้าของเมื่อคนอื่นรับไป คะแนนสุดท้ายคูณคะแนนของคุณกับเพื่อนลับ"
+    },
+    "ko": {
+      "title": "보석 암시장",
+      "summary": "첫 교환 순서를 입찰한 뒤 비밀 카드를 양방향으로 한 번씩 바꾸세요. 보석은 구매자 칸의 종류와 맞으면 점수를 얻습니다. 폭탄은 감점이지만 다른 사람이 가져가면 보유자에게 보상을 줍니다. 최종 점수는 자기 합계와 비밀 친구 합계의 곱입니다."
+    },
+    "ja": {
+      "title": "宝石の闇市場",
+      "summary": "最初の交換権に入札し、秘密のカードを両方向に一度ずつ交換します。宝石は購入者枠と種類が合うと得点。爆弾は減点ですが、誰かが取ると元の持ち主に報酬があります。最後に自分と秘密の友人の合計点を掛けます。"
+    },
+    "zh": {
+      "title": "宝石黑市",
+      "summary": "竞拍首次交换权，然后向两个方向各交换一次隐藏卡。宝石与买家栏类型匹配时得分。炸弹扣分，但别人拿走时原持有者获得奖励。最终分为你的总分乘以秘密朋友的总分。"
+    }
+  },
+  "auctionBingo": {
+    "en": {
+      "title": "Auction Bingo",
+      "summary": "Secretly choose a triangle, circle or star, then bid from your 30 coins. Everyone pays their bid; highest positive bids earn shapes and ties divide them. After seven rounds, compare completed lines, then filled cells and coins left."
+    },
+    "th": {
+      "title": "บิงโกประมูล",
+      "summary": "เลือกสามเหลี่ยม วงกลม หรือดาวเป็นความลับ แล้วประมูลด้วยเงิน 30 เหรียญ ทุกคนจ่ายที่เสนอ ผู้เสนอค่าบวกสูงสุดได้รูปและเสมอแบ่งกัน หลังเจ็ดรอบเปรียบเทียบแนวที่ครบ ตามด้วยช่องที่เติมและเหรียญเหลือ"
+    },
+    "ko": {
+      "title": "경매 빙고",
+      "summary": "삼각형·원·별을 비밀리에 고른 뒤 30코인으로 입찰하세요. 모두 입찰액을 지불하고 가장 높은 양수 입찰이 도형을 얻으며 동점이면 나눕니다. 일곱 라운드 후 완성 줄, 채운 칸, 남은 코인 순으로 비교합니다."
+    },
+    "ja": {
+      "title": "オークションビンゴ",
+      "summary": "三角・丸・星を秘密に選び、30コインから入札します。全員が入札額を払い、正の最高入札が図形を獲得。同額なら分けます。7ラウンド後、完成した列、埋まったマス、残りコインの順に比較します。"
+    },
+    "zh": {
+      "title": "拍卖宾果",
+      "summary": "秘密选择三角、圆形或星形，再用30枚硬币出价。所有人支付出价，最高正数出价获得形状，同价则平分。七轮后先比较完整行列与对角线，再比较已填格子和剩余硬币。"
+    }
+  },
+  "hiddenWord": {
+    "en": {
+      "title": "Hidden Word",
+      "summary": "Choose a secret noun. On your setter turn, give progressively closer clues; other players seal a guess or pass. Correct guesses score, while an unsolved clue scores for the setter. The second round doubles points. The built-in word bank currently uses English."
+    },
+    "th": {
+      "title": "คำลับ",
+      "summary": "เลือกคำนามลับ เมื่อเป็นผู้ออกคำให้คำใบ้ที่ใกล้ขึ้นเรื่อย ๆ คนอื่นล็อกคำตอบหรือผ่าน ทายถูกได้คะแนน หากไม่มีใครถูกผู้ออกคำได้คะแนน รอบสองคะแนนสองเท่า คลังคำในเกมยังเป็นภาษาอังกฤษ"
+    },
+    "ko": {
+      "title": "숨은 단어",
+      "summary": "비밀 명사를 고르세요. 출제자 차례에는 점점 가까운 단서를 주고 다른 사람은 답을 확정하거나 패스합니다. 정답자는 점수를 얻고 아무도 맞히지 못하면 출제자가 얻습니다. 두 번째 라운드는 두 배 점수입니다. 내장 단어 목록은 현재 영어입니다."
+    },
+    "ja": {
+      "title": "秘密の単語",
+      "summary": "秘密の名詞を選びます。出題の番では徐々に近いヒントを出し、他の人は答えを確定するかパスします。正解者が得点し、誰も解けなければ出題者が得点。第2ラウンドは2倍です。内蔵の単語集は現在英語です。"
+    },
+    "zh": {
+      "title": "隐藏词语",
+      "summary": "选择一个秘密名词。轮到你出题时，逐步给出更接近的线索，其他人锁定答案或跳过。猜中者得分，无人猜中则出题者得分。第二轮分数翻倍。内置词库目前使用英语。"
+    }
+  },
+  "hitStay": {
+    "en": {
+      "title": "Hit, Stay",
+      "summary": "Pay two fictional chips per hand. Hit to draw or stay to lock your total. Aces count as 1 or 11, face cards as 10. Closest to 21 without exceeding it wins the pot. Ties split; most chips after eight hands wins."
+    },
+    "th": {
+      "title": "จั่วหรือหยุด",
+      "summary": "จ่ายชิปสมมติสองชิปต่อมือ จั่วเพื่อรับไพ่หรือหยุดเพื่อล็อกแต้ม เอซเป็น 1 หรือ 11 ไพ่หน้าเป็น 10 ใกล้ 21 โดยไม่เกินรับกองกลาง เสมอแบ่งกัน หลังแปดมือชิปมากที่สุดชนะ"
+    },
+    "ko": {
+      "title": "히트, 스테이",
+      "summary": "핸드마다 가상 칩 두 개를 냅니다. 히트로 카드를 받거나 스테이로 합계를 확정하세요. A는 1 또는 11, 그림 카드는 10입니다. 21을 넘지 않고 가장 가까우면 팟을 얻습니다. 동점은 나누고 여덟 핸드 뒤 최다 칩이 승리합니다."
+    },
+    "ja": {
+      "title": "ヒット・ステイ",
+      "summary": "一ハンドにつき架空のチップ2枚を支払います。ヒットで引くか、ステイで合計を確定。Aは1か11、絵札は10です。21を超えず最も近い手がポットを獲得し、同点なら分けます。8ハンド後の最多チップが勝ちます。"
+    },
+    "zh": {
+      "title": "要牌或停牌",
+      "summary": "每手支付两枚虚构筹码。要牌继续抽取，停牌锁定总点数。A计1或11，花牌计10。不超过21且最接近者赢得底池，平局则均分。八手后筹码最多者获胜。"
+    }
+  },
+  "heavy13": {
+    "en": {
+      "title": "Heavy 13",
+      "summary": "Seal a number and color together, then place on the matching stand when called. Rainbow can choose any stand. You may defer once. At a total of 13 or more, take the old cubes as penalties. Fewest penalties after fourteen rounds wins."
+    },
+    "th": {
+      "title": "หนักถึงสิบสาม",
+      "summary": "ล็อกตัวเลขและสีพร้อมกัน แล้ววางบนแท่นสีตรงกันเมื่อถึงคิว สีรุ้งเลือกแท่นใดก็ได้ เลื่อนคิวได้หนึ่งครั้ง เมื่อรวมถึง 13 ขึ้นไป รับลูกเก่าทั้งหมดเป็นแต้มโทษ หลังสิบสี่รอบแต้มโทษน้อยที่สุดชนะ"
+    },
+    "ko": {
+      "title": "헤비 13",
+      "summary": "숫자와 색을 함께 확정한 뒤 호출되면 같은 색 받침에 놓으세요. 무지개는 어디든 놓을 수 있고 한 번 미룰 수 있습니다. 합계가 13 이상이면 기존 큐브를 벌점으로 가져갑니다. 열네 라운드 뒤 벌점이 가장 적으면 승리합니다."
+    },
+    "ja": {
+      "title": "ヘビー13",
+      "summary": "数字と色を同時に確定し、呼ばれたら対応する台に置きます。虹は好きな台を選べます。一度だけ順番を後回しにできます。合計が13以上になると、古いキューブを罰点として引き取ります。14ラウンド後の最少罰点が勝ちです。"
+    },
+    "zh": {
+      "title": "重载13",
+      "summary": "同时锁定数字和颜色，叫到你时放到对应底座。彩虹可选任意底座，可延后一次。当总数达到13或更多时，将旧方块收作罚分。十四轮后罚分最少者获胜。"
+    }
+  },
+  "sigilDeduction": {
+    "en": {
+      "title": "Sigil Deduction",
+      "summary": "Spend influence to inspect, survey or exchange hidden folios, or pass. Track clues as folios move, then secretly nominate one or abstain. A Crest gains influence; an Echo or abstention adds suspicion. After six rounds, lowest suspicion wins, then highest influence."
+    },
+    "th": {
+      "title": "ถอดรหัสตราลับ",
+      "summary": "ใช้แต้มอิทธิพลตรวจ สำรวจ หรือสลับสมุดลับ หรือผ่าน ติดตามคำใบ้เมื่อสมุดเคลื่อน แล้วเสนอชื่อหนึ่งเล่มเป็นความลับหรืองด ตราหลักเพิ่มอิทธิพล ส่วนเสียงสะท้อนหรืองดเพิ่มความสงสัย หลังหกรอบสงสัยน้อยสุดชนะ แล้วเทียบอิทธิพล"
+    },
+    "ko": {
+      "title": "문양 추리",
+      "summary": "영향력을 써 비밀 책자를 확인·조사·교환하거나 패스하세요. 이동한 책자의 단서를 추적해 하나를 비밀 지명하거나 기권합니다. 문장은 영향력을 주고 메아리나 기권은 의심을 더합니다. 여섯 라운드 후 의심이 낮은 순, 영향력이 높은 순으로 순위를 정합니다."
+    },
+    "ja": {
+      "title": "紋章の推理",
+      "summary": "影響力を使って秘密の冊子を確認・調査・交換するか、パスします。移動した冊子のヒントを追い、一冊を秘密に指名するか棄権します。紋章は影響力を増やし、残響と棄権は疑念を増やします。6ラウンド後、疑念の少なさ、影響力の多さで競います。"
+    },
+    "zh": {
+      "title": "符印推理",
+      "summary": "花费影响力查看、调查或交换隐藏册页，也可跳过。册页移动后继续追踪线索，再秘密提名一本或弃权。纹章增加影响力，回声或弃权增加怀疑。六轮后怀疑最少者优先，再比较影响力。"
+    }
+  },
+  "piggyBank": {
+    "en": {
+      "title": "Piggy Bank",
+      "summary": "Add one to five coins to a closed bank and pass it. The receiver claims the count of the requested color; another player may doubt and open it. Track both colors as banks circulate. Reach five points or lead after 24 exchanges."
+    },
+    "th": {
+      "title": "กระปุกออมสิน",
+      "summary": "ใส่เหรียญหนึ่งถึงห้าเหรียญลงกระปุกปิดแล้วส่งต่อ ผู้รับบอกจำนวนสีที่กำหนด คนอื่นท้าและเปิดตรวจได้ จำจำนวนทั้งสองสีเมื่อกระปุกหมุนเวียน ถึงห้าคะแนนก่อนหรือคะแนนนำหลัง 24 ครั้งเป็นผู้ชนะ"
+    },
+    "ko": {
+      "title": "돼지 저금통",
+      "summary": "닫힌 저금통에 동전 1~5개를 넣고 넘기세요. 받는 사람이 지정 색의 수를 주장하면 다른 사람이 의심해 열 수 있습니다. 돌아다니는 통 속 두 색의 수를 기억하세요. 5점에 먼저 도달하거나 24번 교환 후 선두면 승리합니다."
+    },
+    "ja": {
+      "title": "貯金箱",
+      "summary": "閉じた貯金箱に1～5枚を加えて渡します。受け手は指定色の枚数を宣言し、別の人が疑って開けられます。回る貯金箱の二色の枚数を覚えましょう。5点に到達するか、24回の交換後に首位を目指します。"
+    },
+    "zh": {
+      "title": "小猪存钱罐",
+      "summary": "向封闭的存钱罐加入一至五枚硬币并传出。接收者宣称指定颜色的数量，其他人可质疑并打开核验。记住流转中两种颜色的数量，先到五分或24次交换后领先者获胜。"
+    }
+  },
+  "wallGo2": {
+    "en": {
+      "title": "Wall Go II",
+      "summary": "Move a square piece straight or a round piece with an optional turn, then build a wall beside it. Enclose rooms that contain only your pieces. Most owned tiles wins; the largest single room breaks a tie. Three-player tables allow one wall breach per seat."
+    },
+    "th": {
+      "title": "กำแพงล้อมพื้นที่ II",
+      "summary": "เดินหมากสี่เหลี่ยมเป็นเส้นตรง หรือหมากกลมที่เลี้ยวได้ แล้วสร้างกำแพงข้างหมาก ล้อมห้องที่มีเฉพาะหมากของคุณ นับพื้นที่รวมมากสุดชนะ หากเสมอเทียบห้องเดี่ยวที่ใหญ่สุด โต๊ะสามคนพังกำแพงได้คนละครั้ง"
+    },
+    "ko": {
+      "title": "벽 바둑 II",
+      "summary": "사각 말은 직선으로, 원형 말은 방향 전환을 허용해 이동한 뒤 옆에 벽을 세우세요. 자기 말만 있는 방을 둘러싸야 점수를 얻습니다. 소유 칸이 많은 쪽이 이기고 동점은 가장 큰 방으로 비교합니다. 3인전은 각자 벽을 한 번 뚫을 수 있습니다."
+    },
+    "ja": {
+      "title": "ウォール碁 II",
+      "summary": "四角の駒は直進、丸い駒は途中で曲がることもでき、その後隣に壁を置きます。自分の駒だけが入る部屋を囲みましょう。所有マス数で競い、同点なら最大の一部屋を比較します。三人戦では一人一度、壁を破れます。"
+    },
+    "zh": {
+      "title": "墙围棋 II",
+      "summary": "方形棋子直线移动，圆形棋子可转弯，随后在旁边建墙。围成仅有己方棋子的房间。总领地格数最多者获胜，同分比较最大单间。三人局每人可破墙一次。"
+    }
+  },
+  "equationTower": {
+    "en": {
+      "title": "Tower of Equations",
+      "summary": "Move one or more blocks from the top of a stack, optionally flipping them. Match the target tower height and arithmetic value, read from top to bottom with normal precedence. In a party, bid the fewest moves and prove your claim exactly. Practice has three untimed puzzles."
+    },
+    "th": {
+      "title": "หอสมการ",
+      "summary": "ย้ายบล็อกจากยอดกองหนึ่งชิ้นขึ้นไปและเลือกพลิกได้ สร้างความสูงและค่าคำนวณให้ตรงเป้าหมาย อ่านจากบนลงล่างตามลำดับการคำนวณปกติ ในห้องร่วม ประกาศจำนวนก้าวต่ำสุดแล้วทำให้ได้พอดี โหมดฝึกมีสามโจทย์ไม่จับเวลา"
+    },
+    "ko": {
+      "title": "수식의 탑",
+      "summary": "더미 위에서 블록 하나 이상을 옮기고 필요하면 뒤집으세요. 위에서 아래로 일반 연산 우선순위에 따라 읽어 목표 높이와 값을 맞춥니다. 파티에서는 최소 이동 수를 제시한 뒤 정확히 그만큼으로 증명합니다. 연습은 시간 제한 없는 세 퍼즐입니다."
+    },
+    "ja": {
+      "title": "数式の塔",
+      "summary": "山の上から一つ以上のブロックを移し、任意で反転します。上から下へ通常の演算順序で読み、目標の高さと値を一致させましょう。パーティーでは最少手数を宣言し、ちょうどその手数で実証します。練習は時間無制限の3問です。"
+    },
+    "zh": {
+      "title": "算式之塔",
+      "summary": "从一摞顶部移动一块或多块，可选择翻转。从上往下按通常运算优先级计算，同时满足目标高度与数值。多人局竞报最少步数，再用恰好该步数证明。练习含三道不限时谜题。"
+    }
+  },
+  "gradation": {
+    "en": {
+      "title": "Gradation",
+      "summary": "Secretly arrange seven different weights. Reveal the two trays from left to right: the heavier weight earns one point. Three consecutive wins grant one bonus per side each round. Optional marked gates add another bonus. Highest score after five rounds wins."
+    },
+    "th": {
+      "title": "ไล่น้ำหนัก",
+      "summary": "เรียงน้ำหนักต่างกันเจ็ดชิ้นเป็นความลับ เปิดถาดทั้งสองจากซ้ายไปขวา น้ำหนักมากกว่าได้หนึ่งคะแนน ชนะติดกันสามช่องได้โบนัสฝั่งละหนึ่งครั้งต่อรอบ ช่องทำเครื่องหมายให้โบนัสเพิ่มเมื่อเปิดใช้ หลังห้ารอบคะแนนสูงสุดชนะ"
+    },
+    "ko": {
+      "title": "그라데이션",
+      "summary": "서로 다른 일곱 무게를 비밀리에 배열하세요. 두 판을 왼쪽부터 공개해 더 무거운 쪽이 1점을 얻습니다. 세 번 연속 이기면 라운드당 각 편에 한 번 보너스가 있습니다. 표시 관문 옵션은 추가 보너스를 줍니다. 다섯 라운드 뒤 최고 점수가 승리합니다."
+    },
+    "ja": {
+      "title": "グラデーション",
+      "summary": "異なる七つの重りを秘密に並べます。両者のトレイを左から公開し、重い方に1点。三連勝すると各側一ラウンド一度のボーナスがあります。印付きゲートの設定では追加点も狙えます。5ラウンド後の合計で競います。"
+    },
+    "zh": {
+      "title": "渐变对决",
+      "summary": "秘密排列七个不同重量。从左到右揭晓双方托盘，较重者得一分。连续赢三门，每方每轮可获一次奖励。可选的标记门另有加分。五轮后总分最高者获胜。"
+    }
+  },
+  "piece": {
+    "en": {
+      "title": "Piece Puzzle",
+      "summary": "Fill the silhouette with every piece in the tray. Select, rotate and place pieces without overlap or extending beyond the outline. You have four minutes; a clue costs twenty seconds. In a party, each action passes control to the next player."
+    },
+    "th": {
+      "title": "ปริศนาชิ้นส่วน",
+      "summary": "ใช้ชิ้นส่วนในถาดเติมเงารูปร่างให้เต็ม เลือก หมุน และวางโดยไม่ซ้อนกันหรือเลยขอบ มีเวลาสี่นาที คำใบ้เสียยี่สิบวินาที ในห้องร่วมทุกการกระทำส่งต่อการควบคุมให้ผู้เล่นถัดไป"
+    },
+    "ko": {
+      "title": "피스 퍼즐",
+      "summary": "쟁반의 조각으로 윤곽을 채우세요. 조각을 고르고 돌려 겹치거나 선 밖으로 나가지 않게 놓습니다. 4분 제한이며 힌트는 20초를 차감합니다. 파티에서는 행동마다 다음 플레이어에게 차례가 넘어갑니다."
+    },
+    "ja": {
+      "title": "ピースパズル",
+      "summary": "トレイの全ピースでシルエットを埋めます。選んで回し、重なりや枠からのはみ出しがないよう置きましょう。制限は4分、ヒントは20秒を消費します。パーティーでは操作ごとに次の人へ交代します。"
+    },
+    "zh": {
+      "title": "拼块谜题",
+      "summary": "用托盘中所有拼块填满轮廓。选择、旋转并放置，不能重叠或越界。限时四分钟，一次提示扣二十秒。多人局每次操作后控制权交给下一位。"
+    }
+  },
+  "spot": {
+    "en": {
+      "title": "Spot the Difference",
+      "summary": "Compare the two specimen trays and select every changed region once. Wrong selections add a five-second penalty. You have 90 seconds. Rank by differences found, then the adjusted time of the last correct find."
+    },
+    "th": {
+      "title": "จับผิดภาพ",
+      "summary": "เปรียบเทียบถาดตัวอย่างสองถาด แล้วเลือกแต่ละบริเวณที่เปลี่ยนไปหนึ่งครั้ง เลือกผิดเสียโทษห้าวินาที มีเวลา 90 วินาที จัดอันดับตามจำนวนที่พบ แล้วเทียบเวลาครั้งสุดท้ายที่ถูกซึ่งรวมโทษแล้ว"
+    },
+    "ko": {
+      "title": "틀린 그림 찾기",
+      "summary": "두 표본 쟁반을 비교해 달라진 영역을 한 번씩 고르세요. 오답 선택은 5초 벌점입니다. 제한은 90초이며 찾은 차이 수, 마지막 정답 시간에 벌점을 더한 값 순으로 순위를 정합니다."
+    },
+    "ja": {
+      "title": "間違い探し",
+      "summary": "二つの標本トレイを比べ、変わった箇所を一度ずつ選びます。誤った選択には5秒のペナルティー。制限は90秒で、発見数、最後の正解時刻に罰秒を加えた値の順に順位を決めます。"
+    },
+    "zh": {
+      "title": "找不同",
+      "summary": "比较两个标本托盘，每处不同只选一次。选错增加五秒罚时，限时90秒。先按找到的差异数量排名，再比较最后一次正确发现的时间加罚时。"
+    }
+  },
+  "codeLock": {
+    "en": {
+      "title": "Secret Code",
+      "summary": "Use the clue sheet to deduce the order of four different cards. In a party, you get three attempts in three minutes and each miss costs 15 seconds. Practice allows feedback and retries. First exact solution wins; otherwise compare correct positions."
+    },
+    "th": {
+      "title": "รหัสลับ",
+      "summary": "ใช้แผ่นคำใบ้อนุมานลำดับไพ่ต่างกันสี่ใบ ในห้องร่วมมีสามครั้งภายในสามนาที ตอบผิดหัก 15 วินาที โหมดฝึกมีผลตอบกลับและลองใหม่ได้ คำตอบตรงคนแรกชนะ มิฉะนั้นเทียบจำนวนตำแหน่งที่ถูก"
+    },
+    "ko": {
+      "title": "비밀 코드",
+      "summary": "단서표로 서로 다른 카드 네 장의 순서를 추리하세요. 파티에서는 3분 안에 세 번 시도하며 오답마다 15초를 잃습니다. 연습은 피드백과 재시도가 가능합니다. 첫 완벽한 정답이 이기며 없으면 맞는 위치 수로 비교합니다."
+    },
+    "ja": {
+      "title": "シークレットコード",
+      "summary": "ヒント表から異なる四枚の順番を推理します。パーティーは3分で3回の試行ができ、誤答ごとに15秒を失います。練習ではフィードバックを見て再挑戦できます。最初の完全正解が勝ち、なければ正しい位置数で競います。"
+    },
+    "zh": {
+      "title": "秘密密码",
+      "summary": "根据线索表推理四张不同卡牌的顺序。多人局限时三分钟、三次尝试，每次错误扣15秒。练习可查看反馈并重试。首个完全正确者获胜，否则比较正确位置数。"
+    }
+  },
+  "fence": {
+    "en": {
+      "title": "Loop Fence Puzzle",
+      "summary": "Draw one closed loop along the grid edges. Each number states how many of its four surrounding edges belong to the loop. Mark unused edges with crosses to help your reasoning. Each player has a private grid and four minutes."
+    },
+    "th": {
+      "title": "วงรั้วปริศนา",
+      "summary": "วาดวงปิดหนึ่งวงตามขอบตาราง ตัวเลขบอกว่าขอบสี่ด้านรอบตัวมีส่วนของรั้วกี่ด้าน กากบาทขอบที่ไม่ใช้เพื่อช่วยคิด ผู้เล่นแต่ละคนมีกระดานส่วนตัวและเวลาสี่นาที"
+    },
+    "ko": {
+      "title": "고리 울타리 퍼즐",
+      "summary": "격자 변을 따라 하나의 닫힌 고리를 그리세요. 숫자는 주변 네 변 중 고리에 속하는 변의 개수입니다. 쓰지 않을 변에는 X표로 메모할 수 있습니다. 각자 개인 판에서 4분 동안 풉니다."
+    },
+    "ja": {
+      "title": "ループフェンス",
+      "summary": "格子の辺に沿って一つの閉じた輪を描きます。数字は周囲四辺のうち輪に使う辺の本数です。使わない辺に×を付けて考えを整理できます。各プレイヤーは個人盤で4分間挑みます。"
+    },
+    "zh": {
+      "title": "回路围栏谜题",
+      "summary": "沿网格边画出一条闭合回路。每个数字表示周围四条边中有几条属于回路。可用叉号标记不用的边来辅助推理。每人拥有独立网格和四分钟。"
+    }
+  },
+  "symmetry": {
+    "en": {
+      "title": "Symmetrical Puzzle",
+      "summary": "Rotate and place all tiles without overlap. The whole shape must connect edge to edge and mirror exactly across the marked axis. You have four minutes. Fastest complete solution wins; unfinished boards rank by tiles in a connected symmetric shape."
+    },
+    "th": {
+      "title": "ปริศนาสมมาตร",
+      "summary": "หมุนและวางทุกแผ่นโดยไม่ซ้อนกัน รูปร่างทั้งหมดต้องเชื่อมกันตามขอบและสะท้อนตรงแกนที่ทำเครื่องหมาย มีเวลาสี่นาที ผู้แก้ครบเร็วที่สุดชนะ ถ้าไม่ครบเทียบจำนวนแผ่นในรูปร่างสมมาตรที่เชื่อมกัน"
+    },
+    "ko": {
+      "title": "대칭 퍼즐",
+      "summary": "모든 타일을 돌려 겹치지 않게 놓으세요. 전체 모양은 변으로 연결되어야 하며 표시된 축을 기준으로 정확히 대칭이어야 합니다. 4분 안에 가장 빨리 완성하면 승리합니다. 미완성은 연결된 대칭 모양의 타일 수로 순위를 정합니다."
+    },
+    "ja": {
+      "title": "対称パズル",
+      "summary": "全タイルを回して重ならないよう置きます。全体が辺でつながり、印の軸に対して完全な鏡像になる必要があります。制限は4分。最速の完成が勝ちで、未完成ならつながった対称形のタイル数を比較します。"
+    },
+    "zh": {
+      "title": "对称拼图",
+      "summary": "旋转并放置所有拼块，不能重叠。整体须边对边连通，并沿标记轴完全镜像对称。限时四分钟，最早完成者获胜；未完成时比较连通对称形状中的拼块数量。"
+    }
+  },
+  "flags": {
+    "en": {
+      "title": "Flags Around the World",
+      "summary": "Study twelve named flags for forty seconds. Then recall the studied flags or match them to their names among twenty options. Seal within sixty seconds: correct adds one, mistakes subtract one. Higher score wins, then faster submission."
+    },
+    "th": {
+      "title": "ธงรอบโลก",
+      "summary": "จำธงพร้อมชื่อสิบสองธงในสี่สิบวินาที จากนั้นเลือกธงที่เคยเห็นหรือจับคู่ชื่อจากยี่สิบตัวเลือก ล็อกภายในหกสิบวินาที ถูกเพิ่มหนึ่ง ผิดหักหนึ่ง คะแนนสูงชนะ แล้วเทียบความเร็วส่งคำตอบ"
+    },
+    "ko": {
+      "title": "세계의 국기",
+      "summary": "40초 동안 이름이 있는 국기 열두 개를 외우세요. 이어 스무 보기에서 봤던 국기를 고르거나 이름을 연결합니다. 60초 안에 확정하며 정답은 +1, 오답은 −1입니다. 높은 점수, 빠른 제출 순으로 승부를 정합니다."
+    },
+    "ja": {
+      "title": "世界の国旗",
+      "summary": "名前付きの12国旗を40秒で覚えます。その後20の候補から見た国旗を選ぶか、名前と対応させます。60秒以内に確定し、正解は+1、誤りは−1。高得点、提出の速さの順で競います。"
+    },
+    "zh": {
+      "title": "世界国旗",
+      "summary": "用40秒记住十二面带名称的国旗，然后从二十个选项中找出学过的国旗，或与名称匹配。在60秒内锁定，答对加一、答错减一。先比较分数，再比较提交速度。"
+    }
+  },
+  "exile": {
+    "en": {
+      "title": "Exile Rectangle Counting",
+      "summary": "Count all axis-aligned rectangles whose signed numbers sum to zero. Include squares and single cells. Each of three grids allows one private answer in 90 seconds. Most correct wins; ties compare total time on correct answers."
+    },
+    "th": {
+      "title": "นับสี่เหลี่ยมเขตเนรเทศ",
+      "summary": "นับสี่เหลี่ยมตามแนวตารางทั้งหมดที่ผลรวมเลขบวกลบเป็นศูนย์ รวมจัตุรัสและช่องเดี่ยว แต่ละกระดานจากสามกระดานให้คำตอบลับครั้งเดียวใน 90 วินาที ถูกมากสุดชนะ เสมอเทียบเวลารวมของข้อที่ถูก"
+    },
+    "ko": {
+      "title": "유배지 직사각형 세기",
+      "summary": "양수와 음수의 합이 0인 모든 가로·세로 직사각형을 세세요. 정사각형과 한 칸도 포함됩니다. 세 판마다 90초 안에 비밀 답 하나를 제출합니다. 정답 수가 우선이며 동점은 정답에 쓴 총시간으로 비교합니다."
+    },
+    "ja": {
+      "title": "追放地の長方形数え",
+      "summary": "正負の数字の合計が0になる、格子に沿う長方形をすべて数えます。正方形と一マスも含みます。三つの盤でそれぞれ90秒以内に一度だけ秘密の回答ができます。正答数、正解に使った合計時間の順に競います。"
+    },
+    "zh": {
+      "title": "流放区数矩形",
+      "summary": "数出带正负号数字之和为零的所有轴对齐矩形，包括正方形和单格。三张网格各有90秒，只能秘密提交一次答案。正确次数最多者获胜，同分比较答对题目的累计耗时。"
+    }
+  },
+  "divine": {
+    "en": {
+      "title": "Divine Test",
+      "summary": "Arrange the symbolic number tiles so every row, column and both diagonals have the same sum. One engraved tile is fixed. Select a tile then a cell, or drag it into place. Use the chosen board size and time limit."
+    },
+    "th": {
+      "title": "บททดสอบเทพ",
+      "summary": "จัดแผ่นตัวเลขสัญลักษณ์ให้ทุกแถว ทุกคอลัมน์ และทแยงสองเส้นมีผลรวมเท่ากัน แผ่นสลักหนึ่งแผ่นขยับไม่ได้ เลือกแผ่นแล้วเลือกช่องหรือลากวาง ใช้ขนาดกระดานและเวลาที่ตั้งไว้"
+    },
+    "ko": {
+      "title": "신의 시험",
+      "summary": "모든 행·열·두 대각선의 합이 같도록 숫자 문양 타일을 배열하세요. 새겨진 타일 하나는 고정입니다. 타일과 칸을 차례로 누르거나 끌어 놓을 수 있습니다. 설정된 판 크기와 제한 시간에 맞춰 풉니다."
+    },
+    "ja": {
+      "title": "神の試練",
+      "summary": "各行・各列・二本の対角線の合計が同じになるよう数字記号のタイルを並べます。刻印された一枚は固定です。タイルとマスを順に選ぶか、ドラッグして置けます。設定した盤サイズと制限時間で挑戦します。"
+    },
+    "zh": {
+      "title": "神之试炼",
+      "summary": "排列符号数字块，使每行、每列及两条对角线的和相同。一块刻纹拼块固定不动。先选拼块再选格子，或直接拖放。按所选棋盘尺寸和时限完成。"
+    }
+  },
+  "secretVault": {
+    "en": {
+      "title": "Secret Vault",
+      "summary": "Inspect the room and read its route and shift notes. Add the shift to each engraved number, keep the ones digit, then enter the four digits in route order. Align three dials to win together. Share five minutes and five code attempts; hints cost twenty seconds."
+    },
+    "th": {
+      "title": "ห้องนิรภัยลับ",
+      "summary": "สำรวจห้องและอ่านบันทึกเส้นทางกับค่าที่ต้องบวก บวกค่านั้นกับเลขสลักแล้วเก็บเฉพาะหลักหน่วย กรอกสี่หลักตามลำดับเส้นทาง จากนั้นตั้งวงหมุนสามอันเพื่อชนะร่วมกัน มีเวลาห้านาทีและลองรหัสห้าครั้ง คำใบ้เสียยี่สิบวินาที"
+    },
+    "ko": {
+      "title": "비밀 금고",
+      "summary": "방을 조사하고 경로와 이동값 메모를 읽으세요. 새겨진 숫자에 이동값을 더한 일의 자리만 남겨 경로 순서로 네 자리를 입력합니다. 다이얼 세 개를 맞추면 함께 승리합니다. 5분과 코드 기회 다섯 번을 공유하며 힌트는 20초를 차감합니다."
+    },
+    "ja": {
+      "title": "秘密の金庫",
+      "summary": "部屋を調べ、経路とシフトのメモを読みます。刻まれた数字にシフトを足し、一の位だけを経路の順に四桁入力します。三つのダイヤルを合わせれば共同クリアです。5分と5回のコード試行を共有し、ヒントは20秒を消費します。"
+    },
+    "zh": {
+      "title": "秘密金库",
+      "summary": "检查房间，阅读路线及偏移笔记。给刻着的数字加上偏移量，只保留个位，再按路线顺序输入四位密码。校准三个转盘即可共同获胜。共享五分钟及五次密码机会，提示扣二十秒。"
+    }
+  },
+  "point": {
+    "en": {
+      "title": "Point Gomoku",
+      "summary": "Place stones on a 13 × 13 board. A newly extended line scores one for three, two for four, or five for five or more. Extending an already five-plus line does not score again. After twenty placements each, the highest score wins."
+    },
+    "th": {
+      "title": "โกะห้าตัวสะสมแต้ม",
+      "summary": "วางหมากบนกระดาน 13 × 13 แนวที่เพิ่งยาวขึ้นได้หนึ่งคะแนนเมื่อยาวสาม สองเมื่อยาวสี่ หรือห้าเมื่อยาวห้าขึ้นไป การต่อแนวที่ยาวห้าอยู่แล้วไม่คิดซ้ำ หลังวางคนละยี่สิบครั้งคะแนนสูงสุดชนะ"
+    },
+    "ko": {
+      "title": "포인트 오목",
+      "summary": "13 × 13 판에 돌을 놓으세요. 새로 늘어난 줄은 세 개면 1점, 네 개면 2점, 다섯 개 이상이면 5점입니다. 이미 다섯 개 이상인 줄을 늘려도 다시 점수를 얻지 못합니다. 각자 스무 번 놓은 뒤 높은 점수가 승리합니다."
+    },
+    "ja": {
+      "title": "ポイント五目並べ",
+      "summary": "13 × 13の盤に石を置きます。新しく延びた列は三つで1点、四つで2点、五つ以上で5点。すでに五つ以上ある列の延長では再得点しません。一人20回置いた後、合計点で競います。"
+    },
+    "zh": {
+      "title": "积分五子棋",
+      "summary": "在13 × 13棋盘落子。新延长的线达到三子得一分、四子得两分、五子及以上得五分。已达五子以上的线再次延长不重复计分。双方各落二十子后总分最高者获胜。"
+    }
+  },
+  "cardJanggi": {
+    "en": {
+      "title": "Card Janggi",
+      "summary": "Secretly order the animal movement cards. Use the revealed card to move any one of your pieces, then reveal the next card. Capture the rival’s great piece or move yours to its starting square. Win two rounds to take the match."
+    },
+    "th": {
+      "title": "จังกีการ์ด",
+      "summary": "เรียงไพ่ท่าเดินสัตว์เป็นความลับ ใช้ไพ่ที่เปิดเพื่อเดินหมากของคุณหนึ่งตัว แล้วเปิดไพ่ถัดไป จับหมากใหญ่คู่แข่งหรือพาหมากใหญ่ของคุณไปยังช่องเริ่มต้นของอีกฝ่าย ชนะสองรอบเป็นผู้ชนะแมตช์"
+    },
+    "ko": {
+      "title": "카드 장기",
+      "summary": "동물 이동 카드를 비밀리에 배열하세요. 공개된 카드로 자기 말 하나를 움직인 뒤 다음 카드를 공개합니다. 상대의 큰 말을 잡거나 자기 큰 말을 상대의 시작 칸으로 보내세요. 두 라운드를 이기면 경기에서 승리합니다."
+    },
+    "ja": {
+      "title": "カードチャンギ",
+      "summary": "動物の移動カードを秘密に並べます。公開されたカードで自分の駒を一つ動かし、次のカードを公開します。相手の大駒を取るか、自分の大駒を相手の開始マスへ進めましょう。二ラウンド先取で勝利です。"
+    },
+    "zh": {
+      "title": "卡牌将棋",
+      "summary": "秘密排列动物移动卡。用当前明牌移动任意一枚己方棋子，再翻开下一张。吃掉对方大棋，或将己方大棋走到对方起始格。赢下两轮即赢得比赛。"
+    }
+  },
+  "colorLink": {
+    "en": {
+      "title": "Color Link",
+      "summary": "Place a matching color pair, then accept or challenge your opponent’s pair. All pairs must connect with separate orthogonal routes of at least six cells each. A false challenge loses the round. After six accepted pairs, race to complete valid routes. Win two rounds."
+    },
+    "th": {
+      "title": "เชื่อมสี",
+      "summary": "วางคู่สีเดียวกัน แล้วรับหรือท้าคู่ของคู่แข่ง ทุกคู่ต้องเชื่อมด้วยเส้นทางแนวตั้งแนวนอนที่ไม่ใช้ช่องร่วมกัน เส้นละอย่างน้อยหกช่อง ท้าผิดแพ้รอบ เมื่อรับครบหกคู่แข่งกันต่อเส้นทางให้ถูก ชนะสองรอบ"
+    },
+    "ko": {
+      "title": "컬러 링크",
+      "summary": "같은 색 쌍을 놓고 상대의 쌍을 수락하거나 도전하세요. 모든 쌍은 각각 최소 여섯 칸의 가로·세로 경로로 이어져야 하며 경로는 겹칠 수 없습니다. 잘못 도전하면 라운드를 집니다. 여섯 쌍을 수락한 뒤 먼저 올바른 경로를 완성하세요. 두 라운드 선승입니다."
+    },
+    "ja": {
+      "title": "カラーリンク",
+      "summary": "同色のペアを置き、相手のペアを承認するか異議を唱えます。全ペアは縦横の別々の経路でつながり、各経路は最低六マス必要です。誤った異議はそのラウンドの負け。六ペア承認後は正しい全経路を早く完成させます。二ラウンド先取です。"
+    },
+    "zh": {
+      "title": "彩色连线",
+      "summary": "放置同色一对端点，再接受或挑战对手的端点。所有颜色都须通过各不少于六格的独立上下左右路径连接，路径不能共用格子。错误挑战会输掉该轮。接受六对后比拼率先完成全部合法路径，先赢两轮者胜。"
+    }
+  },
+  "equations": {
+    "en": {
+      "title": "Equation Lights",
+      "summary": "Hide a valid eight-character equation. Take turns guessing the rival’s equation and use the patterned lights to learn which symbols match and where. Each player has up to eight guesses, with equal attempts for both sides."
+    },
+    "th": {
+      "title": "สัญญาณสมการ",
+      "summary": "ซ่อนสมการที่ถูกต้องยาวแปดอักขระ ผลัดกันทายสมการคู่แข่ง ใช้สัญญาณไฟแบบต่าง ๆ เพื่อรู้ว่าสัญลักษณ์ใดตรงและอยู่ตรงไหน แต่ละฝ่ายมีสูงสุดแปดครั้งและได้โอกาสเท่ากัน"
+    },
+    "ko": {
+      "title": "수식 신호등",
+      "summary": "올바른 여덟 글자 수식을 숨기세요. 번갈아 상대 수식을 추측하고 무늬가 있는 신호등으로 맞는 기호와 위치를 알아냅니다. 각자 최대 여덟 번 추측하며 두 사람의 시도 횟수는 같습니다."
+    },
+    "ja": {
+      "title": "数式信号",
+      "summary": "正しい八文字の数式を秘密にします。交互に相手の式を予想し、模様付きの信号で一致する記号と位置を推理しましょう。一人最大8回で、両者の試行回数は同じです。"
+    },
+    "zh": {
+      "title": "算式信号灯",
+      "summary": "隐藏一条合法的八字符算式。轮流猜对方算式，借助带图案的信号灯判断哪些符号及位置正确。每人最多猜八次，双方拥有相同尝试次数。"
+    }
+  }
+}

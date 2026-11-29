@@ -103,6 +103,13 @@ function shiftFaces(faces:CubeFaces,to:CubeColor):CubeFaces{
   default:return faces
  }
 }
+const exileAt=(board:Tile[],law:Law,at:number,top:CubeColor)=>at!==unknownGoal&&(law==='whiteFace'?top==='white':board[at]==='white')
+function shiftAt(board:Tile[],law:Law,at:number,top:CubeColor){
+ const tiles=adjacent(at).map(i=>board[i])
+ return (law==='isolatedFace'?!tiles.includes(top):board[at]===top)
+  ?cubeColors.find(color=>color!==top&&color!=='white'&&tiles.includes(color)):undefined
+}
+const echoAt=(board:Tile[],law:Law,at:number,top:CubeColor)=>law==='tripleLine'?matchesLine(at,top,board):board[at]===top
 const close=(s:UnknownState,center:string|null):UnknownState=>{
  const scores=s.cubes.map(c=>6-unknownDistance(c.cell))
  const leaders=s.cubes.filter((_,i)=>scores[i]===Math.max(...scores))
@@ -122,7 +129,7 @@ export function unknownAct(s:UnknownState,seat:string,choice:UnknownMove,now:num
  const cubes=s.cubes.slice()
  const from=current.cell,to=unknownDestination(from,choice),top=rollCube(current.faces,choice)[0]
  const pushedIndex=cubes.findIndex(c=>c.cell===to)
- const exile=(tile:number,faces:CubeFaces)=>tile!==unknownGoal&&(s.laws[0]==='whiteFace'?faces[0]==='white':s.board[tile]==='white')
+ const exile=(tile:number,faces:CubeFaces)=>exileAt(s.board,s.laws[0],tile,faces[0])
  let pushed:Event['pushed']=null,center:string|null=null
  if(pushedIndex>=0){
   const victim=cubes[pushedIndex],landing=unknownDestination(to,choice),rolled=rollCube(victim.faces,choice)
@@ -133,11 +140,9 @@ export function unknownAct(s:UnknownState,seat:string,choice:UnknownMove,now:num
  }
  const rolled=rollCube(current.faces,choice)
  const exiled=exile(to,rolled)
- const tiles=adjacent(to).map(i=>s.board[i])
- const shiftTo=!exiled&&!center&&to!==unknownGoal&&(s.laws[2]==='isolatedFace'?!tiles.includes(top):s.board[to]===top)
-  ?cubeColors.find(color=>color!==top&&color!=='white'&&tiles.includes(color)):undefined
+ const shiftTo=!exiled&&!center&&to!==unknownGoal?shiftAt(s.board,s.laws[2],to,top):undefined
  const faces=shiftTo?shiftFaces(rolled,shiftTo):rolled
- const echo=!exiled&&!center&&to!==unknownGoal&&!s.bonus&&(s.laws[1]==='tripleLine'?matchesLine(to,faces[0],s.board):s.board[to]===faces[0])
+ const echo=!exiled&&!center&&to!==unknownGoal&&!s.bonus&&echoAt(s.board,s.laws[1],to,faces[0])
  center=to===unknownGoal?seat:center
  const stop=exiled?current.home:to
  cubes[s.turn]={...current,cell:stop,faces}
@@ -157,6 +162,7 @@ export function unknownView(s:UnknownState,seat:string){
 export function unknownBot(v:UnknownView,seed=0,level:'easy'|'normal'|'hard'='normal'):UnknownMove{
  const c=v.cubes.find(c=>c.seat===v.turn)
  if(!c||!v.allowed.length)return 'pass'
+ if(level==='hard')return unknownPlan(v,seed)
  return v.allowed.map(dir=>{
   if(dir==='pass')return [dir,-100] as const
   const there=unknownDestination(c.cell,dir),top=rollCube(c.faces,dir)[0],other=v.cubes.find(cube=>cube.cell===there)
@@ -164,11 +170,79 @@ export function unknownBot(v:UnknownView,seed=0,level:'easy'|'normal'|'hard'='no
   const tileRule=v.revealed.includes('whiteTile')
   const suspectedExile=v.trace.some(ev=>ev.to!==null&&ev.exiled&&((top==='white'&&ev.top==='white')||(v.board[there]==='white'&&v.board[ev.to]==='white')))
   const risk=(faceRule&&top==='white')||(tileRule&&v.board[there]==='white')||(!faceRule&&!tileRule&&suspectedExile)
-  const extra=!v.bonus&&(v.revealed.includes('floorEcho')&&v.board[there]===top||v.revealed.includes('tripleLine')&&matchesLine(there,top,v.board))
   const pushesToSeal=other&&unknownDestination(there,dir)===unknownGoal
   const backwards=v.trace.some(ev=>ev.seat===c.seat&&ev.from===there)
   const noise=((seed+v.step*13+there*17)>>>0)%19/19
-  const score=there===unknownGoal?100:pushesToSeal?-95:-unknownDistance(there)*2-(risk&&level!=='easy'?7:0)-(other?1:0)-(backwards?.8:0)+(extra&&level==='hard'?3:0)+noise*(level==='easy'?3:1)
+  const score=there===unknownGoal?100:pushesToSeal?-95:-unknownDistance(there)*2-(risk&&level!=='easy'?7:0)-(other?1:0)-(backwards?.8:0)+noise*(level==='easy'?3:1)
   return [dir,score] as const
  }).sort((a,b)=>b[1]-a[1])[0][0]
+}
+
+/** Infer only from published laws and recorded outcomes. All eight legal law
+ * combinations are considered; the hidden deal and its seed never enter AI. */
+function plausibleLaws(v:UnknownView):Law[][]{
+ const revealed=lawPair[0].flatMap(exile=>lawPair[1].flatMap(echo=>lawPair[2].map(shift=>[exile,echo,shift])))
+  .filter(laws=>v.revealed.every((law,i)=>law===laws[i]))
+ const possible=revealed.filter(laws=>v.trace.every((event,index)=>{
+  if(event.from===null)return true
+  if(exileAt(v.board,laws[0],event.to,event.top)!==event.exiled)return false
+  if(event.pushed&&exileAt(v.board,laws[0],event.pushed.to,event.pushed.top)!==event.pushed.exiled)return false
+  const center=event.to===unknownGoal||event.pushed?.to===unknownGoal
+  const shift=!event.exiled&&!center?shiftAt(v.board,laws[2],event.to,event.top):undefined
+  if(Boolean(shift)!==event.shifted||(shift??event.top)!==event.after)return false
+  const previous=v.trace[index-1]
+  const bonus=previous?.from!==null&&previous?.seat===event.seat&&'echo' in previous&&previous.echo
+  const echo=!event.exiled&&!center&&!bonus&&echoAt(v.board,laws[1],event.to,event.after)
+  // The first retained event may be the bonus half of an older turn. A
+  // positive echo remains evidence; a missing echo there is inconclusive.
+  return index===0&&!event.echo?true:event.echo===echo
+ }))
+ return possible.length?possible:revealed
+}
+
+function unknownPlan(v:UnknownView,seed:number):UnknownMove{
+ const seat=v.turn,side=v.seats.indexOf(seat),laws=plausibleLaws(v)
+ const state=(rules:Law[]):UnknownState=>({
+  board:v.board,cubes:v.cubes,seats:v.seats,laws:rules,turn:side,step:v.step,round:v.round,
+  deadline:1,window:1,bonus:v.bonus,trace:v.trace,end:v.end,winner:v.winner,scores:v.scores,
+ })
+ const value=(s:UnknownState)=>{
+  if(s.end==='center')return s.winner===seat?10_000:-10_000
+  const mine=s.cubes[side],rivals=s.cubes.filter(c=>c.seat!==seat)
+  const progress=6-unknownDistance(mine.cell)
+  if(s.end)return 250*(progress-Math.max(...rivals.map(c=>6-unknownDistance(c.cell))))
+  return 8*progress-2*Math.max(...rivals.map(c=>6-unknownDistance(c.cell)))
+ }
+ // After our complete turn, guard against an immediate enemy goal (including
+ // its one legal echo). Future law outcomes are forecasts, never new evidence.
+ const replyValue=(s:UnknownState):number=>{
+  if(s.end||s.turn===side)return value(s)
+  const rival=s.seats[s.turn]
+  let threat=value(s)
+  for(const action of unknownChoices(s,rival)){
+   const after=unknownAct(s,rival,action,0)!
+   if(after.end==='center'&&after.winner!==seat)return -9_000
+   if(!after.end&&after.turn===s.turn)for(const bonus of unknownChoices(after,rival)){
+    const final=unknownAct(after,rival,bonus,0)!
+    if(final.end==='center'&&final.winner!==seat)return -9_000
+   }
+   threat=Math.min(threat,value(after))
+  }
+  return threat
+ }
+ const completeTurn=(s:UnknownState):number=>{
+  if(s.end||s.turn!==side)return replyValue(s)
+  return Math.max(...unknownChoices(s,seat).map(action=>replyValue(unknownAct(s,seat,action,0)!)))
+ }
+ let selected=v.allowed[0],best=-Infinity
+ for(const action of v.allowed){
+  const outcomes=laws.map(rules=>completeTurn(unknownAct(state(rules),seat,action,0)!))
+  const average=outcomes.reduce((sum,n)=>sum+n,0)/outcomes.length
+  // Favor robust routes when observations cannot yet distinguish the laws.
+  // A tiny public-seed tie breaker makes equally good paths reproducible.
+  const tie=((seed+v.step*13+unknownMoves.indexOf(action)*17)>>>0)%19/1900
+  const score=0.6*average+0.4*Math.min(...outcomes)+tie
+  if(score>best){best=score;selected=action}
+ }
+ return selected
 }

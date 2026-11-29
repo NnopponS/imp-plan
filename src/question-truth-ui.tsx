@@ -1,3 +1,4 @@
+import {LocalizedText,useI18n as useActionI18n} from './i18n'
 import {useEffect,useState,type ReactNode} from 'react'
 import {dealTruth,rankLabel,sortTruthSuits,truthDeck,truthQuestion,truthQueryLabels,truthRank,truthRules,truthSuit,truthSuits,truthSymbols,validTruthLayout,type TruthAction,type TruthEntry,type TruthQuery,type TruthView} from './question-truth'
 import {truthDeductions,truthSumPlan} from './question-truth-bot'
@@ -46,7 +47,7 @@ function Timer({view,active,hostNow,receivedAt,preview}:Pick<Props,'view'|'activ
  if(view.deadline===null)return null
  const left=Math.max(0,Math.ceil((view.deadline-hostNow-(preview?0:Math.max(0,local-(receivedAt??mounted))))/1000))
  const formatted=String(Math.floor(left/60))+':'+String(left%60).padStart(2,'0')
- return <div className="qt-timer" role="timer" aria-label="Phase time remaining" data-low={left<=10||undefined}><small>PHASE CLOCK</small><b>{active?formatted:'Paused'}</b></div>
+ return <div className="qt-timer" role="timer" aria-label="Phase time remaining" data-low={left<=10||undefined}><small><LocalizedText source="PHASE CLOCK"/></small><b>{active?formatted:'Paused'}</b></div>
 }
 function localSample(bound:number){
  const data=new Uint32Array(1),limit=2**32-(2**32%bound)
@@ -84,7 +85,7 @@ function Setup({disabled,submit}:EditProps){
    <div className="qt-flex qt-edit">
     <button type="button" onClick={()=>replace(dealTruth(localSample))}>Draw 8</button>
     <button type="button" disabled={cards.length<2} onClick={()=>replace(sortTruthSuits(cards))}>Sort suits</button>
-    <button type="button" disabled={!cards.length} onClick={()=>replace([])}>Clear</button>
+    <button type="button" disabled={!cards.length} onClick={()=>replace([])}><LocalizedText source="Clear"/></button>
    </div>
    <p aria-live="polite" data-invalid={full&&!valid||undefined}>{full&&!valid?'Sort each suit from low to high.':cards.length+' / 8 selected'}</p>
    <button type="button" className="qt-primary" disabled={!valid} onClick={()=>submit({kind:'layout',cards})}><SealIcon/> Seal my line</button>
@@ -92,6 +93,7 @@ function Setup({disabled,submit}:EditProps){
  </fieldset>
 }
 function Bid({disabled,submit,tokens}:EditProps&{tokens:number}){
+ const {text:_actionText}=useActionI18n()
  const [amount,setAmount]=useState(Math.min(2,tokens))
  return <fieldset className="qt-workspace qt-bid" disabled={disabled}>
   <legend>02 · Lock a private bid</legend>
@@ -99,11 +101,11 @@ function Bid({disabled,submit,tokens}:EditProps&{tokens:number}){
   <div className="qt-flex qt-bid-row">
    <div className="qt-bid-dial">
     <button type="button" aria-label="Decrease bid" disabled={amount===0} onClick={()=>setAmount(amount-1)}>−</button>
-    <label className="qt-bid-label"><span>BID</span><input type="number" value={amount} min={0} max={tokens} aria-label="Bid amount" onChange={e=>setAmount(Math.max(0,Math.min(tokens,Math.trunc(Number(e.target.value)||0))))}/></label>
+    <label className="qt-bid-label"><span>BID</span><input type="number" value={amount} min={0} max={tokens} aria-label={_actionText("Bid amount")} onChange={e=>setAmount(Math.max(0,Math.min(tokens,Math.trunc(Number(e.target.value)||0))))}/></label>
     <button type="button" aria-label="Increase bid" disabled={amount===tokens} onClick={()=>setAmount(amount+1)}>+</button>
    </div>
    <div className="qt-flex qt-edit"><button type="button" onClick={()=>setAmount(0)}>Pass (0)</button><button type="button" onClick={()=>setAmount(tokens)}>Use all ({tokens})</button></div>
-   <button type="button" className="qt-primary" onClick={()=>submit({kind:'bid',amount})}><SealIcon/> Seal bid</button>
+   <button type="button" className="qt-primary" onClick={()=>submit({kind:'bid',amount})}><SealIcon/> <LocalizedText source="Seal bid"/></button>
   </div>
  </fieldset>
 }
@@ -125,7 +127,7 @@ function Questions({disabled,submit}:EditProps){
    {slots.map(i=><button type="button" key={i} aria-pressed={picked.includes(i)} disabled={picked.length===3&&!picked.includes(i)} onClick={()=>setPicked(picked.includes(i)?picked.filter(n=>n!==i):[...picked,i])}>{i+1}</button>)}
   </div>}
   {(kind==='suitSum'||kind==='suitPositions')&&<label className="qt-field-label">Suit<select value={suit} onChange={e=>setSuit(Number(e.target.value))}>{truthSuits.map((s,i)=><option key={s} value={i}>{truthSymbols[i]} {s}</option>)}</select></label>}
-  {kind==='rankCount'&&<label className="qt-field-label">Rank<select value={rank} onChange={e=>setRank(Number(e.target.value))}>{ranks.map(n=><option value={n} key={n}>{rankLabel(n)}</option>)}</select></label>}
+  {kind==='rankCount'&&<label className="qt-field-label"><LocalizedText source="Rank"/><select value={rank} onChange={e=>setRank(Number(e.target.value))}>{ranks.map(n=><option value={n} key={n}>{rankLabel(n)}</option>)}</select></label>}
   {kind==='extremePositions'&&<label className="qt-field-label">Extreme<select value={order} onChange={e=>setOrder(e.target.value as typeof order)}><option value="highest">Highest rank</option><option value="lowest">Lowest rank</option></select></label>}
   <div className="qt-flex qt-question-footer">
    <small>{kind==='tripleSum'&&picked.length!==3?'Select three different slot numbers.':truthQuestion(kind==='tripleSum'?{kind,slots:ordered}:query)}</small>
@@ -224,9 +226,9 @@ export function QuestionTruthBoard({view:v,you,name,active,preview,hostNow,recei
    {mode==='ask'?<Questions key={v.step} disabled={!active||!!preview} submit={submit}/>:notepad(true)}
   </ActionDesk>}
   <Timeline history={v.history} you={you} name={name}/>
-  {v.ownCards&&v.phase!=='finished'&&<details className="qt-pocket"><summary>Your sealed line <span>Private</span></summary><CardLine cards={v.ownCards} label="Your sealed line cards"/></details>}
+  {v.ownCards&&v.phase!=='finished'&&<details className="qt-pocket"><summary>Your sealed line <span><LocalizedText source="Private"/></span></summary><CardLine cards={v.ownCards} label="Your sealed line cards"/></details>}
   {me>=0&&v.phase!=='setup'&&v.phase!=='finished'&&!(myMove&&mode==='guess')&&
-   <details className="qt-pocket"><summary>Your deduction pad <span>Private</span></summary>{notepad(false)}</details>}
+   <details className="qt-pocket"><summary>Your deduction pad <span><LocalizedText source="Private"/></span></summary>{notepad(false)}</details>}
   <p className="qt-disclaimer">Episode-inspired fan table · Fictional tokens only</p>
  </section>
 }
@@ -235,7 +237,7 @@ export function QuestionTruthLesson({step}:{step:number}){
  const example=[0,15,5,40,25,30,50,37]
  return <div className="qt-lesson" aria-hidden="true">
   {step===0?<CardLine cards={example} label="Example ascending ranks within suits"/>:
-   step===1?<div className="qt-lesson-seals"><span><SealIcon size={32}/>Sealed bid</span><b>↔</b><span><SealIcon size={32}/>Sealed bid</span></div>:
+   step===1?<div className="qt-lesson-seals"><span><SealIcon size={32}/><LocalizedText source="Sealed bid"/></span><b>↔</b><span><SealIcon size={32}/><LocalizedText source="Sealed bid"/></span></div>:
    step===2?<div className="qt-lesson-answer"><span>Slots 1 + 2 + 3</span><strong>10</strong><small>1 + 3 + 6</small></div>:
    <div className="qt-lesson-answer"><span>A · 3 · 6 · 2 · K · 5 · Q · Q</span><strong>✓</strong><small>Exact order</small></div>}
  </div>

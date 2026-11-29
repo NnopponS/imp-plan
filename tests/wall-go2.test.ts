@@ -109,4 +109,40 @@ describe('Wall Go II',()=>{
   const score=wallGo2Score(g)
   expect(score.totals.reduce((a,b)=>a+b,0)+score.neutral).toBe(49)
  })
+ it('hard territory play prevents a winning opponent partition instead of chasing influence',()=>{
+  // Snapshot reached by a legal seeded replay. The two candidate walls share
+  // the same move; only one leaves the rival a winning final partition.
+  const g:WallGo2={...wallGo2Start(['a','b']),opening:4,turns:42,pieces:[
+   {cell:0,side:0,shape:'round'},{cell:37,side:0,shape:'round'},
+   {cell:24,side:1,shape:'round'},{cell:38,side:1,shape:'round'},
+   {cell:15,side:0,shape:'square'},{cell:11,side:1,shape:'square'},
+   {cell:16,side:1,shape:'square'},{cell:41,side:0,shape:'square'},
+  ],walls:[74,55,44,78,59,77,43,15,6,10,22,51,20,17,58,71,57,79,49,62,75,23,0,39,50,32,73,13,33,28,34,38,26,53,83,66,30,8,65,9,72,80]}
+  const opponentCanWin=(state:WallGo2)=>state.result?!state.result.winners.includes('a'):
+   state.turn===1&&wallGo2View(state,'b').legal.some(reply=>{
+    const after=wallGo2Play(state,'b',reply.code)!
+    return after.result!==null&&!after.result.winners.includes('a')
+   })
+  expect(opponentCanWin(wallGo2Play(g,'a',8642467)!)).toBe(true)
+  const before=structuredClone(g),v=wallGo2View(g,'a'),action=wallGo2Bot(v,'a',19,'hard')!
+  expect(v.legal.map(c=>c.code)).toContain(action)
+  expect(opponentCanWin(wallGo2Play(g,'a',action)!)).toBe(false)
+  expect(wallGo2Bot(v,'a',19,'hard')).toBe(action)
+  expect(g).toEqual(before)
+ })
+ it.each([2,3])('completes a hard %i-seat match while conserving every map cell',count=>{
+  let g=wallGo2Start(['a','b','c'].slice(0,count))
+  for(let step=0;!g.result&&step<100;step++){
+   const seat=g.seats[g.turn],v=wallGo2View(g,seat),action=wallGo2Bot(v,seat,47,'hard')
+   expect(v.legal.map(c=>c.code)).toContain(action)
+   const next=wallGo2Play(g,seat,action)
+   expect(next).not.toBeNull()
+   g=next!
+   const score=wallGo2Score(g)
+   expect(score.totals.reduce((n,total)=>n+total,0)+score.neutral).toBe(49)
+   expect(new Set(g.pieces.map(p=>p.cell)).size).toBe(g.pieces.length)
+   expect(new Set(g.walls).size).toBe(g.walls.length)
+  }
+  expect(g.result).not.toBeNull()
+ })
 })
