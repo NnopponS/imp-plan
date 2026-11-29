@@ -9,8 +9,7 @@ Play solo, share a screen, or invite friends to a private table. Free, no accoun
 
 [English](https://nnoppons.github.io/imp-plan/) · [ภาษาไทย](https://nnoppons.github.io/imp-plan/th/) · [한국어](https://nnoppons.github.io/imp-plan/ko/) · [日本語](https://nnoppons.github.io/imp-plan/ja/) · [简体中文](https://nnoppons.github.io/imp-plan/zh/)
 
-[![Verify on main](https://github.com/NnopponS/imp-plan/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/NnopponS/imp-plan/actions/workflows/ci.yml?query=branch%3Amain)
-[![GitHub Pages on main](https://github.com/NnopponS/imp-plan/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/NnopponS/imp-plan/actions/workflows/pages.yml?query=branch%3Amain)
+[![Verification and GitHub Pages](https://github.com/NnopponS/imp-plan/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/NnopponS/imp-plan/actions/workflows/pages.yml?query=branch%3Amain)
 
 </div>
 
@@ -78,6 +77,8 @@ npm run test:e2e:offline
 ```
 
 Build before running the offline browser tests. Default browser tests use a controlled loopback transport. `REAL_WEBRTC=1 npm run test:e2e` attempts native WebRTC on a local signaling server; neither mode proves connections across different networks.
+
+Pull requests run type checks, the unit suite, a production build, four isolated browser-test shards and the complete offline suite. Each browser runner retains a single worker. GitHub Pages requires this same reusable verification workflow to pass before building and publishing the live site.
 
 [Architecture](docs/ARCHITECTURE.md) · [Catalog data](src/catalog.json) · [Engine](src/engine.ts) · [Test evidence](docs/PROGRESS.md) · [Preview pipeline](docs/PREVIEW-CLIPS.md)
 
