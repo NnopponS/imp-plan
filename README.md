@@ -4,7 +4,7 @@
 
 **A browser-based strategy game night inspired by *The Devil’s Plan*.**
 
-[**Play on GitHub Pages**](https://nnoppons.github.io/imp-plan/) · [Season 1](https://nnoppons.github.io/imp-plan/season/1/) · [Season 2](https://nnoppons.github.io/imp-plan/season/2/) · [Season 3](https://nnoppons.github.io/imp-plan/season/3/)
+[**Play on GitHub Pages**](https://nnoppons.github.io/imp-plan/) · [Game guides](https://nnoppons.github.io/imp-plan/games/) · [Season 1](https://nnoppons.github.io/imp-plan/season/1/) · [Season 2](https://nnoppons.github.io/imp-plan/season/2/) · [Season 3](https://nnoppons.github.io/imp-plan/season/3/)
 
 [![Verify](https://github.com/NnopponS/imp-plan/actions/workflows/ci.yml/badge.svg)](https://github.com/NnopponS/imp-plan/actions/workflows/ci.yml)
 [![GitHub Pages](https://github.com/NnopponS/imp-plan/actions/workflows/pages.yml/badge.svg)](https://github.com/NnopponS/imp-plan/actions/workflows/pages.yml)
@@ -42,7 +42,7 @@ The local handoff screen removes the board until the incoming player taps Ready.
 | [2 · Death Room](https://nnoppons.github.io/imp-plan/season/2/) | 17 / 17 | Crooked Cops / Corrupt Police, Remove One, Unknown, Time Auction, Halloween Monster, Sniper Hold'em, Treasure Island, Triple Dice, Balance Mancala, Wall Go, Doubt and Bet, Equation Pyramid, Big Small, Bagh Chal, Question and Truth, Knight's Tour, Hidden Well / Secret Key Challenge |
 | [3 · Dead Again](https://nnoppons.github.io/imp-plan/season/3/) | 29 / 29 | Either Or, Count the Cubes, Count the Rectangles, Lay the Grass, Memory Poker, Mystery Stock Market, Gem Black Market, Auction Bingo, Hidden Word, Hit, Stay, Heavy 13, Sigil Deduction, Piggy Bank, Wall Go II, Tower of Equations, Gradation, Piece Puzzle, Spot the Difference, Secret Code, Loop Fence Puzzle, Symmetrical Puzzle, Flags Around the World, Exile Rectangle Counting, Trial of God / Divine Test, Secret Vault, Point Gomoku, Card Janggi, Color Link, Equation Traffic Light / Equation Lights |
 
-For a first game, try **Blind Gomoku** for a hidden-board duel, **Count the Cubes** for a solo spatial puzzle, or **Heavy 13** for private choices and shared stacks. Time Auction and Memory Poker also have separately labeled episode-inspired modes with their own conditions. Seat counts and eligible bots depend on the game. Some duels use rotated fixtures for larger parties rather than putting everyone on one board.
+For a first game, try [Blind Gomoku](https://nnoppons.github.io/imp-plan/games/blind-gomoku/) for a hidden-board duel, [Count the Cubes](https://nnoppons.github.io/imp-plan/games/count-the-cubes/) for a solo spatial puzzle, or [Heavy 13](https://nnoppons.github.io/imp-plan/games/heavy-13/) for private choices and shared stacks. The guides work without JavaScript and link directly to the corresponding solo setup. Time Auction and Memory Poker also have separately labeled episode-inspired modes with their own conditions. Seat counts and eligible bots depend on the game. Some duels use rotated fixtures for larger parties rather than putting everyone on one board.
 
 Read the [rule audit](docs/RULE_VERIFICATION.md), [broadcast gaps](docs/BROADCAST_GAPS.md), or [per-game rule notes](docs/rules) for sources, assumptions and known differences.
 
@@ -60,7 +60,7 @@ Use Node.js 24, the version pinned in CI.
 npm ci
 npm run dev             # Open the /imp-plan/ path
 npm test                # Engine, room and property tests
-npm run build           # Static production output and offline manifest
+npm run build           # Static production output, game guides, and offline manifest
 npm run preview         # Serve the production build
 npx playwright install chromium
 npm run test:e2e        # Browser flows over a test loopback transport

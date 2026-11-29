@@ -12,7 +12,7 @@
     "preview": "vite preview",
     "test:e2e": "playwright test",
     "prebuild": "node scripts/render-pages.mjs",
-    "postbuild": "node scripts/build-offline.mjs",
+    "postbuild": "node scripts/build-offline.mjs && node scripts/game-guides.mjs --publish",
     "test:e2e:offline": "playwright test -c playwright.offline.config.ts",
     "posttest:e2e": "node -e \"if(process.env.CI==='true')require('node:child_process').execSync('npm run test:e2e:offline',{stdio:'inherit'})\""
   },

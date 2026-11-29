@@ -1,14 +1,13 @@
-import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
+import {writeFileSync,mkdirSync} from 'node:fs'
 import {escapeHtml as e,firstPaint,firstPaintStyle,firstPaintRecovery} from './first-paint.mjs'
-const entries=JSON.parse(readFileSync(new URL('../src/catalog.json',import.meta.url),'utf8'))
+import {entries,guidePaths,site as canonical} from './game-guides.mjs'
 const name='Imp Plan'
-const canonical='https://nnoppons.github.io/imp-plan/'
 const shareDescription="The Devil's Plan Fan Games"
 const shareImage=canonical+'art/imp-plan-social-v1.jpg'
 const shareImageAlt='A masked keeper at a candlelit game table, beside the Imp Plan book seal and the label Unofficial Fan Project.'
 const seasons=[['The First Plan',1],['Death Room',2],['Dead Again',3]]
 const pages=[
- {title:name+' | Unofficial Fan Games',path:'',heading:name,description:'Play The Devil’s Plan-inspired strategy games. Browse Seasons 1–3, try solo practice, or make a private room with a nickname.'},
+ {title:name+' – Unofficial The Devil’s Plan Games Online',path:'',heading:name,description:'Play '+entries.filter(g=>g.game).length+' free games inspired by The Devil’s Plan, from Blind Gomoku to Color Link. Read fan rules, practice solo, or open a private room. No account needed.'},
  ...seasons.map(([subtitle,n])=>({title:'Season '+n+': '+subtitle+' | '+name,path:'season/'+n+'/',heading:'Season '+n+': '+subtitle,description:'Explore '+name+' Season '+n+' challenges, playable fan games, and the rule index.',season:n}))
 ]
 for(const {title,path,season,description} of pages){
@@ -38,4 +37,4 @@ ${firstPaintStyle}</style>
  const dir=new URL('../'+path,import.meta.url)
  mkdirSync(dir,{recursive:true});writeFileSync(new URL('index.html',dir),html)
 }
-writeFileSync(new URL('../public/sitemap.xml',import.meta.url),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+pages.map(p=>'  <url><loc>'+canonical+p.path+'</loc></url>').join('\n')+'\n</urlset>\n')
+writeFileSync(new URL('../public/sitemap.xml',import.meta.url),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[...pages.map(p=>p.path),...guidePaths].map(path=>'  <url><loc>'+canonical+path+'</loc></url>').join('\n')+'\n</urlset>\n')

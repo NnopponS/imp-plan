@@ -1,0 +1,11 @@
+:root{color-scheme:dark;background:#241b17;color:#f4e8d5;font:17px/1.6 system-ui,sans-serif;--line:#8b6c4e;--gold:#ecd1a3;--muted:#d5c1ab}
+*,*::before,*::after{box-sizing:border-box}body{margin:0}a{color:var(--gold);text-underline-offset:.2em}a:focus-visible{outline:2px solid #f2cf86;outline-offset:4px}
+.wrap{max-width:62rem;width:calc(100% - 2rem);margin-inline:auto}header{background:#1e1713;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;padding:.75rem 0}header a{min-height:44px;display:inline-flex;align-items:center;gap:.5rem}header img{display:block}
+main{padding-block:clamp(1.5rem,5vw,4rem)}h1,h2{font-family:Georgia,serif;line-height:1.1}h1{font-size:clamp(2.5rem,8vw,5rem);margin:.2rem 0 .5rem;overflow-wrap:anywhere}h2{margin:.5rem 0}p{margin:.5rem 0 1rem}
+.kicker{letter-spacing:.1em;text-transform:uppercase;font-size:.78rem;color:var(--gold);margin:0}.intro{color:var(--muted);max-width:64ch}
+.game-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(1rem,4vw,3rem);align-items:center;margin-bottom:2.25rem}.game-hero img{width:100%;height:auto;border:3px double var(--line);display:block}.guide-rules{max-width:70ch;border-top:1px solid var(--line);padding-top:1rem}
+.play{background:#4d341f;color:#ffe9c6;border:3px double #b4956c;min-height:44px;display:inline-grid;align-items:center;text-decoration:none;padding:.4rem .85rem;font-weight:700}
+.season-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}.season-list section{border-top:1px solid var(--line);padding-top:.65rem}.season-list ul{padding-left:1rem}.season-list a{display:inline-block;padding:.2rem 0}
+footer{border-top:1px solid var(--line);color:var(--muted);padding:1rem 0 2rem;font-size:.86rem}
+@media(max-width:620px){.game-hero,.season-list{grid-template-columns:1fr}.game-hero img{max-width:28rem}}

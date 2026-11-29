@@ -22,13 +22,13 @@ const numeral=['I','II','III']
 const priority=game=>featured.includes(game)?featured.indexOf(game):featured.length
 const href=n=>'%BASE_URL%season/'+n+'/'
 const button=(url,label)=>'<a class="boot-button" href="'+url+'">'+escapeHtml(label)+'</a>'
-const cover=entry=>{
+export const cover=entry=>{
  const illustration='seasonal-'+entry.game+'.svg'
  const asset=customCovers[entry.game]??(existsSync(new URL(illustration,artDirectory))?illustration:entry.game+'.webp')
  if(!existsSync(new URL(asset,artDirectory)))throw Error('Missing first-paint cover for '+entry.game+': '+asset)
  return artUrl+asset
 }
-function venue(entry){
+export function venue(entry){
  const override=venueCopy[entry.id]
  if(override)return override
  const type=entry.category.split(' ')[0]
@@ -54,7 +54,7 @@ export function firstPaint({data,description,season,seasons,entries}){
  const challengeIndex=data.map(g=>'<li>'+escapeHtml(g.title)+'</li>').join('')
  return '<div class="boot-shell" data-first-paint><header class="boot-header"><div class="boot-wrap"><div class="boot-mast"><a class="boot-brand" href="%BASE_URL%"><img src="'+artUrl+'imp-plan-mark.svg" width="34" height="34" alt=""><span><strong>Imp Plan</strong><small>Unofficial fan project</small></span></a><span class="boot-alpha">Playable alpha</span></div><nav aria-label="Seasons">'+nav+'</nav></div></header>'
   +'<main class="boot-wrap">'+hero+chapters+'<section id="play"><div class="boot-gallery-head boot-rule"><h2>'+(season?'Play this season':'Pick a game')+'</h2><span>'+cards.length+' playable</span></div>'
-  +'<div class="boot-tools"><a href="#room-entry">Game controls</a><a href="#catalog">Challenge index</a></div><ul class="boot-cards">'+gallery+'</ul></section>'
+  +'<div class="boot-tools"><a href="#room-entry">Game controls</a><a href="#catalog">Challenge index</a><a href="%BASE_URL%games/">Game guides</a></div><ul class="boot-cards">'+gallery+'</ul></section>'
   +'<section class="boot-entry boot-rule" id="room-entry"><h2>Open the game controls</h2><p>If the game controls haven’t appeared, reload the full experience.</p>'+button('?view=full','Reload game controls')+'<p>Turn on JavaScript to play. You can still browse every season.</p></section>'
   +'<section class="boot-index" id="catalog"><h2>Challenge index</h2><p>'+cards.length+' of '+data.length+' indexed challenges are playable.</p><ul>'+challengeIndex+'</ul></section></main>'
   +'<footer class="boot-wrap boot-footer">Imp Plan is fan-made, not affiliated with Netflix. No real stakes.</footer></div>'

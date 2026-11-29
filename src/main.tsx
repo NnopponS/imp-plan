@@ -160,10 +160,21 @@ function App(){
  useEffect(()=>{
   const handler=()=>{const v=route();setPage(v.page);if(v.room){setCode(cleanCode(v.room));setPendingEntry(null)}}
   window.addEventListener('hashchange',handler)
-  if(!didAuto.current&&startRoute.page==='/join'&&name&&validCode(code)){didAuto.current=true;connect('join')}
+  if(!didAuto.current){
+   if(startRoute.page==='/join'&&name&&validCode(code)){didAuto.current=true;connect('join')}
+   else if(startRoute.page!=='/join'){
+    const target=new URLSearchParams(location.search).get('practice')
+    const game=games.find(id=>id===target)
+    if(game){didAuto.current=true;connect('solo',game,'practice-gallery-'+game)}
+   }
+  }
   return ()=>window.removeEventListener('hashchange',handler)
  },[])
  function leave(){
+  if(kind==='solo'){
+   const current=new URL(location.href)
+   if(current.searchParams.has('practice')){current.searchParams.delete('practice');history.replaceState(history.state,'',current)}
+  }
   ++sig.current;session.current?.close();session.current=null
   if(room)try{sessionStorage.removeItem('arena-resume-'+room)}catch{/* storage unavailable */}
   setBriefing(null);setKind(null);setRoom('');setState({phase:'offline',snapshot:null,error:''});setNotice('');setInviteCopy(null);if(!practiceOrigin.current)location.hash='/'
@@ -284,6 +295,7 @@ function App(){
   <div className="gallery-tools library-tools">
    <label className="sr" htmlFor="gallery-search">Find playable games</label>{isLanding&&<LandingMark className="collection-search" mark="search"/>}<input id="gallery-search" type="search" value={galleryQuery} onChange={e=>setGalleryQuery(e.target.value)} placeholder="Find a game" />
    <a href="#catalog" onClick={openCatalog}><FolioMark kind="folio"/>Challenge index</a>
+   <a href={base+'games/'}>Game guides</a>
   </div>
   {shown.length===0&&<p role="status" className="gallery-empty">No playable games match this search.</p>}
   <div className="cards">{shown.map(g=><GalleryCard key={g} game={g} entry={catalogGame.get(g)} motionOff={motionOff} practice={launcher=>connect('solo',g,launcher)}/>)}</div>
