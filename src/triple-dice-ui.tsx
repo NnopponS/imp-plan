@@ -1,3 +1,4 @@
+import {LocalizedText} from './i18n'
 import {useEffect,useRef,useState} from 'react'
 import {diceBands,diceRounds,rankDice,type DiceBand,type DiceView,type Die} from './triple-dice'
 import {diceLessonFrames} from './triple-dice-lesson-data'
@@ -47,7 +48,7 @@ function Drawers({view:v,active,send,seconds}:Props&{seconds:number|null}){
  const sealRef=useRef<number|undefined>(undefined)
  const mine=v.mine, choice=mine?.choice
  useEffect(()=>()=>window.clearTimeout(sealRef.current),[])
- if(!mine)return <p className="td-note">Watching this table.</p>
+ if(!mine)return <p className="td-note"><LocalizedText source="Watching this table."/></p>
  const picked=choice?.positions??draft, chosenBand=choice?.prediction??forecast
  const enabled=active&&!choice&&!posting&&(seconds??0)>0
  const [a,b,c]=picked.map(i=>mine.dice[i])
@@ -97,7 +98,7 @@ export function TripleDiceBoard(props:Props){
   <div className="td-panel" data-dice-phase={v.phase}>
    <header className="td-heading">
     <DrawerGlyph/><div><span className="td-index">Prison wing / Dice cabinet</span><h3>{v.phase==='select'?'The covered tray':done?'The final ledger':'Round reveal'}</h3></div>
-    <div className="td-mark"><strong>Round {v.round} / {diceRounds}</strong>
+    <div className="td-mark"><strong><LocalizedText source="Round"/> {v.round} / {diceRounds}</strong>
      {seconds!==null&&<span role="timer" aria-label={(v.phase==='review'?'Next round in ': 'Selection ends in ')+seconds+' seconds'}>{v.phase==='review'?'Next draw · ':''}{seconds}s</span>}
     </div>
    </header>
@@ -108,7 +109,7 @@ export function TripleDiceBoard(props:Props){
       {v.reveal?.map(row=><li key={row.seat}>
        <div className="td-score-identity"><strong>{name(row.seat)}</strong><small>{row.pattern??'No submission'}{row.rank!==null?' · rank '+row.rank:''}</small></div>
        <span className="td-mini-hand" role="img" aria-label={row.dice?'Dice '+row.dice.join(', '):'No dice opened'}>{row.dice?.map((pip,i)=><DiceFace key={i} value={pip}/>)??'—'}</span>
-       <div className="td-breakdown">{row.prediction&&<small>{labels[row.prediction].name} forecast · {row.prediction===row.actual?'hit':'miss'}</small>}<strong>+{row.points} <small>pts</small></strong>{row.rank!==null&&<small>{row.base} base</small>}</div>
+       <div className="td-breakdown">{row.prediction&&<small>{labels[row.prediction].name} forecast · {row.prediction===row.actual?'hit':'miss'}</small>}<strong>+{row.points} <small><LocalizedText source="pts"/></small></strong>{row.rank!==null&&<small>{row.base} base</small>}</div>
       </li>)}
      </ul>
     </div>}
@@ -121,7 +122,7 @@ export function TripleDiceBoard(props:Props){
        <span className="td-ledger-order">{String(done?standing.findIndex(r=>r.total===row.total)+1:i+1).padStart(2,'0')}</span>
        <span className="td-ledger-name">{activeName(row.seat)}</span>
        {!done&&<span className="td-mini-hand" role="img" aria-label={'Open dice '+row.publicDice.join(', ')}>{row.publicDice.map((value,j)=><DiceFace key={j} value={value}/>)}</span>}
-       <strong>{row.total}<small> pts</small></strong>
+       <strong>{row.total}<small> <LocalizedText source="pts"/></small></strong>
       </li>)}
      </ol>
     </aside>
@@ -143,8 +144,8 @@ export function TripleDiceLesson({step,embedded=false}:{step:number;embedded?:bo
   <div className="td-lesson-draw" key={stage} role="img" aria-label={lessonLabels[stage]}>
    {stage===5?<div className="td-sample-tally"><span>Final ledger</span><b>Ada · 42 pts</b><small>Bo · 37.5 pts</small></div>:<>
     {lessonDice[stage].map((value,i)=><span key={i} data-example-muted={(stage===1&&i===2)||undefined}><DiceFace value={value} kind={value===null?'blind':i===2&&stage<2?'private':'open'}/></span>)}
-    {stage===2&&<div className="td-sample-tally"><span>Sealed</span><b>LOW</b></div>}
-    {stage===3&&<div className="td-sample-tally"><span>Revealed</span><b>Straight</b></div>}
+    {stage===2&&<div className="td-sample-tally"><span><LocalizedText source="Sealed"/></span><b>LOW</b></div>}
+    {stage===3&&<div className="td-sample-tally"><span><LocalizedText source="Revealed"/></span><b>Straight</b></div>}
     {stage===4&&<div className="td-sample-tally"><span>3.5 + 3</span><b>6.5 pts</b></div>}
    </>}
   </div>

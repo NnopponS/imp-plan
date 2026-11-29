@@ -1,3 +1,4 @@
+import {LocalizedText,useI18n as useActionI18n} from './i18n'
 import {useEffect,useId,useRef,useState} from 'react'
 import {clueText,codeCard,packCode} from './code-lock'
 import {useCardPress} from './card-press'
@@ -47,6 +48,7 @@ function PaletteCard({card,selected,enabled,select,drag,clearDrag}:{card:number,
   disabled={!enabled} draggable={enabled} onDragStart={drag} onDragEnd={clearDrag}><CodeStampFace card={card}/></button>
 }
 export function CodeLockBoard({snap,active,name,submit}:{snap:Snapshot,active:boolean,name:(id:string)=>string,submit:(code:number)=>void}){
+ const {text:_actionText}=useActionI18n()
  const g=snap.game!,s=g.codeLock!
  const [slots,setSlots]=useState<number[]>([-1,-1,-1,-1]),[pick,setPick]=useState<number|null>(null)
  const [now,setNow]=useState(Date.now)
@@ -79,7 +81,7 @@ export function CodeLockBoard({snap,active,name,submit}:{snap:Snapshot,active:bo
    </button>
   </div>
   <dialog className="code-clue-panel code-clue-dialog" ref={clueDialog} aria-labelledby={clueHeading} onClose={()=>clueTrigger.current?.focus({preventScroll:true})}>
-   <div className="code-clue-title"><h3 id={clueHeading}>Clue sheet</h3><button type="button" aria-label="Close clues" onClick={()=>clueDialog.current?.close()}>Close</button></div>
+   <div className="code-clue-title"><h3 id={clueHeading}><LocalizedText source="Clue sheet"/></h3><button type="button" aria-label="Close clues" onClick={()=>clueDialog.current?.close()}><LocalizedText source="Close"/></button></div>
    <Clues clues={s.clues}/>
   </dialog>
   <div className="code-layout">
@@ -92,11 +94,11 @@ export function CodeLockBoard({snap,active,name,submit}:{snap:Snapshot,active:bo
     {!g.done&&<><div className="code-palette" role="group" aria-label="Available cards">{Array.from({length:12},(_,i)=><PaletteCard key={i}
      card={i} selected={pick===i} enabled={canPlay&&!slots.includes(i)} select={()=>setPick(previous=>previous===i?null:i)}
      drag={e=>drag(i,e)} clearDrag={()=>{dragged.current=null}}/>)}</div>
-    <div className="actions code-actions"><button type="button" className="primary" disabled={!canPlay||code===null} onClick={()=>{if(code!==null){setPending(s.attempts.length);submit(code);setPick(null)}}}>Lock answer</button><button type="button" disabled={!canPlay||slots.every(x=>x<0)} onClick={()=>{setSlots([-1,-1,-1,-1]);setPick(null)}}>Clear tray</button></div></>}
+    <div className="actions code-actions"><button type="button" className="primary" disabled={!canPlay||code===null} onClick={()=>{if(code!==null){setPending(s.attempts.length);submit(code);setPick(null)}}}><LocalizedText source="Lock answer"/></button><button type="button" disabled={!canPlay||slots.every(x=>x<0)} onClick={()=>{setSlots([-1,-1,-1,-1]);setPick(null)}}>Clear tray</button></div></>}
     {s.attempts.length>0&&<details><summary>Your attempts</summary><ol>{[...s.attempts].reverse().map((a,i)=><li key={i}>{a.cards.map(full).join(' · ')}{a.correct!==null?' ('+a.correct+'/4 correct positions)':''}</li>)}</ol></details>}
     {s.answer&&<div className="code-answer"><h3>Solution</h3><p>{s.answer.map(full).join(' · ')}</p><ul>{g.seats.map((id,i)=><li key={id}>{name(id)}: {g.scores[i]}/4 positions</li>)}</ul></div>}
    </section>
-   <section className="code-clue-panel code-clue-inset" aria-label="Clue sheet"><h3>Clue sheet</h3><Clues clues={s.clues}/></section>
+   <section className="code-clue-panel code-clue-inset" aria-label={_actionText("Clue sheet")}><h3><LocalizedText source="Clue sheet"/></h3><Clues clues={s.clues}/></section>
   </div>
  </div>
 }

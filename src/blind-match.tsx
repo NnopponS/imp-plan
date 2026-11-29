@@ -1,3 +1,4 @@
+import {LocalizedText,LocalizedGameGuide,useI18n as useActionI18n} from './i18n'
 import {BoardViewport} from './board-viewport'
 import {useRef,useState,type ReactNode} from 'react'
 import {blindCoverAction,tutorials,type BlindCover,type GameView} from './engine'
@@ -77,6 +78,7 @@ type Props={
  resultFolio?:ReactNode
 }
 export function BlindMatchStage({game:g,you,name,active,practice,leg,legs,submit,onReturn,onExport,next,extra,resultFolio,clock}:Props){
+ const {text:_actionText,t}=useActionI18n()
  const [cover,setCover]=useState<BlindCover|null>(null)
  const [focus,setFocus]=useState(112)
  const [row,setRow]=useState(0),[column,setColumn]=useState(0)
@@ -85,41 +87,41 @@ export function BlindMatchStage({game:g,you,name,active,practice,leg,legs,submit
  const legal=new Set(playable?g.legal:[])
  const marks=winningCells(g)
  const moves=g.board.filter(Boolean).length
- const title=g.done?g.winner?name(g.winner)+' wins':'Shared result':!g.seats.includes(you)?'Watching this leg':g.turn===you?'Your turn':name(g.turn)+'’s turn'
+ const title=g.done?g.winner?t('{name} wins',{name:name(g.winner)}):t('Shared result'):!g.seats.includes(you)?t('Watching this leg'):g.turn===you?t('Your turn'):t('{name}’s turn',{name:name(g.turn)})
  const place=(i:number)=>{
   if(legal.has(i))submit(cover===null?i:blindCoverAction(i,cover))
  }
  const resultDetail=g.winner&&marks.size?'Five in a row':g.winner?'Table complete':'No winning line'
- return <section className="panel match engraved-match" data-rendered-table="blind" aria-label="Engraved Blind Gomoku table" data-result={g.done||undefined} data-table-material={g.done?undefined:tableMaterial.blind}>
+ return <section className="panel match engraved-match" data-rendered-table="blind" aria-label={_actionText("Engraved Blind Gomoku table")} data-result={g.done||undefined} data-table-material={g.done?undefined:tableMaterial.blind}>
   <header className="duel-plaque">
    <div className="duel-inscription">
     <Seal revealed={g.done}/>
     <div className="duel-signature">
-     <p className="duel-kicker">FAN MODE · Round {leg} of {legs}{resultFolio}</p>
+     <p className="duel-kicker">{t('FAN MODE · Round {round} of {total}',{round:leg,total:legs})}{resultFolio}</p>
      <div role="status" aria-atomic="true"><h2>{title}</h2></div>
-     <p className="duel-kind">{g.done?resultDetail:!active?'Table connection interrupted':'Secret Chamber'}</p>
+     <p className="duel-kind">{_actionText(g.done?resultDetail:!active?'Table connection interrupted':'Secret Chamber')}</p>
     </div>
     {!g.done&&<TableMakersMark game="blind"/>}
    </div>
-   {g.done&&<div className="duel-seats" aria-label="The two sides">
+   {g.done&&<div className="duel-seats" aria-label={_actionText("The two sides")}>
     {g.seats.map((seat,i)=><div className="duel-seat" data-second={i===1||undefined}
      data-current={!g.done&&g.turn===seat||undefined} data-winner={g.done&&g.winner===seat||undefined} key={seat}>
      <span className="duel-seat-token" aria-hidden="true">{i===0?'Ⅰ':'Ⅱ'}</span>
-     <div><strong>{name(seat)}</strong><small>{g.done?(g.winner===seat?'Winner':'Revealed'):seat===g.turn?'To move':seat===you?'You':'At the table'}</small></div>
+     <div><strong>{name(seat)}</strong><small>{_actionText(g.done?(g.winner===seat?'Winner':'Revealed'):seat===g.turn?'To move':seat===you?'You':'At the table')}</small></div>
     </div>)}
    </div>}
   </header>
   {clock}
   <div className="duel-layout">
    <div className="duel-board-column">
-    <BoardViewport label="Blind Gomoku board"><div className="chamber-table">
+    <BoardViewport label={t("Blind Gomoku board")}><div className="chamber-table">
      {(['nw','ne','sw','se'] as const).map(at=><Corner key={at} at={at}/>)}
-     <div className="board gomoku chamber-grid" aria-label="Blind Gomoku board" role="group">
+     <div className="board gomoku chamber-grid" aria-label={_actionText("Blind Gomoku board")} role="group">
       {g.board.map((value,i)=>{
        const tile=g.blindCovers?.[i],win=marks.has(i),revealed=g.done&&value&&value!=='?'
-       const desc=value==='?'&&typeof tile==='number'?coverNames[tile]+' cover. Side hidden.':win?'Winning line. Side '+(value===g.seats[0]?'I.':'II.'):undefined
+       const desc=value==='?'&&typeof tile==='number'?t('{color} cover. Side hidden.',{color:_actionText(coverNames[tile])}):win?t('Winning line. Side {side}.',{side:value===g.seats[0]?'I':'II'}):undefined
        return <button className={'cell'+(legal.has(i)?' legal':'')} type="button" key={i} ref={el=>{refs.current[i]=el}}
-        tabIndex={focus===i?0:-1} aria-label={'Row '+(Math.floor(i/side)+1)+', column '+(i%side+1)+', '+(!value?'open':value==='?'?'veiled':name(value))}
+        tabIndex={focus===i?0:-1} aria-label={t('Row {row}, column {column}, {state}',{row:Math.floor(i/side)+1,column:i%side+1,state:!value?t('open'):value==='?'?t('veiled'):name(value)})}
         aria-description={desc} aria-disabled={!legal.has(i)} data-winning={win||undefined} data-star={stars.has(i)||undefined}
         onFocus={()=>setFocus(i)} onClick={()=>place(i)} onKeyDown={e=>{const x=nextCell(i,e.key);if(x!==null){e.preventDefault();refs.current[x]?.focus()}}}>
         {stars.has(i)&&<span className="chamber-star" aria-hidden="true"/>}
@@ -128,29 +130,29 @@ export function BlindMatchStage({game:g,you,name,active,practice,leg,legs,submit
       })}
      </div>
     </div></BoardViewport>
-    <div className="duel-board-caption"><span>15 × 15 <i aria-hidden="true">◆</i> {g.done?'Sides revealed':'Sides concealed'}</span><span>{moves} {moves===1?'stone':'stones'} laid</span></div>
+    <div className="duel-board-caption"><span>15 × 15 <i aria-hidden="true">◆</i> {_actionText(g.done?'Sides revealed':'Sides concealed')}</span><span>{t('{count} stones laid',{count:moves})}</span></div>
    </div>
-   <aside className="duel-workbench" aria-label="Keeper’s shelf">
-    {!g.done?<CoverTray choice={cover} setChoice={setCover} disabled={!legal.size}/>:<div className="duel-verdict" role="region" aria-label="Chamber record" data-board-result tabIndex={-1}>
-     <strong>Chamber record</strong>
-     <p>{marks.size?'Gold rings trace the winning line.':'The final positions are shown on the table.'}</p>
+   <aside className="duel-workbench" aria-label={_actionText("Keeper’s shelf")}>
+    {!g.done?<CoverTray choice={cover} setChoice={setCover} disabled={!legal.size}/>:<div className="duel-verdict" role="region" aria-label={_actionText("Chamber record")} data-board-result tabIndex={-1}>
+     <strong><LocalizedText source="Chamber record"/></strong>
+     <p>{_actionText(marks.size?'Gold rings trace the winning line.':'The final positions are shown on the table.')}</p>
      <ResultPresentation game={g} name={name} label="Shared result"/>
     </div>}
-    {g.done?<ChamberScene game={g} practice={practice}/>:<details className="match-atmosphere"><summary>Chamber artwork</summary><ChamberScene game={g} practice={practice}/></details>}
-    {!g.done&&<details className="duel-coordinates"><summary>Place by coordinates</summary><div className="duel-coordinate-controls">
-     <label>Row<select value={row} onChange={e=>setRow(Number(e.target.value))}>{coordinates.map(n=><option key={n} value={n-1}>{n}</option>)}</select></label>
-     <label>Column<select value={column} onChange={e=>setColumn(Number(e.target.value))}>{coordinates.map(n=><option key={n} value={n-1}>{n}</option>)}</select></label>
-     <button type="button" disabled={!legal.has(row*side+column)} onClick={()=>place(row*side+column)}>Place stone</button>
+    {g.done?<ChamberScene game={g} practice={practice}/>:<details className="match-atmosphere"><summary><LocalizedText source="Chamber artwork"/></summary><ChamberScene game={g} practice={practice}/></details>}
+    {!g.done&&<details className="duel-coordinates"><summary><LocalizedText source="Place by coordinates"/></summary><div className="duel-coordinate-controls">
+     <label><LocalizedText source="Row"/><select value={row} onChange={e=>setRow(Number(e.target.value))}>{coordinates.map(n=><option key={n} value={n-1}>{n}</option>)}</select></label>
+     <label><LocalizedText source="Column"/><select value={column} onChange={e=>setColumn(Number(e.target.value))}>{coordinates.map(n=><option key={n} value={n-1}>{n}</option>)}</select></label>
+     <button type="button" disabled={!legal.has(row*side+column)} onClick={()=>place(row*side+column)}><LocalizedText source="Place stone"/></button>
     </div></details>}
    </aside>
   </div>
   {extra}
   <footer className="duel-actions">
-   <details className="duel-rules"><summary><ChamberGlyph icon="rules"/>How to play</summary><p>{tutorials.blind}</p></details>
+   <details className="duel-rules"><summary><ChamberGlyph icon="rules"/><LocalizedText source="How to play"/></summary><LocalizedGameGuide game="blind"/></details>
    <div className="duel-action-rail">
-    {onReturn&&<button type="button" onClick={onReturn} disabled={!active}><ChamberGlyph icon="lobby"/>Return to lobby</button>}
-    {onExport&&<button type="button" onClick={onExport}><ChamberGlyph icon="record"/>Export result</button>}
-    {next&&<button className="primary" type="button" onClick={next.run} disabled={!active}><ChamberGlyph icon="next"/>{next.label}</button>}
+    {onReturn&&<button type="button" onClick={onReturn} disabled={!active}><ChamberGlyph icon="lobby"/><LocalizedText source="Return to lobby"/></button>}
+    {onExport&&<button type="button" onClick={onExport}><ChamberGlyph icon="record"/><LocalizedText source="Export result"/></button>}
+    {next&&<button className="primary" type="button" onClick={next.run} disabled={!active}><ChamberGlyph icon="next"/>{_actionText(next.label)}</button>}
    </div>
   </footer>
  </section>

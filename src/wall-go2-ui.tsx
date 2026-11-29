@@ -1,3 +1,4 @@
+import {LocalizedText} from './i18n'
 import {useEffect,useRef,useState,type CSSProperties,type KeyboardEvent} from 'react'
 import {wallGo2Edges,wallGo2Side,type WallGo2View,type WallGo2Shape} from './wall-go2'
 import './wall-go2.css'
@@ -155,7 +156,7 @@ export function WallGo2Board({view,you,name,active,hostNow,deadline,submit}:{
    {queued&&<div className="w2-options" role="group" aria-label="Wall edges">
     {[...wallChoices].map(([wall,code])=><button key={wall} type="button" onClick={()=>submit(code)}>{wallSide(queued.to,wall)} edge</button>)}
    </div>}
-   {source!==null&&<button className="w2-reset" type="button" onClick={()=>setSelection({step:view.step,source:null,target:null,path:0})}>Clear route</button>}
+   {source!==null&&<button className="w2-reset" type="button" onClick={()=>setSelection({step:view.step,source:null,target:null,path:0})}><LocalizedText source="Clear route"/></button>}
    {view.skipped.length>0&&!result&&<small>Skipped: {view.skipped.map(i=>name(view.seats[i])).join(', ')} (no legal route).</small>}
    {result&&<p className="w2-final" data-testid="wall-go2-result"><strong>{result.winners.length===1?name(result.winners[0])+' controls the fortress':result.winners.map(name).join(' and ')+' share the fortress'}</strong><br/>Largest single room breaks a tie in tile count.</p>}
   </div>

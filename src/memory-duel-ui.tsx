@@ -1,3 +1,4 @@
+import {LocalizedText,useI18n as useActionI18n} from './i18n'
 import {useEffect,useRef,useState,type KeyboardEvent} from 'react'
 import {memoryDuelGrid,memoryDuelPack} from './memory-duel'
 import {Face,MemoryBack,MemoryPlaque,cardName,useMemoryGridFrame} from './memory-poker-ui'
@@ -19,6 +20,7 @@ export function MemoryDuelLesson({step}:{step:number}){
  </div>
 }
 export function MemoryDuelBoard({snap,active,name,submit}:{snap:Snapshot;active:boolean;name:(id:string)=>string;submit:(action:number,deal:number)=>void}){
+ const {text:_actionText}=useActionI18n()
  const duel=snap.game!.memoryDuel!
  const [pick,setPick]=useState<number[]>([])
  const [now,setNow]=useState(Date.now)
@@ -58,7 +60,7 @@ export function MemoryDuelBoard({snap,active,name,submit}:{snap:Snapshot;active:
    seconds={duel.deadline===null?null:seconds} phase={duel.phase}/>
   <p className="memory-instruction" role="status">{instruction}</p>
   {(duel.community.length>0||study||choose)&&<div className="memory-floors">
-  {duel.community.length>0&&<section className="duel-community" aria-label="Shared cards"><h4>Shared cards</h4><div className="memory-hand duel-shared-hand">{duel.community.map(card=><OpenCard key={card} card={card}/>)}</div></section>}
+  {duel.community.length>0&&<section className="duel-community" aria-label={_actionText("Shared cards")}><h4><LocalizedText source="Shared cards"/></h4><div className="memory-hand duel-shared-hand">{duel.community.map(card=><OpenCard key={card} card={card}/>)}</div></section>}
   {(study||choose)&&<div className="memory-cabinet"><div ref={grid} className="memory-board duel-grid" role="group" aria-label="Duel card layout">
    {duel.cards.map((value,i)=>{
     const card=study&&seconds>0?value:null
@@ -71,9 +73,9 @@ export function MemoryDuelBoard({snap,active,name,submit}:{snap:Snapshot;active:
    })}
   </div></div>}
   </div>}
-  {choose&&<div className="memory-actions"><button className="primary" type="button" disabled={!selectable||marks.length!==2} onClick={lock}>Lock two cards</button><button type="button" disabled={!selectable||!pick.length} onClick={()=>setPick([])}>Clear selection</button></div>}
+  {choose&&<div className="memory-actions"><button className="primary" type="button" disabled={!selectable||marks.length!==2} onClick={lock}>Lock two cards</button><button type="button" disabled={!selectable||!pick.length} onClick={()=>setPick([])}><LocalizedText source="Clear selection"/></button></div>}
   {reveal&&<section className="memory-results" aria-label="Revealed hands"><h4>Revealed hands</h4><ul>{result.hands.map(hand=><li key={hand.seat} data-winner={result.winner===hand.seat||undefined}>
-   <div className="memory-hand-head"><strong>{name(hand.seat)}</strong>{result.winner===hand.seat&&<span>Winner</span>}</div>
+   <div className="memory-hand-head"><strong>{name(hand.seat)}</strong>{result.winner===hand.seat&&<span><LocalizedText source="Winner"/></span>}</div>
    <p>{hand.rank.name}</p>
    <div className="memory-hand duel-pair">{hand.picks.map(({position,card})=><div key={position}><OpenCard card={card}/><small>Position {String.fromCharCode(65+position)}</small></div>)}</div>
   </li>)}</ul></section>}

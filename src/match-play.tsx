@@ -1,3 +1,4 @@
+import {LocalizedText,useI18n as useActionI18n} from './i18n'
 import {useCallback,useEffect,useLayoutEffect,useRef,useState} from 'react'
 import {isDuel,type GameView} from './engine'
 import type {Seat,Snapshot} from './room'
@@ -68,17 +69,19 @@ export function useBoardFocus(match:string|undefined,finishedMatch:string|undefi
 }
 
 function MatchSeat({seat,you,watching,turn,featured=false,teammate=false,ordinal=0}:{seat:Seat;ordinal?:number;you:boolean;watching:boolean;turn:boolean;featured?:boolean;teammate?:boolean}){
+ const {text}=useActionI18n()
  const detail=watching?'Watching':!seat.online?'Offline':you?'You':seat.bot?'Bot':teammate?'Teammate':'Opponent'
  return <div className="match-seat" data-match-role={you?'self':'opponent'} data-turn-seat={turn||undefined} data-featured-seat={featured||undefined}>
   <div className="match-seat-character"><SeatFigure seat={seat} ordinal={ordinal}/></div>
   <div className="match-seat-copy">
    <strong title={seat.name}>{seat.name}</strong>
-   <small>{detail}{turn&&<span> · To move</span>}</small>
+   <small>{text(detail)}{turn&&<span> · {text('To move')}</span>}</small>
   </div>
  </div>
 }
 
 export function MatchInstruments({snap,title,active,control}:{snap:ActiveSnapshot;title:string;active:boolean;control:ReturnType<typeof useBoardFocus>}){
+ const {text:_actionText}=useActionI18n()
  const {game,you}=snap
  const byId=new Map(snap.seats.map(seat=>[seat.id,seat]))
  const self=byId.get(you)
@@ -90,21 +93,21 @@ export function MatchInstruments({snap,title,active,control}:{snap:ActiveSnapsho
  const others=(self&&!game.seats.includes(you)?[self,...cast]:cast).filter(seat=>seat.id!==lead?.id)
  const watching=(seat:Seat)=>seat.id===you&&!game.seats.includes(you)
  return <div className="match-instruments">
-  {!control.focused?<section className="match-seats" aria-label="At this table" data-crowded={others.length>2||undefined}>
+  {!control.focused?<section className="match-seats" aria-label={_actionText("At this table")} data-crowded={others.length>2||undefined}>
    {lead&&<MatchSeat key={lead.id} seat={lead} you={lead.id===you} watching={watching(lead)} turn={lead.id===turn} featured ordinal={snap.seats.indexOf(lead)}/>}
-   {others.length>0&&<div className="match-opponents" role="group" aria-label={others.some(seat=>seat.id===you)||yourTeam&&game.seats.length>2?'Other seats':game.coopPuzzle||game.secretVault||game.hiddenWell?.coop||game.prisonPuzzle?.coop?'Teammates':'Opponents'} tabIndex={others.length>1?0:undefined}>
+   {others.length>0&&<div className="match-opponents" role="group" aria-label={_actionText(others.some(seat=>seat.id===you)||yourTeam&&game.seats.length>2?'Other seats':game.coopPuzzle||game.secretVault||game.hiddenWell?.coop||game.prisonPuzzle?.coop?'Teammates':'Opponents')} tabIndex={others.length>1?0:undefined}>
     {others.map(seat=><MatchSeat key={seat.id} seat={seat} you={seat.id===you} watching={watching(seat)} teammate={!!game.coopPuzzle||!!game.secretVault||!!game.hiddenWell?.coop||!!game.prisonPuzzle?.coop||!!yourTeam?.includes(seat.id)} turn={false} ordinal={snap.seats.indexOf(seat)}/>)}
    </div>}
-   <span className="sr" role="status">{moving?moving.name+' to move.':''}</span>
-  </section>:<div className="match-focus-title" aria-hidden="true"><small>BOARD VIEW</small><strong>{title}</strong></div>}
+   <span className="sr" role="status">{moving?_actionText('{name} to move.',{name:moving.name}):''}</span>
+  </section>:<div className="match-focus-title" aria-hidden="true"><small><LocalizedText source="BOARD VIEW"/></small><strong>{title}</strong></div>}
   <div className="match-instrument-controls"><button type="button" className="board-focus-switch" ref={control.button} aria-pressed={control.focused}
-   onClick={control.toggle} title={control.focused?'Exit focus (Esc)':'Enlarge the table and hide side information'}>
+   onClick={control.toggle} title={_actionText(control.focused?'Exit focus (Esc)':'Enlarge the table and hide side information')}>
    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
     {control.focused?<path d="M3 8h5V3m8 0v5h5M3 16h5v5m8 0v-5h5"/>:<path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5M10 10h4v4h-4z"/>}
    </svg>
-   <span>{control.focused?'Exit focus':'Board focus'}</span>
+   <span>{_actionText(control.focused?'Exit focus':'Board focus')}</span>
   </button>
-  {!control.focused&&others.length>2&&<small className="match-cast-count">{game.seats.length} seats <span aria-hidden="true">↔</span></small>}
+  {!control.focused&&others.length>2&&<small className="match-cast-count">{_actionText('{count} seats',{count:game.seats.length})} <span aria-hidden="true">↔</span></small>}
   </div>
  </div>
 }

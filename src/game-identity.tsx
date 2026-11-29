@@ -1,3 +1,4 @@
+import {useI18n,localizeVenueCaption} from './i18n'
 import type {JSX} from 'react'
 import {titles,type Game} from './engine'
 import {glyphsA} from './game-glyphs-a'
@@ -23,12 +24,15 @@ export function GameToken({game}:{game:Game}){
  </svg>
 }
 export function GameVenue({entry,compact=false}:{entry:VenueEntry;compact?:boolean}){
+ const {locale,text}=useI18n()
  const venue=getGameVenue(entry)
- return <span className="game-venue" title={compact?venue.caption:undefined}><span className="game-venue-badge" data-venue={venue.kind}>{venue.label}</span>{' '}<span className="game-venue-place" hidden={compact}>{venue.caption}</span></span>
+ const caption=localizeVenueCaption(venue.caption,locale)
+ return <span className="game-venue" title={compact?caption:undefined}><span className="game-venue-badge" data-venue={venue.kind}>{text(venue.label)}</span>{' '}<span className="game-venue-place" hidden={compact}>{caption}</span></span>
 }
 export function GameCardIdentity({game,entry}:{game:Game;entry?:VenueEntry}){
+ const {gameTitle}=useI18n()
  return <>
-  <div className="game-card-title"><GameToken game={game}/><h3>{titles[game]}</h3></div>
+  <div className="game-card-title"><GameToken game={game}/><h3>{gameTitle(game)}</h3></div>
   {entry&&<div className="game-card-provenance"><GameVenue entry={entry} compact/></div>}
  </>
 }

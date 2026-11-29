@@ -1,0 +1,23 @@
+{
+ "auction:hold": {
+  "en":"Start with ten minutes for nineteen rounds. Press and hold during the countdown to enter; release before five seconds to pass for free. At five seconds or more, your full held time is spent. The highest hold wins a token only if untied. Final standings use tokens, then time left. An interrupted hold cannot win.",
+  "th":"เริ่มด้วยเวลาสิบนาทีสำหรับสิบเก้ารอบ กดค้างระหว่างนับถอยหลังเพื่อเข้าร่วม ปล่อยก่อนห้าวินาทีเพื่อผ่านฟรี หากค้างห้าวินาทีขึ้นไปจะใช้เวลาที่ค้างทั้งหมด ผู้ค้างนานที่สุดเพียงคนเดียวได้หนึ่งโทเคน จัดอันดับตามโทเคนแล้วเวลาที่เหลือ การกดที่ขาดตอนชนะไม่ได้",
+  "ko":"열아홉 라운드에 쓸 10분으로 시작합니다. 카운트다운 중 누르고 있으면 참가하며 5초 전에 놓으면 무료로 패스합니다. 5초 이상이면 누른 시간 전체를 지불합니다. 단독 최장 기록만 토큰을 얻습니다. 토큰, 남은 시간 순으로 순위를 정하며 중단된 누르기는 이길 수 없습니다.",
+  "ja":"19ラウンドに使う10分で開始します。カウントダウン中に押し続けて参加し、5秒前に離せば無料でパス。5秒以上なら押した時間をすべて消費します。単独で最も長く押した人だけがトークンを獲得。トークン、残り時間の順で競い、中断した押下では勝てません。",
+  "zh":"初始有十分钟供十九轮使用。倒计时时按住进入竞拍，五秒前松开可免费跳过。达到五秒后将支付完整按住时长。只有唯一最长时长者获得一枚代币。先比较代币，再比较剩余时间；中断的按住操作不能获胜。"
+ },
+ "memoryPoker:episode":{
+  "en":"Study sixteen cards for twenty seconds. After the board turns over, three shared cards appear. Privately lock two positions within sixty seconds to complete your five-card hand. Exact ties deal a fresh board. No betting.",
+  "th":"จำไพ่สิบหกใบในยี่สิบวินาที เมื่อคว่ำกระดานจะมีไพ่กลางสามใบ ล็อกสองตำแหน่งเป็นความลับในหกสิบวินาทีเพื่อครบมือห้าใบ หากเสมอกันทุกอย่างให้แจกกระดานใหม่ ไม่มีการเดิมพัน",
+  "ko":"20초 동안 카드 열여섯 장을 외우세요. 뒤집힌 뒤 공용 카드 세 장이 공개됩니다. 60초 안에 두 위치를 비밀리에 확정해 다섯 장 패를 완성하세요. 완전히 동점이면 새 판을 배분합니다. 베팅은 없습니다.",
+  "ja":"16枚のカードを20秒で覚えます。裏返った後、共有カード三枚が公開されます。60秒以内に二つの位置を秘密に確定し、五枚の手を完成させましょう。完全な同点なら新しい盤を配ります。賭けはありません。",
+  "zh":"用二十秒记住十六张牌。翻面后出现三张公共牌，在六十秒内秘密锁定两个位置，组成五张牌的牌型。完全平手时重新发牌，无下注。"
+ },
+ "montage:practice":{
+  "en":"Watch one gallery of portraits at four and a half seconds per face. Buzz before a portrait disappears if you already saw it in this round. A wrong buzz adds an error. The eleventh error or a missed repeat ends this practice. No Pieces are awarded.",
+  "th":"ดูภาพบุคคลหนึ่งชุด ภาพละสี่วินาทีครึ่ง หากเคยเห็นภาพในรอบนี้ให้กดก่อนภาพหาย กดผิดเพิ่มข้อผิดพลาด ผิดครั้งที่สิบเอ็ดหรือพลาดภาพซ้ำทำให้การฝึกจบ ไม่มีรางวัล Pieces",
+  "ko":"한 전시실의 초상화를 얼굴당 4.5초씩 봅니다. 이번 라운드에서 이미 본 얼굴이면 사라지기 전에 버저를 누르세요. 오답은 오류 하나를 더합니다. 열한 번째 오류 또는 반복을 놓치면 연습이 종료됩니다. Pieces는 지급하지 않습니다.",
+  "ja":"一つの展示室の肖像画を一枚4.5秒で見ます。このラウンドで見た顔なら消える前に早押ししましょう。誤答でエラーが一つ増え、11回の誤答または繰り返しの見逃しで練習終了です。Piecesは獲得しません。",
+  "zh":"观察一组肖像，每张显示四秒半。如果在本轮见过该面孔，请在其消失前抢答。答错增加一次错误。第十一次错误或漏掉重复面孔即结束练习，不奖励Pieces。"
+ }
+}

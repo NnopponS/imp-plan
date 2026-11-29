@@ -1,6 +1,7 @@
 import {existsSync,readFileSync} from 'node:fs'
+import {escapeHtml,gameSlug,languageLinks,localGame,localizedPath,repository,textFor} from './site-data.mjs'
 
-export const escapeHtml=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+export {escapeHtml} from './site-data.mjs'
 export const firstPaintStyle=readFileSync(new URL('./first-paint.css',import.meta.url),'utf8')
 
 const artDirectory=new URL('../public/art/',import.meta.url)
@@ -20,7 +21,7 @@ const year={1:2023,2:2025,3:2026}
 const tones=['copper','jade','gold']
 const numeral=['I','II','III']
 const priority=game=>featured.includes(game)?featured.indexOf(game):featured.length
-const href=n=>'%BASE_URL%season/'+n+'/'
+export const orderedCards=data=>data.filter(entry=>entry.game).sort((a,b)=>priority(a.game)-priority(b.game))
 const button=(url,label)=>'<a class="boot-button" href="'+url+'">'+escapeHtml(label)+'</a>'
 export const cover=entry=>{
  const illustration='seasonal-'+entry.game+'.svg'
@@ -37,26 +38,37 @@ export function venue(entry){
   Final:['Final Match','final'],Exile:['Exile Match','exile'],Hidden:['Hidden Stage','secret'],Secret:['Secret Chamber','secret'],
  }[type]??[entry.category,'other']
 }
-export function firstPaint({data,description,season,seasons,entries}){
- const cards=data.filter(x=>x.game).sort((a,b)=>priority(a.game)-priority(b.game))
+const venueLabels={
+ th:{'Main Match':'เกมหลัก','Prize Match':'เกมชิงรางวัล','Prison Match':'เกมในคุก','Final Match':'รอบชิงชนะเลิศ','Exile Match':'เกมแดนเนรเทศ','Exile Showdown':'การประลองแดนเนรเทศ','Hidden Stage':'ด่านลับ','Secret Chamber':'ห้องลับ'},
+ ko:{'Main Match':'메인 매치','Prize Match':'상금 매치','Prison Match':'감옥 매치','Final Match':'결승전','Exile Match':'유배지 매치','Exile Showdown':'유배지 대결','Hidden Stage':'히든 스테이지','Secret Chamber':'비밀의 방'},
+ ja:{'Main Match':'メインマッチ','Prize Match':'賞金マッチ','Prison Match':'監獄マッチ','Final Match':'決勝戦','Exile Match':'追放マッチ','Exile Showdown':'追放対決','Hidden Stage':'隠しステージ','Secret Chamber':'秘密の部屋'},
+ zh:{'Main Match':'主赛','Prize Match':'奖金赛','Prison Match':'监狱赛','Final Match':'决赛','Exile Match':'流放赛','Exile Showdown':'流放对决','Hidden Stage':'隐藏关卡','Secret Chamber':'秘密房间'},
+}
+export const localVenue=(entry,locale='en')=>venueLabels[locale]?.[venue(entry)[0]]??venue(entry)[0]
+export function firstPaint({data,description,season,seasons,entries,locale='en'}){
+ const t=(key,values)=>textFor(locale,key,values)
+ const link=path=>'%BASE_URL%'+localizedPath(locale,path)+(locale==='en'&&(path===''||/^season\/[123]\/$/.test(path))?'?lang=en':'')
+ const href=n=>link('season/'+n+'/')
+ const cards=orderedCards(data)
  const nav=seasons.map(([title,n],i)=>'<a class="boot-tab boot-'+tones[i]+'" href="'+href(n)+'"'+(season===n?' aria-current="page"':'')+'><span aria-hidden="true">'+numeral[i]+'</span>'+escapeHtml(title)+'</a>').join('')
  const hero=season
-  ?'<section class="boot-season boot-rule"><p class="boot-kicker">Season '+season+' · '+year[season]+'</p><h1>'+escapeHtml(seasons[season-1][0])+'</h1>'+button('#room-entry','Create or join a room')+'</section>'
-  :'<section class="boot-hero"><picture><source media="(max-width:685px)" srcset="'+artUrl+'landing-hero-mobile.svg"><img src="'+artUrl+'landing-hero.svg" width="1200" height="660" alt="" fetchpriority="high"></picture><div><p class="boot-kicker">The Strategy Chambers</p><h1>Imp Plan</h1><p>'+escapeHtml(description)+'</p>'+button('#play','Browse games')+'</div></section>'
- const chapters=season?'':'<section class="boot-chapters" aria-label="Browse by season">'+seasons.map(([title,n],i)=>{
+  ?'<section class="boot-season boot-rule"><p class="boot-kicker">'+t('season',{n:season})+' · '+year[season]+'</p><h1>'+escapeHtml(seasons[season-1][0])+'</h1><p class="boot-season-summary">'+escapeHtml(description)+'</p>'+button('#room-entry',t('createRoom'))+'</section>'
+  :'<section class="boot-hero"><picture><source media="(max-width:685px)" srcset="'+artUrl+'landing-hero-mobile.svg"><img src="'+artUrl+'landing-hero.svg" width="1200" height="660" alt="" fetchpriority="high"></picture><div><p class="boot-kicker">'+t('strategy')+'</p><h1>Imp Plan</h1><p>'+escapeHtml(description)+'</p>'+button('#play',t('browseGames'))+'</div></section>'
+ const chapters=season?'':'<section class="boot-chapters" aria-label="'+t('browseSeason')+'">'+seasons.map(([title,n],i)=>{
   const total=entries.filter(g=>g.season===n), playable=total.filter(g=>g.game).length
-  return '<a href="'+href(n)+'" class="boot-chapter boot-'+tones[i]+'"><img src="'+artUrl+'landing-season-'+n+'.svg" width="640" height="390" alt="" loading="lazy"><span><small>Season '+n+' · '+playable+' playable</small><strong>'+escapeHtml(title)+'</strong></span></a>'
+  return '<a href="'+href(n)+'" class="boot-chapter boot-'+tones[i]+'"><img src="'+artUrl+'landing-season-'+n+'.svg" width="640" height="390" alt="" loading="lazy"><span><small>'+t('season',{n})+' · '+t('playable',{count:playable})+'</small><strong>'+escapeHtml(title)+'</strong></span></a>'
  }).join('')+'</section>'
  const gallery=cards.map((entry,index)=>{
-  const [label,style]=venue(entry)
-  return '<li class="boot-card"><article><div class="boot-cover"><img src="'+cover(entry)+'" width="960" height="540" alt=""'+(index>=4?' loading="lazy"':'')+' decoding="async"><span class="boot-venue boot-venue-'+style+'">'+escapeHtml(label)+'</span></div><h3>'+escapeHtml(entry.title)+'</h3></article></li>'
+  const [,style]=venue(entry)
+  const game=localGame(entry,locale)
+  return '<li class="boot-card"><article><a class="boot-card-link" data-game-guide href="'+link('games/'+gameSlug(entry)+'/')+'"><div class="boot-cover"><img src="'+cover(entry)+'" width="960" height="540" alt=""'+(index>=4?' loading="lazy"':'')+' decoding="async"><span class="boot-venue boot-venue-'+style+'">'+escapeHtml(localVenue(entry,locale))+'</span></div><h3>'+escapeHtml(game.title)+'</h3><span class="boot-guide-label">'+t('guideLink')+'</span></a><p class="boot-summary">'+escapeHtml(game.summary)+'</p></article></li>'
  }).join('')
- return '<div class="boot-shell" data-first-paint><header class="boot-header"><div class="boot-wrap"><div class="boot-mast"><a class="boot-brand" href="%BASE_URL%"><img src="'+artUrl+'imp-plan-mark.svg" width="34" height="34" alt=""><span><strong>Imp Plan</strong><small>Unofficial fan project</small></span></a><span class="boot-alpha">Playable alpha</span></div><nav aria-label="Seasons">'+nav+'</nav></div></header>'
-  +'<main class="boot-wrap">'+hero+chapters+'<section id="play"><div class="boot-gallery-head boot-rule"><h2>'+(season?'Play this season':'Pick a game')+'</h2><span>'+cards.length+' playable</span></div>'
-  +'<div class="boot-tools"><a href="#room-entry">Game controls</a><a href="%BASE_URL%games/">Game guides</a></div><ul class="boot-cards">'+gallery+'</ul></section>'
-  +'<section class="boot-entry boot-rule" id="room-entry"><h2>Open the game controls</h2><p>If the game controls haven’t appeared, reload the full experience.</p>'+button('?view=full','Reload game controls')+'<p>Turn on JavaScript to play. You can still browse every season.</p></section>'
+ return '<div class="boot-shell" data-first-paint><header class="boot-header"><div class="boot-wrap"><div class="boot-mast"><a class="boot-brand" href="'+link('')+'"><img src="'+artUrl+'imp-plan-mark.svg" width="34" height="34" alt=""><span><strong>Imp Plan</strong><small>'+t('fanProject')+'</small></span></a><span class="boot-alpha">'+t('alpha')+'</span></div><nav aria-label="'+t('seasons')+'">'+nav+'</nav>'+languageLinks(locale,season?'season/'+season+'/':'')+'</div></header>'
+  +'<main class="boot-wrap">'+hero+chapters+'<section id="play"><div class="boot-gallery-head boot-rule"><h2>'+t(season?'playSeason':'pickGame')+'</h2><span>'+t('playable',{count:cards.length})+'</span></div>'
+  +'<div class="boot-tools"><a href="#room-entry">'+t('gameControls')+'</a><a href="'+link('games/')+'">'+t('guides')+'</a></div><ul class="boot-cards">'+gallery+'</ul></section>'
+  +'<section class="boot-entry boot-rule" id="room-entry"><h2>'+t('openControls')+'</h2><p>'+t('reloadHelp')+'</p>'+button('?view=full',t('reload'))+'<p>'+t('noScript')+'</p></section>'
   +'</main>'
-  +'<footer class="boot-wrap boot-footer">Imp Plan is fan-made, not affiliated with Netflix. No real stakes.</footer></div>'
+  +'<footer class="boot-wrap boot-footer"><p>'+t('footer')+'</p><a href="'+repository+'">'+t('repository')+'</a></footer></div>'
 }
 
 

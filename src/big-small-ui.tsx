@@ -1,3 +1,4 @@
+import {LocalizedText} from './i18n'
 import {useState} from 'react'
 import type {BigSmallAction,BigSmallDirection,BigSmallView} from './big-small'
 import './big-small.css'
@@ -58,12 +59,12 @@ export function BigSmallBoard({view:v,you,name,active,submit}:Props){
   v.phase==='finished'?(v.winner?name(v.winner)+' wins. ':'The match is drawn. ')+finishes[v.end!]:
   v.tiePending?'Tied stacks. Play a fresh two-round tiebreak with the other seat opening.':outcomes[latest!.relation]+' card. Compare the two chip changes below.'
  return <section className="bs-table" aria-label="Big Small table" data-bs-phase={v.phase}>
-  <header className="bs-header"><span>{v.set==='tiebreak'?'Tiebreak':'The comparison table'}</span><b>Round {v.round} / {v.totalRounds}</b></header>
+  <header className="bs-header"><span>{v.set==='tiebreak'?'Tiebreak':'The comparison table'}</span><b><LocalizedText source="Round"/> {v.round} / {v.totalRounds}</b></header>
   <ol className="bs-stacks" aria-label="Chip stacks">{v.seats.map((seat,i)=><li data-bs-stack key={seat}>
    <Disc/><span><strong>{name(seat)}</strong><small>{seat===v.duelist?'Duelist':'Bettor'}{seat===you?' · You':''}</small></span><b>{v.chips[i]} {v.chips[i]===1?'chip':'chips'}</b>
   </li>)}</ol>
   <div className="bs-comparison">
-   <figure><CardFace value={v.reference??undefined}/><figcaption data-bs-reference={v.reference}>Reference <b>{v.reference}</b></figcaption></figure>
+   <figure><CardFace value={v.reference??undefined}/><figcaption data-bs-reference={v.reference}><LocalizedText source="Reference"/> <b>{v.reference}</b></figcaption></figure>
    <svg className="bs-axis" viewBox="0 0 44 80" aria-hidden="true" focusable="false"><path d="M22 4v17m-6-11 6-6 6 6m-6 49v17m-6-6 6 6 6-6M14 34h16m-16 12h16" fill="none" stroke="currentColor" strokeWidth="1.65"/></svg>
    <figure><CardFace value={latest?.card} back={v.sealed}/><figcaption data-bs-revealed={latest?.card}>{latest?<>Played <b>{latest.card}</b></>:v.sealed?'Face down':'Not selected'}</figcaption></figure>
   </div>

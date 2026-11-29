@@ -1,3 +1,4 @@
+import {LocalizedText,useI18n as useActionI18n} from './i18n'
 import {useEffect,useRef,useState} from 'react'
 import {base,seasonHref} from './brand'
 import catalog from './catalog.json'
@@ -26,6 +27,7 @@ async function toPng(source:string){
 }
 
 export function ResultPresentation({game,name,label,expired=false}:{game:GameView;name:(seat:string)=>string;label:string;expired?:boolean}){
+ const {text:_actionText,t,gameTitle,href}=useActionI18n()
  const result=resultPrint(game,label,expired)
  const art=result?resultCardSvg(result):''
  const url=art?svgUrl(art):''
@@ -61,7 +63,7 @@ export function ResultPresentation({game,name,label,expired=false}:{game:GameVie
  const image=prepared?.url===url?prepared:undefined
  const season=seasonByGame.get(game.game)
  const landing=(season?seasonHref(season):base)+'#play'
- const title=result.winner<0?anonymousOutcome(result):name(game.seats[result.winner])+' wins'
+ const title=result.winner<0?_actionText(anonymousOutcome(result)):t('{name} wins',{name:name(game.seats[result.winner])})
  async function share(){
   if(!result)return
   const text=resultText(result), publicUrl=new URL(landing,window.location.origin).href
@@ -93,24 +95,24 @@ export function ResultPresentation({game,name,label,expired=false}:{game:GameVie
   if(image){localDownload(image.blob,nameBase+'.png');setStatus('PNG download started.')}
   else{localDownload(new Blob([art],{type:'image/svg+xml'}),nameBase+'.svg');setStatus('SVG download started.')}
  }
- return <article className="result-card" aria-label="Result card" ref={card}>
+ return <article className="result-card" aria-label={_actionText("Result card")} ref={card}>
   <div className="result-card-body">
    <div className="result-card-verdict">
-    <p className="result-card-game">{result.title}</p>
+    <p className="result-card-game">{gameTitle(game.game)}</p>
     <p className="result-card-headline">{title}</p>
-    {result.scores.length>0&&<ul className="result-card-scores" role="list" aria-label="Final scores">{result.scores.map(({side,value})=>
+    {result.scores.length>0&&<ul className="result-card-scores" role="list" aria-label={_actionText("Final scores")}>{result.scores.map(({side,value})=>
      <li key={side} data-leading={side===result.winner||undefined} data-side={side%3}><span>{name(game.seats[side])}</span><strong>{value}</strong></li>)}</ul>}
    </div>
-   {result.board?<img data-result-board className="result-card-board" src={svgUrl(resultBoardSvg(result.board))} width="280" height="280" alt={resultBoardAlt(result)}/>:<p className="result-card-private">No public board snapshot for this game.</p>}
+   {result.board?<img data-result-board className="result-card-board" src={svgUrl(resultBoardSvg(result.board))} width="280" height="280" alt={resultBoardAlt(result)}/>:<p className="result-card-private"><LocalizedText source="No public board snapshot for this game."/></p>}
   </div>
   <div className="result-card-tools">
-   <button type="button" className="match-action" onClick={()=>void share()} disabled={sharing}><Icon kind="share"/>Share result</button>
-   <button type="button" className="match-action" onClick={save}><Icon kind="save"/>Save result image</button>
-   <a className="result-card-browse" href={base+'#play'} target="_blank" rel="noopener noreferrer"><Icon kind="shelf"/>Browse games<span className="sr"> (opens in a new tab)</span></a>
+   <button type="button" className="match-action" onClick={()=>void share()} disabled={sharing}><Icon kind="share"/><LocalizedText source="Share result"/></button>
+   <button type="button" className="match-action" onClick={save}><Icon kind="save"/><LocalizedText source="Save result image"/></button>
+   <a className="result-card-browse" href={href(base+'#play')} target="_blank" rel="noopener noreferrer"><Icon kind="shelf"/><LocalizedText source="Browse games"/><span className="sr"> <LocalizedText source="(opens in a new tab)"/></span></a>
   </div>
-  <small className="result-card-note">Shared cards use seat numbers, not nicknames.</small>
-  <p className="result-card-status" role="status">{status}</p>
-  {manual&&<textarea className="result-card-copy" rows={5} readOnly aria-label="Copy public match result" value={manual} ref={field} onFocus={e=>e.currentTarget.select()}/>}
+  <small className="result-card-note"><LocalizedText source="Shared cards use seat numbers, not nicknames."/></small>
+  <p className="result-card-status" role="status">{_actionText(status)}</p>
+  {manual&&<textarea className="result-card-copy" rows={5} readOnly aria-label={_actionText("Copy public match result")} value={manual} ref={field} onFocus={e=>e.currentTarget.select()}/>}
  </article>
 }
 function Icon({kind}:{kind:'share'|'save'|'shelf'}){

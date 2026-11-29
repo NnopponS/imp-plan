@@ -1,3 +1,4 @@
+import {LocalizedText} from './i18n'
 import {useEffect,useId,useState} from 'react'
 import {reward} from './engine'
 import type {Snapshot} from './room'
@@ -68,9 +69,9 @@ export function SealedAuction({snap,active,submit}:{snap:Snapshot;active:boolean
      {presets.map(seconds=><button key={seconds} type="button" disabled={!canBid||seconds>limit} aria-label={'Set bid to '+seconds+' seconds'} aria-pressed={bid!==''&&Number(bid)===seconds} onClick={()=>setBid(String(seconds))}>{seconds}<small> s</small></button>)}
     </div>
     <label>Bid (seconds)<input type="number" inputMode="decimal" step="0.001" min="0" max={limit} value={bid} onChange={e=>setBid(e.target.value)} required/></label>
-    <button className="primary" disabled={!valid}>Lock bid</button><button type="button" disabled={!canBid} onClick={()=>submit(0)}>Pass</button>
+    <button className="primary" disabled={!valid}>Lock bid</button><button type="button" disabled={!canBid} onClick={()=>submit(0)}><LocalizedText source="Pass"/></button>
    </form>}
   </div>}
-  <div className="scores">{g.seats.map((s,i)=><div key={s}><span>{snap.seats.find(x=>x.id===s)?.name}</span><strong>{exact.format(g.scores[i])} pts</strong>{g.last&&<small>Last bid {exact.format(g.last[i]/1000)} s</small>}</div>)}</div>
+  <div className="scores">{g.seats.map((s,i)=><div key={s}><span>{snap.seats.find(x=>x.id===s)?.name}</span><strong>{exact.format(g.scores[i])} <LocalizedText source="pts"/></strong>{g.last&&<small>Last bid {exact.format(g.last[i]/1000)} s</small>}</div>)}</div>
  </section>
 }

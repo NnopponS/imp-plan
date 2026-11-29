@@ -7,6 +7,6 @@ export const seasons=[
 ] as const
 export const seasonHref=(n:number)=>base+'season/'+n+'/'
 export function currentSeason(){
- const m=location.pathname.slice(base.length).match(/^season\/([123])\/(?:index\.html)?$/)
+ const m=location.pathname.slice(base.length).replace(/^(?:th|ko|ja|zh)\//,'').match(/^season\/([123])\/(?:index\.html)?$/)
  return seasons.find(s=>s.id===Number(m?.[1]))
 }

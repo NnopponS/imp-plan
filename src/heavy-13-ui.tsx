@@ -1,3 +1,4 @@
+import {LocalizedText,useI18n as useActionI18n} from './i18n'
 import {useEffect,useState} from 'react'
 import {base} from './brand'
 import {heavy13Colors,heavy13Lock,heavy13Pass,heavy13Place,heavy13Rounds,heavy13Stands,heavy13Threshold,type Heavy13Color,type Heavy13Stand} from './heavy-13'
@@ -14,6 +15,7 @@ const nums=[0,1,2,3,4,5,6]
 function Cube({value}:{value:number}){return <img className="h13-cube" src={cubeArt(value)} width="60" height="60" alt={String(value)}/>}
 type Draft={round:number,value:number|null,color:Heavy13Color|null}
 export function Heavy13Board({snap,active,name,submit}:{snap:Snapshot;active:boolean;name:(seat:string)=>string;submit:(action:number)=>void}){
+ const {text:_actionText}=useActionI18n()
  const v=snap.game!.heavy13!,mine=v.mine
  const [draft,setDraft]=useState<Draft>({round:0,value:null,color:null})
  const [pending,setPending]=useState<string|null>(null)
@@ -46,7 +48,7 @@ export function Heavy13Board({snap,active,name,submit}:{snap:Snapshot;active:boo
   v.currentSeat?name(v.currentSeat)+'’s call.':'Waiting for the next call.'
  const displayed=v.phase==='finished'?[...v.scores].sort((a,b)=>a.penalty-b.penalty||(a.lastPenalty??-1)-(b.lastPenalty??-1)):v.scores
  return <section className="h13" aria-label="Heavy 13 table">
-  <div className="h13-top"><div><strong>Round {v.round} / {heavy13Rounds}</strong><span>Hand {v.cycle} of 2</span></div>
+  <div className="h13-top"><div><strong><LocalizedText source="Round"/> {v.round} / {heavy13Rounds}</strong><span>Hand {v.cycle} of 2</span></div>
    {seconds!==null&&<span className="h13-clock" role="timer" aria-label="Time remaining" data-urgent={seconds<=5||undefined}>{seconds} s</span>}
   </div>
   <p className="h13-status" role="status">{spoken}</p>
@@ -57,7 +59,7 @@ export function Heavy13Board({snap,active,name,submit}:{snap:Snapshot;active:boo
   </div>
   {v.last?.kind==='place'&&v.last.penalty>0&&<p className="h13-event" aria-live="polite">{name(v.last.seat)} took {v.last.penalty} penalty {v.last.penalty===1?'cube':'cubes'} ({v.last.removed.join(', ')}).</p>}
   {v.phase==='select'&&mine&&<div className="h13-private">
-   <div className="h13-private-head"><strong>Your private selection</strong><small>Only you can see it until reveal</small></div>
+   <div className="h13-private-head"><strong><LocalizedText source="Your private selection"/></strong><small><LocalizedText source="Only you can see it until reveal"/></small></div>
    {mine.locked?<div className="h13-locked"><Cube value={mine.locked.value}/><span data-color={mine.locked.color}>{mark[mine.locked.color]} {labels[mine.locked.color]}</span></div>:<>
     <p className="h13-field-label">01 · Number</p>
     <div className="h13-nums" role="group" aria-label="Your available number cards">
@@ -71,18 +73,18 @@ export function Heavy13Board({snap,active,name,submit}:{snap:Snapshot;active:boo
       aria-pressed={pick.color===color} disabled={!available||mine.hand.colors[color]<=0} data-color={color}
       onClick={()=>setDraft({...pick,color})}><span aria-hidden="true">{mark[color]}</span><b>{labels[color]}</b><small>×{mine.hand.colors[color]}</small></button>)}
     </div>
-    <button className="primary h13-confirm" type="button" disabled={!available||!v.legal.includes(lockCode)} onClick={()=>send(lockCode)}>Lock pair privately</button>
+    <button className="primary h13-confirm" type="button" disabled={!available||!v.legal.includes(lockCode)} onClick={()=>send(lockCode)}><LocalizedText source="Lock pair privately"/></button>
    </>}
   </div>}
   {v.reveal&&<div className="h13-reveal">
-   <div className="h13-private-head"><strong>Placement order</strong>{v.phase==='resolve'&&v.currentSeat===snap.you&&
-    <button type="button" disabled={!action||!v.legal.includes(heavy13Pass)} onClick={()=>send(heavy13Pass)}>Pass once</button>}</div>
-   <ol aria-label="Placement order">{v.order.map(seat=>{
+   <div className="h13-private-head"><strong><LocalizedText source="Placement order"/></strong>{v.phase==='resolve'&&v.currentSeat===snap.you&&
+    <button type="button" disabled={!action||!v.legal.includes(heavy13Pass)} onClick={()=>send(heavy13Pass)}><LocalizedText source="Pass once"/></button>}</div>
+   <ol aria-label={_actionText("Placement order")}>{v.order.map(seat=>{
     const pair=v.reveal?.find(p=>p.seat===seat)
     if(!pair)return null
     return <li key={seat} data-active={v.currentSeat===seat||undefined}>
      <strong>{name(seat)}</strong><span data-color={pair.color}>{mark[pair.color]} {labels[pair.color]}</span><b>{pair.value}</b>
-     {v.currentSeat===seat?<small>{v.returning?'Returning':'Called'}</small>:v.passed.includes(seat)?<small>Deferred</small>:null}
+     {v.currentSeat===seat?<small>{v.returning?'Returning':'Called'}</small>:v.passed.includes(seat)?<small><LocalizedText source="Deferred"/></small>:null}
     </li>
    })}</ol>
    {v.passed.length>0&&<small>Return order: {[...v.passed].reverse().map(name).join(' → ')}</small>}
@@ -102,7 +104,7 @@ function Stand({stand,pile,onPlace,canPlace}:{stand:Heavy13Stand;pile:{cubes:num
  return <div className="h13-stand" role="group" aria-label={labels[stand]+' stand'} data-color={stand} data-called={!!onPlace||undefined}>
   <div className="h13-stand-head"><strong><span aria-hidden="true">{mark[stand]}</span> {labels[stand]}</strong><span>{pile.sum} / {heavy13Threshold}</span></div>
   <div className="h13-stack"><div className="h13-cubes" aria-label="Cubes on this stand">{pile.cubes.length?
-   pile.cubes.map((n,i)=><Cube key={i} value={n}/>):<small>Empty</small>}</div>
+   pile.cubes.map((n,i)=><Cube key={i} value={n}/>):<small><LocalizedText source="Empty"/></small>}</div>
    <img className="h13-plinth" src={colorArt(stand)} width="80" height="52" alt=""/>
   </div>
   {onPlace&&<button type="button" className="primary h13-place" disabled={!canPlace} onClick={onPlace}>Place on {labels[stand]}</button>}

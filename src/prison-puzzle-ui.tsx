@@ -1,3 +1,4 @@
+import {LocalizedText,useI18n as useActionI18n} from './i18n'
 import {useEffect,useId,useState,type CSSProperties} from 'react'
 import {MatchCountdown} from './match-countdown'
 import {prisonFit,prisonOrient,shapeCells,type PrisonAction,type PrisonPlace,type PrisonView,type Rotation} from './prison-puzzle'
@@ -23,6 +24,7 @@ function TurnClock({deadline,hostNow,receivedAt}:{deadline:number;hostNow:number
 }
 
 export function PrisonPuzzleBoard({view,you,name,hostNow,receivedAt,active,preview,submit}:{view:PrisonView;you:string;name:(id:string)=>string;hostNow:number;receivedAt?:number;active:boolean;preview?:boolean;submit:(a:PrisonAction)=>void}){
+ const {text:_actionText}=useActionI18n()
  const title=useId()
  const [piece,setPiece]=useState(0),[rotation,setRotation]=useState<Rotation>(0),[flip,setFlip]=useState(false),[anchor,setAnchor]=useState<number|null>(null)
  const board=view.board
@@ -67,13 +69,13 @@ export function PrisonPuzzleBoard({view,you,name,hostNow,receivedAt,active,previ
     {!view.done&&solvedMs===null&&<>
      <div className="prison-toolbox">
       <div className="prison-selection" style={glass(piece)}><TileSketch shape={prisonOrient(pieces[piece],rotation,flip)}/><b>Piece {piece+1}</b></div>
-      <button type="button" disabled={!allowed||fitted} onClick={()=>setRotation(r=>(r+1)%4 as Rotation)}>Rotate clockwise</button>
-      {reflect&&<button type="button" disabled={!allowed||fitted} onClick={()=>setFlip(f=>!f)} aria-pressed={flip}>Flip piece</button>}
+      <button type="button" disabled={!allowed||fitted} onClick={()=>setRotation(r=>(r+1)%4 as Rotation)}><LocalizedText source="Rotate clockwise"/></button>
+      {reflect&&<button type="button" disabled={!allowed||fitted} onClick={()=>setFlip(f=>!f)} aria-pressed={flip}><LocalizedText source="Flip piece"/></button>}
      </div>
      <div className="prison-actions">
-      {fitted?<button type="button" disabled={!allowed} onClick={()=>{submit({kind:'remove',piece});setAnchor(null)}}>Lift piece</button>:
-       <button type="button" disabled={!allowed||!fits} onClick={()=>{if(proposal&&fits)submit(proposal)}}>Place piece</button>}
-      {view.coop&&<button type="button" disabled={!allowed} onClick={()=>submit({kind:'pass'})}>Pass turn</button>}
+      {fitted?<button type="button" disabled={!allowed} onClick={()=>{submit({kind:'remove',piece});setAnchor(null)}}><LocalizedText source="Lift piece"/></button>:
+       <button type="button" disabled={!allowed||!fits} onClick={()=>{if(proposal&&fits)submit(proposal)}}><LocalizedText source="Place piece"/></button>}
+      {view.coop&&<button type="button" disabled={!allowed} onClick={()=>submit({kind:'pass'})}><LocalizedText source="Pass turn"/></button>}
      </div>
      <p className="prison-prompt" aria-live="polite">{fitted?'Lift this piece to try a different fit.':anchor===null?'Select a piece, then aim its top-left corner at the window.':fits?'Good fit. Place the piece to commit it.':trial?'It must cover its matching pin, and no other pin or tile.':'That orientation goes beyond the window.'}</p>
     </>}
@@ -81,7 +83,7 @@ export function PrisonPuzzleBoard({view,you,name,hostNow,receivedAt,active,previ
     {view.done&&solvedMs===null&&<p className="prison-win">Time expired · {view.cells} cells recorded.</p>}
    </aside>
   </div>
-  {view.results&&!view.coop&&view.results.length>1&&<div className="prison-standing" role="group" aria-label="Final standings"><h3>Final standings</h3><ol>
+  {view.results&&!view.coop&&view.results.length>1&&<div className="prison-standing" role="group" aria-label={_actionText("Final standings")}><h3><LocalizedText source="Final standings"/></h3><ol>
    {view.results.map(row=><li key={row.seat}><b>#{row.rank} {name(row.seat)}</b><span>{row.solvedMs===null?row.cells+' cells':'Restored · '+(row.solvedMs/1000).toFixed(2)+' s'}</span></li>)}
   </ol></div>}
  </section>

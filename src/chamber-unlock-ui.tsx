@@ -1,3 +1,4 @@
+import {LocalizedText} from './i18n'
 import {useEffect,useRef,useState} from 'react'
 import {chamberCanFit,chamberFootprint,chamberPieces,chamberRules,type ChamberAction,type ChamberView} from './chamber-unlock'
 import {ChamberDial,ChamberFragment,ChamberPlate,ChamberToken,chamberMotifs} from './chamber-unlock-art'
@@ -55,8 +56,8 @@ function Assembly({v,mine,enabled,preview,submit}:{v:ChamberView;mine:Mine;enabl
     </button>
    })}</div>
    <div className="unlock-actions" role="group" aria-label="Rotate selected fragment">
-    <button type="button" className="unlock-alt" disabled={!enabled} onClick={()=>rotate(-1)} aria-label="Rotate left"><span aria-hidden="true">↺</span> Left</button>
-    <button type="button" className="unlock-alt" disabled={!enabled} onClick={()=>rotate(1)} aria-label="Rotate right"><span aria-hidden="true">↻</span> Right</button>
+    <button type="button" className="unlock-alt" disabled={!enabled} onClick={()=>rotate(-1)} aria-label="Rotate left"><span aria-hidden="true">↺</span> <LocalizedText source="Left"/></button>
+    <button type="button" className="unlock-alt" disabled={!enabled} onClick={()=>rotate(1)} aria-label="Rotate right"><span aria-hidden="true">↻</span> <LocalizedText source="Right"/></button>
    </div>
    <p>{preview?'Example tray, read-only.':<><strong>{chamberPieces[selected]?.name??'Fragment'} selected.</strong> Rotate it, then tap a lit socket. The diamond on the piece shows which square pins to the board.</>}</p>
   </aside>
@@ -67,14 +68,14 @@ function Lock({mine,enabled,submit}:{mine:Mine;enabled:boolean;submit:Props['sub
  return <div className="unlock-lock">
   <ChamberPlate><ChamberDial/>
    <form onSubmit={e=>{e.preventDefault();if(enabled&&digits.length===4){submit({kind:'guess',code:digits});setDigits('')}}}>
-    <label htmlFor="chamber-unlock-digits">Four-digit code</label>
+    <label htmlFor="chamber-unlock-digits"><LocalizedText source="Four-digit code"/></label>
     <input id="chamber-unlock-digits" type="text" inputMode="numeric" autoComplete="off" maxLength={4} pattern="[0-9]{4}"
      disabled={!enabled} value={digits} onChange={e=>setDigits(e.currentTarget.value.replace(/[^0-9]/g,'').slice(0,4))}/>
     <div className="unlock-keypad" role="group" aria-label="Numeric keypad">
      {[1,2,3,4,5,6,7,8,9].map(n=><button key={n} type="button" disabled={!enabled||digits.length>=4} onClick={()=>setDigits(v=>v+String(n))}>{n}</button>)}
      <button type="button" disabled={!enabled||!digits.length} onClick={()=>setDigits(v=>v.slice(0,-1))} aria-label="Erase one digit">⌫</button>
      <button type="button" disabled={!enabled||digits.length>=4} onClick={()=>setDigits(v=>v+'0')}>0</button>
-     <button type="submit" className="unlock-primary" disabled={!enabled||digits.length!==4}>Unlock</button>
+     <button type="submit" className="unlock-primary" disabled={!enabled||digits.length!==4}><LocalizedText source="Unlock"/></button>
     </div>
     <p role="status">{mine.wrong>0?'Wrong code. Ten seconds removed. ':''}{chamberRules.attempts-mine.wrong} of {chamberRules.attempts} tries remain.</p>
    </form>
@@ -98,7 +99,7 @@ export function ChamberUnlockBoard({view:v,name,active,preview=false,hostNow,rec
    {phase==='assemble'?<Assembly v={v} mine={mine} enabled={enabled} preview={preview} submit={submit}/>:
     phase==='clues'?<ChamberPlate><strong className="unlock-token-head">Four tokens revealed</strong><p>Read the tokens from I to IV. Each gives one digit. Keep a zero if it comes first.</p>
      <ol className="unlock-clues unlock-clues-wide" aria-label="Number clue tokens">{mine.clues?.map((c,i)=><ChamberToken clue={c} index={i} key={i}/>)}</ol>
-     <button type="button" className="unlock-primary" disabled={!enabled} onClick={()=>submit({kind:'read'})}>Continue to lock</button></ChamberPlate>:
+     <button type="button" className="unlock-primary" disabled={!enabled} onClick={()=>submit({kind:'read'})}><LocalizedText source="Continue to lock"/></button></ChamberPlate>:
     phase==='lock'?<Lock mine={mine} enabled={enabled} submit={submit}/>:
     <ChamberPlate><ChamberDial open={phase==='opened'}/><strong className="unlock-token-head">{phase==='opened'?'Chamber opened':'The safe remains sealed'}</strong>
      <p>{phase==='opened'?(mine.adjustedMs===null?'':(mine.adjustedMs/1000).toFixed(1)+' s including penalties.')

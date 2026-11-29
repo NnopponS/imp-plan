@@ -1,3 +1,4 @@
+import {LocalizedText} from './i18n'
 import {Fragment,useEffect,useState} from 'react'
 import {base} from './brand'
 import {useCardPress} from './card-press'
@@ -14,7 +15,7 @@ type Props={view:EquationView;you:string;active:boolean;name:(seat:string)=>stri
 export function EquationCard({card,kind,small=false}:{card:number|null;kind?:string;small?:boolean}){
  return <span className="eh-card" data-eh-card-face={card===null?'covered':undefined} data-eh-ink={card===null?undefined:equationSuit(card).toLowerCase()} data-small={small||undefined} role="img"
   aria-label={card===null?'Face down':equationRank(card)+' '+equationSuit(card)+(kind?', '+kind:'')}>
-  {kind==='Private'?<small className="eh-private" aria-hidden="true">Private</small>:<i aria-hidden="true">◇</i>}
+  {kind==='Private'?<small className="eh-private" aria-hidden="true"><LocalizedText source="Private"/></small>:<i aria-hidden="true">◇</i>}
   <b aria-hidden="true">{card===null?'✦':equationRank(card)}</b>{!small&&<span aria-hidden="true">{card===null?'Sealed':equationSuit(card)}</span>}
  </span>
 }
@@ -79,7 +80,7 @@ function EquationWorkbench({hand,enabled,submit}:{hand:number[];enabled:boolean;
     {equationOperatorOrders.map((ops,i)=><option value={i} key={i}>{ops.join('  ')}</option>)}
    </select>
   </label>
-  <button type="button" disabled={!enabled||draft.order.length===0} onClick={()=>change({order:[]})}>Clear cards</button></div>
+  <button type="button" disabled={!enabled||draft.order.length===0} onClick={()=>change({order:[]})}><LocalizedText source="Clear cards"/></button></div>
   <div className="eh-expression" aria-label="Equation in progress">
    {hand.map((_,i)=><Fragment key={i}>
     <span>{draft.order[i]===undefined?'□':equationRank(hand[draft.order[i]])}</span>
@@ -98,7 +99,7 @@ function Showdown({v,name,active,submit}:{v:EquationView;name:Props['name'];acti
  }))
  const done=v.phase==='finished'
  return <div className="eh-work">
-  <span className="eh-index">Round {v.round} / Pot {result.pot}</span>
+  <span className="eh-index"><LocalizedText source="Round"/> {v.round} / Pot {result.pot}</span>
   <h4>{done?'Final standings':'Round settlement'}</h4>
   {done&&<p className="eh-result">{v.leaders.length===1?name(v.leaders[0])+' takes the table':'Shared lead: '+v.leaders.map(name).join(', ')}</p>}
   <div className="eh-lane-results" role="status">
@@ -116,7 +117,7 @@ function Showdown({v,name,active,submit}:{v:EquationView;name:Props['name'];acti
     <div><strong>{r.delta>0?'+':''}{r.delta} {chipWord(Math.abs(r.delta))}</strong><small>{r.award} received</small></div>
    </li>)}
   </ul>
-  {!done&&<button type="button" className="eh-primary" disabled={!active} onClick={()=>submit({kind:'advance'})}>Next deal</button>}
+  {!done&&<button type="button" className="eh-primary" disabled={!active} onClick={()=>submit({kind:'advance'})}><LocalizedText source="Next deal"/></button>}
  </div>
 }
 
@@ -145,7 +146,7 @@ export function EquationHighLowBoard({view:v,you,active,name,hostNow,submit}:Pro
       <div className="eh-actions" aria-label="Wager actions" role="group">
        <button type="button" className="eh-primary" disabled={!betting} onClick={()=>submit({kind:'call'})}>{v.toCall?'Call '+v.toCall:'Check'}</button>
        {raise.map(n=><button type="button" key={n} disabled={!betting} onClick={()=>submit({kind:'raise',to:n})}>Raise to {n}</button>)}
-       <button type="button" disabled={!betting} onClick={()=>submit({kind:'fold'})}>Fold</button>
+       <button type="button" disabled={!betting} onClick={()=>submit({kind:'fold'})}><LocalizedText source="Fold"/></button>
       </div></div>}
      {!mine?.live&&<p className="eh-note">You are watching this deal.</p>}
     </div>}

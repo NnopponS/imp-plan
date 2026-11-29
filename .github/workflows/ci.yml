@@ -16,4 +16,14 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e
+      - run: npm run test:e2e -- --trace=retain-on-failure
+      - name: Save interface review images
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: interface-review-${{ github.run_attempt }}
+          path: |
+            test-results/international-experience-*/**/*.png
+            test-results/**/trace.zip
+          if-no-files-found: ignore
+          retention-days: 3

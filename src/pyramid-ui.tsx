@@ -1,3 +1,4 @@
+import {LocalizedText} from './i18n'
 import {useEffect,useState} from 'react'
 import {fractionLabel,packPyramid,pyramidChoices,pyramidOps,pyramidRounds} from './pyramid'
 import type {Snapshot} from './room'
@@ -70,8 +71,8 @@ export function PyramidBoard({snap,active,name,submit}:{snap:Snapshot,active:boo
  const expr=right?`${values[0]} ${pyramidOps[op1]} (${values[1]} ${pyramidOps[op2]} ${values[2]})`:`(${values[0]} ${pyramidOps[op1]} ${values[1]}) ${pyramidOps[op2]} ${values[2]}`
  return <div className="pyramid-game" data-closed={g.done}>
   <div className="pyramid-meter">
-   <div><span className="pyramid-mode">Fan mode</span><strong>Puzzle {g.round} / {pyramidRounds}</strong></div>
-   {!g.done&&<div className="pyramid-target">Target <strong data-target={fractionLabel(p.target)}>{fractionLabel(p.target)}</strong></div>}
+   <div><span className="pyramid-mode"><LocalizedText source="Fan mode"/></span><strong>Puzzle {g.round} / {pyramidRounds}</strong></div>
+   {!g.done&&<div className="pyramid-target"><LocalizedText source="Target"/> <strong data-target={fractionLabel(p.target)}>{fractionLabel(p.target)}</strong></div>}
    <span className="pyramid-time" role="timer" aria-label="Time remaining">{g.done?'Finished':time+' s'}</span>
   </div>
   {!g.done&&<>
@@ -91,8 +92,8 @@ export function PyramidBoard({snap,active,name,submit}:{snap:Snapshot,active:boo
     <output className="pyramid-expression" aria-label="Your expression">{expr}</output>
    </div>
    </section>
-   <div className="actions"><button className="primary" type="button" disabled={!enabled||code===null} onClick={()=>{if(code!==null)submit(code)}}>Lock answer</button><button type="button" disabled={!enabled||!tiles.length} onClick={()=>setTiles([])}>Clear tiles</button></div>
+   <div className="actions"><button className="primary" type="button" disabled={!enabled||code===null} onClick={()=>{if(code!==null)submit(code)}}><LocalizedText source="Lock answer"/></button><button type="button" disabled={!enabled||!tiles.length} onClick={()=>setTiles([])}>Clear tiles</button></div>
   </>}
-  <ul className="pyramid-scores" aria-label="Scores">{g.seats.map((s,i)=><li key={s}><strong>{name(s)}: {g.scores[i]} pts</strong>{g.last&&<span>Last puzzle: +{g.last[i]}</span>}</li>)}</ul>
+  <ul className="pyramid-scores" aria-label="Scores">{g.seats.map((s,i)=><li key={s}><strong>{name(s)}: {g.scores[i]} <LocalizedText source="pts"/></strong>{g.last&&<span>Last puzzle: +{g.last[i]}</span>}</li>)}</ul>
  </div>
 }

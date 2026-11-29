@@ -1,15 +1,19 @@
 import {expect,test} from '@playwright/test'
 
-test('at 320 pixels the optional portrait comes before the room form, without widening the page',async({page})=>{
+test('at 320 pixels the collection leads to the room form and optional portrait without overflow',async({page})=>{
  await page.setViewportSize({width:320,height:690})
  await page.goto('./')
- const warmup=page.getByRole('region',{name:'Player wardrobe'})
+ const collection=page.locator('#play')
  const form=page.locator('#room-entry')
- const [board,entry]=await Promise.all([warmup.boundingBox(),form.boundingBox()])
- expect(board).not.toBeNull()
+ const wardrobe=page.getByRole('region',{name:'Player wardrobe'})
+ for(const section of [collection,form,wardrobe])await expect(section).toBeVisible()
+ const [gallery,entry,portrait]=await Promise.all([collection.boundingBox(),form.boundingBox(),wardrobe.boundingBox()])
+ expect(gallery).not.toBeNull()
  expect(entry).not.toBeNull()
- expect(board!.y+board!.height).toBeLessThanOrEqual(entry!.y)
- await expect(warmup.getByRole('img',{name:/Your avatar/})).toBeVisible()
+ expect(portrait).not.toBeNull()
+ expect(gallery!.y+gallery!.height).toBeLessThanOrEqual(entry!.y)
+ expect(entry!.y+entry!.height).toBeLessThanOrEqual(portrait!.y)
+ await expect(wardrobe.getByRole('img',{name:/Your avatar/})).toBeVisible()
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320)
 })
 

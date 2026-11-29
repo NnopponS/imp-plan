@@ -1,3 +1,4 @@
+import {LocalizedText} from './i18n'
 import {CubeView} from './cube-view'
 import {useEffect,useState,type CSSProperties} from 'react'
 import {hexCells,hexLines,isPuzzle,puzzleRounds} from './puzzles'
@@ -106,8 +107,8 @@ export function PuzzleBoard({snap,active,submit,name}:{snap:Snapshot,active:bool
     <p className="puzzle-cue" role="status">{cue}</p>
     {!study&&<form className="puzzle-lock" onSubmit={e=>{e.preventDefault();if(enabled&&valid)submit(hex?line:Number(answer))}}>
      {!hex&&<label>{cubes?'Cube count':'Rectangle count'}<input type="text" inputMode="numeric" pattern="[0-9]+" maxLength={3} value={answer} onChange={e=>setAnswer(e.target.value)} disabled={!enabled}/></label>}
-     <button type="submit" className="primary" disabled={!enabled||!valid}>Lock answer</button>
-     {!cubes&&<button type="button" disabled={!enabled||!picked.length} onClick={()=>pick([])}>Clear {hex?'selection':'highlights'}</button>}
+     <button type="submit" className="primary" disabled={!enabled||!valid}><LocalizedText source="Lock answer"/></button>
+     {!cubes&&<button type="button" disabled={!enabled||!picked.length} onClick={()=>pick([])}><LocalizedText source="Clear"/> {hex?'selection':'highlights'}</button>}
     </form>}
    </div>
  const titleplate=<header className="puzzle-titleplate">

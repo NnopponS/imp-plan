@@ -1,3 +1,4 @@
+import {LocalizedText,useI18n as useActionI18n} from './i18n'
 import {useEffect,useState} from 'react'
 import {sigilAdjacent,sigilCosts,sigilRules,type SigilAction,type SigilView} from './sigil-deduction'
 import {SigilFrame,SigilGlyph,sigilFolio} from './sigil-deduction-art'
@@ -66,15 +67,16 @@ function Workbench({v,active,preview,submit}:{v:SigilView;active:boolean;preview
  </div>
 }
 export function SigilDeductionBoard({view:v,you,name,active,preview=false,hostNow,receivedAt,submit}:Props){
+ const {text:_actionText}=useActionI18n()
  const seconds=useClock(v.deadline,hostNow,receivedAt,active&&!preview)
  const live=v.phase==='research'||v.phase==='nominate',stage=v.phase==='research'?0:v.phase==='nominate'?1:2
  const leaders=v.standings.filter(s=>s.rank===1)
  const scores=v.standings.length?v.standings:v.scores.map(s=>({...s,rank:null}))
  return <section className="sigil-table" aria-label="Sigil Deduction table" data-sigil-phase={v.phase} data-sigil-round={v.round}>
   <header className="sigil-mast"><div><p>Season 3 · Prison D2 · Abstract fan game</p><h2>Sigil Deduction</h2></div>
-   <div className="sigil-round"><small>ROUND</small><strong>{v.round}<sup> / {sigilRules.rounds}</sup></strong></div></header>
+   <div className="sigil-round"><small><LocalizedText source="ROUND"/></small><strong>{v.round}<sup> / {sigilRules.rounds}</sup></strong></div></header>
   <div className="sigil-progress"><ol aria-label="Round stages">{['Research','Nominate','Reveal'].map((x,i)=><li aria-current={i===stage?'step':undefined} key={x}><span>{i+1}</span>{x}</li>)}</ol>
-   {live&&active&&!preview&&<span role="timer" aria-label="Phase clock" className="sigil-clock" data-urgent={seconds<=5||undefined}>{seconds} s</span>}</div>
+   {live&&active&&!preview&&<span role="timer" aria-label={_actionText("Phase clock")} className="sigil-clock" data-urgent={seconds<=5||undefined}>{seconds} s</span>}</div>
   {v.phase==='finished'&&<section className="sigil-final" role="status"><small>Archive complete</small><strong>{leaders.length===1?name(leaders[0].id)+' leads':'Shared lead'}</strong></section>}
   <div className="sigil-main-grid"><Workbench key={v.slot} v={v} active={active&&seconds>0} preview={preview} submit={submit}/>
    <section className="sigil-ledger" aria-label={v.standings.length?'Final standings':'Influence and suspicion'}>

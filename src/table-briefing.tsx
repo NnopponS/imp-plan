@@ -5,10 +5,12 @@ import {base} from './brand'
 import {hasIllustratedGame,IllustratedGame} from './art'
 import {lessonFor,type Variant} from './lesson-book'
 import {FolioTransition} from './stage-folio'
+import {LocalizedGameGuide,useI18n} from './i18n'
 import './table-briefing.css'
 
 const seatText=(n:number,s:string)=>n+' '+s+(n===1?'':'s')
 function Seats({seats}:{seats:Seat[]}){
+ const {text}=useI18n()
  const bots=seats.filter(s=>s.bot).length
  return <div className="brief-audience">
   <div className="brief-audience-key"><strong>{seats.length} at the table</strong><span>{seatText(seats.length-bots,'human')} · {seatText(bots,'bot')}</span></div>
@@ -20,6 +22,7 @@ function Seats({seats}:{seats:Seat[]}){
  </div>
 }
 export function TableBriefing({game,seats,caption,close,start,canStartFromLobby=false,variant,mechanic,setupHint,hold=false,motionOff=false}:{game:Game;hold?:boolean;seats:Seat[];caption:string;mechanic?:ReactNode;setupHint?:string;motionOff?:boolean;canStartFromLobby?:boolean;close:()=>void;start?:{enabled:boolean;confirm:()=>void};variant?:Variant}){
+ const {locale,t,text,gameTitle}=useI18n()
  const dialog=useRef<HTMLDialogElement>(null)
  const [step,setStep]=useState(0)
  const [skipEntrance,setSkipEntrance]=useState(false)
@@ -61,10 +64,11 @@ export function TableBriefing({game,seats,caption,close,start,canStartFromLobby=
  }
  return <dialog ref={dialog} className="briefing briefing-theater" aria-labelledby="brief-game" data-brief-game={game} data-motion-off={staticScene||undefined} onCancel={e=>{e.preventDefault();close()}}>
   <div className="brief-head">
-   <div><p className="eyebrow">{start?'TABLE BRIEFING':'RULES PREVIEW'} · {variant?.label??(game==='sigilDeduction'?'ABSTRACT FAN GAME · PRISON D2':game==='chamberUnlock'?'FAN ADAPTATION · SIDE CHALLENGE':game==='dicePoker'?'ORIGINAL FAN VARIANT · UNAIRED SLOT':game==='sniperHoldem'?'FAN ADAPTATION · PRISON D3':'FAN RULES')}<FolioTransition scene={{phase:start?'brief':'rules',game,hold}} motionOff={staticScene}/></p><h2 id="brief-game">{titles[game]}</h2></div>
-   <button ref={back} type="button" className="brief-back" onClick={close}><svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true"><path d="M10.5 3 5.5 8l5 5M6 8h8" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round"/></svg>{start?'Back to setup':'Back to lobby'}</button>
+   <div><p className="eyebrow">{start?t('TABLE BRIEFING'):t('RULES PREVIEW')} · {text(variant?.label??(game==='sigilDeduction'?'ABSTRACT FAN GAME · PRISON D2':game==='chamberUnlock'?'FAN ADAPTATION · SIDE CHALLENGE':game==='dicePoker'?'ORIGINAL FAN VARIANT · UNAIRED SLOT':game==='sniperHoldem'?'FAN ADAPTATION · PRISON D3':'FAN RULES'))}<FolioTransition scene={{phase:start?'brief':'rules',game,hold}} motionOff={staticScene}/></p><h2 id="brief-game">{gameTitle(game)}</h2></div>
+   <button ref={back} type="button" className="brief-back" onClick={close}><svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true"><path d="M10.5 3 5.5 8l5 5M6 8h8" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round"/></svg>{start?t('Back to setup'):t('Back to lobby')}</button>
   </div>
   <div className="brief-theater-scroll">
+   {locale!=='en'&&<div className="brief-localized"><LocalizedGameGuide game={game} englishRules={instruction} variant={hold?'hold':game==='memoryPoker'&&variant?'episode':game==='montage'&&instruction!==tutorials[game]?'practice':undefined} compact/><small>{t('Shared controls and quick rules are translated. Detailed examples and some game-specific text remain in English.')}</small></div>}
    <section ref={reader} className="brief-reader" role="region" aria-label="How to play" aria-roledescription="carousel" aria-describedby="brief-gestures" data-lesson-kind={lesson?'worked-example':'rule-notes'} tabIndex={0}
     onKeyDown={e=>{
      if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return
@@ -88,7 +92,7 @@ export function TableBriefing({game,seats,caption,close,start,canStartFromLobby=
       {scene&&<div className="brief-scene-object">{scene}</div>}
       <SwipeCue key={step} motionOff={staticScene} finished={step===frames.length-1} canEnter={!!start}/>
      </div>
-     <div className="brief-page-copy"><div className="brief-live" aria-live="polite" aria-atomic="true"><span className="brief-scene-title">{lesson?'Field guide':'Rule notes'} · {String(step+1).padStart(2,'0')} / {String(frames.length).padStart(2,'0')}</span><h3>{title}</h3><p>{line}</p></div>
+     <div className="brief-page-copy"><div className="brief-live" aria-live="polite" aria-atomic="true"><span className="brief-scene-title">{lesson?t('Field guide'):t('Rule notes')} · {String(step+1).padStart(2,'0')} / {String(frames.length).padStart(2,'0')}</span><h3 lang={text(title)===title?'en':undefined}>{text(title)}</h3><p lang={text(line)===line?'en':undefined}>{text(line)}</p></div>
       {frames.length>1&&<div className="brief-marks" role="group" aria-label="Lesson pages">{frames.map((frame,i)=><button key={i} type="button" aria-label={'Go to lesson page '+(i+1)+': '+frame.title} aria-current={step===i?'step':undefined} title={frame.title}
        onPointerDown={e=>{pageTap.current=e.pointerType==='touch'&&e.isPrimary?{id:e.pointerId,x:e.clientX,y:e.clientY,page:i}:null}}
        onPointerCancel={()=>{pageTap.current=null}}
@@ -104,10 +108,10 @@ export function TableBriefing({game,seats,caption,close,start,canStartFromLobby=
      </div>
     </div>
    </section>
-   <details className="brief-reference"><summary>Full rules</summary><p>{instruction}</p>{caption&&<p>{caption}</p>}{setupHint&&<p>{setupHint}</p>}</details>
+   <details className="brief-reference"><summary>{t('Full rules')}{locale!=='en'&&' · English'}</summary><p lang="en">{instruction}</p>{caption&&<p>{text(caption)}</p>}{setupHint&&<p>{text(setupHint)}</p>}</details>
    <Seats seats={seats}/>
   </div>
-  <footer><span>{start?'Timers start only after you enter.':canStartFromLobby?'Back to lobby to start when you’re ready.':'Only the host can start the match.'}</span>{start&&<button ref={enter} className="primary" type="button" disabled={!start.enabled}
+  <footer><span>{text(start?'Timers start only after you enter.':canStartFromLobby?'Back to lobby to start when you’re ready.':'Only the host can start the match.')}</span>{start&&<button ref={enter} className="primary" type="button" disabled={!start.enabled}
    onPointerDown={e=>{
     skipTouchClick.current=false
     enterTap.current=e.pointerType==='touch'&&e.isPrimary?{id:e.pointerId,x:e.clientX,y:e.clientY}:null
@@ -124,7 +128,7 @@ export function TableBriefing({game,seats,caption,close,start,canStartFromLobby=
    }} onClick={e=>{
     if(skipTouchClick.current&&e.detail>0){skipTouchClick.current=false;return}
     start.confirm()
-   }}>Enter match</button>}</footer>
+   }}>{t('Enter match')}</button>}</footer>
  </dialog>
 }
 

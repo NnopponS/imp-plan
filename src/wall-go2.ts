@@ -113,6 +113,9 @@ export function wallGo2Play(g:WallGo2,seat:string,action:unknown):WallGo2|null{
  if(g.result||g.seats[g.turn]!==seat||typeof action!=='number'||!isIndex(action,wallGo2ActionLimit))return null
  const choice=choices(g).find(c=>c.code===action)
  if(!choice)return null
+ return applyChoice(g,choice)
+}
+function applyChoice(g:WallGo2,choice:Choice):WallGo2{
  const {turn,seats}=g
  const last={...choice,side:turn}
  if('shape' in choice){
@@ -158,7 +161,11 @@ function near(cell:number,to:number){
 function directionValue(pieces:Piece[],walls:number[],seats:string[],side:number,hard:boolean){
  const {totals,largest,shared}=wallGo2Score({pieces,walls,seats})
  const rivals=totals.map((total,i)=>i===side?0:total)
- if(!shared)return 75*Math.sign(totals[side]-Math.max(...rivals))+4*totals[side]+largest[side]/10
+ if(!shared){
+  const best=Math.max(...totals),room=Math.max(...largest.filter((_,i)=>totals[i]===best))
+  const winners=totals.flatMap((total,i)=>total===best&&largest[i]===room?[i]:[])
+  return winners.includes(side)?winners.length===1?10_000:0:-10_000
+ }
  const closed=new Set(walls),busy=new Set(pieces.map(p=>p.cell))
  const owned=pieces.filter(p=>p.side===side),others=pieces.filter(p=>p.side!==side)
  const freedom=(list:Piece[])=>list.reduce((n,p)=>n+steps[p.cell].filter(x=>!busy.has(x.cell)&&!closed.has(x.edge)).length,0)
@@ -182,7 +189,12 @@ export function wallGo2Bot(v:WallGo2View,seat:string,seed=0,level:'easy'|'normal
  if(v.turn!==seat||!v.legal.length)return
  if(level==='easy')return wallGo2Fallback(v,seed)
  const side=v.seats.indexOf(seat)
- let best=-Infinity,winners:Choice[]=[]
+ const initial:WallGo2={seats:v.seats,pieces:v.pieces,walls:v.walls,breaches:v.breaches,opening:v.opening,
+  turn:side,turns:v.turns,last:v.last,skipped:v.skipped,result:v.result}
+ const positionValue=(g:WallGo2)=>g.result
+  ?g.result.winners.includes(seat)?g.result.winners.length===1?10_000:0:-10_000
+  :directionValue(g.pieces,g.walls,g.seats,side,true)
+ const ranked:{choice:Choice;score:number;state:WallGo2|null}[]=[]
  for(const c of v.legal){
   let score:number
   if('shape' in c){
@@ -194,7 +206,32 @@ export function wallGo2Bot(v:WallGo2View,seat:string,seed=0,level:'easy'|'normal
    const walls=[...v.walls.filter(w=>w!==c.breach),c.wall]
    score=directionValue(pieces,walls,v.seats,side,level==='hard')-(c.breach===null?0:4)
   }
-  if(score>best){best=score;winners=[c]}else if(score===best)winners.push(c)
+  const state='shape' in c?null:applyChoice(initial,c)
+  ranked.push({choice:c,score:state?.result?positionValue(state):score,state})
+ }
+ // Search every legal reply to the strongest sixteen complete turns. This
+ // keeps browser work bounded (at most 16 × 160 replies with four pieces),
+ // while accounting for captures of territory, skipped seats and the exact
+ // largest-room tiebreak. Immediate terminal wins are scored before pruning.
+ ranked.sort((a,b)=>b.score-a.score)
+ let best=-Infinity,winners:Choice[]=[]
+ for(const {choice,score:immediate,state} of level==='hard'&&!v.drafting?ranked.slice(0,16):ranked){
+  let score=immediate
+  if(level==='hard'&&state&&!state.result){
+   const replies=choices(state)
+   const ownAgain=state.turn===side
+   let forecast=ownAgain?-Infinity:Infinity
+   for(const reply of replies){
+    const value=positionValue(applyChoice(state,reply))
+    forecast=ownAgain?Math.max(forecast,value):Math.min(forecast,value)
+   }
+   // Preserve territory initiative when every reply remains playable. A
+   // pessimistic distance heuristic alone made the bot retreat indefinitely;
+   // exact forced outcomes, rather than speculative influence, veto a move.
+   if(forecast<=-10_000)score=-5_000+immediate/1000
+   else if(forecast>=10_000)score=9_000+immediate/1000
+  }
+  if(score>best){best=score;winners=[choice]}else if(score===best)winners.push(choice)
  }
  return pick(winners,seed,v.step)?.code
 }

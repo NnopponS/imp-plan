@@ -1,3 +1,4 @@
+import {LocalizedText,useI18n as useActionI18n} from './i18n'
 import {useEffect,useRef,useState} from 'react'
 import type {EitherAction,eitherView} from './either-or'
 import {park,parkCells,parkShape,parkValues,parkWidth,validParkCells} from './either-or-grass'
@@ -44,8 +45,8 @@ export function EitherOrBoard(props:Props){
    <aside className="either-ledger" aria-label={v.phase==='done'?'Final standings ledger':'Live standings ledger'}>
     <div className="either-ledger-head"><h4>{v.phase==='done'?'Final register':'Standing ledger'}</h4>{v.publicSeal&&<Chip>Prize Seal</Chip>}</div>
     <div className="either-ledger-scroll">
-    <table><thead><tr><th scope="col">#</th><th scope="col">Seat</th><th scope="col">Pts</th><th scope="col"><abbr title="Pieces">PC</abbr></th></tr></thead>
-     <tbody>{v.standings.map(row=><tr key={row.seat} data-mine={row.seat===props.you||undefined}><td>{row.place}</td><th scope="row">{props.name(row.seat)}{row.seat===props.you&&<small> You</small>}{v.phase==='done'&&<em>{row.venue}</em>}</th><td>{row.points}</td><td>{row.pieces}</td></tr>)}</tbody></table>
+    <table><thead><tr><th scope="col">#</th><th scope="col"><LocalizedText source="Seat"/></th><th scope="col">Pts</th><th scope="col"><abbr title="Pieces">PC</abbr></th></tr></thead>
+     <tbody>{v.standings.map(row=><tr key={row.seat} data-mine={row.seat===props.you||undefined}><td>{row.place}</td><th scope="row">{props.name(row.seat)}{row.seat===props.you&&<small> <LocalizedText source="You"/></small>}{v.phase==='done'&&<em>{row.venue}</em>}</th><td>{row.points}</td><td>{row.pieces}</td></tr>)}</tbody></table>
     </div>
     {v.phase!=='done'&&<p>Tied points follow cube priority. Poker changes rank, not points.</p>}
    </aside>
@@ -54,6 +55,7 @@ export function EitherOrBoard(props:Props){
 }
 
 function PhaseControls({view:v,you,name,active,clock,send}:Props&{clock:number}){
+ const {text:_actionText}=useActionI18n()
  const [ballot,setBallot]=useState<0|1|null>(null)
  const [answer,setAnswer]=useState('')
  const [rotation,setRotation]=useState(0)
@@ -81,7 +83,7 @@ function PhaseControls({view:v,you,name,active,clock,send}:Props&{clock:number})
    {v.canVote&&v.ownVote===null&&<button className="primary" type="button" disabled={!active||ballot===null} onClick={()=>{if(ballot!==null)send({kind:'vote',option:ballot})}}>Seal choice</button>}
    <p role="status">{v.ownVote!==null?'Sealed. Waiting for the table.':!v.canVote?'Watching your representative.':''}</p>
   </div>
-  {v.privateInfo&&<details className="either-intel"><summary>Private briefing</summary>{v.privateInfo.map(({name,options},i)=><p key={name}><b>Decision {i+6}: {name}</b><br/>{options.map(o=>o.name+': '+o.detail).join(' / ')}</p>)}</details>}
+  {v.privateInfo&&<details className="either-intel"><summary><LocalizedText source="Private briefing"/></summary>{v.privateInfo.map(({name,options},i)=><p key={name}><b>Decision {i+6}: {name}</b><br/>{options.map(o=>o.name+': '+o.detail).join(' / ')}</p>)}</details>}
  </div>
  if(v.phase==='review'||v.phase==='done'){
   const h=v.history.at(-1)
@@ -111,7 +113,7 @@ function PhaseControls({view:v,you,name,active,clock,send}:Props&{clock:number})
   <p role="status">{actor?'Choose your tile.':name(v.actor??'')+' is drafting.'}</p>
   <div className="either-tiles" role="group" aria-label="Draft tiles">{parkValues.map((value,i)=><button key={value} type="button" disabled={!active||!actor} aria-label={'Draft tile '+value} onClick={()=>send({kind:'tile',index:i})}><TileGlyph index={i}/><b>{value}</b></button>)}</div>
   <div className="either-team-register">{p.tiles.flatMap((tile,i)=>tile===null?[]:[<Chip key={i}>{name(v.standings.find(r=>r.index===i)!.seat)} · {parkValues[tile]}</Chip>])}</div>
-  {v.privateInfo&&<details className="either-intel"><summary>Private briefing</summary>{v.privateInfo.map(({name,options},i)=><p key={name}><b>Decision {i+6}: {name}</b><br/>{options.map(o=>o.name+': '+o.detail).join(' / ')}</p>)}</details>}
+  {v.privateInfo&&<details className="either-intel"><summary><LocalizedText source="Private briefing"/></summary>{v.privateInfo.map(({name,options},i)=><p key={name}><b>Decision {i+6}: {name}</b><br/>{options.map(o=>o.name+': '+o.detail).join(' / ')}</p>)}</details>}
  </div>
  if(p&&(v.phase==='markers'||v.phase==='grass')){
   const markers=v.phase==='markers', occupied=square!==null&&p.markers.some(m=>m.cell===square)
@@ -134,7 +136,7 @@ function PhaseControls({view:v,you,name,active,clock,send}:Props&{clock:number})
     })}
    </div>
    {actor&&<div className="either-actions"><button className="primary" type="button" disabled={!canUsePark||square===null||(markers?occupied:!canFit)} onClick={()=>{if(square!==null)send(markers?{kind:'mark',cell:square,negative}:{kind:'place',cell:square,rotation,trim})}}>{markers?'Place marker':'Lock placement'}</button>
-    <button type="button" onClick={()=>send({kind:'pass'})} disabled={!canUsePark}>Pass</button>
+    <button type="button" onClick={()=>send({kind:'pass'})} disabled={!canUsePark}><LocalizedText source="Pass"/></button>
     {!markers&&square!==null&&!canFit&&<small>Choose a clear footprint within the park.</small>}
    </div>}
   </div>
@@ -149,7 +151,7 @@ function PhaseControls({view:v,you,name,active,clock,send}:Props&{clock:number})
   return <div>
    <div className="either-pair"><Chip>{v.duelSeats?.map(name).join(' vs ')}</Chip><Chip>{study?'Study':select?'Choose two':'Reveal'} · Deal {d.dealNumber}</Chip></div>
    <p role="status" className="either-caption">{hint}</p>
-   {!!d.community.length&&<div className="either-shared" aria-label="Shared cards"><b>Shared cards</b>{d.community.map(card=><span key={card} aria-label={cardName(card)} role="img"><Face card={card}/></span>)}</div>}
+   {!!d.community.length&&<div className="either-shared" aria-label={_actionText("Shared cards")}><b><LocalizedText source="Shared cards"/></b>{d.community.map(card=><span key={card} aria-label={cardName(card)} role="img"><Face card={card}/></span>)}</div>}
    {(study||select)&&<div className="either-poker-grid" role="group" aria-label="Memory Poker grid">{d.cards.map((card,i)=>{
     const label=String.fromCharCode(65+i),face=study&&active?card:null
     return <button type="button" key={i} disabled={!allowed} aria-label={'Position '+label+(face===null?', face down':', '+cardName(face))} aria-pressed={select?chosen.includes(i):undefined}

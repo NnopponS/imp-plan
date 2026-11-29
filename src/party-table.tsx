@@ -1,3 +1,4 @@
+import {LocalizedText,localizedGameSearchText,useI18n as useActionI18n} from './i18n'
 import {PlayerPortrait} from './player-wardrobe'
 import {useEffect,useId,useLayoutEffect,useRef,useState,type ReactNode,type CSSProperties} from 'react'
 import {CardMark,GameDetailsDialog,GameRulePreview} from './game-details'
@@ -85,6 +86,8 @@ export function PartyMechanicPreview({game,variant,motionOff}:{game:Game;variant
 }
 type PartyTableProps={game:Game;settings:Settings;practice?:boolean;variant?:Variant;canChoose:boolean;online:boolean;motionOff?:boolean;error:string;choose:(game:Game)=>void;preview:()=>void}
 export function PartyTable({game,settings,practice,variant,canChoose,online,motionOff,error,choose,preview}:PartyTableProps){
+ const {text:_actionText,t,gameTitle}=useActionI18n()
+ const text=_actionText
  const row=forGame.get(game)
  const trigger=useRef<HTMLButtonElement>(null)
  const [open,setOpen]=useState(false)
@@ -94,18 +97,18 @@ export function PartyTable({game,settings,practice,variant,canChoose,online,moti
  useEffect(()=>{if(!online||!canChoose)setOpen(false)},[online,canChoose])
  const {min,max,fixtureSize}=seatRules({game,memoryPokerMode:variant==='episode'?'episode':undefined,auctionMode:variant==='hold'?'hold':undefined},practice)
  const seats=min===max?String(min):min+'–'+max
- const people=variant==='episode'||variant==='hold'?seats+' humans':fixtureSize&&max>2?'2 per board · up to '+max+' in a tournament':seats+' players'
- return <section className="party-table" aria-label="Current table" data-party-game={game} data-chapter={row?.season}>
+ const people=variant==='episode'||variant==='hold'?t('{count} humans',{count:seats}):fixtureSize&&max>2?t('2 per board · up to {count} in a tournament',{count:max}):t('{count} players',{count:seats})
+ return <section className="party-table" aria-label={_actionText("Current table")} data-party-game={game} data-chapter={row?.season}>
   <div className="party-cover" aria-hidden="true"><GameArt mode={game} motionOff={motionOff}/></div>
   <div className="party-ident" aria-live="polite" aria-atomic="true">
-   <p className="eyebrow">{row?'SEASON '+row.season:'FAN TABLE'}</p>
-   <h2>{titles[game]}</h2>
-   {!practice&&<p className="party-game-meta">{variant==='hold'?'Hold & release':variant==='episode'?'Episode-style duel':row?.genre}<span aria-hidden="true"> · </span>{people}</p>}
+   <p className="eyebrow">{row?t('Season {number}',{number:row.season}):t('Fan table')}</p>
+   <h2>{gameTitle(game)}</h2>
+   {!practice&&<p className="party-game-meta">{text(variant==='hold'?'Hold & release':variant==='episode'?'Episode-style duel':row?.genre??'')}<span aria-hidden="true"> · </span>{people}</p>}
   </div>
-  <div className="party-pick-actions" role="group" aria-label="Game tools">
-   <button type="button" aria-haspopup="dialog" ref={tableTrigger} onClick={()=>setSample(true)}><CardMark kind="inspect"/><span>Board preview</span></button>
-   <button type="button" aria-haspopup="dialog" onClick={e=>{e.currentTarget.focus({preventScroll:true});preview()}}><CardMark kind="rules"/><span>How to play</span></button>
-   {canChoose&&<button type="button" className="party-choose" aria-haspopup="dialog" ref={trigger} disabled={!online} onClick={()=>setOpen(true)}><PartyGlyph kind="cards"/><span>Change game</span></button>}
+  <div className="party-pick-actions" role="group" aria-label={_actionText("Game tools")}>
+   <button type="button" aria-haspopup="dialog" ref={tableTrigger} onClick={()=>setSample(true)}><CardMark kind="inspect"/><span><LocalizedText source="Board preview"/></span></button>
+   <button type="button" aria-haspopup="dialog" onClick={e=>{e.currentTarget.focus({preventScroll:true});preview()}}><CardMark kind="rules"/><span><LocalizedText source="How to play"/></span></button>
+   {canChoose&&<button type="button" className="party-choose" aria-haspopup="dialog" ref={trigger} disabled={!online} onClick={()=>setOpen(true)}><PartyGlyph kind="cards"/><span><LocalizedText source="Change game"/></span></button>}
   </div>
   {sample&&<GameDetailsDialog compact game={game} settings={settings} party={!practice} motionOff={motionOff} source={row?.sources[0]} context={row&&<GameVenue entry={row}/>}
    illustration={variant==='hold'?<TimingStill/>:variant==='episode'?<MemoryDuelStill/>:undefined}
@@ -115,6 +118,8 @@ export function PartyTable({game,settings,practice,variant,canChoose,online,moti
 }
 
 function PartyPicker({selected,settings,party,motionOff,choose,close,restore,error}:{selected:Game;settings:Settings;party:boolean;motionOff?:boolean;choose:(g:Game)=>void;close:()=>void;restore:()=>void;error:string}){
+ const {text:_actionText,t,gameTitle}=useActionI18n()
+ const text=_actionText
  const modal=useRef<HTMLDialogElement>(null)
  const search=useRef<HTMLInputElement>(null)
  const title=useId()
@@ -123,7 +128,7 @@ function PartyPicker({selected,settings,party,motionOff,choose,close,restore,err
  const [chapter,setChapter]=useState<number|null>(null)
  const [requested,setRequested]=useState<Game|null>(null)
  const needle=gameSearchKey(query)
- const results=gallery.filter(g=>(!chapter||g.season===chapter)&&gameSearchKey(`${titles[g.game]} ${g.title} ${g.genre} ${g.id}`).includes(needle))
+ const results=gallery.filter(g=>(!chapter||g.season===chapter)&&gameSearchKey(`${localizedGameSearchText(g.game)} ${g.title} ${g.genre} ${g.id}`).includes(needle))
  useLayoutEffect(()=>{
   const el=modal.current
   el?.showModal()
@@ -133,16 +138,16 @@ function PartyPicker({selected,settings,party,motionOff,choose,close,restore,err
  useEffect(()=>{if(requested&&requested===selected)close()},[requested,selected,close])
  return <dialog ref={modal} className="party-picker" aria-labelledby={title} onCancel={e=>{e.preventDefault();close()}}>
   <div className="party-picker-rail"><header className="party-picker-head">
-   <div><p className="eyebrow">THE GAME SHELF</p><h2 id={title}>Choose a game</h2></div>
-   <button type="button" onClick={close} aria-label="Close game picker">Close</button>
+   <div><p className="eyebrow"><LocalizedText source="THE GAME SHELF"/></p><h2 id={title}><LocalizedText source="Choose a game"/></h2></div>
+   <button type="button" onClick={close} aria-label={_actionText("Close game picker")}><LocalizedText source="Close"/></button>
   </header>
   <div className="party-picker-tools">
-   <input type="search" ref={search} value={query} onChange={e=>setQuery(e.target.value)} aria-label="Find a game" placeholder="Find a game or genre" onKeyDown={e=>{if(e.key==='Escape'){e.preventDefault();close()}}}/>
-   <div className="party-chapters" aria-label="Filter by season" role="group">
-    <button type="button" aria-pressed={chapter===null} onClick={()=>setChapter(null)}>All</button>
-    {seasons.map(s=><button type="button" key={s.id} aria-pressed={chapter===s.id} onClick={()=>setChapter(s.id)}>Season {s.id}</button>)}
+   <input type="search" ref={search} value={query} onChange={e=>setQuery(e.target.value)} aria-label={_actionText("Find a game")} placeholder={_actionText("Find a game or genre")} onKeyDown={e=>{if(e.key==='Escape'){e.preventDefault();close()}}}/>
+   <div className="party-chapters" aria-label={_actionText("Filter by season")} role="group">
+    <button type="button" aria-pressed={chapter===null} onClick={()=>setChapter(null)}><LocalizedText source="All"/></button>
+    {seasons.map(s=><button type="button" key={s.id} aria-pressed={chapter===s.id} onClick={()=>setChapter(s.id)}>{t("Season {number}",{number:s.id})}</button>)}
    </div>
-   <p className="party-results" role="status">{results.length===0?'No games match.':results.length+' '+(results.length===1?'game':'games')}</p>
+   <p className="party-results" role="status">{results.length===0?t('No games match.'):t('{count} games',{count:results.length})}</p>
    {requested&&error&&selected!==requested&&<p className="error" role="alert">{error}</p>}
   </div></div>
   <ul className="party-cards">
@@ -156,6 +161,7 @@ function PartyPicker({selected,settings,party,motionOff,choose,close,restore,err
 }
 
 function PartyChoiceCard({row,current,settings,party,motionOff,select}:{row:typeof gallery[number];current:boolean;settings?:Settings;party:boolean;motionOff?:boolean;select:()=>void}){
+ const {text:_actionText,t,gameTitle}=useActionI18n()
  const [sheet,setSheet]=useState<'cover'|'details'|null>(null)
  const card=useRef<HTMLButtonElement>(null)
  const details=useRef<HTMLButtonElement>(null)
@@ -165,10 +171,10 @@ function PartyChoiceCard({row,current,settings,party,motionOff,select}:{row:type
   <button {...press} type="button" className="party-card-pick" data-game-choice={row.game} ref={card} aria-pressed={current}>
    <GameArt mode={row.game} motionOff={motionOff}/>
    <span className="party-card-caption">
-    <strong>{titles[row.game]}</strong><span className="party-card-stamp" aria-label={current?'At the table':'Season '+row.season}>{current?<PartyGlyph kind="check"/>:['','Ⅰ','Ⅱ','Ⅲ'][row.season]}</span>
+    <strong>{gameTitle(row.game)}</strong><span className="party-card-stamp" aria-label={current?t('At the table'):t('Season {number}',{number:row.season})}>{current?<PartyGlyph kind="check"/>:['','Ⅰ','Ⅱ','Ⅲ'][row.season]}</span>
    </span>
   </button>
-  <div className="party-card-links"><button type="button" className="game-details-trigger" ref={details} onClick={()=>setSheet('details')} aria-label={'Details for '+titles[row.game]} title="Details" aria-haspopup="dialog"><CardMark kind="inspect"/></button></div>
+  <div className="party-card-links"><button type="button" className="game-details-trigger" ref={details} onClick={()=>setSheet('details')} aria-label={t('Details for {game}',{game:gameTitle(row.game)})} title={_actionText("Details")} aria-haspopup="dialog"><CardMark kind="inspect"/></button></div>
   {sheet&&<GameDetailsDialog game={row.game} settings={settings} party={party} motionOff={motionOff} source={row.sources[0]} context={<GameVenue entry={row}/>}
    compact={sheet==='cover'} action={{verb:'Choose',run:()=>{close();select()}}} close={close}
    restore={()=> (sheet==='cover'?card:details).current?.focus({preventScroll:true})}/>}
@@ -176,11 +182,12 @@ function PartyChoiceCard({row,current,settings,party,motionOff,select}:{row:type
 }
 
 export function PartyRoster({snap,capacity,canRemove,online,remove}:{snap:Snapshot;capacity:number;canRemove:boolean;online:boolean;remove:(id:string)=>void}){
+ const {t,text}=useActionI18n()
  const heading=useId()
  const vacant=Math.max(0,capacity-snap.seats.length)
  const occupied=snap.seats.filter(seat=>!seat.bot).length
  return <section className="panel roster party-roster" aria-labelledby={heading}>
-  <header><div><p className="eyebrow">THE ROSTER</p><h2 id={heading}>Seats</h2></div><strong className="party-count">{snap.seats.length}/{capacity}<span className="sr"> occupied</span></strong></header>
+  <header><div><p className="eyebrow"><LocalizedText source="THE ROSTER"/></p><h2 id={heading}><LocalizedText source="Seats"/></h2></div><strong className="party-count">{snap.seats.length}/{capacity}<span className="sr"> <LocalizedText source="occupied"/></span></strong></header>
   <div className="party-seating-marks" aria-hidden="true">{Array.from({length:capacity},(_,i)=>{
    const seat=snap.seats[i]
    return <span key={i} data-seat-marker={seat?(seat.bot?'bot':!seat.online?'offline':seat.ready?'ready':'waiting'):'open'} />
@@ -192,19 +199,20 @@ export function PartyRoster({snap,capacity,canRemove,online,remove}:{snap:Snapsh
     const label=!s.online?'Offline':s.bot?(s.ready?'Bot ready':'Bot'):s.ready?'Ready':'Not ready'
     return <li key={s.id} className="seat party-seat" data-seat-state={state} data-seat-look={s.appearance}>
      <span className="avatar">{s.appearance===undefined?<PartyGlyph kind={isHost?'host':s.bot?'bot':'person'}/>:<PlayerPortrait look={s.appearance} decorative/>}</span>
-     <div><strong>{s.name}</strong><small>{isHost?'Host · ':''}Seat {i+1}{s.id===snap.you?' · You':''}</small></div>
-     <span className="party-seat-status">{label}</span>
-     {canRemove&&!isHost&&<button type="button" disabled={!online} aria-label={'Remove '+s.name+' from seat '+(i+1)} onClick={()=>remove(s.id)}>×</button>}
+     <div><strong>{s.name}</strong><small>{isHost?t('Host')+' · ':''}{t('Seat {number}',{number:i+1})}{s.id===snap.you?' · '+t('You'):''}</small></div>
+     <span className="party-seat-status">{text(label)}</span>
+     {canRemove&&!isHost&&<button type="button" disabled={!online} aria-label={t('Remove {name} from seat {number}',{name:s.name,number:i+1})} onClick={()=>remove(s.id)}>×</button>}
     </li>
    })}
   </ul>
-  <p className="party-open-seats"><PartyGlyph kind="open"/> {vacant?vacant+' open '+(vacant===1?'seat':'seats'):'Table full'} <span>· {occupied} {occupied===1?'human':'humans'}{snap.seats.length>occupied?' · '+(snap.seats.length-occupied)+' '+(snap.seats.length-occupied===1?'bot':'bots'):''}</span></p>
+  <p className="party-open-seats"><PartyGlyph kind="open"/> {vacant?t('{count} open seats',{count:vacant}):t('Table full')} <span>· {t('{count} humans',{count:occupied})}{snap.seats.length>occupied?' · '+t('{count} bots',{count:snap.seats.length-occupied}):''}</span></p>
  </section>
 }
 
 export function PartyActionBar({note,children}:{note?:string;children:ReactNode}){
+ const {text:_actionText,t}=useActionI18n()
  const status=useId()
- return <div className="party-action-bar" role="group" aria-label="Match actions" aria-describedby={note?status:undefined}>
+ return <div className="party-action-bar" role="group" aria-label={_actionText("Match actions")} aria-describedby={note?status:undefined}>
   <div className="party-main-actions">{children}</div>
   {note&&<p id={status} role="status" aria-atomic="true">{note}</p>}
  </div>

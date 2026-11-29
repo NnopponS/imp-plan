@@ -1,3 +1,4 @@
+import {LocalizedText} from './i18n'
 import {SeatFigure} from './seat-figure'
 import {useEffect,useRef,useState} from 'react'
 import {base} from './brand'
@@ -68,7 +69,7 @@ export function RemoveOneBoard({snap,active,submit,name,resumeDiscardFocus}:{sna
  const privateLabel=sealed?'Your cards are face down until the reveal.':game.hand.length?'Only you can see these cards.':'Waiting for the table.'
  return <section className="remove-one" aria-label="Remove One table">
   <header className="remove-register">
-   <strong>Round {game.round} {game.round>8?'· Tiebreak':'/ 8'}</strong>
+   <strong><LocalizedText source="Round"/> {game.round} {game.round>8?'· Tiebreak':'/ 8'}</strong>
    <div>{!game.done&&<span>{game.submitted}/{game.seats.length} sealed</span>}<RoundClock snap={snap}/></div>
   </header>
   <div className="remove-workbench">
@@ -98,7 +99,7 @@ export function RemoveOneBoard({snap,active,submit,name,resumeDiscardFocus}:{sna
        </button>)}
      </div>
     </>}
-    {reveal&&<p role="status" className="remove-result">Round {reveal.round}: {reveal.winner?name(reveal.winner)+' wins 2 chips':'no unique card'}.</p>}
+    {reveal&&<p role="status" className="remove-result"><LocalizedText source="Round"/> {reveal.round}: {reveal.winner?name(reveal.winner)+' wins 2 chips':'no unique card'}.</p>}
    </div>
   </div>
  </section>

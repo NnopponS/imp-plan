@@ -1,3 +1,4 @@
+import {LocalizedText} from './i18n'
 import {useEffect,useId,useRef,useState} from 'react'
 import {base} from './brand'
 import {hiddenNouns,type HiddenAction,type HiddenView} from './hidden-word'
@@ -59,7 +60,7 @@ function GuessDesk({view:v,enabled,submit}:{view:HiddenView;enabled:boolean;subm
    {mine.bonusAvailable?<button type="button" className="hw-quiet" disabled={!enabled} aria-pressed={bonus}
     onClick={()=>{setBonus(!bonus);setField(bonus?'first':'second')}}>{bonus?'Remove bonus answer':'Use a bonus seal'}</button>:
     <span className="hw-note">{mine.seals?'Bonus already used for this word.':'No bonus seals left.'}</span>}
-   <button type="button" className="hw-quiet" disabled={!enabled} onClick={()=>submit({kind:'guess',words:[]})}>Pass</button>
+   <button type="button" className="hw-quiet" disabled={!enabled} onClick={()=>submit({kind:'guess',words:[]})}><LocalizedText source="Pass"/></button>
    <button type="submit" className="hw-primary" disabled={!signing||!enabled}>Seal {bonus?'two answers':'answer'}</button>
   </div>
  </form>
@@ -82,7 +83,7 @@ function FolioDesk({v,you,name,enabled,send}:{v:HiddenView;you:string;name:Props
   <h4>{v.standings.filter(p=>p.rank===1).length>1?'Shared lead':name(v.standings[0].seat)+' wins'}</h4>
   <p className="hw-note">Both setter rotations are complete. Open the word history to review the answers.</p>
  </div>
- if(!mine)return <p className="hw-note">Watching this table.</p>
+ if(!mine)return <p className="hw-note"><LocalizedText source="Watching this table."/></p>
  if(v.phase==='choose')return mine.locked?<div className="hw-sealed" role="status">
   <span className="hw-index">Private envelope sealed</span><h4>{mine.chosen}</h4><p className="hw-note">Waiting for the other seats.</p>
  </div>:<div>
@@ -125,7 +126,7 @@ export function HiddenWordBoard({view:v,you,name,active,hostNow,receivedAt,send}
    <img src={base+'art/hidden-word-stage.svg'} alt="" decoding="async" width={1200} height={390}/>
    <div className="hw-header-copy"><span className="hw-index">Lexical observatory <i> / </i> {hasCase?'Case '+index((v.round-1)*v.order.length+v.slot+1):'Hidden Word'}</span>
     <h3>{phases[v.phase]}</h3>
-    <span>Round {v.round} / 2{v.round===2?' · Double points':''}{hasCase?' · Stage '+v.stage+' / 3':''}</span>
+    <span><LocalizedText source="Round"/> {v.round} / 2{v.round===2?' · Double points':''}{hasCase?' · Stage '+v.stage+' / 3':''}</span>
    </div>
    {seconds!==null&&<span className="hw-countdown" role="timer" aria-label={(v.phase==='review'?'Review ends in ':'Stage clock ends in ')+seconds+' seconds'}>{seconds}<small>s</small></span>}
   </header>
@@ -142,10 +143,10 @@ export function HiddenWordBoard({view:v,you,name,active,hostNow,receivedAt,send}
     <FolioDesk key={v.step} v={v} you={you} name={name} enabled={active&&seconds!==null&&seconds>0} send={send}/>
    </div>
    <aside className="hw-ledger" aria-label="Hidden Word standings">
-    <span className="hw-index">Public register</span><h4>Standings</h4>
+    <span className="hw-index">Public register</span><h4><LocalizedText source="Standings"/></h4>
     <ol>{v.standings.map(r=><li key={r.seat} data-current={r.seat===v.setter||undefined}>
      <span className="hw-rank" aria-label={'Rank '+r.rank}>{index(r.rank)}</span><span>{name(r.seat)}{r.seat===you?' (you)':''}</span>
-     <strong>{r.points}<small> pts</small></strong>
+     <strong>{r.points}<small> <LocalizedText source="pts"/></small></strong>
     </li>)}</ol>
     {v.mine&&<p className="hw-seals"><span aria-hidden="true">◇</span> {v.mine.seals} {v.mine.seals===1?'bonus seal':'bonus seals'} left<span className="sr"> for your seat</span></p>}
     {v.history.length>0&&<details className="hw-history">

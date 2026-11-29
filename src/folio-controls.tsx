@@ -1,3 +1,4 @@
+import {LocalizedText,useI18n as useActionI18n} from './i18n'
 import {useRef,useState,type ReactNode} from 'react'
 import {base,seasons,seasonHref} from './brand'
 import type {GameVenueKind} from './game-venues'
@@ -37,7 +38,8 @@ function ChapterSeal({season}:{season:number}){
  </svg>
 }
 export function ChapterBookmarks({selected}:{selected?:number}){
- return <nav className="topright season-nav chapter-bookmarks" aria-label="Seasons">{seasons.map(chapter=><a className="chapter-bookmark" href={seasonHref(chapter.id)} key={chapter.id} aria-label={'Season '+chapter.id} aria-current={selected===chapter.id?'page':undefined} data-chapter={chapter.id}><ChapterSeal season={chapter.id}/><span>{chapter.title}</span></a>)}</nav>
+ const {text:_actionText,href}=useActionI18n()
+ return <nav className="topright season-nav chapter-bookmarks" aria-label={_actionText("Seasons")}>{seasons.map(chapter=><a className="chapter-bookmark" href={href(seasonHref(chapter.id))} key={chapter.id} aria-label={_actionText('Season {number}',{number:chapter.id})} aria-current={selected===chapter.id?'page':undefined} data-chapter={chapter.id}><ChapterSeal season={chapter.id}/><span>{chapter.title}</span></a>)}</nav>
 }
 
 export const venueBins:{id:Mark;name:string;groups:GameVenueKind[]}[]=[
@@ -54,29 +56,30 @@ export function useGalleryFilters(){
  return useState<GalleryFilters>({query:'',season:0})
 }
 export function GalleryDiscovery({selected,filters,change,kinds}:{selected?:number;filters:GalleryFilters;change:(next:GalleryFilters)=>void;kinds:ReadonlySet<GameVenueKind>}){
+ const {text:_actionText,href}=useActionI18n()
  const search=useRef<HTMLInputElement>(null)
  const [open,setOpen]=useState(false)
  const count=Number(!!filters.season)+Number(!!filters.venue)
  const hasFilters=!!filters.query||count>0
- return <div className="gallery-browser" role="search" aria-label="Game library">
+ return <div className="gallery-browser" role="search" aria-label={_actionText("Game library")}>
   <div className="gallery-search-row">
    <label className="gallery-search-field">
-    <span className="sr">Find playable games</span><FolioMark kind="search"/>
-    <input ref={search} id="gallery-search" type="search" value={filters.query} onChange={event=>change({...filters,query:event.target.value})} placeholder="Search games" />
+    <span className="sr"><LocalizedText source="Find playable games"/></span><FolioMark kind="search"/>
+    <input ref={search} id="gallery-search" type="search" value={filters.query} onChange={event=>change({...filters,query:event.target.value})} placeholder={_actionText("Search games")} />
    </label>
-   <button className="gallery-filters-toggle" type="button" aria-expanded={open} aria-controls="gallery-filters" onClick={()=>setOpen(value=>!value)}><FolioMark kind="venue"/><span>Filters</span>{count>0&&<small aria-label={count+' active'}>{count}</small>}</button>
-   <a className="gallery-guides" href={base+'games/'} aria-label="Game guides" title="Game guides"><FolioMark kind="folio"/><span>Game guides</span></a>
+   <button className="gallery-filters-toggle" type="button" aria-expanded={open} aria-controls="gallery-filters" onClick={()=>setOpen(value=>!value)}><FolioMark kind="venue"/><span><LocalizedText source="Filters"/></span>{count>0&&<small aria-label={_actionText('{count} active',{count})}>{count}</small>}</button>
+   <a className="gallery-guides" href={href(base+'games/')} aria-label={_actionText("Game guides")} title={_actionText("Game guides")}><FolioMark kind="folio"/><span><LocalizedText source="Game guides"/></span></a>
   </div>
   <div id="gallery-filters" className="gallery-filter-panel" hidden={!open}>
-   {!selected&&<div className="gallery-filter-group" role="group" aria-label="Season filters">
-    <button type="button" aria-pressed={filters.season===0} onClick={()=>change({...filters,season:0})}>All seasons</button>
-    {seasons.map(chapter=><button type="button" key={chapter.id} aria-pressed={filters.season===chapter.id} onClick={()=>change({...filters,season:chapter.id})}>Season {chapter.id}</button>)}
+   {!selected&&<div className="gallery-filter-group" role="group" aria-label={_actionText("Season filters")}>
+    <button type="button" aria-pressed={filters.season===0} onClick={()=>change({...filters,season:0})}><LocalizedText source="All seasons"/></button>
+    {seasons.map(chapter=><button type="button" key={chapter.id} aria-pressed={filters.season===chapter.id} onClick={()=>change({...filters,season:chapter.id})}>{_actionText('Season {number}',{number:chapter.id})}</button>)}
    </div>}
-   <div className="gallery-filter-group" role="group" aria-label="Venue filters">
+   <div className="gallery-filter-group" role="group" aria-label={_actionText("Venue filters")}>
     {venueBins.filter(bin=>bin.groups.some(kind=>kinds.has(kind))||filters.venue===bin.id).map(bin=>
-     <button type="button" key={bin.id} aria-pressed={filters.venue===bin.id} onClick={()=>change({...filters,venue:filters.venue===bin.id?undefined:bin.id})}><FolioMark kind={bin.id}/>{bin.name}</button>)}
+     <button type="button" key={bin.id} aria-pressed={filters.venue===bin.id} onClick={()=>change({...filters,venue:filters.venue===bin.id?undefined:bin.id})}><FolioMark kind={bin.id}/>{_actionText(bin.name)}</button>)}
    </div>
-   {hasFilters&&<button type="button" className="gallery-clear-filters" onClick={()=>{change({query:'',season:0});search.current?.focus()}}>Clear filters</button>}
+   {hasFilters&&<button type="button" className="gallery-clear-filters" onClick={()=>{change({query:'',season:0});search.current?.focus()}}><LocalizedText source="Clear filters"/></button>}
   </div>
  </div>
 }

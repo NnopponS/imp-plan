@@ -1,3 +1,4 @@
+import {LocalizedText} from './i18n'
 import {useEffect,useId,useMemo,useRef,useState} from 'react'
 import {ArrowTile,IslandMap} from './treasure-island-map'
 import {islandArrows,islandCellName,islandDirections,islandRounds,islandRoute,type Direction,type IslandAction,type IslandPiece,type IslandView} from './treasure-island'
@@ -60,17 +61,17 @@ export function TreasureIslandBoard({view:v,you,name,active,hostNow,receivedAt,p
       <div className="island-sidehead"><h3>Your purse</h3><strong>{v.mine?.chips??0} chips</strong></div>
       <div className="island-cabinet" aria-label="Your arrows">{arrows?.map(a=><span key={a.id} title={islandArrows[a.shape].name}><ArrowTile shape={a.shape}/><span>{islandArrows[a.shape].name}</span></span>)}</div>
       {sealed?<p role="status">Your {v.mine?.bid===0?'pass':`${v.mine?.bid}-chip bid`} is sealed.</p>:!preview&&v.mine&&<div className="island-bid">
-       <label htmlFor={bidId}>Bid amount</label><div className="island-stepper">
+       <label htmlFor={bidId}><LocalizedText source="Bid amount"/></label><div className="island-stepper">
         <button type="button" aria-label="Lower your bid" disabled={!open||bid<=1} onClick={()=>setAmount(bid-1)}>−</button>
         <input id={bidId} type="number" min={v.mine.chips===0?0:1} max={v.mine.chips} value={bid} disabled={!open||!v.mine.chips} onChange={e=>setAmount(Math.max(1,Math.min(v.mine!.chips,Math.floor(Number(e.target.value)||1))))}/>
         <button type="button" aria-label="Raise your bid" disabled={!open||bid>=v.mine.chips} onClick={()=>setAmount(bid+1)}>+</button></div>
-       <div className="island-cta"><button className="primary" type="button" disabled={!open||bid<1} onClick={()=>submit({kind:'bid',amount:bid})}>Seal bid</button><button type="button" disabled={!open} onClick={()=>submit({kind:'bid',amount:0})}>Pass lot</button></div>
+       <div className="island-cta"><button className="primary" type="button" disabled={!open||bid<1} onClick={()=>submit({kind:'bid',amount:bid})}><LocalizedText source="Seal bid"/></button><button type="button" disabled={!open} onClick={()=>submit({kind:'bid',amount:0})}><LocalizedText source="Pass lot"/></button></div>
       </div>}
      </div>
     </>}
     {v.phase==='explore'&&<>
      <div className="island-private">
-      <div className="island-sidehead"><h3>Your route</h3><span>{route.length} of {arrows?.length??0} arrows laid</span></div>
+      <div className="island-sidehead"><h3><LocalizedText source="Your route"/></h3><span>{route.length} of {arrows?.length??0} arrows laid</span></div>
       <p>Choose an arrow, then the direction of its first step. The chart outlines your endpoint.</p>
       <div className="island-cabinet" aria-label="Your arrows">
        {arrows?.map(a=><button key={a.id} type="button" aria-pressed={selected?.id===a.id&&!route.some(p=>p.arrow===a.id)} aria-label={islandArrows[a.shape].name+' arrow '+a.id} disabled={!open||route.some(p=>p.arrow===a.id)} onClick={()=>setPicked(a.id)}><ArrowTile shape={a.shape}/><span>{islandArrows[a.shape].name}</span></button>)}
@@ -80,9 +81,9 @@ export function TreasureIslandBoard({view:v,you,name,active,hostNow,receivedAt,p
       </div>}
       <p className="island-endpoint" aria-live="polite">{sealed?(v.mine?.route?.length?`Route to ${islandCellName(v.mine.route.at(-1)!)} sealed.`:'Your pass is sealed.'):route.length?`Dig at ${islandCellName(cells.at(-1)!)}.`:'Start at landing point E5.'}</p>
       {!sealed&&!preview&&<div className="island-cta">
-       <button type="button" className="primary" disabled={!open||!route.length} onClick={()=>submit({kind:'sail',route})}>Seal route</button>
-       <button type="button" disabled={!open||!route.length} onClick={()=>{setRoute(route.slice(0,-1));setPicked(null)}}>Undo arrow</button>
-       <button type="button" disabled={!open} onClick={()=>submit({kind:'sail',route:[]})}>Pass dig</button>
+       <button type="button" className="primary" disabled={!open||!route.length} onClick={()=>submit({kind:'sail',route})}><LocalizedText source="Seal route"/></button>
+       <button type="button" disabled={!open||!route.length} onClick={()=>{setRoute(route.slice(0,-1));setPicked(null)}}><LocalizedText source="Undo arrow"/></button>
+       <button type="button" disabled={!open} onClick={()=>submit({kind:'sail',route:[]})}><LocalizedText source="Pass dig"/></button>
       </div>}
      </div>
     </>}
@@ -94,7 +95,7 @@ export function TreasureIslandBoard({view:v,you,name,active,hostNow,receivedAt,p
     </section>}
     {!result&&<p className="island-seals" role="status">{v.table.filter(s=>s.sealed).length} of {v.seatCount} sealed{preview?' · example only':''}</p>}
     {(v.phase==='explore'||result)&&<section className="island-private island-notebook" aria-label="Your private notebook">
-     <h3>Private notebook</h3>
+     <h3><LocalizedText source="Private notebook"/></h3>
      {v.mine?.digs.length?<ol>{[...v.mine.digs].reverse().map(d=><li key={d.round}>
       <strong>#{d.round}{d.endpoint===null?' · Pass':' · '+islandCellName(d.endpoint)}</strong>
       <span>{d.kind==='clue'?`Cache · ${d.clue!.distance} grid steps away · ${d.clue!.rowParity} row`:d.kind==='sand'?'No cache':d.kind==='treasure'?'Treasure recovered':'No dig'}</span>

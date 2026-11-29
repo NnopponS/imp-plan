@@ -1,3 +1,4 @@
+import {LocalizedText,useI18n as useActionI18n} from './i18n'
 import {useEffect,useState} from 'react'
 import {gemKinds,gemRules,type GemAction,type GemMarketView} from './gem-market'
 import {GemCard,gemCardLabel} from './gem-market-art'
@@ -12,6 +13,7 @@ function Clock({deadline,hostNow,receivedAt,preview}:{deadline:number;hostNow:nu
  return <time className="gem-clock" aria-label={sec+' seconds left'}>{Math.floor(sec/60)}:{String(sec%60).padStart(2,'0')}</time>
 }
 export function GemMarketBoard({view:v,you,name,active=true,preview,hostNow=0,receivedAt=0,submit}:Props){
+ const {text:_actionText}=useActionI18n()
  const n=v.seats.length,m=v.mine,self=v.seats.indexOf(you),buy=[n,n+1,n+2],live=active&&!preview
  const [choice,setChoice]=useState<{step:number;slot:number;mode:'swap'|'peek'}|null>(null)
  const [peekStep,setPeekStep]=useState(-1)
@@ -36,7 +38,7 @@ export function GemMarketBoard({view:v,you,name,active=true,preview,hostNow=0,re
    {isTrade&&<span className="gem-pass" data-direction={v.pass===2?'reverse':'forward'}>{v.pass===1?'Forward pass →':'← Reverse pass'}</span>}
   </header>
 
-  {v.final&&<section className="gem-fin" aria-label="Final standings">
+  {v.final&&<section className="gem-fin" aria-label={_actionText("Final standings")}>
    <h3>{name(v.final[0].seat)} wins</h3>
    <p>Personal total × secret friend’s total. Ties favor higher personal totals, then the earlier final reverse-pass turn.</p>
    <ol>{v.final.map((r,i)=><li key={r.seat}><b>{i+1}</b><span><strong>{name(r.seat)}</strong><small>{signed(r.ownScore)} × ({signed(r.buddyScore)}) with {name(r.buddy)} · {r.award} reward {r.award===1?'Piece':'Pieces'}</small></span><output>{signed(r.total)}</output></li>)}</ol>
@@ -93,7 +95,7 @@ export function GemMarketBoard({view:v,you,name,active=true,preview,hostNow=0,re
   </div>
 
   {v.reveal&&<section className="gem-round-ledger" aria-label="Round ledger">
-   <h3>Round {v.round} ledger</h3>
+   <h3><LocalizedText source="Round"/> {v.round} ledger</h3>
    <p>{v.phase==='finished'?'All three rounds are complete.':'The next round opens with '+name(v.seats[v.reveal.nextLeader])+'.'}</p>
    <ul>{v.reveal.lines.map(row=><li key={row.seat}><b>{name(row.seat)}</b><span>{gemCardLabel(row.card)} · {row.matches?'×'+row.matches+' buyers':row.sale<0?'bomb debit':'no demand'}{row.bonus?' · +'+row.bonus+' from taken bombs':''}{row.diamondPiece?' · +1 Piece':''}</span><output>{signed(row.delta)}</output></li>)}</ul>
   </section>}

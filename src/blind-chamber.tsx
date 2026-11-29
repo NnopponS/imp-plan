@@ -1,3 +1,4 @@
+import {LocalizedText,useI18n as useActionI18n} from './i18n'
 import {useState} from 'react'
 import type {GameView,BlindCover} from './engine'
 import {blindCoverIds} from './engine'
@@ -22,11 +23,12 @@ export function InlaidStone({cover,side}:{cover:BlindCover;side?:0|1}){
 }
 
 export function CoverTray({choice,setChoice,disabled}:{choice:BlindCover|null;setChoice:(v:BlindCover|null)=>void;disabled:boolean}){
- return <div className="stone-tray" role="group" aria-label="Stone covers">
-  <div className="tray-label"><strong>Choose a cover</strong><span>Side stays hidden</span></div>
+ const {text:_actionText,t}=useActionI18n()
+ return <div className="stone-tray" role="group" aria-label={_actionText("Stone covers")}>
+  <div className="tray-label"><strong><LocalizedText source="Choose a cover"/></strong><span><LocalizedText source="Side stays hidden"/></span></div>
   <div className="tray-covers">
-   {blindCoverIds.map(cover=><button key={cover} type="button" title={coverNames[cover]} aria-label={coverNames[cover]+' cover'} aria-pressed={choice===cover} disabled={disabled} onClick={()=>setChoice(cover)}><InlaidStone cover={cover}/></button>)}
-   <button type="button" className="auto-cover" aria-label="Automatic cover" aria-pressed={choice===null} disabled={disabled} onClick={()=>setChoice(null)}>Auto</button>
+   {blindCoverIds.map(cover=><button key={cover} type="button" title={_actionText(coverNames[cover])} aria-label={t('{color} cover',{color:_actionText(coverNames[cover])})} aria-pressed={choice===cover} disabled={disabled} onClick={()=>setChoice(cover)}><InlaidStone cover={cover}/></button>)}
+   <button type="button" className="auto-cover" aria-label={_actionText("Automatic cover")} aria-pressed={choice===null} disabled={disabled} onClick={()=>setChoice(null)}><LocalizedText source="Auto"/></button>
   </div>
  </div>
 }
@@ -38,11 +40,12 @@ function SceneArt({intro=false}:{intro?:boolean}){
  </div>
 }
 export function ChamberEntrance(){
+ const {text:_actionText,t}=useActionI18n()
  const [skip,setSkip]=useState(false)
  if(skip)return null
- return <section className="chamber-opening" aria-label="Secret Chamber">
+ return <section className="chamber-opening" aria-label={_actionText("Secret Chamber")}>
   <SceneArt intro/>
-  <div className="chamber-opening-label"><strong>Secret Chamber</strong><button type="button" onClick={e=>{e.currentTarget.closest('dialog')?.querySelector<HTMLButtonElement>('[data-chamber-next]')?.focus();setSkip(true)}}>Skip entrance</button></div>
+  <div className="chamber-opening-label"><strong><LocalizedText source="Secret Chamber"/></strong><button type="button" onClick={e=>{e.currentTarget.closest('dialog')?.querySelector<HTMLButtonElement>('[data-chamber-next]')?.focus();setSkip(true)}}><LocalizedText source="Skip entrance"/></button></div>
  </section>
 }
 export function ChamberScene({game,practice=false}:{game:GameView;practice?:boolean}){

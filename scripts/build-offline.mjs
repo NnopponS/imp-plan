@@ -1,9 +1,10 @@
 import {createHash} from 'node:crypto'
 import {readFileSync,readdirSync,writeFileSync} from 'node:fs'
+import {appPaths} from './site-data.mjs'
 
 const dist=new URL('../dist/',import.meta.url)
 const sha256=(bytes,encoding)=>createHash('sha256').update(bytes).digest(encoding)
-const pages=['index.html',...[1,2,3].map(n=>'season/'+n+'/index.html')]
+const pages=appPaths.map(path=>path+'index.html')
 function files(dir){
  return readdirSync(new URL(dir+'/',dist),{withFileTypes:true}).flatMap(item=>{
   const path=dir+'/'+item.name

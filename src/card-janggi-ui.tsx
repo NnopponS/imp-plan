@@ -1,3 +1,4 @@
+import {LocalizedText} from './i18n'
 import {useEffect,useRef,useState,type KeyboardEvent} from 'react'
 import {formatMatchTime} from './match-limit'
 import {janggiCardInfo,janggiCards,janggiCells,janggiFiles,janggiHomes,janggiSquare,type JanggiAction,type JanggiCard,type JanggiSide,type JanggiView} from './card-janggi'
@@ -68,7 +69,7 @@ function OrderEditor({count,opening,active,submit}:{count:number;opening:boolean
   </div>
   <div className="janggi-inspect"><JanggiDiagram card={inspect}/><span><strong>{info.name}</strong><small>{info.move}</small></span></div>
   <div className="janggi-order-action">
-   <button type="button" className="janggi-reset" disabled={!active||!draft.length} onClick={()=>setDraft([])}>Clear</button>
+   <button type="button" className="janggi-reset" disabled={!active||!draft.length} onClick={()=>setDraft([])}><LocalizedText source="Clear"/></button>
    <button type="button" className="primary" disabled={!active||draft.length!==count}
     onClick={()=>submit({type:'seal',cards:draft})}>Seal card order</button>
   </div>
@@ -159,7 +160,7 @@ export function CardJanggiBoard(props:Props){
  return <section className="janggi" aria-label="Card Janggi table" data-janggi-phase={v.phase} data-janggi-starter={v.starter} data-janggi-control={selfMove?'self':v.controller?'rival':'none'} data-layout-first={layout||undefined}>
   <header className="janggi-head">
    <div className="janggi-title">
-    <span>ROUND {v.round} OF 3 · FIRST TO TWO</span>
+    <span><LocalizedText source="ROUND"/> {v.round} OF 3 · FIRST TO TWO</span>
     <h2 aria-live="polite">{instruction}</h2>{detail&&<p>{detail}</p>}
    </div>
    <PhaseClock {...props}/>

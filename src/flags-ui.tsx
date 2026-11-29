@@ -1,3 +1,4 @@
+import {useI18n as useActionI18n} from './i18n'
 import {useEffect,useRef,useState,type KeyboardEvent} from 'react'
 import type {FlagsView} from './flags'
 import {AtlasField,AtlasPin} from './flags-figures'
@@ -56,6 +57,7 @@ function position(e:KeyboardEvent<HTMLButtonElement>,elems:(HTMLButtonElement|nu
  e.preventDefault();elems[Math.max(0,Math.min(j,elems.length-1))]?.focus()
 }
 export function FlagsBoard({view:v,hostNow,you,names,active=true,send}:Props){
+ const {text:_actionText}=useActionI18n()
  const [patterns,setPatterns]=useState(false),[symbolsOnly,setSymbolsOnly]=useState(false),[draft,setDraft]=useState<number[]>([]),[nameAt,setNameAt]=useState(0)
  const [posting,setPosting]=useState(false),lock=useRef(false),cooldown=useRef<number|undefined>(undefined)
  const ref=useRef<Array<HTMLButtonElement|null>>([]),left=useClock(v.deadline,hostNow)
@@ -93,7 +95,7 @@ export function FlagsBoard({view:v,hostNow,you,names,active=true,send}:Props){
   <div className="fa-sheet">
    {done&&<div className="fa-summary"><span className="fa-section-label">Filed dispatch</span><h4>{v.players===1?'Practice complete':v.leaders.length>1?'Shared lead':v.leaders.length===1?who(v.leaders[0])+' wins':'Field report'}</h4>
     {v.leaders.length>1&&<p>{v.leaders.map(who).join(' · ')}</p>}
-    <ul className="fa-ledger" aria-label="Final scores">{(v.results??[]).map(r=><li key={r.seat}><span><b>{who(r.seat)}</b><small>{r.hits} hits · {r.misses} wrong · {r.elapsed===null?'No seal':(r.elapsed/1000).toFixed(1)+'s'}</small></span><strong>{point(r.points)}</strong></li>)}</ul></div>}
+    <ul className="fa-ledger" aria-label={_actionText("Final scores")}>{(v.results??[]).map(r=><li key={r.seat}><span><b>{who(r.seat)}</b><small>{r.hits} hits · {r.misses} wrong · {r.elapsed===null?'No seal':(r.elapsed/1000).toFixed(1)+'s'}</small></span><strong>{point(r.points)}</strong></li>)}</ul></div>}
    <div className="fa-bar"><p>{studyClosed?'Study time is over. The answer rack opens when the host is ready.':v.phase==='study'?'Remember the twelve flags and their names.':done?'Outlined flags belong to the original register.':locked?'Your dispatch is locked. The key opens after everyone finishes.':!active?'Viewing only.':matching?'Select a name, then its flag.':'Mark up to twelve flags from the register.'}</p>
     {!studyClosed&&<div className="fa-display"><button type="button" className="fa-toggle" aria-label="Use symbols only" aria-pressed={symbolsOnly} onClick={()=>setSymbolsOnly(on=>!on)}><Glyph kind="symbol"/><span className="fa-display-label">Symbols only</span></button>
     <button type="button" className="fa-toggle" aria-label="Show pattern descriptions" aria-pressed={patterns} onClick={()=>setPatterns(p=>!p)}><Glyph kind="pattern"/><span className="fa-display-label">Patterns</span></button></div>}</div>

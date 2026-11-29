@@ -1,3 +1,4 @@
+import {LocalizedText,useI18n as useActionI18n} from './i18n'
 import {RoundLineup} from './round-count-in'
 import {scenePlayers} from './round-scene'
 import {useEffect,useLayoutEffect,useRef,useState,type CSSProperties,type KeyboardEvent} from 'react'
@@ -25,6 +26,7 @@ export function MontageLesson({step}:{step:number}){
 
 type BoardProps={preview?:boolean;snap:Snapshot;name:(id:string)=>string;active:boolean;open:(round:number)=>void;buzz:(command:MontageCommand)=>void}
 export function MontageBoard({snap,name,active,open,buzz,preview}:BoardProps){
+ const {text:_actionText}=useActionI18n()
  const m=snap.game!.montage!
  const button=useRef<HTMLButtonElement>(null)
  const opened=useRef(false)
@@ -83,7 +85,7 @@ export function MontageBoard({snap,name,active,open,buzz,preview}:BoardProps){
 
  return <section className="montage-board" aria-label="Montage portrait gallery" onKeyDown={keyboard}>
   <header className="montage-top">
-   <div><span>{m.mode==='practice'?'SOLO PRACTICE':'COOPERATIVE MATCH'}</span><strong>Round {m.round} / {m.totalRounds}</strong></div>
+   <div><span>{m.mode==='practice'?'SOLO PRACTICE':'COOPERATIVE MATCH'}</span><strong><LocalizedText source="Round"/> {m.round} / {m.totalRounds}</strong></div>
    <ol className="montage-progress" aria-label={progress}>
     {Array.from({length:m.totalRounds},(_,i)=><li aria-hidden="true" key={i} data-clear={i<m.clearedRounds||undefined} data-round={i+1===m.round||undefined}>{i+1}</li>)}
    </ol>
@@ -112,7 +114,7 @@ export function MontageBoard({snap,name,active,open,buzz,preview}:BoardProps){
    <div><dt>Gallery progress</dt><dd>{progress}</dd></div>
    <div><dt>Team errors</dt><dd>{m.errors} / {m.errorLimit}</dd></div>
   </dl>
-  {m.mode==='match'&&<div className="montage-scores" aria-label="Fictional Pieces">
+  {m.mode==='match'&&<div className="montage-scores" aria-label={_actionText("Fictional Pieces")}>
    {m.pieces.map(({seat,pieces})=><div key={seat}><span>{name(seat)}</span><strong>{pieces} {pieces===1?'Piece':'Pieces'}</strong></div>)}
   </div>}
  </section>

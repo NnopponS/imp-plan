@@ -1,3 +1,4 @@
+import {LocalizedText} from './i18n'
 import {useEffect,useState} from 'react'
 import {zooAnimals,zooDrop,zooRounds,type ZooAction,type ZooAnimal,type ZooView} from './zoo'
 import {AnimalTile} from './zoo-art'
@@ -28,13 +29,13 @@ function GoalControls({v,active,submit}:{v:ZooView;active:boolean;submit:Props['
  const [hint,setHint]=useState(0)
  const goal=v.mine?.goal
  if(!goal||goal.hint!==null)return null
- return <fieldset className="zoo-goal-form" disabled={!active}><legend>Your secret trail</legend>
+ return <fieldset className="zoo-goal-form" disabled={!active}><legend><LocalizedText source="Your secret trail"/></legend>
   <p>Set its order and choose one animal to show. The other positions and count goal stay private.</p>
   <Trail tiles={order.map(i=>goal.pattern[i])}/>
-  <div className="zoo-inline"><button type="button" onClick={()=>setOrder(([a,b,c])=>[b,c,a])}>Rotate trail</button>
-   <button type="button" onClick={()=>setOrder(prev=>[...prev].reverse())}>Reverse</button></div>
+  <div className="zoo-inline"><button type="button" onClick={()=>setOrder(([a,b,c])=>[b,c,a])}><LocalizedText source="Rotate trail"/></button>
+   <button type="button" onClick={()=>setOrder(prev=>[...prev].reverse())}><LocalizedText source="Reverse"/></button></div>
   <div className="zoo-inline" role="group" aria-label="Animal to reveal">{order.map((i,seq)=><button type="button" key={i} aria-pressed={hint===i} onClick={()=>setHint(i)}>{seq+1}. {zooAnimals[goal.pattern[i]]}</button>)}</div>
-  <button type="button" className="primary" onClick={()=>submit({type:'goal',order,hint})}>Seal trail</button>
+  <button type="button" className="primary" onClick={()=>submit({type:'goal',order,hint})}><LocalizedText source="Seal trail"/></button>
  </fieldset>
 }
 function Lots({v,lot,setLot,active}:{v:ZooView;lot:0|1;setLot:(lot:0|1)=>void;active:boolean}){
@@ -82,10 +83,10 @@ function Auction({v,active,submit}:{v:ZooView;active:boolean;submit:Props['submi
     <label>Credits to bid <input type="number" min="1" max={credits} value={amount||''} onChange={e=>setAmount(Number(e.target.value))}/></label>
     <p>Choose an animal and tap a column above. Then choose the next drop.</p>
     <div className="zoo-inline">
-     <button type="button" disabled={drops.length===0} onClick={()=>{setOrder(prev=>prev.slice(0,-1));setDrops(prev=>prev.slice(0,-1));setTile(null)}}>Undo drop</button>
-     <button type="button" className="primary" disabled={!full||amount<1||amount>credits||!Number.isInteger(amount)} onClick={()=>submit({type:'bid',lot,amount,order,columns:drops})}>Seal bid</button>
+     <button type="button" disabled={drops.length===0} onClick={()=>{setOrder(prev=>prev.slice(0,-1));setDrops(prev=>prev.slice(0,-1));setTile(null)}}><LocalizedText source="Undo drop"/></button>
+     <button type="button" className="primary" disabled={!full||amount<1||amount>credits||!Number.isInteger(amount)} onClick={()=>submit({type:'bid',lot,amount,order,columns:drops})}><LocalizedText source="Seal bid"/></button>
     </div>
-   </fieldset>:v.phase==='bid'&&v.mine&&!v.mine.bid&&credits===0?<button type="button" className="primary" disabled={!active} onClick={()=>submit({type:'pass'})}>Pass (no credits)</button>:v.phase==='bid'&&v.mine?.bid&&<p>Bid sealed. Waiting for the table.</p>}
+   </fieldset>:v.phase==='bid'&&v.mine&&!v.mine.bid&&credits===0?<button type="button" className="primary" disabled={!active} onClick={()=>submit({type:'pass'})}>Pass (no credits)</button>:v.phase==='bid'&&v.mine?.bid&&<p><LocalizedText source="Bid sealed. Waiting for the table."/></p>}
   </div>
  </div></>
 }
@@ -104,7 +105,7 @@ export function ZooBoard(props:Props){
    <div className="zoo-layout">
     <Habitat board={v.board} latest={v.latest?.drops} lit={row?.lines.flat()}/>
     <div>{v.latest&&<div className="zoo-receipt"><strong>Lot A {v.latest.totals[0]} · Lot B {v.latest.totals[1]}</strong><p>{prompt[v.latest.reason]}</p>{v.mine?.won&&<p>Your plan was placed.</p>}</div>}
-     {results&&<ol className="zoo-results" aria-label="Reserve standings">{v.results?.map(result=><li key={result.seat}><button type="button" aria-pressed={(inspect??you)===result.seat} onClick={()=>setInspect(result.seat)}>{name(result.seat)} · {result.score} pts</button><Trail tiles={result.goal.pattern}/><small>{result.lines.length} {result.lines.length===1?'trail':'trails'} × {result.doubled?2:1}</small></li>)}</ol>}
+     {results&&<ol className="zoo-results" aria-label="Reserve standings">{v.results?.map(result=><li key={result.seat}><button type="button" aria-pressed={(inspect??you)===result.seat} onClick={()=>setInspect(result.seat)}>{name(result.seat)} · {result.score} <LocalizedText source="pts"/></button><Trail tiles={result.goal.pattern}/><small>{result.lines.length} {result.lines.length===1?'trail':'trails'} × {result.doubled?2:1}</small></li>)}</ol>}
     </div>
    </div>}
   {(v.phase==='goals'||v.phase==='bid')&&<p className="zoo-locked" role="status">{v.locked} / {v.seats.length} {v.phase==='goals'?'trails':'bids'} sealed</p>}

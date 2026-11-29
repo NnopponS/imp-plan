@@ -1,3 +1,4 @@
+import {LocalizedText} from './i18n'
 import {useEffect,useId,useRef,useState, type KeyboardEvent, type PointerEvent} from 'react'
 import {timeHoldRules, type TimeHoldAction,type TimeHoldView} from './time-hold'
 import './time-hold-ui.css'
@@ -231,7 +232,7 @@ export function TimeHoldBoard(props:TimeHoldBoardProps){
  return <section className="time-hold" aria-labelledby={titleId} data-reduced-motion={reducedMotion?'yes':undefined}>
   <header className="time-hold-head">
    <span className="time-hold-kicker">Time Auction <span>·</span> Episode-inspired rules</span>
-   <h2 id={titleId}>Round <span>{String(view.round).padStart(2,'0')}</span> <small>/ {view.rounds}</small></h2>
+   <h2 id={titleId}><LocalizedText source="Round"/> <span>{String(view.round).padStart(2,'0')}</span> <small>/ {view.rounds}</small></h2>
   </header>
   <div className="time-hold-field">
    <div className="time-hold-instrument">
@@ -259,7 +260,7 @@ export function TimeHoldBoard(props:TimeHoldBoardProps){
      <ul className="time-hold-tally">{view.tokens.map(({seat,tokens})=>
       <li key={seat}><span>{seatLabel(seat)}</span><strong>{tokens}</strong></li>)}</ul>}
     {view.last&&view.phase!=='review'&&<div className="time-hold-previous">
-     <h3>Round {view.last.round}</h3><p>{resultText}{view.last.elapsedTenths>0?` · ${format(view.last.elapsedTenths)} s`:''}</p>
+     <h3><LocalizedText source="Round"/> {view.last.round}</h3><p>{resultText}{view.last.elapsedTenths>0?` · ${format(view.last.elapsedTenths)} s`:''}</p>
     </div>}
     <p className="time-hold-foot">Display times are approximate. The host measures every bid.</p>
    </aside>
