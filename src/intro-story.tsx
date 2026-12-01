@@ -166,12 +166,12 @@ export function IntroStory({beat}:{beat:(typeof storyBeats)[number]}){
      </g>
      <path d="M15 62V15h47m636 0h47v47m0 446v47h-47m-636 0H15v-47" fill="none" stroke="#edbe7c" strokeWidth="2"/>
     </svg>
-   </div>
    {beat.id==='gather'&&<div className="intro-character-gallery" aria-hidden="true" data-story-portrait-lineup>
     {[0,12,24,39].map((look,index)=><div className="intro-featured-actor" key={look} style={{'--intro-cast-index':index} as React.CSSProperties} data-featured-look={look}>
      <PlayerFigure look={look}/>
     </div>)}
    </div>}
+   </div>
    <div className="intro-story-copy" key={beat.id}>
     <p>{beat.no}</p>
     <strong>{caption.title}</strong>
