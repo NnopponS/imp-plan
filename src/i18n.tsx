@@ -95,8 +95,15 @@ export function pageMetadataFor(locale:Locale,pathname:string,base=appBase):Page
  return pageMetadata[locale][path]??pageMetadata[locale]['']
 }
 function syncLocaleFont(locale:Locale){
- const link=document.querySelector<HTMLLinkElement>('link[data-imp-locale-font]')
- if(!link)return
+ // Vite's dev HTML is not prerendered, so initialize the link on demand.
+ // Published pages already include one link; never fetch all five families.
+ let link=document.querySelector<HTMLLinkElement>('link[data-imp-locale-font]')
+ if(!link){
+  link=document.createElement('link')
+  link.rel='stylesheet'
+  link.dataset.impLocaleFont=locale
+  document.head.append(link)
+ }
  const href=localeFontStylesheets[locale]
  if(link.getAttribute('href')!==href)link.href=href
  link.dataset.impLocaleFont=locale

@@ -44,3 +44,13 @@ html:lang(th) body :is(p,li,button,label,summary,.boot-summary){line-height:1.65
 html:lang(ko) body :is(h1,h2,h3,h4,h5,h6),
 html:lang(ja) body :is(h1,h2,h3,h4,h5,h6),
 html:lang(zh-Hans) body :is(h1,h2,h3,h4,h5,h6){line-height:1.17!important;letter-spacing:-.015em!important}
+
+/* A 320×640 phone must show the last flag answer control without a forced scroll.
+   Preserve 44px actions while reclaiming the decorative album's vertical space. */
+@media(max-width:340px) and (max-height:680px){
+ .room[data-game=flags] .fa-bound{padding:.18rem}
+ .room[data-game=flags] .fa-head{min-height:29px;margin-bottom:2px}
+ .room[data-game=flags] .fa-bar{margin-bottom:3px;padding-bottom:2px}
+ .room[data-game=flags] .fa-rack{row-gap:2px}
+ .room[data-game=flags] .fa-foot{margin-top:2px;padding-top:2px}
+}
