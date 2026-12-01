@@ -26,3 +26,18 @@ button,input,select{color:var(--ink);background:#252320;border-color:#746354;bor
 .room-controls{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
 
 .invite-manual{flex:1 0 100%;min-width:0}.invite-manual p{margin:0 0 5px}
+
+/* Players can replay the illustrated prologue without reloading the site. */
+.front-actions .opening-replay{
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;
+ min-height:44px;min-width:44px;padding:9px 13px;
+ border:1px solid #b18a5a;border-radius:4px;
+ background:linear-gradient(125deg,#443028,#2b2220);color:#f4d8aa;
+ font-size:.84rem;line-height:1.25;font-weight:700;white-space:normal;
+ cursor:pointer
+}
+.front-actions .opening-replay svg{width:20px;height:20px;flex:none}
+.front-actions .opening-replay:hover:not(:disabled){border-color:#ebca91;background:#61412d;color:#fff0cd}
+.front-actions .opening-replay:focus-visible{outline:2px solid #ffe0a3;outline-offset:2px}
+.front-actions .opening-replay:disabled{opacity:.46;cursor:not-allowed}
+@media(prefers-reduced-motion:reduce){.front-actions .opening-replay{display:none}}

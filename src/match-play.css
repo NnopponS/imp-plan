@@ -223,3 +223,41 @@ main.wrap.playing-arena[data-board-focus]{width:min(calc(100% - 8px),100rem);max
  }
  .room .match .memory-duel .duel-grid .memory-card{height:63px}
 }
+
+/* Cinema table: full-body contenders on the left, playable board at centre.
+   Keep the original stacked layout on narrow/short windows. */
+@media(min-width:1100px) and (min-height:650px){
+ .room[data-live-match]:not([data-board-focus]){
+  display:grid;grid-template-columns:clamp(170px,17.5vw,238px) minmax(0,1fr);
+  grid-template-areas:"match-head match-head" "match-notice match-notice" "match-error match-error" "match-cast match-board";
+  gap:0 clamp(9px,1.35vw,18px);align-items:start
+ }
+ .room[data-live-match]:not([data-board-focus])>.section-head{grid-area:match-head}
+ .room[data-live-match]:not([data-board-focus])>.notice{grid-area:match-notice}
+ .room[data-live-match]:not([data-board-focus])>.error{grid-area:match-error}
+ .room[data-live-match]:not([data-board-focus])>.match-instruments{
+  grid-area:match-cast;position:sticky;top:10px;z-index:2;min-width:0;max-height:calc(100dvh - 114px);
+  display:flex;flex-direction:column;gap:7px;padding:9px;
+  border:1px solid #986e46;border-radius:5px;
+  background:linear-gradient(145deg,#473126,#261e1b 70%);box-shadow:0 5px 24px #10090680
+ }
+ .room[data-live-match]:not([data-board-focus])>.room-grid{grid-area:match-board;min-width:0}
+ .room[data-live-match]:not([data-board-focus]) .match-seats,
+ .room[data-live-match]:not([data-board-focus]) .match-seats:not([data-crowded]):has(.match-opponents>div:only-child){
+  --figure-height:clamp(106px,14.5vh,160px);--seat-width:100%;
+  display:flex;flex-direction:column;gap:7px;justify-content:flex-start
+ }
+ .room[data-live-match]:not([data-board-focus]) .match-seats::before,
+ .room[data-live-match]:not([data-board-focus]) .match-seats::after{display:none}
+ .room[data-live-match]:not([data-board-focus]) .match-opponents{
+  display:flex;flex-direction:column;gap:6px;overflow:auto;max-height:calc(100dvh - 350px);
+  scroll-snap-type:y proximity
+ }
+ .room[data-live-match]:not([data-board-focus]) .match-seat{width:100%;max-width:none;min-width:0}
+ .room[data-live-match]:not([data-board-focus]) .match-seat[data-featured-seat]{--figure-height:clamp(154px,21vh,194px)}
+ .room[data-live-match]:not([data-board-focus]) .match-seat-copy{padding-block:5px}
+ .room[data-live-match]:not([data-board-focus]) .match-seat-copy strong{font-size:.85rem}
+ .room[data-live-match]:not([data-board-focus]) .match-instrument-controls{display:flex;flex-direction:row}
+ .room[data-live-match]:not([data-board-focus]) .board-focus-switch{width:100%}
+ .room[data-live-match]:not([data-board-focus]) .match-cast-count{display:block}
+}

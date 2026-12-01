@@ -3,13 +3,16 @@ import {base} from './brand'
 import {KeeperCharacter} from './keeper-character'
 import {chapterArrival} from './page-turn'
 import {IntroStory,storyBeats,storyLength} from './intro-story'
+import {useI18n} from './i18n'
+import {introUiCopy} from './intro-story-copy'
 import './codex-entry.css'
 
 const visitKey='imp-plan-sixteen-seats-v1'
 const reducedMotion='(prefers-reduced-motion: reduce)'
+const allowedQuery=(search:string)=>[...new URLSearchParams(search).keys()].every(key=>key==='lang')
 
 function shouldOpen(motionOff:boolean){
- if(motionOff||typeof window==='undefined'||location.hash||location.search||document.hidden||scrollY>24||window.matchMedia?.(reducedMotion)?.matches)return false
+ if(motionOff||typeof window==='undefined'||location.hash||!allowedQuery(location.search)||document.hidden||scrollY>24||window.matchMedia?.(reducedMotion)?.matches)return false
  try{
   if(chapterArrival())return false
   return sessionStorage.getItem(visitKey)!=='1'&&localStorage.getItem(visitKey)!=='1'
@@ -33,10 +36,19 @@ function FolioLeaf({side}:{side:'west'|'east'}){
 }
 
 /** Decorative only. Never locks scrolling, focus, or clicks on the live Home. */
-export function CodexEntry({motionOff}:{motionOff:boolean}){
+export function CodexEntry({motionOff,replaySignal=0}:{motionOff:boolean;replaySignal?:number}){
+ const {locale}=useI18n()
  const [open,setOpen]=useState(()=>shouldOpen(motionOff))
+ const lastReplay=useRef(replaySignal)
  const skip=useRef<HTMLButtonElement>(null)
  const [chapter,setChapter]=useState(0)
+ useEffect(()=>{
+  if(replaySignal===lastReplay.current)return
+  lastReplay.current=replaySignal
+  if(motionOff||window.matchMedia?.(reducedMotion)?.matches)return
+  setChapter(0)
+  setOpen(true)
+ },[replaySignal,motionOff])
  function dismiss(){
   if(document.activeElement===skip.current)document.querySelector<HTMLElement>('.landing-bar .brand')?.focus({preventScroll:true})
   setOpen(false)
@@ -45,7 +57,7 @@ export function CodexEntry({motionOff}:{motionOff:boolean}){
   if(motionOff){setOpen(false);return}
   if(!open)return
   try{sessionStorage.setItem(visitKey,'1');localStorage.setItem(visitKey,'1')}
-  catch{dismiss();return}
+  catch{/* A manual replay can work without local storage. Auto-start already fails open. */}
   const motion=window.matchMedia?.(reducedMotion)
   const key=(event:KeyboardEvent)=>{
    if(event.key==='Escape'||(event.target!==skip.current&&event.key!=='Tab'&&!event.altKey&&!event.ctrlKey&&!event.metaKey))dismiss()
@@ -88,6 +100,6 @@ export function CodexEntry({motionOff}:{motionOff:boolean}){
    </div>
   </div>
   <div className="codex-entry-progress" aria-hidden="true"><i/></div>
-  <button ref={skip} className="codex-entry-skip" type="button" onClick={dismiss}>Skip intro</button>
+  <button ref={skip} className="codex-entry-skip" type="button" onClick={dismiss}>{introUiCopy[locale].skip}</button>
  </div>
 }

@@ -1,5 +1,8 @@
 import {useId} from 'react'
 import {base} from './brand'
+import {PlayerFigure} from './player-wardrobe'
+import {useI18n} from './i18n'
+import {introStoryCopy} from './intro-story-copy'
 import './intro-story.css'
 
 export const storyLength=30000
@@ -114,6 +117,8 @@ function GameTable({table,index,full,id}:{table:Table;index:number;full:boolean;
 
 export function IntroStory({beat}:{beat:(typeof storyBeats)[number]}){
  const id=useId()
+ const {locale}=useI18n()
+ const caption=locale==='en'?beat:introStoryCopy[locale][beat.id]
  const focus=tables.findIndex(table=>table.id===beat.id)
  const glow=focus<0?'#805c3c':tables[focus].ink
  const ending=beat.id==='summon'||beat.id==='seal'
@@ -162,10 +167,15 @@ export function IntroStory({beat}:{beat:(typeof storyBeats)[number]}){
      <path d="M15 62V15h47m636 0h47v47m0 446v47h-47m-636 0H15v-47" fill="none" stroke="#edbe7c" strokeWidth="2"/>
     </svg>
    </div>
+   {beat.id==='gather'&&<div className="intro-character-gallery" aria-hidden="true" data-story-portrait-lineup>
+    {[0,12,24,39].map((look,index)=><div className="intro-featured-actor" key={look} style={{'--intro-cast-index':index} as React.CSSProperties} data-featured-look={look}>
+     <PlayerFigure look={look}/>
+    </div>)}
+   </div>}
    <div className="intro-story-copy" key={beat.id}>
     <p>{beat.no}</p>
-    <strong>{beat.title}</strong>
-    <span>{beat.line}</span>
+    <strong>{caption.title}</strong>
+    <span>{caption.line}</span>
    </div>
   </div>
  </div>
