@@ -4,6 +4,7 @@ import {titles,type Game} from '../src/engine'
 import catalog from '../src/catalog.json'
 import {gameSearchKey} from '../src/game-search'
 import {messageRows} from '../src/locales/messages'
+import localeFonts from '../src/locales/fonts.json'
 import {I18nProvider,LanguagePicker,LocalizedGameGuide,LocalizedText,gameTranslations,gameGuideSummary,interpolate,localeFromPath,localeLanguageTags,localeNames,locales,localeStorageKey,localizedGameSearchText,localizedGameTitle,localizedHref,localeNavigationUrl,messages,normalizeLocale,pageMetadataFor,persistLocale,readSavedLocale,resolveInitialLocale,translate,translateText,type Locale} from '../src/i18n'
 import {HotSeatPlay} from '../src/hot-seat-ui'
 import {TableInstruments} from '../src/table-instruments'
@@ -15,6 +16,10 @@ const script:Record<Exclude<Locale,'en'>,RegExp>={th:/\p{Script=Thai}/u,ko:/\p{S
 const storage=(value:string|null)=>({getItem:()=>value})
 
 describe('complete original locale dictionaries',()=>{
+ it('uses one same-origin font stylesheet per locale',()=>{
+  expect(Object.keys(localeFonts)).toEqual(locales)
+  for(const locale of locales)expect(localeFonts[locale]).toBe('fonts/'+locale+'.css')
+ })
  it('provides five native language choices and a Simplified Chinese document tag',()=>{
   expect(locales).toEqual(['en','th','ko','ja','zh'])
   expect(localeNames).toEqual({en:'English',th:'ไทย',ko:'한국어',ja:'日本語',zh:'简体中文'})

@@ -13,11 +13,17 @@ Play solo, share a screen, or invite friends to a private table. Free, no accoun
 
 </div>
 
-## Gameplay preview
+## Cinematic opening and characters
 
-[![Imp Plan gameplay: filter the library, open a worked rule example, then make a move in Blind Gomoku](docs/media/imp-plan-gameplay-poster.jpg)](https://nnoppons.github.io/imp-plan/media/imp-plan-gameplay.mp4)
+[![Imp Plan's original illustrated characters around a carved strategy table](docs/media/imp-plan-opening-poster.svg)](https://nnoppons.github.io/imp-plan/)
 
-[Watch the full-size video](https://nnoppons.github.io/imp-plan/media/imp-plan-gameplay.mp4) · [Download MP4](public/media/imp-plan-gameplay.mp4) · Silent screen recording from the actual game
+**[Enter the Strategy Chambers](https://nnoppons.github.io/imp-plan/)** to watch the 30-second illustrated introduction. It follows sixteen original characters across four game tables before opening the final door. First visits play it automatically when motion is enabled; **Replay opening story** on Home lets you watch it again. Skip or press Escape to enter play immediately. The artwork above is an original illustration, not a frame from the show or a gameplay recording.
+
+## Real gameplay recording
+
+[![Actual Imp Plan Blind Gomoku play recording](docs/media/imp-plan-gameplay-poster.jpg)](https://nnoppons.github.io/imp-plan/media/imp-plan-gameplay.mp4)
+
+[Watch the full-size gameplay video](https://nnoppons.github.io/imp-plan/media/imp-plan-gameplay.mp4) · [Download MP4](public/media/imp-plan-gameplay.mp4) · Silent, unedited gameplay capture. The live match now places larger full-body players beside the board on wide desktop screens.
 
 ## Start playing
 
@@ -30,11 +36,11 @@ Play solo, share a screen, or invite friends to a private table. Free, no accoun
 
 Use the [game library](https://nnoppons.github.io/imp-plan/#play) to search by English or translated title and filter by season or venue. Every card shows its supported room count and three explicit actions: **Play**, **Watch**, and **Rules**. Its title opens a shareable game guide. **Start here** offers four short introductions before the full collection, while room setup and avatar customization remain available below it.
 
-**Watch** opens an optional three-chapter preview built from the game's original art and existing rule animation, with pause, replay, chapter selection and a direct Play action. You can play without watching it. Select **Pause previews** to stop motion, or use your browser’s reduced-motion setting. Data-saving devices keep the preview still. During a match, **Board focus** hides the player rail without interrupting play. The first-visit intro is optional: choose **Skip intro** or press Escape.
+**Watch** opens an optional three-chapter preview built from the game's original art and existing rule animation, with pause, replay, chapter selection and a direct Play action. You can play without watching it. Select **Pause previews** to stop motion, or use your browser’s reduced-motion setting. Data-saving devices keep the preview still. During a match, **Board focus** hides the player rail without interrupting play. The opening story is optional and can be replayed from Home: choose **Skip intro** or press Escape.
 
 ## Languages
 
-English, Thai, Korean, Japanese and Simplified Chinese have native language selection, localized game names and game-specific quick rules for all 64 games, shared controls, translated search aliases and individual search-readable pages. Use the language menu in the header or the in-game settings gear, including during same-device play. Your choice stays on this device; changing it does not restart your current room. Detailed worked examples and some specialist in-game text still use English and are identified as such. Word-bank games retain their current English vocabulary.
+English, Thai, Korean, Japanese and Simplified Chinese have native language selection, localized game names and game-specific quick rules for all 64 games, shared controls, translated search aliases and individual search-readable pages. Use the language menu in the header or the in-game settings gear, including during same-device play. Your choice stays on this device; changing it does not restart your current room. Detailed worked examples and some specialist in-game text still use English and are identified as such. Word-bank games retain their current English vocabulary. Web fonts are served by Imp Plan, not fetched from Google Fonts during play. The browser falls back to device fonts if the web fonts aren’t available offline.
 
 - ภาษาไทย · เกมวางแผนและปริศนาที่เล่นผ่านเบราว์เซอร์ได้ ไม่ต้องสมัครบัญชี
 - 한국어 · 가입 없이 즐기는 브라우저 전략 게임과 퍼즐
@@ -53,7 +59,9 @@ Hard opponents in **Nine Men’s Morris**, **Unknown** and **Wall Go II** use ad
 | [2 · Death Room](https://nnoppons.github.io/imp-plan/season/2/) | 17 | Time Auction, Wall Go, Knight’s Tour |
 | [3 · Dead Again](https://nnoppons.github.io/imp-plan/season/3/) | 29 | [Count the Cubes](https://nnoppons.github.io/imp-plan/games/count-the-cubes/), [Heavy 13](https://nnoppons.github.io/imp-plan/games/heavy-13/), Color Link |
 
-The [64 game guides](https://nnoppons.github.io/imp-plan/games/) can be read without JavaScript and link directly to solo setup. The venue badge describes where a game appeared, not how closely its rules match the broadcast. These are fan adaptations, including a labeled unaired variant. See [player counts](docs/PLAYER_COUNTS.md), [rule sources](docs/RULE_VERIFICATION.md), and [known broadcast gaps](docs/BROADCAST_GAPS.md).
+The [64 game guides](https://nnoppons.github.io/imp-plan/games/) can be read without JavaScript and link directly to solo setup. Start with the worked examples for [Blind Gomoku](https://nnoppons.github.io/imp-plan/games/blind-gomoku/) and [Color Link](https://nnoppons.github.io/imp-plan/games/color-link/), also available in [Thai for Blind Gomoku](https://nnoppons.github.io/imp-plan/th/games/blind-gomoku/) and [Thai for Color Link](https://nnoppons.github.io/imp-plan/th/games/color-link/). The venue badge describes where a game appeared, not how closely its rules match the broadcast. These are fan adaptations, including a labeled unaired variant. See [player counts](docs/PLAYER_COUNTS.md), [rule sources](docs/RULE_VERIFICATION.md), and [known broadcast gaps](docs/BROADCAST_GAPS.md).
+
+**Search and sharing:** The [XML sitemap](https://nnoppons.github.io/imp-plan/sitemap.xml) lists 345 canonical pages across five languages. Each localized guide has a direct URL, and private room codes are not included in share metadata. Google controls when and how pages appear in search.
 
 ## Online play and privacy
 

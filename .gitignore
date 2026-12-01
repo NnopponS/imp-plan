@@ -8,3 +8,5 @@ playwright-report/
 art-source-renders/
 
 test-results-*/
+
+/public/fonts/

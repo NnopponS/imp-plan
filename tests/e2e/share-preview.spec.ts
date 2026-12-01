@@ -4,8 +4,8 @@ const image='https://nnoppons.github.io/imp-plan/art/imp-plan-social-v1.jpg'
 const pages=[
  {
   path:'./',url:'https://nnoppons.github.io/imp-plan/',
-  title:'Imp Plan – Free The Devil’s Plan Fan Games Online',
-  description:'Play 64 free strategy games inspired by The Devil’s Plan. Explore Blind Gomoku, Color Link and more, read fan rules, practice solo or invite friends. No account.',
+  title:'Imp Plan | The Devil’s Plan Fan Games',
+  description:'Play 64 free The Devil’s Plan fan games, including Blind Gomoku and Color Link. Learn the rules, practice solo or invite friends. No account needed.',
  },
  {
   path:'./season/1/',url:'https://nnoppons.github.io/imp-plan/season/1/',

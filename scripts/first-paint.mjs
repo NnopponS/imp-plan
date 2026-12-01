@@ -2,7 +2,7 @@ import {existsSync,readFileSync} from 'node:fs'
 import {escapeHtml,gameSlug,languageLinks,localGame,localizedPath,repository,textFor} from './site-data.mjs'
 
 export {escapeHtml} from './site-data.mjs'
-export const firstPaintStyle=readFileSync(new URL('./first-paint.css',import.meta.url),'utf8')
+export const firstPaintStyle=readFileSync(new URL('./first-paint.css',import.meta.url),'utf8')+'\n'+readFileSync(new URL('../src/typography.css',import.meta.url),'utf8')
 
 const artDirectory=new URL('../public/art/',import.meta.url)
 // Vite rewrites public media paths to the configured deployment base.

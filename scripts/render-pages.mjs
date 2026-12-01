@@ -1,5 +1,6 @@
 import {writeFileSync,mkdirSync} from 'node:fs'
 import {firstPaint,firstPaintStyle,firstPaintRecovery,orderedCards} from './first-paint.mjs'
+import {fontHead} from './locale-fonts.mjs'
 import {appPaths,entries,games,gameSlug,guidePaths,locales,localGame,localizedPath,metadata,seasonNames,site,textFor} from './site-data.mjs'
 
 const seasons=seasonNames.map((title,i)=>[title,i+1])
@@ -27,6 +28,7 @@ for(const locale of locales){
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 ${metadata({locale:locale.id,path,title,description,graph})}
 <meta name="theme-color" content="#251d17"><link rel="icon" href="/art/imp-plan-mark.svg" type="image/svg+xml">
+${fontHead(locale.id)}
 <style id="imp-first-paint">
 ${firstPaintStyle}</style>
 </head><body><div id="root">${content}</div><script>${firstPaintRecovery}</script><script type="module" src="/src/main.tsx"></script></body></html>

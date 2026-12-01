@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "predev": "node scripts/prepare-fonts.mjs",
     "dev": "vite",
     "test": "vitest run tests/player-results.test.tsx tests/gem-market.test.ts tests/gem-market-room.test.ts tests/zoo.test.ts tests/zoo-room.test.ts tests/virus-game.test.ts tests/virus-game-room.test.ts tests/rules-race.test.ts tests/rules-race-room.test.ts tests/chamber-unlock.test.ts tests/chamber-unlock-room.test.ts tests/hidden-well.test.ts tests/hidden-well-room.test.ts tests/question-truth.test.ts tests/question-truth-room.test.ts tests/mystery-market.test.ts tests/mystery-market-room.test.ts tests/either-or.test.ts tests/either-or-room.test.ts tests/secret-vault.test.ts tests/secret-vault-room.test.ts tests/halloween-monster.test.ts tests/halloween-monster-room.test.ts tests/sigil-deduction.test.ts tests/sigil-deduction-room.test.ts tests/engine.test.ts tests/host.test.ts tests/hot-seat.test.ts tests/match-clock.test.ts tests/new-games.test.ts tests/puzzles.test.ts tests/next-games.test.ts tests/season-expansion.test.ts tests/grass.test.ts tests/equations.test.ts tests/code-lock.test.ts tests/pyramid.test.ts tests/fragments.test.ts tests/spot.test.ts tests/scale.test.ts tests/fence.test.ts tests/tower.test.ts tests/bot-levels.test.ts tests/piece.test.ts tests/rule-demo.test.tsx tests/game-feedback.test.ts tests/memory-poker.test.ts tests/memory-duel-room.test.ts tests/blind-covers.test.ts tests/memory-duel.test.ts tests/time-hold.test.ts tests/time-hold-room.test.ts tests/time-hold-ui.test.ts tests/wall-go.test.ts tests/wall-go-room.test.ts tests/wall-go2.test.ts tests/wall-go2-room.test.ts tests/montage.test.ts tests/montage-room.test.ts tests/heavy-13.test.ts tests/heavy-13-room.test.ts tests/game-venues.test.ts tests/stage-folio.test.tsx tests/color-link.test.ts tests/color-link-room.test.ts tests/symmetry.test.ts tests/symmetry-room.test.ts tests/three-row.test.ts tests/three-row-room.test.ts tests/three-row-ui.test.tsx tests/flags.test.ts tests/flags-room.test.ts tests/flags-ui.test.tsx tests/coop-puzzle.test.ts tests/bagh-lesson.test.tsx tests/point-lesson.test.tsx tests/mancala-lesson.test.tsx tests/gradation.test.ts tests/gradation-room.test.ts tests/big-small.test.ts tests/big-small-room.test.ts tests/triple-dice.test.ts tests/triple-dice-room.test.ts tests/lesson-coverage.test.tsx tests/archive-lessons.test.tsx tests/auction-bingo.test.ts tests/auction-bingo-room.test.ts tests/crooked-cops.test.ts tests/crooked-cops-room.test.ts tests/crooked-cops-ui.test.tsx tests/equation-high-low.test.ts tests/equation-high-low-room.test.ts tests/hidden-word.test.ts tests/hidden-word-room.test.ts tests/unknown.test.ts tests/doubt-bet.test.ts tests/doubt-bet-room.test.ts tests/equation-tower.test.ts tests/equation-tower-room.test.ts tests/hit-stay.test.ts tests/hit-stay-room.test.ts tests/treasure-island.test.ts tests/piggy-bank.test.ts tests/piggy-bank-room.test.ts tests/dice-poker.test.ts tests/dice-poker-room.test.ts tests/card-janggi.test.ts tests/card-janggi-room.test.ts tests/prison-puzzle.test.ts tests/prison-puzzle-room.test.ts tests/sniper-holdem.test.ts tests/sniper-holdem-room.test.ts tests/audit-deadline-regression.test.ts tests/game-experience.test.ts tests/i18n.test.tsx",
     "lint": "tsc --noEmit",
@@ -12,7 +13,7 @@
     "preview": "vite preview",
     "test:audit": "playwright test -c playwright.audit.config.ts",
     "test:e2e": "playwright test",
-    "prebuild": "node scripts/check-preview-clips.mjs && node scripts/render-pages.mjs",
+    "prebuild": "node scripts/prepare-fonts.mjs && node scripts/check-preview-clips.mjs && node scripts/render-pages.mjs",
     "previews:index": "node scripts/check-preview-clips.mjs --write",
     "postbuild": "node scripts/build-offline.mjs && node scripts/game-guides.mjs --publish && node scripts/check-discovery.mjs",
     "test:e2e:offline": "playwright test -c playwright.offline.config.ts",
@@ -26,6 +27,12 @@
     "zod": "4.1.12"
   },
   "devDependencies": {
+    "@fontsource-variable/manrope": "5.3.0",
+    "@fontsource-variable/noto-sans-sc": "5.3.1",
+    "@fontsource-variable/outfit": "5.3.0",
+    "@fontsource/ibm-plex-sans-kr": "5.3.0",
+    "@fontsource/kanit": "5.3.0",
+    "@fontsource/zen-kaku-gothic-new": "5.3.1",
     "@playwright/test": "1.56.1",
     "@types/node": "24.10.0",
     "@types/react": "19.2.2",
