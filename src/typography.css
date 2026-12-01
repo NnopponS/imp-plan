@@ -1,0 +1,46 @@
+/* One type system for React, static first-paint pages, and the 345 SEO guides.
+   Webfonts load per language from the <head>; readable platform fallbacks keep offline play functional. */
+:root{
+ --imp-font-ui:"Manrope","Segoe UI",Arial,sans-serif;
+ --imp-font-display:"Outfit","Manrope","Segoe UI",Arial,sans-serif;
+}
+:root:lang(th){
+ --imp-font-ui:"Kanit","Noto Sans Thai",Tahoma,sans-serif;
+ --imp-font-display:"Kanit","Noto Sans Thai",Tahoma,sans-serif;
+}
+:root:lang(ko){
+ --imp-font-ui:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+ --imp-font-display:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+:root:lang(ja){
+ --imp-font-ui:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+ --imp-font-display:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+}
+:root:lang(zh-Hans){
+ --imp-font-ui:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+ --imp-font-display:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+}
+html,body{font-family:var(--imp-font-ui)!important}
+/* Many game modules use font shorthands, so normal text must override those
+   without interfering with SVG game art or monospace room codes. */
+html body :is(.boot-shell,button,input,select,textarea,option,p,small,label,summary,figcaption,li,dt,dd,th,td,a,blockquote,span,strong,b,em){
+ font-family:var(--imp-font-ui)!important;
+}
+html body :is(h1,h2,h3,h4,h5,h6,.brand,.boot-brand strong,.boot-chapter strong,.front-copy h1,.season-card h3){
+ font-family:var(--imp-font-display)!important;
+}
+html body :is(.mono,code,pre,kbd,samp,.entrance #invite,.invite strong){
+ font-family:ui-monospace,SFMono-Regular,Consolas,monospace!important;
+}
+/* Preserve the actual script's typeface in mixed-language links and the picker. */
+html body :is(.language-links a,.language-picker option):lang(en){font-family:"Manrope",Arial,sans-serif!important}
+html body :is(.language-links a,.language-picker option):lang(th){font-family:"Kanit",Tahoma,sans-serif!important}
+html body :is(.language-links a,.language-picker option):lang(ko){font-family:"IBM Plex Sans KR","Malgun Gothic",sans-serif!important}
+html body :is(.language-links a,.language-picker option):lang(ja){font-family:"Zen Kaku Gothic New","Yu Gothic",sans-serif!important}
+html body :is(.language-links a,.language-picker option):lang(zh-Hans){font-family:"Noto Sans SC","Microsoft YaHei",sans-serif!important}
+html body [lang="en"]:not(svg){font-family:"Manrope","Segoe UI",Arial,sans-serif!important}
+html:lang(th) body :is(h1,h2,h3,h4,h5,h6){line-height:1.2!important;letter-spacing:0!important}
+html:lang(th) body :is(p,li,button,label,summary,.boot-summary){line-height:1.65}
+html:lang(ko) body :is(h1,h2,h3,h4,h5,h6),
+html:lang(ja) body :is(h1,h2,h3,h4,h5,h6),
+html:lang(zh-Hans) body :is(h1,h2,h3,h4,h5,h6){line-height:1.17!important;letter-spacing:-.015em!important}

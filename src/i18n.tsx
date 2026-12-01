@@ -5,6 +5,7 @@ import originalCatalog from './catalog.json'
 import localizedCatalog from './locales/catalog.json'
 import variantSummaries from './locales/variants.json'
 import runtimeMetadata from './locales/page-meta.json'
+import localeFonts from './locales/fonts.json'
 import {messageRows,type MessageKey,type MessageParams} from './locales/messages'
 import './i18n.css'
 
@@ -13,6 +14,7 @@ export type Locale=typeof locales[number]
 export const localeStorageKey='imp-plan-language'
 export const localeNames:Readonly<Record<Locale,string>>={en:'English',th:'ไทย',ko:'한국어',ja:'日本語',zh:'简体中文'}
 export const localeLanguageTags:Readonly<Record<Locale,string>>={en:'en',th:'th',ko:'ko',ja:'ja',zh:'zh-Hans'}
+export const localeFontStylesheets:Readonly<Record<Locale,string>>=localeFonts
 export const gameTranslations:Readonly<Record<Game,Record<Locale,{title:string;summary:string}>>>=localizedCatalog
 export const messages=Object.fromEntries(locales.map((locale,index)=>[locale,Object.fromEntries(messageRows.map(row=>[row[0],row[index]]))])) as Record<Locale,Record<MessageKey,string>>
 export type LocaleStorage=Pick<Storage,'getItem'|'setItem'>
@@ -92,9 +94,17 @@ export function pageMetadataFor(locale:Locale,pathname:string,base=appBase):Page
  const path=(pathname.startsWith(normalizedBase)?pathname.slice(normalizedBase.length):'').replace(/^(?:th|ko|ja|zh)\//,'').replace(/index\.html$/,'')
  return pageMetadata[locale][path]??pageMetadata[locale]['']
 }
+function syncLocaleFont(locale:Locale){
+ const link=document.querySelector<HTMLLinkElement>('link[data-imp-locale-font]')
+ if(!link)return
+ const href=localeFontStylesheets[locale]
+ if(link.getAttribute('href')!==href)link.href=href
+ link.dataset.impLocaleFont=locale
+}
 function syncLocalePage(locale:Locale){
  document.documentElement.lang=localeLanguageTags[locale]
  document.documentElement.dataset.locale=locale
+ syncLocaleFont(locale)
  const previous=new URL(location.href)
  const explicit=normalizeLocale(previous.searchParams.get('lang'))??localeFromPath(previous.pathname,appBase)
  const persisted=!!explicit&&persistLocale(locale,browserStorage())

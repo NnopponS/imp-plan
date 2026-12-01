@@ -10,6 +10,7 @@ const attributes=tag=>Object.fromEntries([...tag.matchAll(/([\w:-]+)="([^"]*)"/g
 const tags=(html,name)=>[...html.matchAll(new RegExp('<'+name+'\\b[^>]*>','g'))].map(match=>attributes(match[0]))
 const read=path=>readFileSync(new URL(path,dist),'utf8')
 const byUrl=new Map()
+const fontStylesheets=JSON.parse(readFileSync(new URL('../src/locales/fonts.json',import.meta.url),'utf8'))
 for(const path of paths){
  const html=read(path+'index.html')
  const body=html.split(/<body\b[^>]*>/)[1]?.split('</body>')[0]??''
@@ -19,6 +20,9 @@ for(const path of paths){
  const label=locale.id+': '+originalPath
  const links=tags(html,'link')
  const metas=tags(html,'meta')
+ const fonts=links.filter(link=>link['data-imp-locale-font']===locale.id)
+ assert.equal(fonts.length,1,label+' must load the selected language font once')
+ assert.equal(fonts[0].href,fontStylesheets[locale.id],label+' must load the correct font')
  const canonicals=links.filter(link=>link.rel==='canonical')
  assert.deepEqual(canonicals.map(link=>link.href),[url],label+' must have one self canonical')
  assert.equal(tags(html,'html')[0].lang,locale.lang,label+' language')

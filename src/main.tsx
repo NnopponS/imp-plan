@@ -42,6 +42,7 @@ import {useOfflinePractice} from './offline-practice'
 import {loadTable,TableLoadBoundary} from './lazy-table'
 import {ArenaTable,warmTable,loadTimeHold,loadHeavy13,loadThreeRow,loadRelay,loadGradation,loadBigSmall,loadTripleDice,loadFlags,loadSymmetry,loadColorLink} from './arena-table'
 import './game-experience.css'
+import './typography.css'
 const HotSeatPlay=lazy(()=>loadTable(()=>import('./hot-seat-ui')).then(module=>({default:module.HotSeatPlay})))
 const ThreeRowLesson=lazy(()=>loadThreeRow().then(m=>({default:m.ThreeRowLesson})))
 const RelayLesson=lazy(()=>loadRelay().then(m=>({default:m.RelayLesson})))

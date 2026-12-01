@@ -1,12 +1,13 @@
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
 import {cover,localVenue} from './first-paint.mjs'
+import {fontHead} from './locale-fonts.mjs'
 import {gameFacts} from './game-facts.mjs'
 import {breadcrumbs,escapeHtml as e,games,languageLinks,locales,localGame,localizedPath,metadata,repository,seasonNames,site,stepsFor,textFor} from './site-data.mjs'
 
 export {entries,guidePaths,site} from './site-data.mjs'
 const rules=JSON.parse(readFileSync(new URL('../src/tutorials.json',import.meta.url),'utf8'))
 if(games.some(game=>!Object.hasOwn(rules,game.game)))throw Error('Every game guide needs published rules.')
-const guideCss=readFileSync(new URL('./game-guides.css',import.meta.url),'utf8')
+const guideCss=readFileSync(new URL('./game-guides.css',import.meta.url),'utf8')+'\n'+readFileSync(new URL('../src/typography.css',import.meta.url),'utf8')
 const dist=new URL('../dist/',import.meta.url)
 const coverFile=game=>cover(game).slice('/art/'.length)
 function write(locale,path,{title,description,main,graph}){
@@ -19,6 +20,7 @@ function write(locale,path,{title,description,main,graph}){
 <html lang="${locale.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 ${metadata({locale:locale.id,path,title,description,graph})}
 <meta name="theme-color" content="#251d17"><link rel="icon" href="${root}art/imp-plan-mark.svg" type="image/svg+xml">
+${fontHead(locale.id)}
 <link rel="stylesheet" href="${root}games/guide.css"></head>
 <body><header><nav class="wrap main-nav" aria-label="Imp Plan"><a href="${root}${localizedPath(locale.id)}${locale.id==='en'?'?lang=en':''}"><img src="${root}art/imp-plan-mark.svg" alt="" width="32" height="32">Imp Plan</a><a href="${root}${localizedPath(locale.id,'games/')}">${t('guides')}</a></nav><div class="wrap">${languageLinks(locale.id,path,root)}</div></header>
 <main class="wrap">${main}</main><footer><div class="wrap"><p>${t('footer')}</p><a href="${repository}">${t('repository')}</a></div></footer></body></html>
