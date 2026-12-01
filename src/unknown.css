@@ -40,3 +40,28 @@
 .unknown-history summary{cursor:pointer;font-weight:700}
 .unknown-history ol{padding-inline-start:1.15rem;margin:.4rem 0 0}
 .unknown-history li{margin-block-end:.18rem;overflow-wrap:anywhere}
+
+/* Illustrated instruments expose the same state as the accessible labels. */
+.unknown-dial{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(3.4rem,7.7rem) auto;
+ gap:clamp(.25rem,2vw,.7rem);padding:.4rem .55rem;
+ border-radius:.65rem .65rem 0 0;background:linear-gradient(106deg,#f5e5c5,#e6cca0 78%,#f1dbac);
+}
+.unknown-circuits{width:100%;height:auto;color:#6b4b2b}
+.unknown-circuits [data-unknown-circuit=past]{fill:#aa7640;stroke:#794a25}
+.unknown-circuits [data-unknown-circuit=ahead]{fill:#e4cc9c;stroke:#8f6c43}
+.unknown-circuits [data-unknown-circuit=current]{fill:#674838;stroke:#452a1a}
+.unknown-clock{display:inline-flex;align-items:center;justify-content:center;min-inline-size:3rem;border-radius:.3rem;line-height:1.35}
+.unknown-timer-glyph{width:.78em;height:1.05em;margin-inline-end:.26em;color:#e9c288;flex:none}
+.unknown-clock small{margin-inline-start:0}
+.unknown-roll-glyph{width:min(82%,1.65em);height:auto;display:block}
+.unknown-seals{display:block;width:min(5.1rem,100%);height:auto;color:#694627;margin-block-end:.12rem}
+.unknown-seal-face{fill:#e1c696;stroke:currentColor}
+.unknown-seals [data-unknown-seal=open]{color:#356458}
+.unknown-seals [data-unknown-seal=open] .unknown-seal-face{fill:#c7d6a7}
+.unknown-note-glyph{width:1.15em;height:1.15em;flex:none;color:#765234}
+
+.unknown-laws summary{display:block;position:relative;list-style:none;padding-inline-end:1rem}
+.unknown-laws summary::-webkit-details-marker{display:none}
+.unknown-laws summary::after{content:"";position:absolute;inset-inline-end:.15rem;inset-block-end:.4rem;border:solid #694627;border-width:0 1.5px 1.5px 0;padding:.16rem;transform:rotate(-45deg)}
+.unknown-laws[open] summary::after{transform:rotate(45deg);inset-block-end:.5rem}

@@ -132,3 +132,42 @@ test('all 16 table seats fit on phone, landscape and desktop with no invented fi
   await dialog.screenshot({path:info.outputPath(`auction-full-cast-${width}x${height}.png`),animations:'disabled'})
  }
 })
+
+test('Unknown shows the next circuit on the active board, without blocking either turn',async({page},info)=>{
+ await page.setViewportSize({width:320,height:640})
+ await page.emulateMedia({reducedMotion:'reduce'})
+ await page.clock.install()
+ await page.goto('./season/2/')
+ await page.getByRole('button',{name:'Practice Unknown',exact:true}).click()
+ await page.getByRole('button',{name:'Start match',exact:true}).click()
+ await page.clock.pauseAt(await page.evaluate(()=>Date.now())+150)
+ await page.getByRole('button',{name:'Enter match',exact:true}).click()
+ await expect(page.getByRole('dialog',{name:'Round 1',exact:true})).toBeVisible()
+ await page.clock.runFor(3200)
+ await page.clock.resume()
+ const board=page.locator('.room[data-playing]:not([inert]) [data-unknown-table]')
+ await expect(board.getByText('Circuit 1 / 10',{exact:true})).toBeVisible()
+ const mosaic=await board.locator('[data-unknown-mosaic]').elementHandle()
+ await board.locator('[data-roll=south]').click()
+ await expect(board.locator('[data-unknown-cube="1"]')).toHaveAttribute('data-cell','9')
+ await page.clock.pauseAt(await page.evaluate(()=>Date.now())+100)
+ // A hidden law can grant either seat one extra roll. End turns by the real
+ // host clock, so the assertion is independent of the randomly dealt laws.
+ for(let i=0;i<3;i++){
+  if(await board.getByText('Circuit 2 / 10',{exact:true}).count())break
+  await page.clock.fastForward(26_000)
+  await expect(page.locator('.round-count-in')).toHaveCount(0)
+ }
+ await expect(board.getByText('Circuit 2 / 10',{exact:true})).toBeVisible()
+ await expect(board.getByText('Your roll',{exact:true})).toBeVisible()
+ await expect(board.locator('.unknown-laws summary')).toContainText('0 / 3')
+ await expect(board.locator('[data-roll]:enabled').first()).toBeVisible()
+ for(let i=0;i<2;i++){
+  await page.clock.fastForward(26_000)
+  await expect(page.locator('.round-count-in')).toHaveCount(0)
+ }
+ await expect(board.getByText('Circuit 3 / 10',{exact:true})).toBeVisible()
+ await expect(board.locator('.unknown-laws summary')).toContainText('1 / 3')
+ expect(await mosaic!.evaluate(node=>node.isConnected)).toBe(true)
+ await page.screenshot({path:info.outputPath('unknown-circuit-three-live-320.png')})
+})

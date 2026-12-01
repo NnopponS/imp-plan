@@ -62,8 +62,8 @@ function Timer({name,caption,seconds,presets,readOnly,minutes=false,config}:{nam
  const ordered=[...new Set([...presets,seconds])].sort((a,b)=>a-b)
  const displayed=(n:number)=>minutes&&n%60===0?n/60:n
  return <Choices name={name} caption={caption} value={String(seconds)} readOnly={readOnly} choose={n=>config({seconds:Number(n)})}
-  dial={<Clock numeral={displayed(seconds)} unit={minutes&&seconds%60===0?'MIN':'SEC'} fraction={seconds/ordered.at(-1)!}/>}
-  choices={ordered.map(n=>({value:String(n),label:t(minutes&&n%60===0?'{count} minutes':'{count} seconds',{count:displayed(n)}),face:displayed(n)+(minutes&&n%60===0?'m':'s')}))}/>
+  dial={<Clock numeral={displayed(seconds)} unit={t(minutes&&seconds%60===0?'MIN':'SEC')} fraction={seconds/ordered.at(-1)!}/>}
+  choices={ordered.map(n=>({value:String(n),label:t(minutes&&n%60===0?'{count} minutes':'{count} seconds',{count:displayed(n)}),face:displayed(n)+t(minutes&&n%60===0?'m':'s')}))}/>
 }
 
 function MatchLimit({seconds,readOnly,config,nativePuzzleClock}:{seconds:number;readOnly:boolean;config:Wire;nativePuzzleClock?:string}){

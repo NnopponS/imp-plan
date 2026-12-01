@@ -442,3 +442,91 @@ it('does not count in a second time when rematching a game ended by the match li
  expect(restarted.game?.round).toBe(1)
  expect(restarted.matchClock!.deadline-restarted.hostNow).toBe(60000)
 })
+
+it('updates Unknown circuits and reveals rule seals on the live board without count-ins',()=>{
+ let now=1000
+ const room=new Host('Host',()=>now)
+ const guest=room.join('guest','Guest')!
+ const send=(seat:string,command:Command)=>room.command(seat,id(),room.rev,command)
+ expect(send('host',{kind:'config',settings:{...room.settings,game:'unknown',matchLimitSeconds:180}})).toBeNull()
+ expect(send('guest',{kind:'ready'})).toBeNull()
+ expect(send('host',{kind:'start',countIn:true})).toBeNull()
+ expect(room.snapshot('host')).toMatchObject({countIn:{round:1},game:null})
+ now+=3000;expect(room.tick()).toBe(true)
+ const active=()=>room.snapshot('host')!.game!.unknown!
+ const clockLimit=room.snapshot('host')!.matchClock!.deadline
+ expect(active()).toMatchObject({round:1,turn:room.owner,revealed:[]})
+ expect(active()).not.toHaveProperty('laws')
+ expect(send('guest',{kind:'unknown-roll',match:room.match,step:active().step,action:'north'})).not.toBeNull()
+ expect(send('host',{kind:'unknown-roll',match:room.match,step:active().step,action:'south'})).toBeNull()
+ if(active().bonus){
+  now=active().deadline;expect(room.tick()).toBe(true)
+ }
+ const next=room.snapshot('guest')!.game!.unknown!
+ expect(next).toMatchObject({round:1,turn:guest.id,allowed:['north']})
+ expect(send('guest',{kind:'unknown-roll',match:room.match,step:next.step,action:'north'})).toBeNull()
+ if(active().bonus){
+  now=active().deadline;expect(room.tick()).toBe(true)
+ }
+ for(const seat of ['host','guest']){
+  const snap=room.snapshot(seat)!
+  expect(snap.countIn).toBeUndefined()
+  expect(snap.game?.unknown).toMatchObject({round:2,turn:room.owner,revealed:[]})
+ }
+ // Two more turn timeouts complete the circuit without changing anyone's cube.
+ for(const turn of [room.owner,guest.id]){
+  expect(active().turn).toBe(turn)
+  now=active().deadline;expect(room.tick()).toBe(true)
+  expect(room.snapshot('guest')!.countIn).toBeUndefined()
+ }
+ expect(active().round).toBe(3)
+ expect(active().revealed).toHaveLength(1)
+ expect(room.snapshot('host')).toMatchObject({hostNow:now,matchClock:{deadline:clockLimit,expired:false}})
+ expect(room.snapshot('guest')!.game!.unknown!.revealed).toEqual(active().revealed)
+})
+
+it('does not hide the Piggy Bank claim or reveal the bank when an exchange counter increases',()=>{
+ let now=1000
+ const room=new Host('Host',()=>now)
+ const roster=['host','guest','other']
+ const send=(seat:string,command:Command)=>room.command(seat,id(),room.rev,command)
+ expect(send('host',{kind:'config',settings:{...room.settings,game:'piggyBank'}})).toBeNull()
+ const guest=room.join('guest','Guest')!,other=room.join('other','Other')!
+ for(const seat of ['guest','other'])expect(send(seat,{kind:'ready'})).toBeNull()
+ expect(send('host',{kind:'start',countIn:true})).toBeNull()
+ now+=3000;expect(room.tick()).toBe(true)
+ const table=(seat='host')=>room.snapshot(seat)!.game!.piggyBank!
+ const action=(seat:number,action:Extract<Command,{kind:'piggy-bank'}>['action'])=>send(roster[seat],{kind:'piggy-bank',match:room.match,step:table().step,action})
+ expect(room.snapshot('host')!.game!.seats).toEqual([room.owner,guest.id,other.id])
+ for(const exchange of [1,2]){
+  const actor=table().actor!,receiver=(actor+1)%3
+  expect(action(actor,{kind:'pass-bank',black:1,white:0,to:receiver})).toBeNull()
+  for(const seat of roster){
+   const snap=room.snapshot(seat)!
+   expect(snap.countIn).toBeUndefined()
+   expect(snap.game!.piggyBank).toMatchObject({exchange,phase:'claim',actor:receiver})
+   expect(snap.game!.piggyBank).not.toHaveProperty('banks')
+  }
+  expect(action(receiver,{kind:'claim',count:2})).toBeNull()
+  for(const seat of [actor, (actor+2)%3])expect(action(seat,{kind:'accept'})).toBeNull()
+  expect(table()).toMatchObject({exchange,phase:'deposit',actor:receiver})
+ }
+})
+
+it('continues an entire placement exchange in Nine Men’s Morris without inserting round scenes',()=>{
+ let now=1000
+ const room=new Host('Host',()=>now)
+ const guest=room.join('guest','Guest')!
+ const send=(seat:string,command:Command)=>room.command(seat,id(),room.rev,command)
+ expect(send('host',{kind:'config',settings:{...room.settings,game:'morris'}})).toBeNull()
+ expect(send('guest',{kind:'ready'})).toBeNull()
+ expect(send('host',{kind:'start',countIn:true})).toBeNull()
+ now+=3000;expect(room.tick()).toBe(true)
+ for(const [seat,action] of [['host',0],['guest',3],['host',6],['guest',12]] as const){
+  expect(send(seat,{kind:'move',action})).toBeNull()
+  expect(room.snapshot('host')!.countIn).toBeUndefined()
+  expect(room.snapshot('guest')!.countIn).toBeUndefined()
+ }
+ expect(room.snapshot('host')!.game).toMatchObject({round:1,turn:room.owner,morris:{placed:[2,2]}})
+ expect(room.snapshot('guest')!.game?.seats).toEqual([room.owner,guest.id])
+})

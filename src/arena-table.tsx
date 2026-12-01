@@ -1,4 +1,4 @@
-import {LocalizedText,useI18n as useActionI18n} from './i18n'
+import {LocalizedText,localizedSeatName,useI18n as useActionI18n} from './i18n'
 import {RoundLineup} from './round-count-in'
 import {scenePlayers,waitsBetweenRounds} from './round-scene'
 import {SealedAuction} from './sealed-auction'
@@ -175,6 +175,8 @@ type TableProps={
 }
 
 export function ArenaTable({snap,active,nameOf,command,send,practice,motionOff,preview,receivedAt,holdRejection,resumeDiscardFocus,blindActions,openBlindPractice,children}:TableProps){
+ const {locale}=useActionI18n()
+ const unknownSeatName=(id:string)=>{const seat=snap.seats.find(seat=>seat.id===id);return seat?localizedSeatName(seat,locale):nameOf(id)}
  const finished=snap.game.done
  const pointPreview=preview&&snap.game.game==='point'
  if(snap.matchClock?.expired)return <section className="panel match" data-rendered-table={snap.game.game}>{children}</section>
@@ -280,7 +282,7 @@ export function ArenaTable({snap,active,nameOf,command,send,practice,motionOff,p
        send={action=>command({kind:'cops',match:snap.match,step:snap.game.crookedCops!.step,action:action.kind==='route'?{...action,path:[...action.path]}:action})}/>:
       snap.game.auctionBingo?<AuctionBingoBoard key={snap.match+':'+snap.game.round} view={snap.game.auctionBingo} you={snap.you} name={nameOf} hostNow={snap.hostNow} active={active}
        send={action=>command({kind:'bingo-lock',match:snap.match,round:snap.game!.round,action})}/>:snap.game.gradation?<GradationBoard key={snap.match+':'+snap.game.round} view={snap.game.gradation} you={snap.you} name={nameOf} active={active} hostNow={snap.hostNow} send={(order,target)=>command({kind:'gradation-lock',match:snap.match,round:snap.game!.round,order,target})}/>:snap.game.tripleDice?<TripleDiceBoard key={snap.match} view={snap.game.tripleDice} you={snap.you} name={nameOf} hostNow={snap.hostNow} active={active}
-       send={(positions,prediction)=>command({kind:'dice-lock',match:snap.match,round:snap.game!.tripleDice!.round,positions,prediction})}/>:snap.game.unknown?<UnknownBoard key={snap.match} view={snap.game.unknown} you={snap.you} name={nameOf} hostNow={snap.hostNow} receivedAt={receivedAt} active={active} preview={preview} send={action=>command({kind:'unknown-roll',match:snap.match,step:snap.game.unknown!.step,action})}/>:snap.game.hiddenWord?<HiddenWordBoard key={snap.match} view={snap.game.hiddenWord} you={snap.you} name={nameOf} active={active} hostNow={snap.hostNow} receivedAt={receivedAt}
+       send={(positions,prediction)=>command({kind:'dice-lock',match:snap.match,round:snap.game!.tripleDice!.round,positions,prediction})}/>:snap.game.unknown?<UnknownBoard key={snap.match} view={snap.game.unknown} you={snap.you} name={unknownSeatName} hostNow={snap.hostNow} receivedAt={receivedAt} active={active} preview={preview} send={action=>command({kind:'unknown-roll',match:snap.match,step:snap.game.unknown!.step,action})}/>:snap.game.hiddenWord?<HiddenWordBoard key={snap.match} view={snap.game.hiddenWord} you={snap.you} name={nameOf} active={active} hostNow={snap.hostNow} receivedAt={receivedAt}
        send={action=>command({kind:'hidden-word',match:snap.match,step:snap.game!.hiddenWord!.step,action})}/>:snap.game.flags?<FlagsBoard key={snap.match} view={snap.game.flags} you={snap.you} names={Object.fromEntries(snap.game.seats.map(id=>[id,nameOf(id)]))} hostNow={snap.hostNow} active={active&&snap.game.seats.includes(snap.you)} send={choices=>command({kind:'flags-lock',match:snap.match,choices})}/>:snap.game.threeRow?<ThreeRowBoard key={snap.match} view={snap.game.threeRow} you={snap.you} names={Object.fromEntries(snap.game.seats.map(id=>[id,nameOf(id)]))} hostNow={snap.hostNow} active={active} submit={action=>command({kind:'three-row',match:snap.match,turns:snap.game!.threeRow!.turns,action})}/>:
       snap.game.symmetry?<SymmetryPuzzleBoard key={snap.match} board={snap.game.symmetry.board} hostNow={snap.hostNow}
        active={active&&!snap.game.done&&snap.game.seats.includes(snap.you)}

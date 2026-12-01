@@ -1,7 +1,7 @@
 import {LocalizedText} from './i18n'
 import {useEffect,useState,type FormEvent} from 'react'
 import {piggyCountMax,piggyRules,type PiggyCoins,type PiggyColor,type PiggyCommand,type PiggyView} from './piggy-bank'
-import {PiggyCoin,PiggyFigure,PiggyShelf} from './piggy-bank-art'
+import {PiggyCoin,PiggyExchangeEngraving,PiggyFigure,PiggyShelf} from './piggy-bank-art'
 import './piggy-bank.css'
 
 const capitalize=(s:string)=>s[0].toUpperCase()+s.slice(1)
@@ -51,6 +51,7 @@ function PiggyPosition({g,you,name,active,preview,left,send}:{
    <span>Exchange <b>{g.exchange}/{piggyRules.exchanges}</b></span>
    {!preview&&left!==null&&g.phase!=='done'&&<span role="timer" aria-label="Seconds left">{left}s</span>}
   </div></header>
+  <PiggyExchangeEngraving phase={g.phase}/>
   <div className="piggy-focus">
    <div>
     <p className="piggy-overline">{verdict?.kind==='doubt'?'BANK OPENED':g.phase==='deposit'?'LOWER SHELF':'UPPER SHELF'}</p>

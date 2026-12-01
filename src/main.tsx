@@ -10,7 +10,7 @@ import {defaults,explain,episodePokerRoster,episodePokerRules,holdAuctionRules,i
 import {hostRoom,joinRoom,practice,type SessionState,type ConnectOptions,type Session} from './session'
 import catalog from './catalog.json'
 import {GalleryCard} from './gallery-card'
-import {I18nProvider,LanguagePicker,LocalizedGameGuide,localizedHref,localizedGameSearchText,useI18n} from './i18n'
+import {localizedSeatName,I18nProvider,LanguagePicker,LocalizedGameGuide,localizedHref,localizedGameSearchText,useI18n} from './i18n'
 import {StartHere} from './start-here'
 import {gameSearchKey} from './game-search'
 import {getGameVenue} from './game-venues'
@@ -274,7 +274,7 @@ function App(){
  const folio=scene.phase==='result'?null:<FolioTransition key={scene.key} scene={scene} motionOff={motionOff} suspend={!!briefing&&!playing}/>
  return <>
   {!sameDevice&&<PageTurn screen={turnScreen} motionOff={motionOff}/>}
-  {isLanding&&<CodexEntry motionOff={feedback.prefs.motion==='off'} replaySignal={replayIntro}/>}
+  <CodexEntry active={isLanding} motionOff={feedback.prefs.motion==='off'} replaySignal={replayIntro}/>
   <header className={'bar'+(isLanding?' landing-bar':playing?' playing-bar':'')} data-board-focus={boardFocus.focused||undefined}><div className="wrap top">
    <a className="brand" href={localizedHref(base,locale)} onClick={e=>{if(kind||sameDevice)e.preventDefault()}}><BrandSeal/><span>{brand}<small>{t('Unofficial fan project')}</small></span></a>
     {!kind&&!sameDevice&&<ChapterBookmarks selected={selected?.id}/>}
@@ -340,7 +340,7 @@ function App(){
     </ArenaTable>}
     {finished&&snap.seriesDone&&consentNeeded&&<RematchConsent key={snap.match} match={snap.match}
      view={snap.rematch} active={state.phase==='online'} you={snap.you} table={gameTitle(snap.settings.game)} name={nameOf} send={command}/>}
-   </div>{(!liveMatch||kind!=='solo'&&!snap.game?.fragments?.strict)&&<aside className={liveMatch?'match-secondary':undefined}>{liveMatch?null:partyLobby?<PartyRoster snap={snap} capacity={limit} canRemove={host} online={state.phase==='online'} remove={seat=>command({kind:'kick',seat})}/>:<section className="panel roster"><h2>{t('Seats')} <small>{snap.seats.length}/{limit}</small></h2>{snap.seats.map((s,i)=><div key={s.id} className="seat"><span className="avatar" data-seat-look={s.appearance}>{s.appearance===undefined?s.bot?'◈':i+1:<PlayerPortrait look={s.appearance} decorative/>}</span><div><strong>{s.name}</strong><small>{text(s.id===snap.host?'Host':s.bot?'Bot':!s.online?'Offline':s.ready?'Ready':'Not ready')} · {t('Seat {number}',{number:i+1})}</small></div>{host&&s.id!==snap.host&&!snap.game&&<button aria-label={'Remove '+s.name+' from seat '+(i+1)} onClick={()=>command({kind:'kick',seat:s.id})}>×</button>}</div>)}</section>}
+   </div>{(!liveMatch||kind!=='solo'&&!snap.game?.fragments?.strict)&&<aside className={liveMatch?'match-secondary':undefined}>{liveMatch?null:partyLobby?<PartyRoster snap={snap} capacity={limit} canRemove={host} online={state.phase==='online'} remove={seat=>command({kind:'kick',seat})}/>:<section className="panel roster"><h2>{t('Seats')} <small>{snap.seats.length}/{limit}</small></h2>{snap.seats.map((s,i)=><div key={s.id} className="seat"><span className="avatar" data-seat-look={s.appearance}>{s.appearance===undefined?s.bot?'◈':i+1:<PlayerPortrait look={s.appearance} decorative/>}</span><div><strong>{localizedSeatName(s,locale)}</strong><small>{text(s.id===snap.host?'Host':s.bot?'Bot':!s.online?'Offline':s.ready?'Ready':'Not ready')} · {t('Seat {number}',{number:i+1})}</small></div>{host&&s.id!==snap.host&&!snap.game&&<button aria-label={t('Remove {name} from seat {number}',{name:localizedSeatName(s,locale),number:i+1})} onClick={()=>command({kind:'kick',seat:s.id})}>×</button>}</div>)}</section>}
    {kind!=='solo'&&(!snap.game?.fragments?.strict||snap.game.done)&&(liveMatch?<details className="panel chat match-chat"><summary><PartyGlyph kind="chat"/>{t('Table talk')}</summary>{tableChat}</details>:<section className="panel chat"><h2>{partyLobby&&<PartyGlyph kind="chat"/>}{t('Table talk')}</h2>{tableChat}</section>)}</aside>}{partyLobby&&lobbySettings}</div>}
   </section>}
    {snap&&countIn&&<RoundCountIn key={countIn.label+countIn.round+snap.match} title={gameTitle(snap.settings.game)} round={countIn.round??1} label={countIn.label} seats={scenePlayers(snap,countIn.seats??snap.seats.map(s=>s.id))} between={countIn.between} until={countIn.until} hostNow={snap.hostNow} receivedAt={state.receivedAt} motionOff={motionOff} cancel={host&&(countIn.cancellable??!snap.game)?()=>command({kind:'cancel-count-in'}):undefined}/>}

@@ -49,3 +49,9 @@
 .piggy-challenge .piggy-coin{width:1.4rem;height:1.4rem}
 .piggy-challenge input{width:100%;min-width:0}
 @media(max-width:490px){.piggy-focus .piggy-figure{max-width:7rem}.piggy-game{gap:.55rem}.piggy-added{margin-right:0}}
+
+.piggy-exchange-art{display:block;width:min(100%,16.5rem);height:auto;margin-inline:auto;overflow:visible}
+.piggy-exchange-art [data-piggy-phase-art]{color:#b28f61}
+.piggy-exchange-art .piggy-exchange-plate{fill:#33251d;stroke:#aa7f53}
+.piggy-exchange-art [data-current=true]{color:#2b1a11}
+.piggy-exchange-art [data-current=true] .piggy-exchange-plate{fill:#edc989;stroke:#ffebbe;stroke-width:2}
