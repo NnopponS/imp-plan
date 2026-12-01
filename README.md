@@ -40,7 +40,7 @@ Use the [game library](https://nnoppons.github.io/imp-plan/#play) to search by E
 
 ## Languages
 
-English, Thai, Korean, Japanese and Simplified Chinese have native language selection, localized game names and game-specific quick rules for all 64 games, shared controls, translated search aliases and individual search-readable pages. Use the language menu in the header or the in-game settings gear, including during same-device play. Your choice stays on this device; changing it does not restart your current room. Detailed worked examples and some specialist in-game text still use English and are identified as such. Word-bank games retain their current English vocabulary.
+English, Thai, Korean, Japanese and Simplified Chinese have native language selection, localized game names and game-specific quick rules for all 64 games, shared controls, translated search aliases and individual search-readable pages. Use the language menu in the header or the in-game settings gear, including during same-device play. Your choice stays on this device; changing it does not restart your current room. Detailed worked examples and some specialist in-game text still use English and are identified as such. Word-bank games retain their current English vocabulary. Web fonts are served by Imp Plan, not fetched from Google Fonts during play. The browser falls back to device fonts if the web fonts aren’t available offline.
 
 - ภาษาไทย · เกมวางแผนและปริศนาที่เล่นผ่านเบราว์เซอร์ได้ ไม่ต้องสมัครบัญชี
 - 한국어 · 가입 없이 즐기는 브라우저 전략 게임과 퍼즐
@@ -59,7 +59,9 @@ Hard opponents in **Nine Men’s Morris**, **Unknown** and **Wall Go II** use ad
 | [2 · Death Room](https://nnoppons.github.io/imp-plan/season/2/) | 17 | Time Auction, Wall Go, Knight’s Tour |
 | [3 · Dead Again](https://nnoppons.github.io/imp-plan/season/3/) | 29 | [Count the Cubes](https://nnoppons.github.io/imp-plan/games/count-the-cubes/), [Heavy 13](https://nnoppons.github.io/imp-plan/games/heavy-13/), Color Link |
 
-The [64 game guides](https://nnoppons.github.io/imp-plan/games/) can be read without JavaScript and link directly to solo setup. The venue badge describes where a game appeared, not how closely its rules match the broadcast. These are fan adaptations, including a labeled unaired variant. See [player counts](docs/PLAYER_COUNTS.md), [rule sources](docs/RULE_VERIFICATION.md), and [known broadcast gaps](docs/BROADCAST_GAPS.md).
+The [64 game guides](https://nnoppons.github.io/imp-plan/games/) can be read without JavaScript and link directly to solo setup. Start with the worked examples for [Blind Gomoku](https://nnoppons.github.io/imp-plan/games/blind-gomoku/) and [Color Link](https://nnoppons.github.io/imp-plan/games/color-link/), also available in [Thai for Blind Gomoku](https://nnoppons.github.io/imp-plan/th/games/blind-gomoku/) and [Thai for Color Link](https://nnoppons.github.io/imp-plan/th/games/color-link/). The venue badge describes where a game appeared, not how closely its rules match the broadcast. These are fan adaptations, including a labeled unaired variant. See [player counts](docs/PLAYER_COUNTS.md), [rule sources](docs/RULE_VERIFICATION.md), and [known broadcast gaps](docs/BROADCAST_GAPS.md).
+
+**Search and sharing:** The [XML sitemap](https://nnoppons.github.io/imp-plan/sitemap.xml) lists 345 canonical pages across five languages. Each localized guide has a direct URL, and private room codes are not included in share metadata. Google controls when and how pages appear in search.
 
 ## Online play and privacy
 
