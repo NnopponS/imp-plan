@@ -11,6 +11,12 @@ const tags=(html,name)=>[...html.matchAll(new RegExp('<'+name+'\\b[^>]*>','g'))]
 const read=path=>readFileSync(new URL(path,dist),'utf8')
 const byUrl=new Map()
 const fontStylesheets=JSON.parse(readFileSync(new URL('../src/locales/fonts.json',import.meta.url),'utf8'))
+for(const path of Object.values(fontStylesheets)){
+ const css=read(path)
+ const references=[...css.matchAll(/url\((files\/[a-z0-9-]+\.woff2)\)/g)]
+ assert(references.length,path+' must have local WOFF2 faces')
+ for(const [,file] of references)assert(statSync(new URL('fonts/'+file,dist)).size>0,path+' missing '+file)
+}
 for(const path of paths){
  const html=read(path+'index.html')
  const body=html.split(/<body\b[^>]*>/)[1]?.split('</body>')[0]??''
@@ -20,9 +26,12 @@ for(const path of paths){
  const label=locale.id+': '+originalPath
  const links=tags(html,'link')
  const metas=tags(html,'meta')
- const fonts=links.filter(link=>link['data-imp-locale-font']===locale.id)
+ const fonts=links.filter(link=>Object.hasOwn(link,'data-imp-locale-font'))
  assert.equal(fonts.length,1,label+' must load the selected language font once')
- assert.equal(fonts[0].href,fontStylesheets[locale.id],label+' must load the correct font')
+ assert.equal(fonts[0]['data-imp-locale-font'],locale.id,label+' font locale')
+ const assetRoot=appPaths.includes(path)&&process.env.PAGES_BASE?new URL(process.env.PAGES_BASE,site).href:site
+ assert.equal(new URL(fonts[0].href,url).href,new URL(fontStylesheets[locale.id],assetRoot).href,label+' must load the correct same-origin font')
+ assert(!links.some(link=>/fonts\.(googleapis|gstatic)\.com/.test(link.href??'')),label+' must not contact font CDNs')
  const canonicals=links.filter(link=>link.rel==='canonical')
  assert.deepEqual(canonicals.map(link=>link.href),[url],label+' must have one self canonical')
  assert.equal(tags(html,'html')[0].lang,locale.lang,label+' language')

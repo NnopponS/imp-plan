@@ -1,5 +1,27 @@
 import {expect,test} from '@playwright/test'
 
+test('opening shows four full-body original characters and can replay after being skipped',async({page})=>{
+ await page.goto('./')
+ const story=page.locator('.codex-entry')
+ await expect(story.locator('[data-story-portrait-lineup] .wardrobe-figure')).toHaveCount(4)
+ await expect(story.locator('[data-story-player]')).toHaveCount(16)
+ await page.getByRole('button',{name:'Skip intro'}).click()
+ await expect(story).toHaveCount(0)
+ await page.getByRole('button',{name:'Replay opening story'}).click()
+ await expect(story).toHaveAttribute('data-story-chapter','gather')
+ await expect(story.locator('[data-story-portrait-lineup] .wardrobe-figure')).toHaveCount(4)
+ await page.keyboard.press('Escape')
+ await expect(story).toHaveCount(0)
+})
+test('translated Home can start the opening story with native captions',async({page})=>{
+ await page.goto('./th/')
+ const story=page.locator('.codex-entry')
+ await expect(story).toBeVisible()
+ await expect(story.locator('.intro-story-copy strong')).toHaveText('เก้าอี้ทั้งสิบหก')
+ await page.getByRole('button',{name:'ข้ามบทนำ'}).click()
+ await page.getByRole('button',{name:'ดูเรื่องราวเปิดเกมอีกครั้ง'}).click()
+ await expect(story.locator('[data-story-portrait-lineup] .wardrobe-figure')).toHaveCount(4)
+})
 test('first Home shows its opening over already available content and Escape dismisses',async({page})=>{
  await page.setViewportSize({width:911,height:892})
  await page.goto('./')

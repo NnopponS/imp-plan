@@ -20,7 +20,7 @@ function write(locale,path,{title,description,main,graph}){
 <html lang="${locale.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 ${metadata({locale:locale.id,path,title,description,graph})}
 <meta name="theme-color" content="#251d17"><link rel="icon" href="${root}art/imp-plan-mark.svg" type="image/svg+xml">
-${fontHead(locale.id)}
+${fontHead(locale.id,root)}
 <link rel="stylesheet" href="${root}games/guide.css"></head>
 <body><header><nav class="wrap main-nav" aria-label="Imp Plan"><a href="${root}${localizedPath(locale.id)}${locale.id==='en'?'?lang=en':''}"><img src="${root}art/imp-plan-mark.svg" alt="" width="32" height="32">Imp Plan</a><a href="${root}${localizedPath(locale.id,'games/')}">${t('guides')}</a></nav><div class="wrap">${languageLinks(locale.id,path,root)}</div></header>
 <main class="wrap">${main}</main><footer><div class="wrap"><p>${t('footer')}</p><a href="${repository}">${t('repository')}</a></div></footer></body></html>

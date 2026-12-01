@@ -1,7 +1,7 @@
 {
-  "en": "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap",
-  "th": "https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&display=swap",
-  "ko": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap",
-  "ja": "https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap",
-  "zh": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+  "en": "fonts/en.css",
+  "th": "fonts/th.css",
+  "ko": "fonts/ko.css",
+  "ja": "fonts/ja.css",
+  "zh": "fonts/zh.css"
 }

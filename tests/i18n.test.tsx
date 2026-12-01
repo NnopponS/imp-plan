@@ -16,16 +16,9 @@ const script:Record<Exclude<Locale,'en'>,RegExp>={th:/\p{Script=Thai}/u,ko:/\p{S
 const storage=(value:string|null)=>({getItem:()=>value})
 
 describe('complete original locale dictionaries',()=>{
- it('uses a dedicated, swap-safe Google font stylesheet for each language',()=>{
-  const families:Record<Locale,string>={en:'Manrope',th:'Kanit',ko:'IBM Plex Sans KR',ja:'Zen Kaku Gothic New',zh:'Noto Sans SC'}
+ it('uses one same-origin font stylesheet per locale',()=>{
   expect(Object.keys(localeFonts)).toEqual(locales)
-  for(const locale of locales){
-   const url=new URL(localeFonts[locale])
-   expect(url.origin).toBe('https://fonts.googleapis.com')
-   expect(url.pathname).toBe('/css2')
-   expect(url.searchParams.get('display')).toBe('swap')
-   expect(url.searchParams.getAll('family').some(family=>family.startsWith(families[locale]+':'))).toBe(true)
-  }
+  for(const locale of locales)expect(localeFonts[locale]).toBe('fonts/'+locale+'.css')
  })
  it('provides five native language choices and a Simplified Chinese document tag',()=>{
   expect(locales).toEqual(['en','th','ko','ja','zh'])

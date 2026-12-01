@@ -1,5 +1,5 @@
 /* One type system for React, static first-paint pages, and the 345 SEO guides.
-   Webfonts load per language from the <head>; readable platform fallbacks keep offline play functional. */
+   Self-hosted webfonts load per language from the <head>; platform fallbacks keep offline play readable. */
 :root{
  --imp-font-ui:"Manrope","Segoe UI",Arial,sans-serif;
  --imp-font-display:"Outfit","Manrope","Segoe UI",Arial,sans-serif;

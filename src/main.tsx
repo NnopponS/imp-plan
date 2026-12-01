@@ -16,6 +16,7 @@ import {gameSearchKey} from './game-search'
 import {getGameVenue} from './game-venues'
 import {BrandSeal} from './brand-seal'
 import {CodexEntry} from './codex-entry'
+import {introUiCopy} from './intro-story-copy'
 import {PageTurn,type PageTurnScreen} from './page-turn'
 import {base,brand,currentSeason,seasons,seasonHref} from './brand'
 import './style.css'
@@ -68,6 +69,7 @@ function App(){
  const [name,setName]=useState(()=>{try{const stored=JSON.parse(sessionStorage.getItem('arena-resume-'+startRoute.room)??'null');return typeof stored?.name==='string'?stored.name:''}catch{return ''}})
  const [room,setRoom]=useState('')
  const [sameDevice,setSameDevice]=useState(false)
+ const [replayIntro,setReplayIntro]=useState(0)
  const sameDeviceOrigin=useRef<number|null>(null)
  useLayoutEffect(()=>{
   if(!sameDevice&&sameDeviceOrigin.current!==null){
@@ -272,7 +274,7 @@ function App(){
  const folio=scene.phase==='result'?null:<FolioTransition key={scene.key} scene={scene} motionOff={motionOff} suspend={!!briefing&&!playing}/>
  return <>
   {!sameDevice&&<PageTurn screen={turnScreen} motionOff={motionOff}/>}
-  {isLanding&&<CodexEntry motionOff={feedback.prefs.motion==='off'}/>}
+  {isLanding&&<CodexEntry motionOff={feedback.prefs.motion==='off'} replaySignal={replayIntro}/>}
   <header className={'bar'+(isLanding?' landing-bar':playing?' playing-bar':'')} data-board-focus={boardFocus.focused||undefined}><div className="wrap top">
    <a className="brand" href={localizedHref(base,locale)} onClick={e=>{if(kind||sameDevice)e.preventDefault()}}><BrandSeal/><span>{brand}<small>{t('Unofficial fan project')}</small></span></a>
     {!kind&&!sameDevice&&<ChapterBookmarks selected={selected?.id}/>}
@@ -290,7 +292,7 @@ function App(){
     {!selected&&page==='/join'&&<span className="invite-folio-line" aria-hidden="true">{folio}</span>}
     <h1>{selected?text(selected.title):page==='/join'?t('Join a game'):'Imp Plan'}</h1>
     <p>{selected?numberPlayable(selected.id)+' '+t('playable games'):page==='/join'?t('Enter a nickname and your friend’s room code.'):t('Strategy games inspired by The Devil’s Plan. Play solo or invite friends.')}</p>
-    {page!=='/join'&&<div className="front-actions"><a className="primary front-cta" href="#play"><LandingMark mark="table"/> {t('Browse games')}</a><a className="front-cta" href="#room-entry"><LandingMark mark="door"/> {t('Create or join a room')}</a>{sameDeviceEntry}</div>}
+    {page!=='/join'&&<div className="front-actions"><a className="primary front-cta" href="#play"><LandingMark mark="table"/> {t('Browse games')}</a><a className="front-cta" href="#room-entry"><LandingMark mark="door"/> {t('Create or join a room')}</a>{sameDeviceEntry}{isLanding&&<button type="button" className="front-cta opening-replay" onClick={()=>setReplayIntro(value=>value+1)} disabled={motionOff} title={motionOff?t('Play previews'):introUiCopy[locale].replay}><LandingMark mark="book"/>{introUiCopy[locale].replay}</button>}</div>}
    </div>
    {!isLanding&&roomEntry}
   </section>}

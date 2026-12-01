@@ -12,7 +12,10 @@ test('each language has all games, native search and usable mobile controls',asy
  for(const [locale,lang,query,game,font] of [['th','th','เก้าตัว','morris','Kanit'],['ko','ko','나인','morris','IBM Plex Sans KR'],['ja','ja','モリス','morris','Zen Kaku Gothic New'],['zh','zh-Hans','九子','morris','Noto Sans SC']] as const){
   await page.locator('header.bar .language-picker select').selectOption(locale)
   await expect(page.locator('html')).toHaveAttribute('lang',lang)
-  await expect(page.locator('link[data-imp-locale-font]')).toHaveAttribute('data-imp-locale-font',locale)
+  const localeFont=page.locator('link[data-imp-locale-font]')
+  await expect(localeFont).toHaveAttribute('data-imp-locale-font',locale)
+  expect(await localeFont.evaluate((link:HTMLLinkElement)=>link.href)).toBe(new URL('/imp-plan/fonts/'+locale+'.css',page.url()).href)
+  expect(await page.evaluate(async ({font,query})=>(await document.fonts.load('400 16px "'+font+'"',query)).length,{font,query})).toBeGreaterThan(0)
   expect(await page.locator('#play article.card h3').first().evaluate(node=>getComputedStyle(node).fontFamily)).toContain(font)
   await expect(page).toHaveURL(new RegExp('/imp-plan/'+locale+'/#play$'))
   await expect(page.locator('#play article.card')).toHaveCount(64)

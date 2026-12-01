@@ -104,8 +104,8 @@ function syncLocaleFont(locale:Locale){
   link.dataset.impLocaleFont=locale
   document.head.append(link)
  }
- const href=localeFontStylesheets[locale]
- if(link.getAttribute('href')!==href)link.href=href
+ const href=new URL(appBase+localeFontStylesheets[locale],location.origin).href
+ if(link.href!==href)link.href=href
  link.dataset.impLocaleFont=locale
 }
 function syncLocalePage(locale:Locale){

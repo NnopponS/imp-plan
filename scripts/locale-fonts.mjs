@@ -1,11 +1,9 @@
 import {readFileSync} from 'node:fs'
 const stylesheets=JSON.parse(readFileSync(new URL('../src/locales/fonts.json',import.meta.url),'utf8'))
 
-/** Keep the first paint and the static guides on the same language-specific font. */
-export function fontHead(locale){
+/** Vite rewrites the app's public URL; static guides use a path relative to the project root. */
+export function fontHead(locale,root='/'){
  const stylesheet=stylesheets[locale]
  if(!stylesheet)throw Error('Missing font stylesheet for locale '+locale)
- return `<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
-<link rel="stylesheet" data-imp-locale-font="${locale}" href="${stylesheet.replaceAll('&','&amp;')}">`
+ return `<link rel="stylesheet" data-imp-locale-font="${locale}" href="${root}${stylesheet}">`
 }
