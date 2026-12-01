@@ -19,7 +19,7 @@ test('fan brand and original art are visible without motion or mobile overflow',
  await page.setViewportSize({width:390,height:844})
  await page.emulateMedia({reducedMotion:'reduce'})
  await page.goto('./')
- await expect(page).toHaveTitle('Imp Plan – Free The Devil’s Plan Fan Games Online')
+ await expect(page).toHaveTitle('Imp Plan | The Devil’s Plan Fan Games')
  await expect(page.getByRole('heading',{name:'Imp Plan',exact:true})).toBeVisible()
  await expect(page.getByRole('button',{name:'Create party'})).toBeVisible()
  await expect(page.getByText('Unofficial fan project', {exact:true})).toBeVisible()
