@@ -2,19 +2,23 @@ import {useEffect,useLayoutEffect,useRef,useState,type CSSProperties} from 'reac
 import './round-count-in.css'
 import type {Seat} from './room'
 import {SeatFigure} from './seat-figure'
+import {localizedSeatName,useI18n} from './i18n'
+import type {CountInScene} from './round-scene'
 
 export function RoundLineup({seats,compact=false}:{seats:Seat[];compact?:boolean}){
+ const {locale,t}=useI18n()
  const columns=seats.length>8?Math.ceil(seats.length/2):seats.length
  if(!columns)return null
- return <ul className="round-lineup" aria-label="Players at this table" data-compact={compact||undefined}
+ return <ul className="round-lineup" aria-label={t('Players at this table')} data-compact={compact||undefined}
   style={{'--lineup-usual':columns,'--lineup-single-row':seats.length} as CSSProperties}>
-  {seats.map((seat,ordinal)=><li key={seat.id} data-lineup-seat={seat.id} data-offline={!seat.online||undefined}>
+  {seats.map((seat,ordinal)=>{const name=localizedSeatName(seat,locale);return <li key={seat.id} data-lineup-seat={seat.id} data-offline={!seat.online||undefined}>
    <SeatFigure seat={seat} ordinal={ordinal}/>
-   <span title={seat.name}>{seat.name}<small className="sr">{!seat.online?' · Disconnected':seat.bot?' · Bot':''}</small></span>
-  </li>)}
+   <span title={name}>{name}<small className="sr">{!seat.online?' · '+t('Disconnected'):seat.bot?' · '+t('Bot'):''}</small></span>
+  </li>})}
  </ul>
 }
-export function RoundCountIn({title,round,label='Round',seats,until,hostNow,receivedAt,motionOff,cancel,between=false}:{title:string;round:number;label?:string;seats:Seat[];until:number;hostNow:number;receivedAt?:number;motionOff:boolean;cancel?:()=>void;between?:boolean}){
+export function RoundCountIn({title,round,label='Round',seats,until,hostNow,receivedAt,motionOff,cancel,between=false}:{title:string;round:number;label?:CountInScene['label'];seats:Seat[];until:number;hostNow:number;receivedAt?:number;motionOff:boolean;cancel?:()=>void;between?:boolean}){
+ const {t}=useI18n()
  const [mounted]=useState(()=>performance.now())
  const [clock,setClock]=useState(mounted)
  const heading=useRef<HTMLHeadingElement>(null)
@@ -33,13 +37,13 @@ export function RoundCountIn({title,round,label='Round',seats,until,hostNow,rece
  }}>
   <div className="round-count-in-inner">
    <span className="round-count-in-rune" aria-hidden="true">◇</span>
-   {between&&<span className="round-next-label">Next up</span>}
+   {between&&<span className="round-next-label">{t('Next up')}</span>}
    <p>{title}</p>
-   <h2 ref={heading} tabIndex={-1} id="round-count-in-heading">{label} {round}</h2>
+   <h2 ref={heading} tabIndex={-1} id="round-count-in-heading">{t(`${label} {number}`,{number:round})}</h2>
    <div className="round-count-in-count" aria-hidden="true" data-count={left} key={left}>{left||'◈'}</div>
-   <p className="sr" role="status">{left?'The round is about to begin.':'Opening the table.'}</p>
+   <p className="sr" role="status">{t(left?'The round is about to begin.':'Opening the table.')}</p>
    <RoundLineup seats={seats}/>
   </div>
-  {cancel&&<button type="button" className="round-count-in-cancel" ref={cancelButton} onClick={cancel}>Cancel start</button>}
+  {cancel&&<button type="button" className="round-count-in-cancel" ref={cancelButton} onClick={cancel}>{t('Cancel start')}</button>}
  </section>
 }

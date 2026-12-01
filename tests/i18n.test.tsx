@@ -1,4 +1,4 @@
-import {describe,expect,it} from 'vitest'
+import {describe,expect,it,vi} from 'vitest'
 import {renderToStaticMarkup} from 'react-dom/server'
 import {titles,type Game} from '../src/engine'
 import catalog from '../src/catalog.json'
@@ -9,6 +9,10 @@ import {I18nProvider,LanguagePicker,LocalizedGameGuide,LocalizedText,gameTransla
 import {HotSeatPlay} from '../src/hot-seat-ui'
 import {TableInstruments} from '../src/table-instruments'
 import {defaults,type Snapshot} from '../src/room'
+import {UnknownBoard} from '../src/unknown-ui'
+import {unknownStart,unknownView} from '../src/unknown'
+import {RoundCountIn} from '../src/round-count-in'
+import {TableBriefing} from '../src/table-briefing'
 
 const gameIds=catalog.flatMap(entry=>entry.game?[entry.game as Game]:[])
 const placeholders=(text:string)=>[...text.matchAll(/\{(\w+)\}/g)].map(match=>match[1]).sort()
@@ -216,5 +220,37 @@ describe('localized play surfaces and rule variants',()=>{
   expect(gameGuideSummary('memoryPoker','en','episode')).toContain('sixteen cards')
   expect(gameGuideSummary('montage','en','practice')).toContain('No Pieces are awarded')
   expect(gameGuideSummary('morris','en','hold')).toBe(gameTranslations.morris.en.summary)
+ })
+})
+
+describe('Unknown and shared match transitions',()=>{
+ it('renders a Thai briefing including the worked example and its controls',()=>{
+  vi.stubGlobal('window',{matchMedia:()=>({matches:true})})
+  let html:string
+  try{html=renderToStaticMarkup(<I18nProvider initialLocale="th"><TableBriefing game="unknown" seats={[]} caption="" close={()=>{}}/></I18nProvider>)}finally{vi.unstubAllGlobals()}
+  expect(html).toContain('อ่านแผ่นลาย')
+  expect(html).toContain('ไปให้ถึงตรากลาง')
+  expect(html).toContain('ปัดไปทางขวา')
+  expect(html).not.toContain('Reach the seal')
+ })
+ it('renders the Thai Unknown turn and observations without translating a player’s name',()=>{
+  const state=unknownStart(['a','b'],17,0,25000,()=>0)
+  const base=unknownView(state,'a')
+  const event={seat:'b',from:45,to:38,top:'white',stop:38,after:'white',echo:false,exiled:false,shifted:false,pushed:null} as const
+  const html=renderToStaticMarkup(<I18nProvider initialLocale="th"><UnknownBoard view={{...base,trace:[event,event]}} you="a" name={id=>id==='b'?'Captain Bot':'มาลี'} hostNow={0} active send={()=>{}}/></I18nProvider>)
+  for(const label of ['ตากลิ้งของคุณ','รอบเดิน 1 / 10','ลูกบาศก์ของคุณ','ตรากติกา','บันทึกการสังเกต · 2','Captain Bot กลิ้งได้หน้างาช้าง'])expect(html).toContain(label)
+  expect(html).not.toMatch(/Your roll|Observation log|rolled Ivory/)
+ })
+ it('localizes the transition and uses metadata to distinguish bots from real names',()=>{
+  const seats=[
+   {id:'bot',name:'Bot 1',bot:true,ready:true,online:true},
+   {id:'human',name:'Bot 2',bot:false,ready:true,online:true},
+  ]
+  const html=renderToStaticMarkup(<I18nProvider initialLocale="th"><RoundCountIn title="เกมทดสอบ" round={3} seats={seats} until={3000} hostNow={0} motionOff between/></I18nProvider>)
+  expect(html).toContain('ถัดไป')
+  expect(html).toContain('รอบ 3')
+  expect(html).toContain('บอต 1')
+  expect(html).toContain('Bot 2')
+  expect(html).not.toMatch(/Next up|Round 3/)
  })
 })

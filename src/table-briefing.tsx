@@ -5,17 +5,16 @@ import {base} from './brand'
 import {hasIllustratedGame,IllustratedGame} from './art'
 import {lessonFor,type Variant} from './lesson-book'
 import {FolioTransition} from './stage-folio'
-import {LocalizedGameGuide,useI18n} from './i18n'
+import {localizedSeatName,LocalizedGameGuide,useI18n} from './i18n'
 import './table-briefing.css'
 
-const seatText=(n:number,s:string)=>n+' '+s+(n===1?'':'s')
 function Seats({seats}:{seats:Seat[]}){
- const {text}=useI18n()
+ const {locale,t}=useI18n()
  const bots=seats.filter(s=>s.bot).length
  return <div className="brief-audience">
-  <div className="brief-audience-key"><strong>{seats.length} at the table</strong><span>{seatText(seats.length-bots,'human')} · {seatText(bots,'bot')}</span></div>
-  <div className="brief-audience-pieces" role="group" aria-label="Player seating">
-   {seats.map((s,i)=><span key={s.id} role="img" aria-label={'Seat '+(i+1)+': '+s.name+(s.bot?', bot':'')} title={s.name} data-brief-seat={s.bot?'bot':'human'} style={{'--delay':i*20+'ms'} as CSSProperties}>
+  <div className="brief-audience-key"><strong>{t('{count} at the table',{count:seats.length})}</strong><span>{t('{count} humans',{count:seats.length-bots})} · {t('{count} bots',{count:bots})}</span></div>
+  <div className="brief-audience-pieces" role="group" aria-label={t('Player seating')}>
+   {seats.map((s,i)=><span key={s.id} role="img" aria-label={t('Seat {number}',{number:i+1})+': '+localizedSeatName(s,locale)+(s.bot?', '+(locale==='en'?'bot':t('Bot')):'')} title={localizedSeatName(s,locale)} data-brief-seat={s.bot?'bot':'human'} style={{'--delay':i*20+'ms'} as CSSProperties}>
     <svg viewBox="0 0 30 32" aria-hidden="true"><path className="brief-piece-base" d="M15 1 29 16 15 31 1 16z"/><path className="brief-piece-rim" d="M15 5 25 16 15 27 5 16z"/><text x="15" y="19.4" textAnchor="middle">{i+1}</text></svg>
    </span>)}
   </div>
@@ -69,13 +68,13 @@ export function TableBriefing({game,seats,caption,close,start,canStartFromLobby=
   </div>
   <div className="brief-theater-scroll">
    {locale!=='en'&&<div className="brief-localized"><LocalizedGameGuide game={game} englishRules={instruction} variant={hold?'hold':game==='memoryPoker'&&variant?'episode':game==='montage'&&instruction!==tutorials[game]?'practice':undefined} compact/><small>{t('Shared controls and quick rules are translated. Detailed examples and some game-specific text remain in English.')}</small></div>}
-   <section ref={reader} className="brief-reader" role="region" aria-label="How to play" aria-roledescription="carousel" aria-describedby="brief-gestures" data-lesson-kind={lesson?'worked-example':'rule-notes'} tabIndex={0}
+   <section ref={reader} className="brief-reader" role="region" aria-label={t('How to play')} aria-roledescription={t('carousel')} aria-describedby="brief-gestures" data-lesson-kind={lesson?'worked-example':'rule-notes'} tabIndex={0}
     onKeyDown={e=>{
      if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return
      e.preventDefault()
      if(e.key==='Home')setStep(0);else if(e.key==='End')setStep(frames.length-1);else pageBy(e.key==='ArrowRight'?1:-1)
     }}>
-    <span className="sr" id="brief-gestures">Swipe or drag right for the next page and left to go back. You can also use the arrow keys or choose a page mark.</span>
+    <span className="sr" id="brief-gestures">{t('Swipe or drag right for the next page and left to go back. You can also use the arrow keys or choose a page mark.')}</span>
     <div className="brief-page" data-step={step} onPointerDown={e=>{
      if(!e.isPrimary||e.button!==0||(e.target as Element).closest('button,a,summary')){gesture.current=null;return}
      gesture.current={id:e.pointerId,x:e.clientX,y:e.clientY}
@@ -86,14 +85,14 @@ export function TableBriefing({game,seats,caption,close,start,canStartFromLobby=
      const dx=e.clientX-origin.x,dy=e.clientY-origin.y
      if(Math.abs(dx)>=36&&Math.abs(dx)>1.5*Math.abs(dy))pageBy(dx>0?1:-1)
     }}>
-     <div role={showEntrance?'region':undefined} aria-label={showEntrance?'Secret Chamber':undefined} className="brief-theater-scene" data-diagram={lesson?'on':undefined} data-entrance={showEntrance||undefined}>
+     <div role={showEntrance?'region':undefined} aria-label={showEntrance?t('Secret Chamber'):undefined} className="brief-theater-scene" data-diagram={lesson?'on':undefined} data-entrance={showEntrance||undefined}>
       {showEntrance&&<img className="brief-theater-backdrop" src={base+'art/secret-chamber.svg'} alt="" width={1200} height={660} decoding="async"/>}
-      {showEntrance&&<div className="brief-scene-legend"><span className="brief-scene-title">Secret Chamber</span><button type="button" className="brief-skip" onClick={dismissEntrance}>Skip entrance</button></div>}
+      {showEntrance&&<div className="brief-scene-legend"><span className="brief-scene-title">{t('Secret Chamber')}</span><button type="button" className="brief-skip" onClick={dismissEntrance}>{t('Skip entrance')}</button></div>}
       {scene&&<div className="brief-scene-object">{scene}</div>}
       <SwipeCue key={step} motionOff={staticScene} finished={step===frames.length-1} canEnter={!!start}/>
      </div>
      <div className="brief-page-copy"><div className="brief-live" aria-live="polite" aria-atomic="true"><span className="brief-scene-title">{lesson?t('Field guide'):t('Rule notes')} · {String(step+1).padStart(2,'0')} / {String(frames.length).padStart(2,'0')}</span><h3 lang={text(title)===title?'en':undefined}>{text(title)}</h3><p lang={text(line)===line?'en':undefined}>{text(line)}</p></div>
-      {frames.length>1&&<div className="brief-marks" role="group" aria-label="Lesson pages">{frames.map((frame,i)=><button key={i} type="button" aria-label={'Go to lesson page '+(i+1)+': '+frame.title} aria-current={step===i?'step':undefined} title={frame.title}
+      {frames.length>1&&<div className="brief-marks" role="group" aria-label={t('Lesson pages')}>{frames.map((frame,i)=><button key={i} type="button" aria-label={t('Go to lesson page {number}: {title}',{number:i+1,title:text(frame.title)})} aria-current={step===i?'step':undefined} title={text(frame.title)}
        onPointerDown={e=>{pageTap.current=e.pointerType==='touch'&&e.isPrimary?{id:e.pointerId,x:e.clientX,y:e.clientY,page:i}:null}}
        onPointerCancel={()=>{pageTap.current=null}}
        onPointerUp={e=>{
@@ -108,7 +107,7 @@ export function TableBriefing({game,seats,caption,close,start,canStartFromLobby=
      </div>
     </div>
    </section>
-   <details className="brief-reference"><summary>{t('Full rules')}{locale!=='en'&&' · English'}</summary><p lang="en">{instruction}</p>{caption&&<p>{text(caption)}</p>}{setupHint&&<p>{text(setupHint)}</p>}</details>
+   <details className="brief-reference"><summary>{t(locale==='en'?'Full rules':'Full rules in English')}</summary><p lang="en">{instruction}</p>{caption&&<p>{text(caption)}</p>}{setupHint&&<p>{text(setupHint)}</p>}</details>
    <Seats seats={seats}/>
   </div>
   <footer><span>{text(start?'Timers start only after you enter.':canStartFromLobby?'Back to lobby to start when you’re ready.':'Only the host can start the match.')}</span>{start&&<button ref={enter} className="primary" type="button" disabled={!start.enabled}
@@ -133,6 +132,7 @@ export function TableBriefing({game,seats,caption,close,start,canStartFromLobby=
 }
 
 function SwipeCue({motionOff,finished,canEnter}:{motionOff:boolean;finished:boolean;canEnter:boolean}){
+ const {t}=useI18n()
  const el=useRef<HTMLDivElement>(null)
  const [ready,setReady]=useState(false)
  useEffect(()=>{
@@ -155,9 +155,9 @@ function SwipeCue({motionOff,finished,canEnter}:{motionOff:boolean;finished:bool
   return ()=>{revision++;window.clearTimeout(timer);observer.disconnect()}
  },[motionOff])
  return <div ref={el} aria-hidden="true" className="brief-cue" data-ready={ready||undefined} data-finished={finished||undefined}>
-  {finished?<><span>{canEnter?'Enter match':'End of guide'}</span><span>{canEnter?'↓':'◆'}</span></>:<>
+  {finished?<><span>{t(canEnter?'Enter match':'End of guide')}</span><span>{canEnter?'↓':'◆'}</span></>:<>
    <svg className="brief-cue-trail" width="45" height="18" viewBox="0 0 45 18" fill="none"><path d="M4 11h30m-4-4 5 4-5 4" stroke="currentColor" strokeDasharray="2 3" strokeLinecap="round"/><g className="brief-cue-hand"><path d="M8 13 5 9q-1-2 1-2l3 2V4q0-2 2-2t2 2v3l4 1q2 0 2 2l-1 4-2 2h-5Z" fill="#543c29" stroke="currentColor" strokeWidth="1.2"/></g></svg>
-   <span className="brief-touch-hint">Swipe right</span><span className="brief-key-hint">Drag right</span>
+   <span className="brief-touch-hint">{t('Swipe right')}</span><span className="brief-key-hint">{t('Drag right')}</span>
   </>}
  </div>
 }

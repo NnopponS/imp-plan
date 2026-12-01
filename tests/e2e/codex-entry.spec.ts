@@ -17,12 +17,12 @@ test('translated Home can start the opening story with native captions',async({p
  await page.goto('./th/')
  const story=page.locator('.codex-entry')
  await expect(story).toBeVisible()
- await expect(story.locator('.intro-story-copy strong')).toHaveText('เก้าอี้ทั้งสิบหก')
+ await expect(story.locator('.intro-story-copy strong')).toHaveText('เมืองเถ้าถ่าน')
  await page.getByRole('button',{name:'ข้ามบทนำ'}).click()
  await page.getByRole('button',{name:'ดูเรื่องราวเปิดเกมอีกครั้ง'}).click()
  await expect(story.locator('[data-story-portrait-lineup] .wardrobe-figure')).toHaveCount(4)
 })
-test('first Home shows its opening over already available content and Escape dismisses',async({page})=>{
+test('every fresh Home document shows its opening over already available content',async({page})=>{
  await page.setViewportSize({width:911,height:892})
  await page.goto('./')
  const intro=page.locator('.codex-entry')
@@ -34,7 +34,7 @@ test('first Home shows its opening over already available content and Escape dis
  await expect(intro).toHaveCount(0)
  await page.reload()
  await expect(page.getByRole('heading',{name:'Imp Plan',exact:true})).toBeVisible()
- await expect(intro).toHaveCount(0)
+ await expect(intro).toBeVisible()
 })
 
 test('opening leaves never swallow the first interaction on the actual Home',async({page})=>{
@@ -46,36 +46,70 @@ test('opening leaves never swallow the first interaction on the actual Home',asy
  await expect(page.getByRole('searchbox',{name:'Find playable games'})).toBeInViewport()
 })
 
-test('sixteen players make four different plays before the 30 second story ends',async({page,context})=>{
+test('the same imps win different pieces in two trials and open the city gate together',async({page,context})=>{
  await page.clock.install()
  await page.clock.pauseAt(new Date(Date.now()+1000))
  await page.goto('./')
  const intro=page.locator('.codex-entry')
+ const prop=(kind:string)=>intro.locator('[data-story-prop="'+kind+'"]')
  await expect(intro).toHaveAttribute('data-story-duration','30000')
- const cast=intro.locator('[data-story-player]')
- await expect(cast).toHaveCount(16)
- expect(new Set(await cast.evaluateAll(nodes=>nodes.map(node=>node.getAttribute('data-story-player')))).size).toBe(16)
+ await expect(intro.locator('[data-story-player]')).toHaveCount(16)
+ await expect(intro).toContainText('The furnace has gone dark.')
  let elapsed=0
- for(const [at,scene,move] of [[4000,'mill','close-the-mill'],[9100,'auction','reveal-bids'],[14200,'fence','place-last-fence'],[19300,'color','complete-route']] as const){
+ const advance=async(at:number,chapter:string)=>{
   await page.clock.fastForward(at-elapsed)
   elapsed=at
-  await expect(intro).toHaveAttribute('data-story-chapter',scene)
-  await expect(cast).toHaveCount(4)
-  const prop=intro.locator('[data-story-move="'+move+'"]')
-  await expect(prop).toHaveCount(1)
-  expect(await prop.evaluate(node=>node.getAnimations({subtree:true}).length)).toBeGreaterThan(0)
+  await expect(intro).toHaveAttribute('data-story-chapter',chapter)
  }
- await page.clock.fastForward(28000-elapsed)
- await expect(intro).toHaveAttribute('data-story-chapter','seal')
- await expect(cast).toHaveCount(16)
+ const rivals=intro.locator('[data-story-rival]')
+ await advance(6000,'blind')
+ await expect(rivals).toHaveCount(2)
+ const identities=await rivals.evaluateAll(items=>items.map(item=>item.getAttribute('data-story-rival')).sort())
+ await expect(intro.locator('[data-story-stone][data-story-side]')).toHaveCount(0)
+ await expect(intro.locator('[data-story-stone]')).toHaveCount(9)
+ await advance(10100,'reveal')
+ await expect(intro.locator('[data-story-stone][data-story-winning]')).toHaveCount(5)
+ await expect(prop('key')).toHaveAttribute('data-story-owner','ash')
+ await advance(13900,'auction')
+ expect(await rivals.evaluateAll(items=>items.map(item=>item.getAttribute('data-story-rival')).sort())).toEqual(identities)
+ await expect(intro.locator('[data-story-bid]')).toHaveCount(0)
+ await expect(prop('key')).toHaveAttribute('data-story-owner','ash')
+ await advance(19400,'exchange')
+ await expect(intro.locator('[data-story-bid]')).toHaveText(['9','13'])
+ await expect(intro.locator('[data-story-bank]')).toHaveText(['51','47'])
+ await expect(prop('gear')).toHaveAttribute('data-story-owner','rook')
+ await advance(24000,'truce')
+ await expect(intro.locator('[data-story-door]')).toHaveAttribute('data-story-door','locked')
+ await expect(prop('key')).toHaveAttribute('data-story-owner','gate')
+ await expect(prop('gear')).toHaveAttribute('data-story-owner','gate')
+ await advance(28100,'seal')
  await expect(intro.locator('[data-story-door="open"]')).toHaveCount(1)
+ await expect(prop('key')).toHaveAttribute('data-story-owner','gate')
+ await expect(prop('gear')).toHaveAttribute('data-story-owner','gate')
  await page.clock.fastForward(2400)
  await expect(intro).toHaveCount(0)
  await expect(page.getByRole('link',{name:'Browse games',exact:true})).toBeInViewport()
  const anotherTab=await context.newPage()
  await anotherTab.goto('./')
- await expect(anotherTab.getByRole('searchbox',{name:'Find playable games'})).toBeAttached()
- await expect(anotherTab.locator('.codex-entry')).toHaveCount(0)
+ await expect(anotherTab.locator('.codex-entry')).toBeVisible()
+})
+
+test('leaving a game in the same document does not replay the intro',async({page})=>{
+ await page.goto('./')
+ await page.getByRole('button',{name:'Skip intro'}).click()
+ await page.getByRole('button',{name:'Solo practice',exact:true}).click()
+ await expect(page.getByRole('heading',{name:'Practice lobby'})).toBeVisible()
+ await page.getByRole('button',{name:'Leave room',exact:true}).click()
+ await expect(page.getByRole('heading',{name:'Imp Plan',exact:true})).toBeVisible()
+ await expect(page.locator('.codex-entry')).toHaveCount(0)
+})
+
+test('returning from a translated chapter does not autoplay the intro',async({page})=>{
+ await page.goto('./th/season/2/')
+ await page.locator('.brand').click()
+ await expect(page).toHaveURL(/\/th\/$/)
+ await expect(page.getByRole('heading',{name:'Imp Plan',exact:true})).toBeVisible()
+ await expect(page.locator('.codex-entry')).toHaveCount(0)
 })
 
 test.describe('touch skip',()=>{
@@ -90,7 +124,7 @@ test.describe('touch skip',()=>{
   await expect(page.getByRole('link',{name:'Browse games',exact:true})).toBeInViewport()
  })
 })
-for(const direct of ['./#play','./#room-entry','./#/join?room=ABC234','./season/2/']){
+for(const direct of ['./#play','./#room-entry','./#/join?room=ABC234','./?practice=blind','./season/2/']){
  test('never shows an opening on a direct entry: '+direct,async({page})=>{
   await page.goto(direct)
   await expect(page.locator('main')).toBeVisible()

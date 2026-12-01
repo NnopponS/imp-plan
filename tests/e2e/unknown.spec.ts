@@ -99,3 +99,30 @@ test('room turn ownership and roll outcomes synchronize in two isolated browser 
   expect(await seatOne(host).getAttribute('data-cell')).toEqual(await seatOne(guest).getAttribute('data-cell'))
  }finally{await Promise.all(contexts.map(c=>c.close()))}
 })
+
+test('Thai practice translates setup, briefing and the live cube table',async({browser,baseURL})=>{
+ const context=await browser.newContext({viewport:{width:390,height:800},isMobile:true,hasTouch:true,reducedMotion:'reduce'})
+ try{
+  const p=await context.newPage()
+  await p.clock.install()
+  await p.goto(baseURL!+'th/?practice=unknown')
+  await expect(p.getByRole('radiogroup',{name:'วินาทีต่อตา'})).toBeVisible()
+  await expect(p.locator('.roster').getByText('บอต 1',{exact:true})).toBeVisible()
+  await p.getByRole('button',{name:'เริ่มแมตช์',exact:true}).tap()
+  const briefing=p.getByRole('dialog')
+  const guide=briefing.getByRole('region',{name:'วิธีเล่น'})
+  await expect(guide.getByRole('heading',{name:'อ่านแผ่นลาย'})).toBeVisible()
+  await guide.press('End')
+  await expect(guide.getByRole('heading',{name:'ไปให้ถึงตรากลาง'})).toBeVisible()
+  await expect(guide.getByText('ผู้ที่ไปถึงกลางก่อนชนะ ทุกสองรอบเดิน ห้องจะเผยกติกาลับหนึ่งข้อ')).toBeVisible()
+  await briefing.getByRole('button',{name:'เข้าแมตช์',exact:true}).tap()
+  const live=table(p)
+  await expect(live.getByText('ตากลิ้งของคุณ',{exact:true})).toBeVisible()
+  await expect(live.getByText('รอบเดิน 1 / 10')).toBeVisible()
+  await expect(live.getByText('ลูกบาศก์ของคุณ',{exact:true})).toBeVisible()
+  await expect(live.getByText(/ตรากติกา/)).toBeVisible()
+  await live.locator('[data-roll=south]').tap()
+  await expect(live.locator('.unknown-observation')).toContainText('กลิ้งได้หน้าตะวัน')
+  expect(await p.evaluate(()=>document.documentElement.scrollWidth)).toBe(390)
+ }finally{await context.close()}
+})

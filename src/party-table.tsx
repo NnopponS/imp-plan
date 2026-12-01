@@ -1,4 +1,4 @@
-import {LocalizedText,localizedGameSearchText,useI18n as useActionI18n} from './i18n'
+import {LocalizedText,localizedGameSearchText,localizedSeatName,useI18n as useActionI18n} from './i18n'
 import {PlayerPortrait} from './player-wardrobe'
 import {useEffect,useId,useLayoutEffect,useRef,useState,type ReactNode,type CSSProperties} from 'react'
 import {CardMark,GameDetailsDialog,GameRulePreview} from './game-details'
@@ -182,7 +182,7 @@ function PartyChoiceCard({row,current,settings,party,motionOff,select}:{row:type
 }
 
 export function PartyRoster({snap,capacity,canRemove,online,remove}:{snap:Snapshot;capacity:number;canRemove:boolean;online:boolean;remove:(id:string)=>void}){
- const {t,text}=useActionI18n()
+ const {locale,t,text}=useActionI18n()
  const heading=useId()
  const vacant=Math.max(0,capacity-snap.seats.length)
  const occupied=snap.seats.filter(seat=>!seat.bot).length
@@ -194,14 +194,15 @@ export function PartyRoster({snap,capacity,canRemove,online,remove}:{snap:Snapsh
   })}</div>
   <ul>
    {snap.seats.map((s,i)=>{
+    const name=localizedSeatName(s,locale)
     const isHost=s.id===snap.host
     const state=!s.online?'offline':s.bot?'bot':s.ready?'ready':'waiting'
     const label=!s.online?'Offline':s.bot?(s.ready?'Bot ready':'Bot'):s.ready?'Ready':'Not ready'
     return <li key={s.id} className="seat party-seat" data-seat-state={state} data-seat-look={s.appearance}>
      <span className="avatar">{s.appearance===undefined?<PartyGlyph kind={isHost?'host':s.bot?'bot':'person'}/>:<PlayerPortrait look={s.appearance} decorative/>}</span>
-     <div><strong>{s.name}</strong><small>{isHost?t('Host')+' · ':''}{t('Seat {number}',{number:i+1})}{s.id===snap.you?' · '+t('You'):''}</small></div>
+     <div><strong>{name}</strong><small>{isHost?t('Host')+' · ':''}{t('Seat {number}',{number:i+1})}{s.id===snap.you?' · '+t('You'):''}</small></div>
      <span className="party-seat-status">{text(label)}</span>
-     {canRemove&&!isHost&&<button type="button" disabled={!online} aria-label={t('Remove {name} from seat {number}',{name:s.name,number:i+1})} onClick={()=>remove(s.id)}>×</button>}
+     {canRemove&&!isHost&&<button type="button" disabled={!online} aria-label={t('Remove {name} from seat {number}',{name,number:i+1})} onClick={()=>remove(s.id)}>×</button>}
     </li>
    })}
   </ul>

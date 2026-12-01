@@ -181,6 +181,11 @@ export function I18nProvider({children,initialLocale}:{children:ReactNode;initia
  return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>
 }
 export function useI18n(){return useContext(I18nContext)}
+/** Only localize host-generated bot labels; a player's chosen name is always literal. */
+export function localizedSeatName(seat:{name:string;bot:boolean},locale:Locale):string{
+ const number=seat.bot&&/^Bot ([1-9]\d*)$/.exec(seat.name)?.[1]
+ return number?translate(locale,'Bot {number}',{number}):seat.name
+}
 export function LanguagePicker(){
  const {locale,setLocale,t}=useI18n()
  return <label className="language-picker"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg><span className="sr">{t('Choose language')}</span><select value={locale} onChange={event=>{const next=normalizeLocale(event.target.value);if(next)setLocale(next)}} aria-label={t('Language')} title={t('Language changes only your screen.')}>{locales.map(option=><option key={option} value={option} lang={localeLanguageTags[option]}>{localeNames[option]}</option>)}</select></label>

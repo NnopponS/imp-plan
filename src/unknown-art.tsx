@@ -1,4 +1,5 @@
 import {useId} from 'react'
+import {useI18n} from './i18n'
 import {unknownAct,unknownSize,unknownStart,unknownView,type UnknownView,type CubeFaces} from './unknown'
 import './unknown.css'
 
@@ -34,9 +35,10 @@ function CubeArt({faces,serial}:{faces:CubeFaces;serial:number}){
  </>
 }
 export function UnknownMosaic({board,cubes,trace,nested=false}:{nested?:boolean;board:UnknownView['board'];cubes:UnknownView['cubes'];trace?:UnknownView['trace'][number]}){
+ const {t}=useI18n()
  const grain=useId()
  const latest=trace?.to!==null?trace:undefined
- return <svg viewBox="0 0 420 420" className="unknown-mosaic" style={nested?{inlineSize:420,blockSize:420}:undefined} role="img" aria-label="Engraved mosaic with colored cube counters and a central seal" data-unknown-mosaic="">
+ return <svg viewBox="0 0 420 420" className="unknown-mosaic" style={nested?{inlineSize:420,blockSize:420}:undefined} role="img" aria-label={t('Engraved mosaic with colored cube counters and a central seal')} data-unknown-mosaic="">
   <defs><pattern id={grain} width="10" height="13" patternUnits="userSpaceOnUse"><path d="M1 1h2m2 4h1m-4 6h3m3-2h1" stroke="#e4c48c" strokeOpacity=".12" strokeWidth=".6" strokeLinecap="round"/></pattern></defs>
   <path d="M17 4H403l13 13v386l-13 13H17L4 403V17Z" fill="#30231b" stroke="#8c603b" strokeWidth="2"/>
   <path d="M20 9h380l11 11v380l-11 11H20L9 400V20Z" fill="none" stroke="#b58950" strokeWidth="1"/>

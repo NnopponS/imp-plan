@@ -7,15 +7,23 @@ import {useI18n} from './i18n'
 import {introUiCopy} from './intro-story-copy'
 import './codex-entry.css'
 
-const visitKey='imp-plan-sixteen-seats-v1'
 const reducedMotion='(prefers-reduced-motion: reduce)'
 const allowedQuery=(search:string)=>[...new URLSearchParams(search).keys()].every(key=>key==='lang')
 
 function shouldOpen(motionOff:boolean){
  if(motionOff||typeof window==='undefined'||location.hash||!allowedQuery(location.search)||document.hidden||scrollY>24||window.matchMedia?.(reducedMotion)?.matches)return false
  try{
+  // No persistent seen flag: each fresh Home document gets its own opening.
+  // Keep privacy-mode failures and in-site native navigation out of the way.
+  void window.sessionStorage
   if(chapterArrival())return false
-  return sessionStorage.getItem(visitKey)!=='1'&&localStorage.getItem(visitKey)!=='1'
+  const nav=performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming|undefined
+  if(nav?.type==='back_forward')return false
+  if(nav?.type!=='reload'&&document.referrer){
+   const from=new URL(document.referrer)
+   if(from.origin===location.origin&&from.pathname.startsWith(base)&&from.pathname!==location.pathname)return false
+  }
+  return true
  }
  catch{return false}
 }
@@ -36,28 +44,26 @@ function FolioLeaf({side}:{side:'west'|'east'}){
 }
 
 /** Decorative only. Never locks scrolling, focus, or clicks on the live Home. */
-export function CodexEntry({motionOff,replaySignal=0}:{motionOff:boolean;replaySignal?:number}){
+export function CodexEntry({active,motionOff,replaySignal=0}:{active:boolean;motionOff:boolean;replaySignal?:number}){
  const {locale}=useI18n()
- const [open,setOpen]=useState(()=>shouldOpen(motionOff))
+ const [open,setOpen]=useState(()=>active&&shouldOpen(motionOff))
  const lastReplay=useRef(replaySignal)
  const skip=useRef<HTMLButtonElement>(null)
  const [chapter,setChapter]=useState(0)
  useEffect(()=>{
   if(replaySignal===lastReplay.current)return
   lastReplay.current=replaySignal
-  if(motionOff||window.matchMedia?.(reducedMotion)?.matches)return
+  if(!active||motionOff||window.matchMedia?.(reducedMotion)?.matches)return
   setChapter(0)
   setOpen(true)
- },[replaySignal,motionOff])
+ },[active,replaySignal,motionOff])
  function dismiss(){
   if(document.activeElement===skip.current)document.querySelector<HTMLElement>('.landing-bar .brand')?.focus({preventScroll:true})
   setOpen(false)
  }
  useEffect(()=>{
-  if(motionOff){setOpen(false);return}
+  if(!active||motionOff){setOpen(false);return}
   if(!open)return
-  try{sessionStorage.setItem(visitKey,'1');localStorage.setItem(visitKey,'1')}
-  catch{/* A manual replay can work without local storage. Auto-start already fails open. */}
   const motion=window.matchMedia?.(reducedMotion)
   const key=(event:KeyboardEvent)=>{
    if(event.key==='Escape'||(event.target!==skip.current&&event.key!=='Tab'&&!event.altKey&&!event.ctrlKey&&!event.metaKey))dismiss()
@@ -84,8 +90,8 @@ export function CodexEntry({motionOff,replaySignal=0}:{motionOff:boolean;replayS
    window.removeEventListener('hashchange',dismiss)
    motion?.removeEventListener?.('change',onMotion)
   }
- },[open,motionOff])
- if(!open||motionOff)return null
+ },[active,open,motionOff])
+ if(!active||!open||motionOff)return null
  return <div className="codex-entry" data-story-duration={storyLength} data-story-chapter={storyBeats[chapter].id}>
   <IntroStory beat={storyBeats[chapter]}/>
   <div className="codex-entry-covers" aria-hidden="true">
@@ -96,7 +102,7 @@ export function CodexEntry({motionOff,replaySignal=0}:{motionOff:boolean;replayS
      <div className="codex-entry-medallion"><img src={base+'art/imp-plan-mark.svg'} alt="" width={64} height={64}/></div>
     </div>
     <span>Imp Plan</span>
-    <small>The Strategy Chambers</small>
+    <small>{introUiCopy[locale].name}</small>
    </div>
   </div>
   <div className="codex-entry-progress" aria-hidden="true"><i/></div>

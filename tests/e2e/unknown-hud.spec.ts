@@ -1,0 +1,26 @@
+import {expect,test} from '@playwright/test'
+import {startMatch} from './start-match'
+
+test('Unknown illustrates the current circuit, sealed rules, and legal directions without hiding labels',async({page})=>{
+ await page.setViewportSize({width:320,height:640})
+ await page.emulateMedia({reducedMotion:'reduce'})
+ await page.clock.install()
+ await page.goto('./season/2/?practice=unknown&lang=en')
+ await startMatch(page)
+ await page.clock.runFor(4000)
+ const board=page.locator('.room[data-playing]:not([inert]) [data-unknown-table]')
+ await expect(board.getByRole('timer')).toBeVisible()
+ await expect(board.locator('[data-unknown-circuit]')).toHaveCount(10)
+ await expect(board.locator('[data-unknown-circuit="current"]')).toHaveCount(1)
+ await expect(board.locator('[data-unknown-seal="closed"]')).toHaveCount(3)
+ const seal=board.locator('.unknown-laws summary')
+ await expect(seal).toContainText('0 / 3')
+ await seal.press('Enter')
+ await expect(board.locator('.unknown-laws')).toHaveAttribute('open','')
+ await seal.press('Enter')
+ const roll=board.getByRole('button',{name:/Roll south/})
+ await expect(roll.locator('svg')).toBeVisible()
+ await roll.click()
+ await expect(board.locator('.unknown-observation')).toContainText('rolled Sun')
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320)
+})

@@ -30,3 +30,19 @@ export function PiggyShelf({label,bank,detail,selected=false,choose}:{label:stri
  return choose?<button className="piggy-shelf" type="button" aria-pressed={selected} onClick={choose} data-piggy-shelf={bank}>{content}</button>:
   <div className="piggy-shelf" data-selected={selected||undefined} data-piggy-shelf={bank??'empty'}>{content}</div>
 }
+
+/** Public sequence only: never shows a hidden coin count or waiting vote. */
+export function PiggyExchangeEngraving({phase}:{phase:string}){
+ return <svg className="piggy-exchange-art" viewBox="0 0 280 38" aria-hidden="true" focusable="false">
+  <path d="M39 19h83m36 0h83" fill="none" stroke="#ab7e4c" strokeDasharray="3 4"/>
+  <path d="m114 15 7 4-7 4m119-8 7 4-7 4" fill="none" stroke="#ab7e4c"/>
+  {(['deposit','claim','doubt'] as const).map((stage,i)=><g key={stage} data-piggy-phase-art={stage} data-current={stage===phase?'true':undefined} transform={`translate(${23+i*117} 19)`}>
+   <path className="piggy-exchange-plate" d="M-16-11-11-16h22l5 5v22l-5 5h-22l-5-5Z" strokeWidth="1.2"/>
+   <g fill="none" stroke="currentColor" strokeWidth="1.27" strokeLinecap="round" strokeLinejoin="round">
+    {stage==='deposit'?<><circle cx="0" cy="-6" r="3.4"/><path d="M0-8v4m-7 4h14l-1 7H-6Zm4 2h6"/></>:
+     stage==='claim'?<path d="M-6-10h8l4 4v14H-6Zm8 0v5h4M-3-2h6m-6 3h6m-6 3h4"/>:
+     <><circle cx="-2" cy="-2" r="5.5"/><path d="m2 2 6 6m-13-10c1-2 4-2 5-1"/></>}
+   </g>
+  </g>)}
+ </svg>
+}
