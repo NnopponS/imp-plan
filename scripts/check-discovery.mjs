@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import {existsSync,readFileSync,statSync} from 'node:fs'
+import {workedSearchExample} from './search-game-examples.mjs'
 import {appPaths,games,guidePaths,locales,localGame,localizedPath,site} from './site-data.mjs'
 
 const dist=new URL('../dist/',import.meta.url)
@@ -100,6 +101,10 @@ for(const locale of locales){
  for(const game of games){
   const path=localizedPath(locale.id,'games/'+game.slug+'/')
   const {html,body}=byUrl.get(site+path)
+  const example=workedSearchExample(locale.id,game.slug)
+  if(example){
+   assert(body.includes('data-worked-example')&&example.every(text=>body.includes(text)),'Missing crawlable worked example: '+path)
+  }
   const summary=localGame(game,locale.id).summary
   assert(body.includes(summary.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')),'Missing visible translated summary: '+path)
   const practice=tags(html,'a').find(link=>link.class==='play')?.href
@@ -116,6 +121,8 @@ for(const locale of locales){
   assert.equal(links.length,games.filter(game=>!selected||game.season===selected).length,'Every static card needs a guide link')
  }
 }
+assert.match(read('index.html'),/<title>Imp Plan \| The Devil’s Plan Fan Games<\/title>/,'English search title should be concise and branded')
+assert.match(read('th/index.html'),/<title>Imp Plan \| เล่นเกม The Devil’s Plan ออนไลน์<\/title>/,'Thai search title should match the Thai landing page')
 const sitemap=read('sitemap.xml')
 const sitemapUrls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([,url])=>decode(url))
 assert.equal(sitemapUrls.length,expected.size,'Sitemap contains duplicate or missing pages')
