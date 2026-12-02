@@ -7,7 +7,7 @@ import React,{Suspense,lazy,useEffect,useLayoutEffect,useRef,useState} from 'rea
 import {createRoot} from 'react-dom/client'
 import {titles,tutorials,isDuel,type Game} from './engine'
 import {defaults,explain,episodePokerRoster,episodePokerRules,holdAuctionRules,isHoldAuction,humanOnly,seatRules,seatCapacity,seatStartError,nickname,validCode,type Command,type Snapshot} from './room'
-import {hostRoom,joinRoom,practice,type SessionState,type ConnectOptions,type Session} from './session'
+import {globalTable,hostRoom,joinRoom,practice,type SessionState,type ConnectOptions,type Session} from './session'
 import catalog from './catalog.json'
 import {GalleryCard} from './gallery-card'
 import {localizedSeatName,I18nProvider,LanguagePicker,LocalizedGameGuide,localizedHref,localizedGameSearchText,useI18n} from './i18n'
@@ -44,6 +44,9 @@ import {loadTable,TableLoadBoundary} from './lazy-table'
 import {ArenaTable,warmTable,loadTimeHold,loadHeavy13,loadThreeRow,loadRelay,loadGradation,loadBigSmall,loadTripleDice,loadFlags,loadSymmetry,loadColorLink} from './arena-table'
 import './game-experience.css'
 import './typography.css'
+import './global-table.css'
+import {globalCopy} from './global-copy'
+import {TableChat} from './table-chat'
 const HotSeatPlay=lazy(()=>loadTable(()=>import('./hot-seat-ui')).then(module=>({default:module.HotSeatPlay})))
 const ThreeRowLesson=lazy(()=>loadThreeRow().then(m=>({default:m.ThreeRowLesson})))
 const RelayLesson=lazy(()=>loadRelay().then(m=>({default:m.RelayLesson})))
@@ -78,7 +81,7 @@ function App(){
    sameDeviceOrigin.current=null
   }
  },[sameDevice])
- const [kind,setKind]=useState<'host'|'join'|'solo'|null>(null)
+ const [kind,setKind]=useState<'host'|'join'|'global'|'solo'|null>(null)
  const [state,setState]=useState<SessionState>({phase:'offline',snapshot:null,error:''})
  const feedback=useGameFeedback(state)
  const offlinePractice=useOfflinePractice()
@@ -89,10 +92,13 @@ function App(){
  const selected=currentSeason()
  const [galleryFilters,setGalleryFilters]=useGalleryFilters()
  const [briefing,setBriefing]=useState<'preview'|'start'|null>(null)
- const [chat,setChat]=useState('')
+ const [muted,setMuted]=useState<ReadonlySet<string>>(()=>new Set())
+ const toggleMute=(id:string)=>setMuted(old=>{const next=new Set(old);if(next.has(id))next.delete(id);else next.add(id);return next})
+ const gc=globalCopy[locale]
+ const globalAbort=useRef<AbortController|null>(null)
  const [joinWardrobe,setJoinWardrobe]=useState(false)
  const wardrobeToggle=useRef<HTMLButtonElement>(null)
- const [pendingEntry,setPendingEntry]=useState<'join'|'host'|null>(null)
+ const [pendingEntry,setPendingEntry]=useState<'join'|'host'|'global'|null>(null)
  const [page,setPage]=useState(startRoute.page)
  const matchHeading=useRef<HTMLHeadingElement>(null)
  const practiceOrigin=useRef<{top:number,launcher:string,entering:boolean}|null>(null)
@@ -128,7 +134,7 @@ function App(){
   setBriefing(null)
   matchHeading.current?.focus()
  },[matchOpen,briefing])
- function connect(type:'host'|'join'|'solo',game:Game='blind',launcher=''){
+ function connect(type:'host'|'join'|'global'|'solo',game:Game='blind',launcher=''){
   const wardrobeLook=getPlayerLook()
   const options:ConnectOptions={appearance:wardrobeLook??undefined}
   let onlineName=''
@@ -144,6 +150,8 @@ function App(){
    }
   }
   if(type==='solo'&&!kind)practiceOrigin.current={top:window.scrollY,launcher,entering:true}
+  globalAbort.current?.abort();globalAbort.current=null
+  setMuted(new Set())
   const attempt=++sig.current
   session.current?.close();session.current=null
   setJoinWardrobe(false);setPendingEntry(null);setNotice('');setInviteCopy(null);setKind(type);setState({phase:'connecting',snapshot:null,error:''});setRoom(type==='join'?code:'')
@@ -151,6 +159,12 @@ function App(){
   if(type==='solo'){
    session.current=practice(listen,options.appearance)
    if(game!=='blind')session.current.send({kind:'config',settings:{...defaults,game}})
+  }else if(type==='global'){
+   const controller=new AbortController();globalAbort.current=controller
+   void globalTable(onlineName,listen,options,controller.signal).then(s=>{
+    if(attempt!==sig.current){s.close();return}
+    session.current=s;setRoom(s.code)
+   }).catch(e=>listen({phase:'offline',snapshot:null,error:e instanceof Error&&e.message==='global-full'?gc.busy:gc.failed}))
   }else if(type==='join'){
    location.hash='/join?room='+code
    session.current=joinRoom(code,onlineName,listen,options)
@@ -172,15 +186,16 @@ function App(){
     if(game){didAuto.current=true;connect('solo',game,'practice-gallery-'+game)}
    }
   }
-  return ()=>window.removeEventListener('hashchange',handler)
+  return ()=>{window.removeEventListener('hashchange',handler);++sig.current;globalAbort.current?.abort();session.current?.close()}
  },[])
  function leave(){
   if(kind==='solo'){
    const current=new URL(location.href)
    if(current.searchParams.has('practice')){current.searchParams.delete('practice');history.replaceState(history.state,'',current)}
   }
+  globalAbort.current?.abort();globalAbort.current=null
   ++sig.current;session.current?.close();session.current=null
-  if(room)try{sessionStorage.removeItem('arena-resume-'+room)}catch{/* storage unavailable */}
+  if(room)try{sessionStorage.removeItem('arena-resume-'+(kind==='global'?'global-room-':'')+room)}catch{/* storage unavailable */}
   setBriefing(null);setKind(null);setRoom('');setState({phase:'offline',snapshot:null,error:''});setNotice('');setInviteCopy(null);if(!practiceOrigin.current)location.hash='/'
  }
  useEffect(()=>{if(inviteCopy==='manual'){inviteInput.current?.focus();inviteInput.current?.select()}},[inviteCopy])
@@ -238,8 +253,9 @@ function App(){
    <form id="room-entry" tabIndex={-1} className="panel entrance entry-ticket-form" onSubmit={e=>{e.preventDefault();connect(submitEntry)}}>
     <h2><FolioMark kind={page==='/join'?'invite':'create'}/>{page==='/join'?t('Join a party'):t('Start or join a game')}</h2>
     <EntryNameplate><label htmlFor="nickname">{t('Nickname')}</label><input id="nickname" autoComplete="off" placeholder={t('e.g. Ash')} value={name} onChange={e=>setName(e.target.value)} maxLength={160} required/></EntryNameplate>
-    {page!=='/join'&&<button className="primary entry-create" type={submitEntry==='join'?'button':'submit'} onClick={submitEntry==='join'?()=>connect('host'):undefined}><FolioMark kind="create"/>{t('Create party')}<FolioMark kind="arrow"/></button>}
+    {page!=='/join'&&<button className="primary entry-create" type={submitEntry!=='host'?'button':'submit'} onClick={submitEntry!=='host'?()=>connect('host'):undefined}><FolioMark kind="create"/>{t('Create party')}<FolioMark kind="arrow"/></button>}
     <div className="join-line"><EntryInviteTag><label htmlFor="invite">{t('Invite code')}</label><input id="invite" autoCapitalize="characters" spellCheck={false} value={code} onChange={e=>setCode(cleanCode(e.target.value))} placeholder="ABC234" maxLength={6}/></EntryInviteTag><button className="entry-join" type={submitEntry==='join'?'submit':'button'} onClick={submitEntry==='join'?undefined:()=>connect('join')}><FolioMark kind="join"/>{t('Join party')}</button></div>
+    {page!=='/join'&&<section id="global-entry" className="global-entry" aria-labelledby="global-heading"><strong id="global-heading">{gc.label}</strong><p id="global-notice">{gc.notice}</p><button type="button" aria-describedby="global-notice" onClick={()=>connect('global')}><FolioMark kind="join"/>{gc.enter}</button></section>}
     <div className="join-wardrobe">
      <button type="button" className="join-wardrobe-toggle" ref={wardrobeToggle} aria-expanded={joinWardrobe} aria-controls="join-wardrobe-drawer" onClick={()=>setJoinWardrobe(value=>!value)}>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" width="21" height="21" aria-hidden="true" focusable="false"><path d="M12 8V6a3 3 0 1 0-3-3m3 5 8 5a2 2 0 0 1-1 4H5a2 2 0 0 1-1-4l8-5Z"/><path d="M8 20h8"/></svg>
@@ -257,7 +273,7 @@ function App(){
   snap?.settings.game==='memoryPoker'&&kind!=='solo'&&!episodeRoster?'Episode-style duel needs two connected human players.':
   snap?.settings.game==='knight'&&(snap.settings.size??5)===5?'Closed tours are available on the 6 × 6 and 8 × 8 boards.':undefined
  const lobbySettings=snap&&!snap.game?<TableInstruments snap={snap} solo={kind==='solo'} readOnly={!host||state.phase!=='online'} config={changes=>command({kind:'config',settings:{...snap.settings,...changes}})}/>:null
- const tableChat=snap&&<><div className="messages" role="log">{snap.chat.length?snap.chat.map((m,i)=><p key={i}><strong>{m.name}:</strong> {m.text}</p>):<p>{t('No messages yet.')}</p>}</div><form onSubmit={e=>{e.preventDefault();if(chat.trim()){command({kind:'chat',text:chat});setChat('')}}}><input aria-label="Message" value={chat} onChange={e=>setChat(e.target.value)} maxLength={240} placeholder="Say something"/><button disabled={state.phase!=='online'||!chat.trim()}>{t('Send')}</button></form></>
+ const tableChat=snap&&<TableChat key={snap.epoch} snap={snap} muted={muted} toggle={toggleMute} online={state.phase==='online'} send={text=>command({kind:'chat',text})}/>
  const finished=snap?.game?.done
  const consentNeeded=!!snap&&kind!=='solo'&&snap.seats.filter(seat=>!seat.bot).length>1
  const nextResult=finished&&snap?(snap.seriesDone&&consentNeeded?
@@ -267,7 +283,7 @@ function App(){
  const liveMatch=playing&&!finished
  const boardFocus=useBoardFocus(liveMatch?snap?.match:undefined,finished?snap?.match:undefined)
  const motionOff=feedback.prefs.motion==='off'
- const scene=stageFolio({invite:page==='/join',season:selected?.id,seat:kind??undefined,
+ const scene=stageFolio({invite:page==='/join',season:selected?.id,seat:kind==='global'?(host?'host':'join'):kind??undefined,
   game:snap?.game?.game??choice,match:playing?snap?.match:undefined,finished,hold:holdAuction})
  const turnScreen:PageTurnScreen|undefined=!kind?(page==='/join'?'invite':selected?`season-${selected.id}`:'home'):
   !snap?undefined:playing?(finished?'result':'match'):kind==='solo'?'practice':'party'
@@ -292,7 +308,7 @@ function App(){
     {!selected&&page==='/join'&&<span className="invite-folio-line" aria-hidden="true">{folio}</span>}
     <h1>{selected?text(selected.title):page==='/join'?t('Join a game'):'Imp Plan'}</h1>
     <p>{selected?numberPlayable(selected.id)+' '+t('playable games'):page==='/join'?t('Enter a nickname and your friend’s room code.'):t('Strategy games inspired by The Devil’s Plan. Play solo or invite friends.')}</p>
-    {page!=='/join'&&<div className="front-actions"><a className="primary front-cta" href="#play"><LandingMark mark="table"/> {t('Browse games')}</a><a className="front-cta" href="#room-entry"><LandingMark mark="door"/> {t('Create or join a room')}</a>{sameDeviceEntry}{isLanding&&<button type="button" className="front-cta opening-replay" onClick={()=>setReplayIntro(value=>value+1)} disabled={motionOff} title={motionOff?t('Play previews'):introUiCopy[locale].replay}><LandingMark mark="book"/>{introUiCopy[locale].replay}</button>}</div>}
+    {page!=='/join'&&<div className="front-actions"><a className="primary front-cta" href="#play"><LandingMark mark="table"/> {t('Browse games')}</a><a className="front-cta" href="#room-entry"><LandingMark mark="door"/> {t('Create or join a room')}</a>{sameDeviceEntry}<a className="front-cta" href="#global-entry"><FolioMark kind="join"/>{gc.label}</a>{isLanding&&<button type="button" className="front-cta opening-replay" onClick={()=>setReplayIntro(value=>value+1)} disabled={motionOff} title={motionOff?t('Play previews'):introUiCopy[locale].replay}><LandingMark mark="book"/>{introUiCopy[locale].replay}</button>}</div>}
    </div>
    {!isLanding&&roomEntry}
   </section>}
@@ -307,8 +323,9 @@ function App(){
   {isLanding&&<section className="friends-corner" aria-label={t('Play with friends')}><div>{roomEntry}</div><div className="landing-table"><PlayerWardrobe/></div></section>}
   </>
   :<section className="room" inert={!!countIn} data-party-lobby={partyLobby||undefined} data-practice-lobby={practiceLobby||undefined} data-playing={playing||undefined} data-live-match={liveMatch||undefined} data-board-focus={boardFocus.focused||undefined} data-game={snap?.game?.game} data-layout={snap?.game?.game==='blind'?'chamber':undefined}>
-   <div className="section-head"><div><p className="eyebrow">{kind==='solo'?t('OFFLINE PRACTICE'):t('PRIVATE PARTY')}{folio}</p><h1 ref={matchHeading} tabIndex={snap?.game||kind==='solo'?-1:undefined}>{snap?.game?gameTitle(snap.game.game):kind==='solo'?t('Practice lobby'):t('Party room')}</h1></div><div className="room-controls"><GameFeedbackControls feedback={feedback}/><button className="room-leave" onClick={leave}>{snap?.game?.game==='blind'&&<ChamberGlyph icon="exit"/>}{t('Leave room')}</button></div></div>
-   {room&&!liveMatch&&<div className="invite">{partyLobby&&<PartyGlyph kind="invite"/>}<span>{t('Invite code')} <strong data-testid="room-code">{room}</strong></span>{snap&&<button onClick={()=>{void copyInvite()}}>{t('Copy invite')}</button>}
+   <div className="section-head"><div><p className="eyebrow">{kind==='solo'?t('OFFLINE PRACTICE'):kind==='global'?gc.label:t('PRIVATE PARTY')}{folio}</p><h1 ref={matchHeading} tabIndex={snap?.game||kind==='solo'?-1:undefined}>{snap?.game?gameTitle(snap.game.game):kind==='solo'?t('Practice lobby'):t('Party room')}</h1></div><div className="room-controls"><GameFeedbackControls feedback={feedback}/><button className="room-leave" onClick={leave}>{snap?.game?.game==='blind'&&<ChamberGlyph icon="exit"/>}{t('Leave room')}</button></div></div>
+   {kind==='global'&&host&&snap&&!snap.game&&snap.seats.length===1&&<p role="status">{gc.waiting}</p>}
+   {kind!=='global'&&room&&!liveMatch&&<div className="invite">{partyLobby&&<PartyGlyph kind="invite"/>}<span>{t('Invite code')} <strong data-testid="room-code">{room}</strong></span>{snap&&<button onClick={()=>{void copyInvite()}}>{t('Copy invite')}</button>}
     {inviteCopy==='copied'&&<small role="status">{t('Invite copied.')}</small>}
     {inviteCopy==='manual'&&<div className="invite-manual"><p id="invite-copy-help">Couldn’t copy automatically. Copy the link below or share the invite code.</p><label>Invite link<input ref={inviteInput} readOnly value={invite(room)} aria-describedby="invite-copy-help" onFocus={e=>e.currentTarget.select()}/></label></div>}
    </div>}
@@ -356,4 +373,9 @@ function exportMatch(snap:Snapshot){
  const out={game:titles[g.game],rules:g.gemMarket?'gem-black-market-fan-1':g.zoo?'zoo-fan-reserve-1':g.sigilDeduction?'sigil-deduction-fan-1':g.halloweenMonster?'halloween-monster-fan-1':g.crookedCops?'crooked-cops-fan-1':g.game==='virusGame'?'virus-game-fan-1':g.rulesRace?'rules-race-fan-1':g.chamberUnlock?'secret-chamber-unlock-fan-1':g.hiddenWell?'hidden-well-fan-1':g.questionTruth?'question-and-truth-fan-1':g.mysteryMarket?'mystery-stock-market-fan-1':g.eitherOr?'either-or-fan-1':g.sniperHoldem?'sniper-holdem-prison-fan-1':g.prisonPuzzle?'prison-puzzle-fan-1':g.cardJanggi?'card-janggi-fan-1':g.dicePoker?'dice-poker-original-fan-1':g.secretVault?'secret-vault-fan-1':g.hitStay?'hit-stay-fan-1':g.treasureIsland?'treasure-island-fan-1':g.piggyBank?'piggy-bank-fan-1':g.equationTower?'equation-tower-fan-1':g.doubtBet?'doubt-and-bet-fan-1':g.unknown?'unknown-fan-1':g.equationHighLow?'equation-high-low-fan-1':g.coopPuzzle?'cooperative-puzzle-fan-1':g.gradation?'gradation-fan-1':g.bigSmall?'big-small-fan-1':g.tripleDice?'triple-dice-fan-1':g.auctionBingo?'auction-bingo-fan-1':g.hiddenWord?'hidden-word-fan-1':g.flags?'flags-fan-1':g.threeRow?'three-row-fan-1':g.symmetry?'symmetry-fan-1':g.colorLink?'color-link-fan-1':g.heavy13?'heavy-13-fan-1':g.timeHold?'time-auction-hold-fan-1':g.memoryDuel?'memory-poker-episode-duel-1':'fan-alpha-1',...(g.secretVault?.result?{secretVault:{result:g.secretVault.result,elapsedMs:g.secretVault.finishedMs,triesLeft:g.secretVault.triesLeft,virtualSeals:g.secretVault.reward}}:{}),...(g.halloweenMonster?.results?{halloweenMonster:{rounds:g.halloweenMonster.round,standings:g.halloweenMonster.results.map(({seat,...row})=>({name:seats[seat],...row}))}}:{}),...(g.gemMarket?.final?{gemMarket:{rounds:g.gemMarket.history.map(r=>({round:r.round,buyerCounts:r.buyerCounts,settlements:r.lines.map(({seat,...row})=>({name:seats[seat],...row}))})),standings:g.gemMarket.final.map(({seat,buddy,...row})=>({name:seats[seat],buddy:seats[buddy],...row}))}}:{}),...(g.treasureIsland?.result?{treasureIsland:{...g.treasureIsland.result,standings:g.treasureIsland.result.standings.map(({seat,...row})=>({name:seats[seat],...row}))}}:{}),...(g.coopPuzzle?{team:{outcome:g.coopPuzzle.reason,covered:g.scores[0],area:g.coopPuzzle.width*g.coopPuzzle.height,turns:g.coopPuzzle.turns,elapsedMs:g.coopPuzzle.elapsed}}:{}),...(g.gradation?{gradation:{teams:g.gradation.teams.map(t=>t.map(id=>seats[id])),winner:g.gradation.winner,totals:g.gradation.totals,marked:g.gradation.marked,rounds:g.gradation.history}}:{}),...(g.sigilDeduction?{sigilDeduction:{end:g.sigilDeduction.end,standings:g.sigilDeduction.standings.map(({id,...row})=>({name:seats[id],...row}))}}:{}),...(g.hitStay?{hitStay:{hands:g.hitStay.round,stacks:g.hitStay.seats.map(({id,chips})=>({name:seats[id],chips}))}}:{}),...(g.bigSmall?{bigSmall:{end:g.bigSmall.end,rounds:g.bigSmall.history.length,stacks:g.bigSmall.seats.map((id,i)=>({name:seats[id],chips:g.bigSmall!.chips[i]}))}}:{}),...(g.crookedCops?.results?{crookedCops:{outcome:g.crookedCops.outcome,standings:g.crookedCops.results.map(({id,...row})=>({name:seats[id],...row}))}}:{}),...(g.auctionBingo?.results?{auctionBingo:{standings:g.auctionBingo.results.map(({seat,...row})=>({name:seats[seat],...row}))}}:{}),...(g.flags?.results?{flags:{mode:g.flags.mode,standings:g.flags.results.map(({seat,...row})=>({name:seats[seat],...row}))}}:{}),...(g.symmetry?.results?{symmetry:g.symmetry.results.map(({seat,rank,score})=>({name:seats[seat],rank,solved:score.solved,elapsedMs:score.elapsedMs,partial:score.partial}))}:{}),...(g.timeHold?{rounds:g.timeHold.history.map(r=>({round:r.round,winner:r.winner?seats[r.winner]:null,seconds:r.elapsedTenths/10})),ranks:g.timeHold.ranks?.map(group=>group.map(id=>seats[id]))}:{}),...(g.heavy13?{penalties:g.heavy13.scores.map(s=>({name:seats[s.seat],count:s.penalty,lastPlacement:s.lastPenalty})),leaders:g.heavy13.leaders.map(id=>seats[id])}:{}),...(g.montage?{team:{mode:g.montage.mode,outcome:g.montage.outcome,cleared:g.montage.clearedRounds,rounds:g.montage.totalRounds,errors:g.montage.errors,pieces:g.montage.pieces.map(p=>({name:seats[p.seat],pieces:p.pieces}))}}:{}),...(g.wallGo?{territory:{turns:g.wallGo.turns,reason:g.wallGo.end,neutral:g.wallGo.territory.neutral,areas:g.seats.map((s,i)=>({name:seats[s],cells:g.wallGo!.territory.scores[i]}))}}:{}),...(g.zoo?.results?{zoo:{rounds:g.zoo.round,standings:g.zoo.results.map(({seat,score,lines,doubled})=>({name:seats[seat],score,lines:lines.length,doubled}))}}:{}),...(g.memoryDuel?{deal:g.memoryDuel.dealNumber,outcome:g.memoryDuel.result?.kind}:{}),...(g.piece?{team:{...g.piece.score,clues:g.piece.hints}}:{}),...(g.tower?{team:{...g.tower.score,maximum:g.tower.columns.length}}:{}),...(g.scale?{team:{score:g.scale.score,maximum:5,weighings:g.scale.log.length}}:{}),...(g.fragments?{team:{correct:g.fragments.correct,total:g.fragments.total,passed:g.fragments.passed,strict:g.fragments.strict}}:{}),winner:g.winner?seats[g.winner]:null,fixtures:snap.fixtures.slice(0,snap.fixture+1).map(f=>({seats:f.sides.map(s=>seats[s]),winner:f.winner?seats[f.winner]:null})),scores:!g.sigilDeduction&&!g.secretVault&&!g.hitStay&&!g.heavy13&&!isDuel(g.game)?g.seats.map((s,i)=>({name:seats[s],points:g.scores[i],...(g.fence?.results?{solvedSeconds:(g.fence.results.find(r=>r.id===s)?.elapsed??null)===null?null:g.fence.results.find(r=>r.id===s)!.elapsed!/1000}:{}),...(g.spot?.results?.[s]?{adjustedSeconds:g.spot.results[s][1]/1000}:{}),...(g.mancala?{colorScores:g.mancala.points[i],total:total(g.mancala.points[i])}:{}),...(g.game==='auction'&&!g.timeHold?{timeBank:g.credits[i]/1000}:{})})):undefined}
  const url=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='mind-arena-result.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
 }
-createRoot(document.getElementById('root')!).render(<I18nProvider><App/></I18nProvider>)
+class TableRecovery extends React.Component<{children:React.ReactNode},{failed:boolean}>{
+ state={failed:false}
+ static getDerivedStateFromError(){return {failed:true}}
+ render(){return this.state.failed?<main className="wrap"><h1>Table unavailable</h1><p>This table could not be displayed.</p><a href={base}>Leave and return home</a></main>:this.props.children}
+}
+createRoot(document.getElementById('root')!).render(<I18nProvider><TableRecovery><App/></TableRecovery></I18nProvider>)

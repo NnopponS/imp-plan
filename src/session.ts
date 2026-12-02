@@ -2,9 +2,9 @@ import type {Peer as PeerType,DataConnection} from 'peerjs'
 import type {TestPeer} from './test-transport'
 type Endpoint=PeerType|TestPeer
 type Channel=DataConnection|ReturnType<TestPeer['connect']>
-import {Host,decode,id,roomCode,rematchVersion,type Snapshot,type Command} from './room'
+import {Host,decode,id,roomCode,validCode,validPublicRoom,seatCapacity,rematchVersion,type Snapshot,type Command} from './room'
 import {appearancePreset,legacyAppearance,wardrobeVersion} from './wardrobe-look'
-export type ConnectOptions={iceServers?:RTCIceServer[],appearance?:number}
+export type ConnectOptions={iceServers?:RTCIceServer[],appearance?:number;publicRoom?:boolean}
 type JoinStage='signaling'|'peer'|'snapshot'
 export type SessionState={phase:'connecting'|'online'|'offline',snapshot:Snapshot|null,error:string,joinStage?:JoinStage,receivedAt?:number,holdRejection?:string}
 type Listener=(s:SessionState)=>void
@@ -12,7 +12,8 @@ export type Session={send:(c:Command,expectedMatch?:string)=>string|false;close:
 const namespace='imp-plan-v5-'
 const capability='room-capabilities'
 const capabilityWait=400
-const sessionKey=(code:string)=>'arena-resume-'+code
+const scope=(options:ConnectOptions)=>options.publicRoom?'global-room-':''
+const sessionKey=(code:string,options:ConnectOptions)=>'arena-resume-'+scope(options)+code
 const defaultIce=[{urls:'stun:stun.l.google.com:19302'}]
 const sleep=(n:number)=>new Promise(r=>setTimeout(r,n))
 const initial:SessionState={phase:'connecting',snapshot:null,error:''}
@@ -51,7 +52,7 @@ export async function hostRoom(name:string,listener:Listener,options:ConnectOpti
  let peer:Endpoint|undefined,code=''
  for(let i=0;i<3;i++){
   code=roomCode()
-  try{peer=await openPeer(options,code);break}
+  try{peer=await openPeer(options,scope(options)+code);break}
   catch(e){if((e as {type?:unknown}).type!=='unavailable-id'||i===2)throw e}
  }
  if(!peer)throw Error('Could not reserve a code.')
@@ -161,7 +162,7 @@ export function joinRoom(code:string,name:string,listener:Listener,options:Conne
  let receivedAt:number|undefined,holdRejection:string|undefined,authorized=false
  let token:string|undefined
  const appearance=appearancePreset(options.appearance)
- try{const st=JSON.parse(sessionStorage.getItem(sessionKey(code))??'null');if(st?.name===name)token=st.token}catch{/* storage unavailable */}
+ try{const st=JSON.parse(sessionStorage.getItem(sessionKey(code,options))??'null');if(st?.name===name)token=st.token}catch{/* storage unavailable */}
  const tell=(phase:SessionState['phase'],err='',joinStage?:JoinStage)=>listener({phase,snapshot,error:err,joinStage,receivedAt,holdRejection})
  const stop=()=>{const channel=conn,endpoint=peer;conn=undefined;peer=undefined;channel?.close();endpoint?.destroy()}
  async function attempt(){
@@ -195,7 +196,7 @@ export function joinRoom(code:string,name:string,listener:Listener,options:Conne
    }
    waitFor('peer')
    p.on('error',onPeerError);p.on('disconnected',onSignalingLost)
-   try{c=p.connect(namespace+code,{reliable:true,serialization:'raw'})}
+   try{c=p.connect(namespace+scope(options)+code,{reliable:true,serialization:'raw'})}
    catch{connectionLost();return}
    if(!c){connectionLost();return}
    const channel=c
@@ -233,9 +234,10 @@ export function joinRoom(code:string,name:string,listener:Listener,options:Conne
      }
      if(m.type==='accepted'&&!accepted&&/^[a-f0-9]{32}$/.test(m.token)){
       accepted=true;token=m.token
-      try{sessionStorage.setItem(sessionKey(code),JSON.stringify({name,token}))}catch{/* storage unavailable */}
+      try{sessionStorage.setItem(sessionKey(code,options),JSON.stringify({name,token}))}catch{/* storage unavailable */}
      }
      if(m.type==='snapshot'&&accepted&&m.state&&typeof m.state.match==='string'){
+      if(options.publicRoom&&!validPublicRoom(m.state)){terminal=true;error='Invalid public room state.';finish();return}
       const state=m.state as Snapshot
       if(!Array.isArray(state.seats)||!state.seats.every(s=>s&&typeof s==='object'&&!Array.isArray(s)))return
       const seats=state.seats.map(({appearance,...seat})=>{
@@ -283,4 +285,75 @@ export function joinRoom(code:string,name:string,listener:Listener,options:Conne
   send(conn,{version:1,type:'command',epoch:snapshot.epoch,match:snapshot.match,seq:++seq,request,rev:snapshot.rev,command})
   return request
  },close:()=>{closed=true;clearInterval(heartbeat);stop()}}
+}
+
+// Public peers rendezvous through bounded, transient beacons, never private room IDs.
+// A beacon contains no roster, chat, seed, or resume token. Each actual room still
+// gets a fresh random code in a separate namespace. Closing the host releases both IDs.
+const publicSlots=8
+const beaconId=(slot:number)=>'global-beacon-v1-'+slot
+const cancelled=()=>new Error('Cancelled')
+function current(signal:AbortSignal){if(signal.aborted)throw cancelled()}
+function offer(endpoint:Endpoint,signal:AbortSignal,read:()=>Promise<string|null>){
+ let count=0
+ endpoint.on('connection',channel=>{
+  if(signal.aborted||count>=12){channel.on('open',()=>channel.close());return}
+  count++
+  let done=false
+  const stop=()=>{if(done)return;done=true;clearTimeout(expiry);count--}
+  const expiry=setTimeout(()=>{stop();channel.close()},8000)
+  channel.on('close',stop);channel.on('error',stop)
+  channel.on('open',()=>{void read().then(room=>{if(!done&&!signal.aborted)send(channel,{v:1,room})})})
+ })
+}
+async function findOffer(slot:number,options:ConnectOptions,signal:AbortSignal):Promise<string|null>{
+ const peer=await openPeer(options)
+ try{
+  current(signal)
+  return await new Promise<string|null>(resolve=>{
+   let done=false
+   const end=(code:string|null)=>{if(done)return;done=true;clearTimeout(timer);signal.removeEventListener('abort',abort);resolve(code)}
+   const abort=()=>{end(null)}
+   const timer=setTimeout(()=>end(null),8500)
+   signal.addEventListener('abort',abort,{once:true})
+   peer.on('error',()=>end(null))
+   try{
+    const c=peer.connect(namespace+beaconId(slot),{reliable:true,serialization:'raw'})
+    c.on('data',(raw:unknown)=>{
+     if(typeof raw!=='string'||raw.length>64)return end(null)
+     try{const m=JSON.parse(raw);end(m?.v===1&&typeof m.room==='string'&&validCode(m.room)?m.room:null)}catch{end(null)}
+    })
+    c.on('error',()=>end(null));c.on('close',()=>end(null))
+   }catch{end(null)}
+  })
+ }finally{peer.destroy()}
+}
+export async function globalTable(name:string,listener:Listener,options:ConnectOptions,signal:AbortSignal):Promise<Session&{code:string}>{
+ options={...options,publicRoom:true}
+ // Try the same slots in order so strangers arriving independently meet.
+ const started=performance.now()
+ for(let slot=0;slot<publicSlots&&performance.now()-started<25000;slot++){
+  current(signal)
+  let beacon:Endpoint
+  try{beacon=await openPeer(options,beaconId(slot))}
+  catch(e){
+   current(signal)
+   if(peerErrorType(e)!=='unavailable-id')throw e
+   const code=await findOffer(slot,options,signal)
+   current(signal)
+   if(code)return {...joinRoom(code,name,listener,options),code}
+   continue
+  }
+  let snapshot:Snapshot|null=null,joinCode:string|null=null
+  let ready!:()=>void;const opening=new Promise<void>(resolve=>{ready=resolve})
+  try{
+   current(signal)
+   offer(beacon,signal,async()=>{await opening;return snapshot&&!snapshot.settings.locked&&!snapshot.game&&!snapshot.countIn&&snapshot.seats.length<seatCapacity(snapshot.settings)?joinCode:null})
+   const session=await hostRoom(name,state=>{snapshot=state.snapshot;listener(state)},options)
+   if(signal.aborted){session.close();throw cancelled()}
+   joinCode=session.code
+   return {...session,close:()=>{joinCode=null;beacon.destroy();session.close()}}
+  }catch(error){beacon.destroy();throw error}finally{ready()}
+ }
+ throw new Error('global-full')
 }

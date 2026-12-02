@@ -1,5 +1,5 @@
 import {expect,it} from 'vitest'
-import {Host,decode,id,nickname,seatRules,type Command} from '../src/room'
+import {Host,decode,id,nickname,seatRules,validPublicRoom,type Command} from '../src/room'
 import type {Game} from '../src/engine'
 import {appearanceCount,appearancePreset,legacyAppearance,lookToOutfit,outfitToLook} from '../src/wardrobe-look'
 it('rejects malformed and spoofed messages; processes commands only once at a matching revision',()=>{
@@ -529,4 +529,20 @@ it('continues an entire placement exchange in Nine Men’s Morris without insert
  }
  expect(room.snapshot('host')!.game).toMatchObject({round:1,turn:room.owner,morris:{placed:[2,2]}})
  expect(room.snapshot('guest')!.game?.seats).toEqual([room.owner,guest.id])
+})
+
+it('preserves the speaker’s outfit in chat if their seat is later removed',()=>{
+ const h=new Host('One',()=>1000,false,1),g=h.join('guest','Two',undefined,7)!
+ expect(h.command('guest',id(),h.rev,{kind:'chat',text:'hello'})).toBeNull()
+ expect(h.command('host',id(),h.rev,{kind:'kick',seat:g.id})).toBeNull()
+ expect(h.snapshot('host')!.chat).toEqual([{seat:g.id,name:'Two',appearance:7,text:'hello'}])
+})
+
+it('requires actual seat identities and bounded chat before displaying a public room',()=>{
+ const h=new Host('Host',()=>1000),valid=h.snapshot('host')!
+ expect(validPublicRoom(valid)).toBe(true)
+ expect(validPublicRoom({...valid,you:id()})).toBe(false)
+ expect(validPublicRoom({...valid,seats:[...valid.seats,...valid.seats]})).toBe(false)
+ expect(validPublicRoom({...valid,chat:[{name:'Host',seat:valid.host,text:{not:'text'}}]})).toBe(false)
+ expect(validPublicRoom({...valid,chat:Array(41).fill({name:'Host',seat:valid.host,text:'a'})})).toBe(false)
 })

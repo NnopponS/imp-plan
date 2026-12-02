@@ -79,6 +79,14 @@ async function main() {
   const button = (p, name) => p.getByRole('button', {name,exact:true});
   const board = p => p.getByRole('region', {name:'Wall Go territory board'});
   const activeTable = p => p.getByRole('region', {name:'Current table'});
+  if(process.argv.includes('--global')) {
+  stage = 'matching two opt-in strangers through native loopback WebRTC';
+  await host.goto(base); await useStun(host, stunUrl);
+  await host.getByLabel('Nickname').fill('Copper Finch'); await button(host,'Find players').click();
+  await expect(host.getByText(/You’re hosting/)).toBeVisible();
+  await guest.goto(base); await useStun(guest, stunUrl);
+  await guest.getByLabel('Nickname').fill('Amber Fox'); await button(guest,'Find players').tap();
+  } else {
   stage = 'creating and joining a private synthetic match';
   await host.goto(base); await useStun(host, stunUrl);
   await host.getByLabel('Nickname').fill('Copper Finch'); await button(host,'Create party').click();
@@ -88,6 +96,7 @@ async function main() {
   assert.ok(link.startsWith(base + '#/join?room='));
   await guest.goto(link); await useStun(guest, stunUrl);
   await guest.getByLabel('Nickname').fill('Amber Fox'); await button(guest,'Join party').tap();
+  }
   await expect(activeTable(guest)).toContainText('Blind Gomoku', {timeout:19000});
   for (const p of [host,guest]) await expect.poll(() => connected(p)).toBe(true);
   assert.ok(bindings > 0);

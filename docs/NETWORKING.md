@@ -20,3 +20,13 @@ For a reproducible native WebRTC check on one machine, see [the local STUN and P
 On normal online visits to a known Imp Plan page, the service worker tries the current HTML from the same origin. If it is unavailable or stalls, the browser falls back to the installed release’s verified page. The offline worker does not handle query URLs or save room messages and invite codes.
 
 An online page may update while earlier Imp Plan tabs are open. Those tabs keep their saved bundle; the site never forces a reload mid-match. The new page only reports **Ready for offline practice** when the active worker has verified that exact release. If a previously installed cache-first worker keeps showing an old version, finish any open matches, close the project's tabs, and reopen while online. This does not require clearing site data.
+
+## Global tables
+
+**Find players** explicitly opts into meeting strangers. Opening the site, browsing, and opening a private party do not run public discovery. The first player occupies a short-lived PeerJS rendezvous slot and hosts a game; the next player tries occupied slots in order. A waiting, unlocked room with space offers only a random room code in a *separate public-room namespace*. Private invite codes, chat and seat lists are never advertised. Players agree on the game and settings in the normal party lobby, then ready up.
+
+The eight rendezvous slots are a bounded best-effort queue, not a worldwide player count or a trusted directory. An unreachable slot can be skipped, and a room may fill just before admission. Retry if it does. A malicious peer can occupy or misrepresent a slot. Room host and signaling availability and ordinary WebRTC network restrictions still apply. Closing the host tab ends its table; rooms and transcripts are not stored on a server.
+
+Opting into the search itself can expose network information to remote peers. Strangers can see the chosen nickname and outfit after joining. Do not share private information. Table chat shows the speaking player's outfit and name. Mute locally to hide a player's messages; the host can remove a seat in the lobby. Leave any room at any time. Anonymous participants have no durable identity, so a removal is not an account ban.
+
+Run the native local matchmaking smoke test with `node tests/manual/native-loopback/verify.cjs --global`. This uses two browser contexts and local signaling only.
