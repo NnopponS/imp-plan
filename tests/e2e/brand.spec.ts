@@ -7,7 +7,8 @@ test('the decorative home seal loads from the same Pages asset as the favicon',a
  await expect(brand).toHaveAttribute('href','/imp-plan/')
  const icon=page.locator('link[rel="icon"]')
  const favicon=await icon.getAttribute('href')
- expect(favicon).toMatch(/^\/imp-plan\/.+\.svg$/)
+ expect(favicon).toBe('/imp-plan/art/imp-plan-favicon-96.png')
+ await expect(icon).toHaveAttribute('sizes','96x96')
  for(const container of [brand,page.getByRole('contentinfo')]){
   const seal=container.locator('img')
   await expect(seal).toHaveAttribute('src',favicon!)
