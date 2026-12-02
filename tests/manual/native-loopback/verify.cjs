@@ -79,7 +79,8 @@ async function main() {
   const button = (p, name) => p.getByRole('button', {name,exact:true});
   const board = p => p.getByRole('region', {name:'Wall Go territory board'});
   const activeTable = p => p.getByRole('region', {name:'Current table'});
-  if(process.argv.includes('--global')) {
+  const global = process.argv.includes('--global');
+  if(global) {
   stage = 'matching two opt-in strangers through native loopback WebRTC';
   await host.goto(base); await useStun(host, stunUrl);
   await host.getByLabel('Nickname').fill('Copper Finch'); await button(host,'Find players').click();
@@ -129,6 +130,14 @@ async function main() {
   await expect(board(guest).locator('[data-wall-go="choice"]')).toHaveCount(0);
   await button(board(host),'South edge B2 to B3').click();
   await expect(board(guest).locator('[data-wall-go="placed"]')).toHaveCount(1);
+  if(global){
+    stage = 'resuming the same live Global table after a guest reload';
+    await guest.reload(); await useStun(guest, stunUrl);
+    await button(guest,'Resume global table').tap();
+    await expect(board(guest).locator('[data-wall-go="placed"]')).toHaveCount(1);
+    await expect.poll(() => connected(guest)).toBe(true);
+    console.log('PASS: refreshed guest resumed the Global table with the first wall placement intact.');
+  }
   await board(guest).getByRole('button',{name:/^F6\b/}).tap();
   await button(board(guest),'North edge F6 to F5').tap();
   for (const p of [host,guest]) {

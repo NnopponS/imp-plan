@@ -1,4 +1,5 @@
-import {test,expect} from '@playwright/test'
+import {test,expect,type Page} from '@playwright/test'
+import {startMatch} from './start-match'
 
 test('strangers find one another, not a private room; chat uses their own seats and looks',async({browser,baseURL})=>{
  const contexts=await Promise.all([0,1,2].map(()=>browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'})))
@@ -55,5 +56,71 @@ test('a third player can host a fresh table when the first table is full',async(
     await expect(page.getByRole('region',{name:'Seats'}).getByText('First',{exact:true})).toHaveCount(0)
    }
   }
+ }finally{await Promise.allSettled(contexts.map(c=>c.close()))}
+})
+
+test('a refreshed Global guest resumes the same seat and live board only after choosing Resume',async({browser,baseURL})=>{
+ const contexts=await Promise.all([0,1].map(()=>browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'})))
+ try{
+  const [host,guest]=await Promise.all(contexts.map(c=>c.newPage()))
+  for(const [page,name] of [[host,'Archivist'],[guest,'Challenger']] as const){
+   await page.goto(baseURL!);await page.getByLabel('Nickname').fill(name)
+   await page.getByRole('button',{name:'Find players',exact:true}).click()
+   await expect(page.getByRole('region',{name:'Seats'})).toBeVisible({timeout:15000})
+  }
+  const chat=(page:Page)=>page.getByRole('log')
+  await guest.getByRole('textbox',{name:'Message',exact:true}).fill('My seat stays')
+  await guest.getByRole('button',{name:'Send',exact:true}).click()
+  const oldSeat=await chat(guest).locator('[data-own=true]').getAttribute('data-speaker')
+  expect(oldSeat).toMatch(/^[a-f0-9]{32}$/)
+  await host.getByRole('textbox',{name:'Message',exact:true}).fill('Hidden on this device')
+  await host.getByRole('button',{name:'Send',exact:true}).click()
+  await expect(chat(guest).getByText('Hidden on this device')).toBeVisible()
+  await guest.locator('.chat-mutes summary').click()
+  await guest.getByRole('button',{name:'Mute Archivist',exact:true}).click()
+  await guest.getByRole('button',{name:'Ready up',exact:true}).click()
+  await startMatch(host)
+  const board=(page:Page)=>page.getByLabel('Blind Gomoku board',{exact:true})
+  await board(host).getByRole('button',{name:'Row 8, column 8, open',exact:true}).click()
+  await expect(board(guest).getByRole('button',{name:'Row 8, column 8, veiled',exact:true})).toBeVisible()
+
+  await guest.reload()
+  await expect(guest.getByRole('button',{name:'Resume global table',exact:true})).toBeVisible()
+  await expect(board(guest)).toHaveCount(0)
+  expect(guest.url()).toBe(baseURL)
+  await guest.getByRole('button',{name:'Resume global table',exact:true}).click()
+  await expect(board(guest).getByRole('button',{name:'Row 8, column 8, veiled',exact:true})).toBeVisible()
+  await guest.locator('details.match-chat > summary').click()
+  await expect(chat(guest).locator('[data-own=true]')).toHaveAttribute('data-speaker',oldSeat!)
+  await expect(chat(guest).getByText('My seat stays')).toBeVisible()
+  await expect(chat(guest).getByText('Hidden on this device')).toHaveCount(0)
+  await board(guest).getByRole('button',{name:'Row 8, column 9, open',exact:true}).click()
+  await expect(board(host).getByRole('button',{name:'Row 8, column 9, veiled',exact:true})).toBeVisible()
+  await guest.getByRole('button',{name:'Leave room',exact:true}).click()
+  await guest.reload()
+  await expect(guest.getByRole('button',{name:'Find players',exact:true})).toBeVisible()
+  await expect(guest.getByRole('button',{name:'Resume global table',exact:true})).toHaveCount(0)
+ }finally{await Promise.allSettled(contexts.map(c=>c.close()))}
+})
+
+test('an ended Global table is forgotten without automatically scanning for a new one',async({browser,baseURL})=>{
+ const contexts=await Promise.all([0,1].map(()=>browser.newContext({reducedMotion:'reduce'})))
+ try{
+  const [host,guest]=await Promise.all(contexts.map(c=>c.newPage()))
+  for(const [page,name] of [[host,'Host'],[guest,'Guest']] as const){
+   await page.goto(baseURL!);await page.getByLabel('Nickname').fill(name)
+   await page.getByRole('button',{name:'Find players',exact:true}).click()
+   await expect(page.getByRole('region',{name:'Seats'})).toBeVisible({timeout:15000})
+  }
+  await guest.reload()
+  await expect(guest.getByRole('button',{name:'Resume global table',exact:true})).toBeVisible()
+  await host.getByRole('button',{name:'Leave room',exact:true}).click()
+  await expect(host.getByRole('button',{name:'Find players',exact:true})).toBeVisible()
+  await guest.getByRole('button',{name:'Resume global table',exact:true}).click()
+  await expect(guest.getByRole('alert')).toHaveText(/previous global table is no longer available/)
+  await expect(guest.getByRole('region',{name:'Seats'})).toHaveCount(0)
+  await guest.reload()
+  await expect(guest.getByRole('button',{name:'Find players',exact:true})).toBeVisible()
+  await expect(guest.getByRole('button',{name:'Resume global table',exact:true})).toHaveCount(0)
  }finally{await Promise.allSettled(contexts.map(c=>c.close()))}
 })

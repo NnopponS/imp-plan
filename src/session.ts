@@ -3,10 +3,11 @@ import type {TestPeer} from './test-transport'
 type Endpoint=PeerType|TestPeer
 type Channel=DataConnection|ReturnType<TestPeer['connect']>
 import {Host,decode,id,roomCode,validCode,validPublicRoom,seatCapacity,rematchVersion,type Snapshot,type Command} from './room'
+import {forgetGlobalGuest,readGlobalGuest,validRoomId,writeGlobalGuest,type GlobalGuest} from './global-resume'
 import {appearancePreset,legacyAppearance,wardrobeVersion} from './wardrobe-look'
 export type ConnectOptions={iceServers?:RTCIceServer[],appearance?:number;publicRoom?:boolean}
 type JoinStage='signaling'|'peer'|'snapshot'
-export type SessionState={phase:'connecting'|'online'|'offline',snapshot:Snapshot|null,error:string,joinStage?:JoinStage,receivedAt?:number,holdRejection?:string}
+export type SessionState={phase:'connecting'|'online'|'offline',snapshot:Snapshot|null,error:string,joinStage?:JoinStage,receivedAt?:number,holdRejection?:string;publicResumeEnded?:boolean}
 type Listener=(s:SessionState)=>void
 export type Session={send:(c:Command,expectedMatch?:string)=>string|false;close:()=>void}
 const namespace='imp-plan-v5-'
@@ -84,7 +85,7 @@ export async function hostRoom(name:string,listener:Listener,options:ConnectOpti
   const key=id(),now=performance.now(),info={c,authorized:false,seq:0,seen:now,window:now,count:0,extendedWardrobe:false}
   clients.set(key,info)
   // The existing capability stays valid for v1 guests; only v2 guests acknowledge wardrobe.
-  c.on('open',()=>send(c,{type:capability,appearance:1,wardrobe:wardrobeVersion,rematch:rematchVersion}))
+  c.on('open',()=>send(c,{type:capability,appearance:1,wardrobe:wardrobeVersion,rematch:rematchVersion,...(options.publicRoom?{epoch:h.epoch}:{})}))
   const drop=()=>{
    if(!clients.delete(key))return
    const before=h.rev;h.disconnect(key);if(h.rev!==before)update()
@@ -156,14 +157,19 @@ export async function hostRoom(name:string,listener:Listener,options:ConnectOpti
   setTimeout(()=>service.destroy(),100)
  }}
 }
-export function joinRoom(code:string,name:string,listener:Listener,options:ConnectOptions):Session{
+export function joinRoom(code:string,name:string,listener:Listener,options:ConnectOptions,resume?:GlobalGuest):Session{
  let peer:Endpoint|undefined,conn:Channel|undefined,closed=false,terminal=false,seq=0,seen=0,error=''
  let snapshot:Snapshot|null=null
  let receivedAt:number|undefined,holdRejection:string|undefined,authorized=false
- let token:string|undefined
+ let token=resume?.token,publicEpoch=resume?.epoch,publicResumeEnded=false
+ const endPublicResume=()=>{forgetGlobalGuest(code);publicResumeEnded=true}
+ const remember=()=>{if(!publicEpoch||!token)return
+  const previous=readGlobalGuest()
+  writeGlobalGuest({code,name,epoch:publicEpoch,token,muted:previous?.epoch===publicEpoch?previous.muted:[]})
+ }
  const appearance=appearancePreset(options.appearance)
- try{const st=JSON.parse(sessionStorage.getItem(sessionKey(code,options))??'null');if(st?.name===name)token=st.token}catch{/* storage unavailable */}
- const tell=(phase:SessionState['phase'],err='',joinStage?:JoinStage)=>listener({phase,snapshot,error:err,joinStage,receivedAt,holdRejection})
+ if(!options.publicRoom)try{const st=JSON.parse(sessionStorage.getItem(sessionKey(code,options))??'null');if(st?.name===name)token=st.token}catch{/* storage unavailable */}
+ const tell=(phase:SessionState['phase'],err='',joinStage?:JoinStage)=>listener({phase,snapshot,error:err,joinStage,receivedAt,holdRejection,publicResumeEnded})
  const stop=()=>{const channel=conn,endpoint=peer;conn=undefined;peer=undefined;channel?.close();endpoint?.destroy()}
  async function attempt(){
   tell('connecting','','signaling')
@@ -186,6 +192,7 @@ export function joinRoom(code:string,name:string,listener:Listener,options:Conne
     const type=peerErrorType(e)
     if(signalErrors.has(type)){onSignalingLost();return}
     if(type==='peer-unavailable'&&stage==='peer'){
+     if(options.publicRoom){if(publicEpoch)endPublicResume();terminal=true;finish();return}
      finish('Room not found. Check the invite code and ask the host to keep the room open.');return
     }
     connectionLost()
@@ -202,7 +209,7 @@ export function joinRoom(code:string,name:string,listener:Listener,options:Conne
    const channel=c
    conn=channel;authorized=false;seq=0;seen=performance.now()
    const hello=()=>{
-    if(finished||helloSent||!channel.open)return
+    if(finished||helloSent||!channel.open||(options.publicRoom&&!appearanceSupported))return
     helloSent=true;clearTimeout(helloTimer)
     send(channel,{version:1,type:'hello',name,token,
      ...(extendedWardrobe?{wardrobe:wardrobeVersion}:{}),
@@ -226,24 +233,30 @@ export function joinRoom(code:string,name:string,listener:Listener,options:Conne
      const m=JSON.parse(raw)
      seen=performance.now()
      if(m.type===capability&&m.appearance===1&&!helloSent){
-      appearanceSupported=true
+      if(options.publicRoom&&(!validRoomId(m.epoch)||(publicEpoch!==undefined&&publicEpoch!==m.epoch))){
+      endPublicResume();terminal=true;finish();return
+     }
+     if(options.publicRoom)publicEpoch=m.epoch
+     appearanceSupported=true
       extendedWardrobe=m.wardrobe===wardrobeVersion
       rematchSupported=m.rematch===rematchVersion
       if(stage==='snapshot')hello()
       return
      }
-     if(m.type==='accepted'&&!accepted&&/^[a-f0-9]{32}$/.test(m.token)){
+     if(m.type==='accepted'&&!accepted&&validRoomId(m.token)&&(!options.publicRoom||helloSent)){
       accepted=true;token=m.token
-      try{sessionStorage.setItem(sessionKey(code,options),JSON.stringify({name,token}))}catch{/* storage unavailable */}
+      if(options.publicRoom){if(resume||snapshot)remember()}
+      else try{sessionStorage.setItem(sessionKey(code,options),JSON.stringify({name,token}))}catch{/* storage unavailable */}
      }
      if(m.type==='snapshot'&&accepted&&m.state&&typeof m.state.match==='string'){
-      if(options.publicRoom&&!validPublicRoom(m.state)){terminal=true;error='Invalid public room state.';finish();return}
+      if(options.publicRoom&&(!validPublicRoom(m.state)||m.state.epoch!==publicEpoch)){endPublicResume();terminal=true;finish();return}
       const state=m.state as Snapshot
       if(!Array.isArray(state.seats)||!state.seats.every(s=>s&&typeof s==='object'&&!Array.isArray(s)))return
       const seats=state.seats.map(({appearance,...seat})=>{
        const preset=appearancePreset(appearance)
        return preset===undefined?seat:{...seat,appearance:preset}
       })
+      if(options.publicRoom&&!firstState)remember()
       firstState=true;authorized=true;clearTimeout(timer)
       snapshot={...state,seats};receivedAt=performance.now();tell('online',error);error=''
      }
@@ -251,7 +264,7 @@ export function joinRoom(code:string,name:string,listener:Listener,options:Conne
       if(typeof m.holdRejection==='string'&&/^[a-f0-9]{32}$/.test(m.holdRejection))holdRejection=m.holdRejection
       error=m.reason;tell(firstState?'online':'connecting',error,firstState?undefined:stage)
      }
-     if(m.type==='closed'&&typeof m.reason==='string'){terminal=true;error=m.reason;finish()}
+     if(m.type==='closed'&&typeof m.reason==='string'){terminal=true;error=m.reason;if(options.publicRoom&&publicEpoch)endPublicResume();finish()}
     }catch{/* ignore invalid host data */}
    })
   })
@@ -270,7 +283,7 @@ export function joinRoom(code:string,name:string,listener:Listener,options:Conne
    if(i<3){tell('offline',err+' Reconnecting…');await sleep(Math.min(800*2**i,5000)+Math.random()*350)}
   }
   clearInterval(heartbeat)
-  if(!closed)tell('offline',terminal?error:err||'Could not join the room.')
+  if(!closed)tell('offline',terminal?error||(options.publicRoom?'Could not join the public table.':'Could not join the room.'):err||'Could not join the room.')
  }
  const heartbeat=setInterval(()=>{
   if(conn?.open){

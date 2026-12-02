@@ -46,6 +46,7 @@ import './game-experience.css'
 import './typography.css'
 import './global-table.css'
 import {globalCopy} from './global-copy'
+import {readGlobalGuest,forgetGlobalGuest,writeGlobalGuest,type GlobalGuest} from './global-resume'
 import {TableChat} from './table-chat'
 const HotSeatPlay=lazy(()=>loadTable(()=>import('./hot-seat-ui')).then(module=>({default:module.HotSeatPlay})))
 const ThreeRowLesson=lazy(()=>loadThreeRow().then(m=>({default:m.ThreeRowLesson})))
@@ -92,6 +93,7 @@ function App(){
  const selected=currentSeason()
  const [galleryFilters,setGalleryFilters]=useGalleryFilters()
  const [briefing,setBriefing]=useState<'preview'|'start'|null>(null)
+ const [globalGuest,setGlobalGuest]=useState(readGlobalGuest)
  const [muted,setMuted]=useState<ReadonlySet<string>>(()=>new Set())
  const toggleMute=(id:string)=>setMuted(old=>{const next=new Set(old);if(next.has(id))next.delete(id);else next.add(id);return next})
  const gc=globalCopy[locale]
@@ -134,12 +136,12 @@ function App(){
   setBriefing(null)
   matchHeading.current?.focus()
  },[matchOpen,briefing])
- function connect(type:'host'|'join'|'global'|'solo',game:Game='blind',launcher=''){
+ function connect(type:'host'|'join'|'global'|'solo',game:Game='blind',launcher='',resume?:GlobalGuest){
   const wardrobeLook=getPlayerLook()
   const options:ConnectOptions={appearance:wardrobeLook??undefined}
   let onlineName=''
   if(type!=='solo'){
-   const n=nickname(name)
+   const n=resume?.name??nickname(name)
    if(!n){setPendingEntry(type);setNotice('Enter a nickname of 1–24 visible characters.');document.getElementById('nickname')?.focus();return}
    onlineName=n
    if(type==='join'&&!validCode(code)){setNotice('Enter the six-character invite code.');return}
@@ -151,14 +153,21 @@ function App(){
   }
   if(type==='solo'&&!kind)practiceOrigin.current={top:window.scrollY,launcher,entering:true}
   globalAbort.current?.abort();globalAbort.current=null
-  setMuted(new Set())
+  if(type==='global'&&!resume){forgetGlobalGuest();setGlobalGuest(null)}
+  setMuted(new Set(resume?.muted))
   const attempt=++sig.current
   session.current?.close();session.current=null
-  setJoinWardrobe(false);setPendingEntry(null);setNotice('');setInviteCopy(null);setKind(type);setState({phase:'connecting',snapshot:null,error:''});setRoom(type==='join'?code:'')
-  const listen=(v:SessionState)=>{if(attempt===sig.current)setState(v)}
+  setJoinWardrobe(false);setPendingEntry(null);setNotice('');setInviteCopy(null);setKind(type);setState({phase:'connecting',snapshot:null,error:''});setRoom(type==='join'?code:resume?.code??'')
+  const listen=(v:SessionState)=>{
+   if(attempt!==sig.current)return
+   if(type==='global'&&(v.snapshot||v.publicResumeEnded))setGlobalGuest(readGlobalGuest())
+   setState(v.publicResumeEnded?{...v,error:gc.resumeEnded}:v)
+  }
   if(type==='solo'){
    session.current=practice(listen,options.appearance)
    if(game!=='blind')session.current.send({kind:'config',settings:{...defaults,game}})
+  }else if(type==='global'&&resume){
+   session.current=joinRoom(resume.code,resume.name,listen,{...options,publicRoom:true},resume)
   }else if(type==='global'){
    const controller=new AbortController();globalAbort.current=controller
    void globalTable(onlineName,listen,options,controller.signal).then(s=>{
@@ -188,6 +197,11 @@ function App(){
   }
   return ()=>{window.removeEventListener('hashchange',handler);++sig.current;globalAbort.current?.abort();session.current?.close()}
  },[])
+ useEffect(()=>{
+  if(kind!=='global'||!room)return
+  const previous=readGlobalGuest()
+  if(previous?.code===room)writeGlobalGuest({...previous,muted:[...muted].slice(-64)})
+ },[muted,kind,room])
  function leave(){
   if(kind==='solo'){
    const current=new URL(location.href)
@@ -195,7 +209,8 @@ function App(){
   }
   globalAbort.current?.abort();globalAbort.current=null
   ++sig.current;session.current?.close();session.current=null
-  if(room)try{sessionStorage.removeItem('arena-resume-'+(kind==='global'?'global-room-':'')+room)}catch{/* storage unavailable */}
+  if(kind==='global'){forgetGlobalGuest();setGlobalGuest(null)}
+  else if(room)try{sessionStorage.removeItem('arena-resume-'+room)}catch{/* storage unavailable */}
   setBriefing(null);setKind(null);setRoom('');setState({phase:'offline',snapshot:null,error:''});setNotice('');setInviteCopy(null);if(!practiceOrigin.current)location.hash='/'
  }
  useEffect(()=>{if(inviteCopy==='manual'){inviteInput.current?.focus();inviteInput.current?.select()}},[inviteCopy])
@@ -255,7 +270,7 @@ function App(){
     <EntryNameplate><label htmlFor="nickname">{t('Nickname')}</label><input id="nickname" autoComplete="off" placeholder={t('e.g. Ash')} value={name} onChange={e=>setName(e.target.value)} maxLength={160} required/></EntryNameplate>
     {page!=='/join'&&<button className="primary entry-create" type={submitEntry!=='host'?'button':'submit'} onClick={submitEntry!=='host'?()=>connect('host'):undefined}><FolioMark kind="create"/>{t('Create party')}<FolioMark kind="arrow"/></button>}
     <div className="join-line"><EntryInviteTag><label htmlFor="invite">{t('Invite code')}</label><input id="invite" autoCapitalize="characters" spellCheck={false} value={code} onChange={e=>setCode(cleanCode(e.target.value))} placeholder="ABC234" maxLength={6}/></EntryInviteTag><button className="entry-join" type={submitEntry==='join'?'submit':'button'} onClick={submitEntry==='join'?undefined:()=>connect('join')}><FolioMark kind="join"/>{t('Join party')}</button></div>
-    {page!=='/join'&&<section id="global-entry" className="global-entry" aria-labelledby="global-heading"><strong id="global-heading">{gc.label}</strong><p id="global-notice">{gc.notice}</p><button type="button" aria-describedby="global-notice" onClick={()=>connect('global')}><FolioMark kind="join"/>{gc.enter}</button></section>}
+    {page!=='/join'&&<section id="global-entry" className="global-entry" aria-labelledby="global-heading"><strong id="global-heading">{gc.label}</strong><p id="global-notice">{gc.notice}</p><button type="button" aria-describedby="global-notice" onClick={()=>connect('global')}><FolioMark kind="join"/>{gc.enter}</button>{globalGuest&&<div className="global-resume"><button type="button" onClick={()=>connect('global','blind','',readGlobalGuest()??globalGuest)}>{gc.resume}</button><button type="button" onClick={()=>{forgetGlobalGuest();setGlobalGuest(null)}}>{gc.forget}</button></div>}</section>}
     <div className="join-wardrobe">
      <button type="button" className="join-wardrobe-toggle" ref={wardrobeToggle} aria-expanded={joinWardrobe} aria-controls="join-wardrobe-drawer" onClick={()=>setJoinWardrobe(value=>!value)}>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" width="21" height="21" aria-hidden="true" focusable="false"><path d="M12 8V6a3 3 0 1 0-3-3m3 5 8 5a2 2 0 0 1-1 4H5a2 2 0 0 1-1-4l8-5Z"/><path d="M8 20h8"/></svg>
@@ -331,7 +346,7 @@ function App(){
    </div>}
    <p role="status" className="notice">{state.phase==='connecting'?joinStatus[state.joinStage??'signaling']:state.phase==='offline'?'Disconnected.':''}</p>
    {state.error&&<p role="alert" className="error">{text(state.error)}</p>}
-   {state.phase==='offline'&&<div className="actions"><button onClick={()=>connect(kind)}>{t('Retry')}</button><button onClick={()=>connect('solo')}>{t('Solo practice')}</button></div>}
+   {state.phase==='offline'&&<div className="actions">{(!state.publicResumeEnded||kind!=='global')&&<button onClick={()=>{const saved=kind==='global'?readGlobalGuest():null;if(saved)connect(kind,'blind','',saved);else connect(kind)}}>{t('Retry')}</button>}<button onClick={()=>connect('solo')}>{t('Solo practice')}</button></div>}
    {!countIn&&liveMatch&&snap?.game&&<MatchInstruments snap={{...snap,game:snap.game}} title={gameTitle(snap.game.game)} active={state.phase==='online'} control={boardFocus}/>}
    {snap&&!countIn&&<div className="room-grid"><div>
     {!snap.game?<><section className="panel lobby party-workspace"><PartyTable practice={kind==='solo'} game={snap.settings.game} settings={snap.settings} variant={holdAuction?'hold':episodePoker?'episode':undefined} canChoose={host} online={state.phase==='online'} motionOff={feedback.prefs.motion==='off'} error={state.error} choose={game=>command({kind:'config',settings:{...snap.settings,game}})} preview={()=>setBriefing('preview')}/>
