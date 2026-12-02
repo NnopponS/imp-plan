@@ -2,6 +2,8 @@
 
 # Imp Plan
 
+[![Imp Plan: The Devil’s Plan Fan Games, with the gold mask and red book logo](public/art/imp-plan-social-v2.jpg)](https://nnoppons.github.io/imp-plan/)
+
 **64 strategy games inspired by *The Devil’s Plan*.**  
 Play solo, share a screen, or invite friends to a private table. Free, no account.
 
