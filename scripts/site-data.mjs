@@ -1,6 +1,9 @@
 import {readFileSync} from 'node:fs'
 
 export const site='https://nnoppons.github.io/imp-plan/'
+export const brandLogo='art/imp-plan-logo-512.png'
+export const favicon='art/imp-plan-favicon-96.png'
+export const shareCard='art/imp-plan-social-v2.jpg'
 export const repository='https://github.com/NnopponS/imp-plan'
 export const entries=JSON.parse(readFileSync(new URL('../src/catalog.json',import.meta.url),'utf8'))
 export const locales=[
@@ -38,7 +41,7 @@ const copy={
   reload:'Reload game controls',noScript:'Turn on JavaScript to play. You can still browse every season.',
   createRoom:'Create or join a room',footer:'Imp Plan is an independent fan project, not affiliated with or endorsed by Netflix. No real stakes.',
   homeTitle:'Imp Plan | The Devil’s Plan Fan Games',
-  homeDescription:'Play {count} free The Devil’s Plan fan games, including Blind Gomoku and Color Link. Learn the rules, practice solo or invite friends. No account needed.',
+  homeDescription:'Play {count} free fan games inspired by The Devil’s Plan seasons 1–3, including Blind Gomoku and Color Link. Practice solo or play with friends. No account needed.',
   seasonTitle:'The Devil’s Plan Season {n}: {title} Fan Games | Imp Plan',
   seasonDescription:'Explore {count} free fan games in The Devil’s Plan Season {n} collection: {examples}. Read rules and start browser practice without an account.',
   directoryTitle:'The Devil’s Plan Game Rules and Online Practice | Imp Plan',
@@ -61,8 +64,8 @@ const copy={
   openControls:'เปิดส่วนควบคุมเกม',reloadHelp:'หากส่วนควบคุมเกมยังไม่ปรากฏ ให้โหลดหน้าเกมอีกครั้ง',
   reload:'โหลดส่วนควบคุมเกมใหม่',noScript:'เปิด JavaScript เพื่อเล่นเกม คุณยังเลือกดูเกมในแต่ละซีซันได้',
   createRoom:'สร้างหรือเข้าร่วมห้อง',footer:'Imp Plan เป็นโปรเจกต์อิสระที่แฟน ๆ สร้างขึ้น ไม่มีความเกี่ยวข้องหรือการรับรองจาก Netflix ไม่มีการเดิมพันด้วยเงินจริง',
-  homeTitle:'Imp Plan | เล่นเกม The Devil’s Plan ออนไลน์',
-  homeDescription:'รวมแฟนเกม The Devil’s Plan ให้เล่นฟรี {count} เกม เช่น Blind Gomoku และ Color Link อ่านกติกา ฝึกคนเดียว หรือชวนเพื่อนเล่น โดยไม่ต้องสมัครบัญชี',
+  homeTitle:'Imp Plan | เล่นเกม The Devil’s Plan ออนไลน์ฟรี',
+  homeDescription:'เล่นแฟนเกม The Devil’s Plan ซีซัน 1–3 ฟรี {count} เกม รวม Blind Gomoku และ Color Link อ่านกติกา ฝึกคนเดียว หรือเล่นกับเพื่อน ไม่ต้องสมัครบัญชี',
   seasonTitle:'แฟนเกม The Devil’s Plan ซีซัน {n}: {title} | Imp Plan',
   seasonDescription:'เลือกเล่นแฟนเกมฟรี {count} เกมในชุด The Devil’s Plan ซีซัน {n} เช่น {examples} อ่านกติกาและฝึกผ่านเบราว์เซอร์โดยไม่ต้องสมัครบัญชี',
   directoryTitle:'กติกาเกม The Devil’s Plan และฝึกเล่นออนไลน์ | Imp Plan',
@@ -165,16 +168,20 @@ export function breadcrumbs(items){
 export function metadata({locale='en',path,title,description,graph=[]}){
  const current=locales.find(item=>item.id===locale)
  const url=site+localizedPath(locale,path)
- const shareImage=site+'art/imp-plan-social-v1.jpg'
+ const shareImage=site+shareCard
  const shareAlt={
-  en:'A masked keeper at a candlelit game table, beside the Imp Plan book seal and the label Unofficial Fan Project.',
-  th:'ผู้ดูแลสวมหน้ากากที่โต๊ะเกมใต้แสงเทียน ข้างตราหนังสือ Imp Plan และข้อความ Unofficial Fan Project',
-  ko:'촛불이 켜진 게임 테이블의 가면 쓴 관리인, 옆에는 Imp Plan 책 문장과 Unofficial Fan Project 문구가 있습니다.',
-  ja:'ろうそくに照らされたゲームテーブルに仮面の番人が座り、横に Imp Plan の本の紋章と Unofficial Fan Project の文字があります。',
-  zh:'烛光游戏桌旁的蒙面守门人，一侧是 Imp Plan 书籍徽章和 Unofficial Fan Project 字样。',
+  en:'Imp Plan’s gold mask and red book logo above The Devil’s Plan Fan Games.',
+  th:'โลโก้ Imp Plan รูปหน้ากากสีทองบนหนังสือสีแดง พร้อมชื่อ The Devil’s Plan Fan Games',
+  ko:'금빛 가면과 붉은 책의 Imp Plan 로고, 그리고 The Devil’s Plan Fan Games 제목.',
+  ja:'金色の仮面と赤い本の Imp Plan ロゴ、The Devil’s Plan Fan Games のタイトル。',
+  zh:'Imp Plan 的金色面具和红书标志，下方是 The Devil’s Plan Fan Games 标题。',
  }[locale]
+ const previewImage=path.startsWith('games/')&&path!=='games/'?graph.find(node=>node['@type']==='VideoGame')?.image:site+brandLogo
+ const imageNode=previewImage?{'@type':'ImageObject','@id':url+'#primaryimage',url:previewImage,contentUrl:previewImage,...(previewImage===site+brandLogo?{width:512,height:512}: {})}:undefined
+ const enriched=imageNode?[...graph.map(node=>['CollectionPage','WebPage'].includes(node['@type'])?{...node,primaryImageOfPage:{'@id':imageNode['@id']}}:node),imageNode]:graph
  return `<title>${escapeHtml(title)}</title>
 <meta name="description" content="${escapeHtml(description)}">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="${url}">
 ${alternates(path)}
 <meta property="og:type" content="website"><meta property="og:site_name" content="Imp Plan">
@@ -185,5 +192,5 @@ ${locales.filter(item=>item.id!==locale).map(item=>`<meta property="og:locale:al
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${escapeHtml(shareAlt)}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escapeHtml(title)}">
 <meta name="twitter:description" content="${escapeHtml(description)}"><meta name="twitter:image" content="${shareImage}"><meta name="twitter:image:alt" content="${escapeHtml(shareAlt)}">
-<script type="application/ld+json">${jsonLd({'@context':'https://schema.org','@graph':graph})}</script>`
+<script type="application/ld+json">${jsonLd({'@context':'https://schema.org','@graph':enriched})}</script>`
 }

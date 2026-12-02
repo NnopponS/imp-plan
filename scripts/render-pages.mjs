@@ -1,7 +1,7 @@
 import {writeFileSync,mkdirSync} from 'node:fs'
 import {firstPaint,firstPaintStyle,firstPaintRecovery,orderedCards} from './first-paint.mjs'
 import {fontHead} from './locale-fonts.mjs'
-import {appPaths,entries,games,gameSlug,guidePaths,locales,localGame,localizedPath,metadata,seasonNames,site,textFor} from './site-data.mjs'
+import {appPaths,favicon,entries,games,gameSlug,guidePaths,locales,localGame,localizedPath,metadata,seasonNames,site,textFor} from './site-data.mjs'
 
 const seasons=seasonNames.map((title,i)=>[title,i+1])
 const runtimeMetadata={}
@@ -18,7 +18,7 @@ for(const locale of locales){
   const location=site+localizedPath(locale.id,path)
   runtimeMetadata[locale.id][path]={title,description,url:location,language:locale.lang,og:locale.og}
   const graph=[
-   {'@type':'WebSite','@id':site+'#website',url:site,name:'Imp Plan',inLanguage:locales.map(item=>item.lang)},
+   {'@type':'WebSite','@id':site+'#website',url:site,name:'Imp Plan',alternateName:'Imp Plan: The Devil’s Plan Fan Games',inLanguage:locales.map(item=>item.lang)},
    {'@type':'CollectionPage','@id':location+'#page',url:location,name:title,description,inLanguage:locale.lang,isPartOf:{'@id':site+'#website'},mainEntity:{'@id':location+'#games'}},
    {'@type':'ItemList','@id':location+'#games',name:t(season?'playSeason':'pickGame'),numberOfItems:count,itemListElement:orderedCards(data).map((game,i)=>({'@type':'ListItem',position:i+1,name:localGame(game,locale.id).title,url:site+localizedPath(locale.id,'games/'+gameSlug(game)+'/')}))},
   ]
@@ -27,7 +27,7 @@ for(const locale of locales){
 <html lang="${locale.lang}"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 ${metadata({locale:locale.id,path,title,description,graph})}
-<meta name="theme-color" content="#251d17"><link rel="icon" href="/art/imp-plan-mark.svg" type="image/svg+xml">
+<meta name="theme-color" content="#251d17"><link rel="icon" href="/${favicon}" type="image/png" sizes="96x96">
 ${fontHead(locale.id)}
 <style id="imp-first-paint">
 ${firstPaintStyle}</style>

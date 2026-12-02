@@ -1,11 +1,11 @@
 import {expect,test} from '@playwright/test'
 
-const image='https://nnoppons.github.io/imp-plan/art/imp-plan-social-v1.jpg'
+const image='https://nnoppons.github.io/imp-plan/art/imp-plan-social-v2.jpg'
 const pages=[
  {
   path:'./',url:'https://nnoppons.github.io/imp-plan/',
   title:'Imp Plan | The Devil’s Plan Fan Games',
-  description:'Play 64 free The Devil’s Plan fan games, including Blind Gomoku and Color Link. Learn the rules, practice solo or invite friends. No account needed.',
+  description:'Play 64 free fan games inspired by The Devil’s Plan seasons 1–3, including Blind Gomoku and Color Link. Practice solo or play with friends. No account needed.',
  },
  {
   path:'./season/1/',url:'https://nnoppons.github.io/imp-plan/season/1/',
@@ -58,18 +58,18 @@ test('every share card advertises and serves the current real 1200 × 630 JPEG',
   expect(metadata(html,'property','og:image:width')).toBe('1200')
   expect(metadata(html,'property','og:image:height')).toBe('630')
   const alt=metadata(html,'property','og:image:alt')
-  expect(alt).toMatch(/masked keeper.*game table.*book seal/)
+  expect(alt).toMatch(/gold mask.*red book logo/)
   expect(metadata(html,'name','twitter:image:alt')).toBe(alt)
   expect(metadata(html,'name','twitter:card')).toBe('summary_large_image')
   expect(metadata(html,'property','og:description')).toBe(description)
   expect(metadata(html,'name','twitter:description')).toBe(description)
  }
- const res=await request.get('./art/imp-plan-social-v1.jpg')
+ const res=await request.get('./art/imp-plan-social-v2.jpg')
  expect(res.ok()).toBe(true)
  expect(res.headers()['content-type']).toMatch(/^image\/jpeg/)
  const bytes=await res.body()
  expect(bytes.subarray(0,3)).toEqual(Buffer.from([255,216,255]))
- const jpeg=await page.goto('./art/imp-plan-social-v1.jpg')
+ const jpeg=await page.goto('./art/imp-plan-social-v2.jpg')
  expect(jpeg?.ok()).toBe(true)
  const dimensions=await page.locator('img').evaluate(async(img:HTMLImageElement)=>{
   await img.decode()

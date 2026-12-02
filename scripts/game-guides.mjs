@@ -3,7 +3,7 @@ import {cover,localVenue} from './first-paint.mjs'
 import {fontHead} from './locale-fonts.mjs'
 import {gameFacts} from './game-facts.mjs'
 import {workedSearchExample} from './search-game-examples.mjs'
-import {breadcrumbs,escapeHtml as e,games,languageLinks,locales,localGame,localizedPath,metadata,repository,seasonNames,site,stepsFor,textFor} from './site-data.mjs'
+import {favicon,breadcrumbs,escapeHtml as e,games,languageLinks,locales,localGame,localizedPath,metadata,repository,seasonNames,site,stepsFor,textFor} from './site-data.mjs'
 
 export {entries,guidePaths,site} from './site-data.mjs'
 const rules=JSON.parse(readFileSync(new URL('../src/tutorials.json',import.meta.url),'utf8'))
@@ -20,7 +20,7 @@ function write(locale,path,{title,description,main,graph}){
  writeFileSync(new URL('index.html',dir),`<!doctype html>
 <html lang="${locale.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 ${metadata({locale:locale.id,path,title,description,graph})}
-<meta name="theme-color" content="#251d17"><link rel="icon" href="${root}art/imp-plan-mark.svg" type="image/svg+xml">
+<meta name="theme-color" content="#251d17"><link rel="icon" href="${root}${favicon}" type="image/png" sizes="96x96">
 ${fontHead(locale.id,root)}
 <link rel="stylesheet" href="${root}games/guide.css"></head>
 <body><header><nav class="wrap main-nav" aria-label="Imp Plan"><a href="${root}${localizedPath(locale.id)}${locale.id==='en'?'?lang=en':''}"><img src="${root}art/imp-plan-mark.svg" alt="" width="32" height="32">Imp Plan</a><a href="${root}${localizedPath(locale.id,'games/')}">${t('guides')}</a></nav><div class="wrap">${languageLinks(locale.id,path,root)}</div></header>

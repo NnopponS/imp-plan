@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {existsSync,readFileSync,statSync} from 'node:fs'
 import {workedSearchExample} from './search-game-examples.mjs'
-import {appPaths,games,guidePaths,locales,localGame,localizedPath,site} from './site-data.mjs'
+import {appPaths,brandLogo,favicon,shareCard,games,guidePaths,locales,localGame,localizedPath,site} from './site-data.mjs'
 
 const dist=new URL('../dist/',import.meta.url)
 const paths=[...appPaths,...guidePaths]
@@ -11,6 +11,14 @@ const attributes=tag=>Object.fromEntries([...tag.matchAll(/([\w:-]+)="([^"]*)"/g
 const tags=(html,name)=>[...html.matchAll(new RegExp('<'+name+'\\b[^>]*>','g'))].map(match=>attributes(match[0]))
 const read=path=>readFileSync(new URL(path,dist),'utf8')
 const byUrl=new Map()
+for(const [file,size] of [[brandLogo,512],[favicon,96]]){
+ const buffer=readFileSync(new URL(file,dist))
+ assert.equal(buffer.toString('hex',0,8),'89504e470d0a1a0a',file+' PNG signature')
+ assert.deepEqual([buffer.readUInt32BE(16),buffer.readUInt32BE(20)],[size,size],file+' dimensions')
+}
+const jpeg=readFileSync(new URL(shareCard,dist))
+assert.equal(jpeg.readUInt16BE(0),0xffd8,'share card JPEG signature')
+assert(jpeg.length<250_000,'share card exceeds 250 KB')
 const fontStylesheets=JSON.parse(readFileSync(new URL('../src/locales/fonts.json',import.meta.url),'utf8'))
 for(const path of Object.values(fontStylesheets)){
  const css=read(path)
@@ -42,6 +50,12 @@ for(const path of paths){
  const title=decode(html.match(/<title>([^<]+)<\/title>/)?.[1]??'')
  const description=metas.find(meta=>meta.name==='description')?.content
  assert(title.length>8&&description?.length>30,label+' title and description')
+ assert.equal(metas.find(meta=>meta.name==='robots')?.content,'max-image-preview:large',label+' image preview permission')
+ assert.equal(metas.find(meta=>meta.property==='og:image')?.content,site+shareCard,label+' branded Open Graph card')
+ assert.equal(metas.find(meta=>meta.name==='twitter:image')?.content,site+shareCard,label+' branded share card')
+ const icon=links.find(link=>link.rel==='icon')
+ assert.equal(icon?.sizes,'96x96',label+' favicon dimensions')
+ assert.equal(new URL(icon.href,url).href,new URL(favicon,assetRoot).href,label+' favicon URL')
  assert.equal(metas.find(meta=>meta.property==='og:url')?.content,url,label+' share URL')
  assert.equal(metas.find(meta=>meta.property==='og:title')?.content,title,label+' share title')
  assert.equal(metas.find(meta=>meta.property==='og:description')?.content,description,label+' share description')
@@ -69,6 +83,11 @@ for(const path of paths){
  const page=data['@graph'].find(item=>['CollectionPage','WebPage'].includes(item['@type']))
  assert.equal(page?.url,url,label+' structured page URL')
  assert.equal(page?.inLanguage,locale.lang,label+' structured language')
+ const preferred=data['@graph'].find(node=>node['@id']===page?.primaryImageOfPage?.['@id'])
+ assert.equal(preferred?.['@type'],'ImageObject',label+' preferred image type')
+ const gameNode=data['@graph'].find(node=>node['@type']==='VideoGame')
+ assert.equal(preferred?.url,gameNode?.image??site+brandLogo,label+' preferred image')
+ assert(existsSync(new URL(preferred.url.slice(site.length),dist)),label+' preferred image missing')
  assert(!/"(?:aggregateRating|review|ratingValue)"/.test(scripts[0][1]),label+' must not invent ratings')
  for(const node of data['@graph']){
   if(node['@type']==='ItemList'){
@@ -122,7 +141,7 @@ for(const locale of locales){
  }
 }
 assert.match(read('index.html'),/<title>Imp Plan \| The Devil’s Plan Fan Games<\/title>/,'English search title should be concise and branded')
-assert.match(read('th/index.html'),/<title>Imp Plan \| เล่นเกม The Devil’s Plan ออนไลน์<\/title>/,'Thai search title should match the Thai landing page')
+assert.match(read('th/index.html'),/<title>Imp Plan \| เล่นเกม The Devil’s Plan ออนไลน์ฟรี<\/title>/,'Thai search title should match the Thai landing page')
 const sitemap=read('sitemap.xml')
 const sitemapUrls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([,url])=>decode(url))
 assert.equal(sitemapUrls.length,expected.size,'Sitemap contains duplicate or missing pages')
