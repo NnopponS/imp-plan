@@ -369,8 +369,26 @@ export type RematchView={status:'ready'|'offline'|'unsupported'}|ClosedRematch|
  {status:'pending',offer:string,from:string,accepted:number,total:number,yours:boolean}
 type RematchOffer={id:string,from:string,seats:PrivateSeat['id'][],accepted:Set<string>,openedRev:number,deadline:number}
 type Fixture={sides:string[],winner:string|null,expired?:true}
-type Chat={seat:string,name:string,text:string}
+type Chat={seat:string,name:string,text:string,appearance?:number}
 export type Snapshot={you:string,host:string,epoch:string,match:string,rev:number,settings:Settings,seats:Seat[],game:GameView|null,fixture:number,count:number,fixtures:Fixture[],seriesDone:boolean,chat:Chat[],hostNow:number,matchClock?:MatchClock,rematch?:RematchView,countIn?:CountInScene}
+// Structural gate for public hosts. Gameplay remains host-authoritative, not cheat-proof.
+const uuid=z.string().regex(/^[a-f0-9]{32}$/)
+const who=z.string().max(160).refine(s=>nickname(s)===s)
+const publicSeat=z.object({id:uuid,name:who,ready:z.boolean(),bot:z.boolean(),online:z.boolean()})
+const visibleRoom=z.object({
+ you:uuid,host:uuid,epoch:uuid,match:z.union([z.literal(''),uuid]),rev:z.number().int().nonnegative(),
+ settings, seats:z.array(publicSeat).min(1).max(16),
+ chat:z.array(z.object({seat:uuid,name:who,text:z.string().min(1).max(240).refine(s=>!unsafe.test(s))})).max(40),
+ game:z.object({game:settings.shape.game,done:z.boolean(),legal:z.array(z.unknown())}).nullable(),
+ fixtures:z.array(z.object({sides:z.array(uuid).max(16),winner:uuid.nullable()})).max(256),
+ fixture:z.number().int().nonnegative(),count:z.number().int().nonnegative(),seriesDone:z.boolean(),hostNow:z.number().finite()
+})
+export function validPublicRoom(raw:unknown){
+ const result=visibleRoom.safeParse(raw)
+ if(!result.success)return false
+ const {seats,you,host}=result.data,ids=new Set(seats.map(s=>s.id))
+ return ids.size===seats.length&&ids.has(you)&&ids.has(host)
+}
 export class Host{
  readonly epoch=id()
  readonly owner=id()
@@ -776,7 +794,7 @@ export class Host{
    if(!msg||unsafe.test(msg))return 'Enter a plain-text message.'
    const now=this.clock()
    if(now-(this.lastChat.get(s.id)??-Infinity)<750)return 'Please slow down.'
-   this.lastChat.set(s.id,now);this.chat=[...this.chat.slice(-39),{seat:s.id,name:s.name,text:msg}];return null
+   this.lastChat.set(s.id,now);this.chat=[...this.chat.slice(-39),{seat:s.id,name:s.name,text:msg,appearance:s.appearance}];return null
   }
   if(c.kind==='time-hold'){
    const hold=this.game?.timeHold
