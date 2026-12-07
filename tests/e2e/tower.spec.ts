@@ -11,6 +11,22 @@ function solve(pack:readonly string[],letters:string,n:number,i=0,chosen:string[
  }
  return null
 }
+test('Word Tower discloses the English word bank in the gallery and practice lobby',async({page,baseURL})=>{
+ test.setTimeout(60000)
+ await page.setViewportSize({width:390,height:844})
+ const localized=[['','English words only'],['th/','ใช้คำศัพท์ภาษาอังกฤษเท่านั้น'],['ko/','영어 단어만 사용'],['ja/','英単語のみ'],['zh/','仅使用英语单词']]
+ for(const [path,label] of localized){
+  await page.goto(baseURL!+path+'season/1/'+(path?'':'?lang=en'))
+  const practice=page.locator('#practice-gallery-tower')
+  const card=page.locator('article[data-cover-card]').filter({has:practice})
+  await expect(card.locator('[data-game-language="en"]')).toHaveText(label)
+  await expect(page.locator('article[data-cover-card]').filter({has:page.locator('[data-game-language]')})).toHaveCount(1)
+  await practice.click()
+  await expect(page.locator('[data-party-game="tower"] [data-game-language="en"]')).toHaveText(label)
+  await expect(page.getByRole('textbox')).toHaveCount(0)
+ }
+})
+
 test('Word Tower passes control between two browsers and clears a complete tower',async({browser,baseURL})=>{
  const desktop=await browser.newContext(),mobile=await browser.newContext({viewport:{width:360,height:780},hasTouch:true})
  try{

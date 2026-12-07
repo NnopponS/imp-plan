@@ -266,23 +266,23 @@
   "blind": {
     "en": {
       "title": "Blind Gomoku",
-      "summary": "Take turns placing stones on a 15 × 15 board. Choose any cover; its visible color does not reveal the stone’s side. Make five in one line to reveal the stones. In solo practice, the bot copies your last cover."
+      "summary": "Take turns placing stones on a 15 × 15 board. Choose any cover; its visible color does not reveal the stone’s side. Make five in one line to reveal the stones."
     },
     "th": {
       "title": "โกะห้าตัวปิดบัง",
-      "summary": "ผลัดกันวางหมากบนกระดาน 15 × 15 เลือกฝาครอบใดก็ได้ สีที่เห็นไม่บอกฝ่ายของหมากด้านใต้ เรียงห้าตัวในแนวเดียวเพื่อเปิดเผยหมาก ในโหมดฝึก บอตใช้ฝาแบบที่คุณเพิ่งใช้"
+      "summary": "ผลัดกันวางหมากบนกระดาน 15 × 15 เลือกฝาครอบใดก็ได้ สีที่เห็นไม่บอกฝ่ายของหมากด้านใต้ เรียงห้าตัวในแนวเดียวเพื่อเปิดเผยหมาก"
     },
     "ko": {
       "title": "블라인드 오목",
-      "summary": "15 × 15 판에 번갈아 돌을 놓습니다. 덮개는 자유롭게 고르며 보이는 색은 아래 돌의 편을 알려주지 않습니다. 다섯 돌을 한 줄로 만들면 공개됩니다. 혼자 연습할 때 봇은 방금 사용한 덮개를 따라 합니다."
+      "summary": "15 × 15 판에 번갈아 돌을 놓습니다. 덮개는 자유롭게 고르며 보이는 색은 아래 돌의 편을 알려주지 않습니다. 다섯 돌을 한 줄로 만들면 공개됩니다."
     },
     "ja": {
       "title": "ブラインド五目並べ",
-      "summary": "15 × 15の盤に交互に石を置きます。覆いは自由に選べますが、表の色では中の石の陣営は分かりません。五つ並ぶと石が公開されます。一人練習ではボットが直前の覆いをまねします。"
+      "summary": "15 × 15の盤に交互に石を置きます。覆いは自由に選べますが、表の色では中の石の陣営は分かりません。五つ並ぶと石が公開されます。"
     },
     "zh": {
       "title": "盲棋五子棋",
-      "summary": "在15 × 15棋盘上轮流落子。可任选遮盖，表面颜色不代表下面棋子的阵营。连成五子后揭开棋子。单人练习中，机器人会使用你上一次选择的遮盖。"
+      "summary": "在15 × 15棋盘上轮流落子。可任选遮盖，表面颜色不代表下面棋子的阵营。连成五子后揭开棋子。"
     }
   },
   "morris": {

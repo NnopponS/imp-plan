@@ -60,7 +60,7 @@
   "remove": "Discard one of your two cards in secret. After the reveal, the lowest value kept by exactly one player earns two chips. Start with five chips and play eight rounds; ties can add up to three rounds.",
   "knight": "Move in a chess knight’s L-shape, visiting every square once. You can undo and try another path. Finish the full board first or build the longest route before time runs out; closed tours must return within a knight move of the start.",
   "point": "Place on a 13 × 13 board. A newly lengthened line scores 1 for three, 2 for four, or 5 for five or more; extensions of five-plus lines do not score again. After 20 moves each, highest score wins.",
-  "blind": "Take turns placing a stone on the 15 × 15 board. Choose any cover: the color on top never tells you the side underneath. Make five in a line to flip the stones and reveal each side. In solo practice, the bot echoes your last cover.",
+  "blind": "Take turns placing a stone on the 15 × 15 board. Choose any cover: the color on top never tells you the side underneath. Make five in a line to flip the stones and reveal each side.",
   "morris": "Place nine stones each on the marked points. A line of three on a drawn segment lets you remove an opposing stone. Once all stones are placed, slide to neighboring points; with three left, fly to any open point. A player with fewer than three stones or no legal move loses.",
   "auction": "Start with a 60-second time bank. In each of eight timed rounds privately commit up to 15 seconds. Everyone pays their own bid; the highest positive bid wins the revealed reward, split across ties. Score wins, then time remaining."
 }

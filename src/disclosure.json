@@ -1,0 +1,10 @@
+{
+  "englishWordGames": ["hiddenWord", "tower"],
+  "englishWordsOnly": {
+    "en": "English words only",
+    "th": "ใช้คำศัพท์ภาษาอังกฤษเท่านั้น",
+    "ko": "영어 단어만 사용",
+    "ja": "英単語のみ",
+    "zh": "仅使用英语单词"
+  }
+}

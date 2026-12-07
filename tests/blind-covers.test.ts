@@ -1,4 +1,4 @@
-import {expect,it} from 'vitest'
+import {expect,it,vi} from 'vitest'
 import {blindCoverAction,blindCoverIds,botAction,move,start,view} from '../src/engine'
 import {Host,decode,defaults} from '../src/room'
 
@@ -48,27 +48,51 @@ it('rejects reserved codes outside the exact cell/cover range and in other games
  expect(()=>blindCoverAction(0.1,0)).toThrow(RangeError)
 })
 
-it('echoes the human cover in solo without changing the selected bot move',()=>{
- let now=100
- const h=new Host('Contestant',()=>now,true)
- expect(h.command('host','config',h.rev,{kind:'config',settings:{...defaults,botLevel:'hard'}})).toBeNull()
- expect(h.command('host','start',h.rev,{kind:'start'})).toBeNull()
- for(const [ply,cover] of [6,3,0].entries()){
-  const seat=h.owner
-  const v=h.snapshot('host')!.game!
-  expect(v.turn).toBe(seat)
-  const cell=v.legal[0] as number
-  const a=blindCoverAction(cell,cover as 6|3|0)
-  const received=decode(JSON.stringify({version:1,type:'command',epoch:h.epoch,match:h.match,seq:ply+1,request:seat,rev:h.rev,command:{kind:'move',action:a}}))
-  expect(received?.type).toBe('command')
-  expect(h.command('host',String(ply),h.rev,{kind:'move',action:a})).toBeNull()
-  const bot=h.game!.seats[1]
-  const expected=botAction(view(h.game!,bot),bot,h.game!.publicMoves,0,'hard')
-  now+=800
-  expect(h.tick()).toBe(true)
-  expect(h.game!.publicMoves.at(-1)).toBe(expected)
-  expect(view(h.game!,seat).blindCovers?.[expected as number]).toBe(cover)
- }
+it('draws bot covers independently from the match seed without changing chosen cells',()=>{
+ const random=crypto.getRandomValues.bind(crypto)
+ let matchSeed=42
+ const stub=vi.spyOn(crypto,'getRandomValues').mockImplementation(array=>{
+  if(array instanceof Uint32Array&&array.length===2){array.set([matchSeed,0]);return array}
+  return random(array)
+ })
+ try{
+  function play(cover:typeof blindCoverIds[number]){
+   let now=100
+   const h=new Host('Contestant',()=>now,true)
+   expect(h.command('host','config',h.rev,{kind:'config',settings:{...defaults,botLevel:'hard'}})).toBeNull()
+   expect(h.command('host','start',h.rev,{kind:'start'})).toBeNull()
+   const seat=h.owner
+   return [0,1,2].map(ply=>{
+    const v=h.snapshot('host')!.game!
+    expect(v.turn).toBe(seat)
+    const cell=v.legal[0] as number
+    const action=blindCoverAction(cell,cover)
+    const decoded=decode(JSON.stringify({version:1,type:'command',epoch:h.epoch,match:h.match,seq:ply+1,request:seat,rev:h.rev,command:{kind:'move',action}}))
+    expect(decoded?.type).toBe('command')
+    expect(h.command('host',String(ply),h.rev,{kind:'move',action})).toBeNull()
+    const bot=h.game!.seats[1]
+    const expected=botAction(view(h.game!,bot),bot,h.game!.publicMoves,0,'hard') as number
+    now+=800
+    expect(h.tick()).toBe(true)
+    expect(h.game!.publicMoves.at(-1)).toBe(expected)
+    const result=view(h.game!,seat)
+    expect(result.blindCovers?.[cell]).toBe(cover)
+    expect(result.board[expected]).toBe('?')
+    const picked=result.blindCovers?.[expected]
+    expect(blindCoverIds).toContain(picked)
+    return {cell:expected,cover:picked}
+   })
+  }
+  const sameMatch=play(0)
+  for(const id of blindCoverIds)expect(play(id)).toEqual(sameMatch)
+  const choices=new Set(sameMatch.map(move=>move.cover))
+  for(matchSeed=43;matchSeed<60;matchSeed++){
+   const fresh=play(0)
+   expect(fresh.map(move=>move.cell)).toEqual(sameMatch.map(move=>move.cell))
+   for(const move of fresh)choices.add(move.cover)
+  }
+  expect(choices).toEqual(new Set(blindCoverIds))
+ }finally{stub.mockRestore()}
 })
 
 it('allows independent automatic covers on identical online board setups',()=>{

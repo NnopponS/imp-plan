@@ -46,7 +46,7 @@ import {appearancePreset,legacyAppearance,legacyAppearanceCount,wardrobeVersion}
 export {appearancePreset} from './wardrobe-look'
 import {piggyBot,piggyRules,piggyCountMax} from './piggy-bank'
 import {equationTowerRules,equationTowerModes,equationTowerBot,equationTowerView} from './equation-tower'
-import {start,move,titles,playGemMarket,playZoo,playRulesRace,playTreasureIsland,playPiggy,playEquationTower,heavy13Slot,playCardJanggi,playDoubtBet,playQuestionTruth,playBigSmall,playEquationHighLow,playHeavy13,playColorLink,playThreeRow,playTripleDice,playAuctionBingo,playCrookedCops,playMysteryMarket,playHiddenWord,playUnknown,schedule,view,timeout,blindCoverAction,botAction,botLevels,isDuel,minSeats,secretBotIntentKey,simultaneous,redealMemoryDuel,syncTimeHold,openMontageRound,submitMontageBuzz,type State,type Game,type GameView} from './engine'
+import {start,move,titles,playGemMarket,playZoo,playRulesRace,playTreasureIsland,playPiggy,playEquationTower,heavy13Slot,playCardJanggi,playDoubtBet,playQuestionTruth,playBigSmall,playEquationHighLow,playHeavy13,playColorLink,playThreeRow,playTripleDice,playAuctionBingo,playCrookedCops,playMysteryMarket,playHiddenWord,playUnknown,schedule,view,timeout,botAction,botLevels,isDuel,minSeats,secretBotIntentKey,simultaneous,redealMemoryDuel,syncTimeHold,openMontageRound,submitMontageBuzz,type State,type Game,type GameView} from './engine'
 const codeAlphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
 export const roomCode=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>codeAlphabet[x&31]).join('')
 export const validCode=(x:string)=>/^[A-HJ-NP-Z2-9]{6}$/.test(x)
@@ -1319,13 +1319,8 @@ export class Host{
      if(next){g=next;break}
      continue
     }
-    let a=botAction(v,s.id,g.publicMoves,this.botSeed,this.settings.botLevel,rejected)
+    const a=botAction(v,s.id,g.publicMoves,this.botSeed,this.settings.botLevel,rejected)
     if(a===undefined)continue
-    if(this.solo&&g.game==='blind'&&g.seats[1-g.turn]===this.owner&&typeof a==='number'){
-     const previous=g.publicMoves.at(-1)
-     const cover=previous===undefined?null:v.blindCovers?.[previous]
-     if(cover!=null)a=blindCoverAction(a,cover)
-    }
     const result=move(g,s.id,a,now)
     if(result){g=result;if(g.done||g.round!==past.round||!simultaneous(g.game))break}
     else if(contact&&typeof a==='number'){

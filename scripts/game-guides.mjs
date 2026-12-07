@@ -6,6 +6,7 @@ import {workedSearchExample} from './search-game-examples.mjs'
 import {favicon,breadcrumbs,escapeHtml as e,games,languageLinks,locales,localGame,localizedPath,metadata,repository,seasonNames,site,stepsFor,textFor} from './site-data.mjs'
 
 export {entries,guidePaths,site} from './site-data.mjs'
+const {englishWordGames,englishWordsOnly}=JSON.parse(readFileSync(new URL('../src/disclosure.json',import.meta.url),'utf8'))
 const rules=JSON.parse(readFileSync(new URL('../src/tutorials.json',import.meta.url),'utf8'))
 if(games.some(game=>!Object.hasOwn(rules,game.game)))throw Error('Every game guide needs published rules.')
 const guideCss=readFileSync(new URL('./game-guides.css',import.meta.url),'utf8')+'\n'+readFileSync(new URL('../src/typography.css',import.meta.url),'utf8')
@@ -65,6 +66,7 @@ export function publishGuides(){
    <nav class="breadcrumbs" aria-label="${t('home')}"><ol><li><a href="${local('')}${locale.id==='en'?'?lang=en':''}">Imp Plan</a></li><li><a href="${local('games/')}">${t('guides')}</a></li><li aria-current="page">${e(translated.title)}</li></ol></nav>
    <div class="game-hero"><div><p class="kicker">${t('season',{n:game.season})} · ${e(localVenue(game,locale.id))}</p>
    <h1>${e(translated.title)}</h1>${translated.title===game.title?'':`<p class="original-title" lang="en">${e(game.title)}</p>`}
+   ${englishWordGames.includes(game.game)?`<p class="kicker" data-game-language="en">${e(englishWordsOnly[locale.id])}</p>`:''}
    <p class="intro">${t(game.original==='unaired'?'unaired':'fanRules')}</p>
    <a class="play" href="${local('season/'+game.season+'/')}?practice=${game.game}${locale.id==='en'?'&amp;lang=en':''}">${e(t('practice',{title:translated.title}))}</a></div>
    <img src="${root}art/${coverFile(game)}" alt="" width="960" height="540"></div>
