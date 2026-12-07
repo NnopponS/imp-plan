@@ -112,3 +112,44 @@ test('320px keyboard setup and tablet/desktop retain distinct practice controls'
   await expect(page.getByLabel('Nickname')).toHaveCount(0)
  }finally{await context.close()}
 })
+
+test('Thai Word Tower setup has clean panel surfaces and separate touch targets',async({page,baseURL},testInfo)=>{
+ await page.emulateMedia({reducedMotion:'reduce'})
+ await page.setViewportSize({width:447,height:850})
+ await page.goto(baseURL!+'th/season/1/')
+ await page.locator('#practice-gallery-tower').click()
+ const room=page.locator('.room[data-practice-lobby]')
+ await expect(room.locator('[data-party-game="tower"] h2')).toHaveText('หอคำศัพท์')
+ await expect(room.locator('[data-game-language="en"]')).toHaveText('ใช้คำศัพท์ภาษาอังกฤษเท่านั้น')
+ const panels=room.locator(':is(.party-workspace,.table-instruments,.roster)')
+ await expect(panels).toHaveCount(3)
+ for(const width of [320,447,768,1280]){
+  await page.setViewportSize({width,height:850})
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width)
+  for(const panel of await panels.all()){
+   expect(await panel.evaluate(e=>Object.fromEntries(['::before','::after'].map(p=>[p,getComputedStyle(e,p).content])))).toEqual({'::before':'none','::after':'none'})
+   expect(await panel.evaluate(e=>getComputedStyle(e).borderTopWidth)).toBe('1px')
+  }
+  for(const item of await room.locator('.party-pick-actions button').all()){
+   const b=await item.boundingBox()
+   expect(b?.width).toBeGreaterThanOrEqual(44)
+   expect(b?.height).toBeGreaterThanOrEqual(44)
+  }
+ }
+ await page.setViewportSize({width:447,height:850})
+ const preview=room.locator('.party-pick-actions button').first()
+ await preview.click()
+ await expect(page.getByRole('dialog')).toBeVisible()
+ await page.keyboard.press('Escape')
+ await expect(preview).toBeFocused()
+ const settings=room.locator('.table-instruments')
+ await settings.locator('summary').click()
+ await expect(settings.locator('details[open]')).toHaveCount(1)
+ await settings.locator('summary').click()
+ await room.evaluate(el=>el.scrollIntoView({block:'start'}))
+ const path=testInfo.outputPath('thai-word-tower-setup.png')
+ await page.screenshot({path,animations:'disabled'})
+ await testInfo.attach('Thai Word Tower setup',{path,contentType:'image/png'})
+ await room.locator('.party-main-actions button.primary').click()
+ await expect(page.getByRole('dialog')).toBeVisible()
+})

@@ -472,3 +472,41 @@ body :is(.entry-ticket-form,.gallery-tools,.challenge-folio,.party-picker-tools,
  ){border:1px solid ButtonText}
  body :is(.match-record,.party-cover,.party-picker-head,.game-details-head){border:1px solid CanvasText}
 }
+
+/* Keep the folio artwork on the cover. In the setup room a single edge
+   defines each panel so the lining and folded corner don't sit behind text. */
+body .room:is([data-party-lobby],[data-practice-lobby]) :is(.party-workspace,.table-instruments,.roster,.chat){
+ border:1px solid #775a42;
+ border-radius:8px;
+ background:linear-gradient(165deg,#36291f,#2a221d 75%);
+ box-shadow:none;
+ padding:clamp(12px,2vw,19px);
+}
+body .room:is([data-party-lobby],[data-practice-lobby]) :is(.party-workspace,.table-instruments,.roster,.chat)::before,
+body .room:is([data-party-lobby],[data-practice-lobby]) :is(.party-workspace,.table-instruments,.roster,.chat)::after,
+body .room:is([data-party-lobby],[data-practice-lobby]) .party-cover::after{
+ content:none;
+}
+body .room:is([data-party-lobby],[data-practice-lobby]) .party-cover{
+ border-color:#987653;
+ border-radius:5px;
+}
+body .room:is([data-party-lobby],[data-practice-lobby]) :is(.party-setting-title,.party-action-bar){
+ background:none;
+ border-color:#76573e;
+}
+body .room:is([data-party-lobby],[data-practice-lobby]) .party-pick-actions button>span{
+ min-width:0;
+ overflow-wrap:anywhere;
+}
+@media(max-width:540px){
+ body .room:is([data-party-lobby],[data-practice-lobby]) .party-pick-actions{
+  gap:6px;
+ }
+ body .room:is([data-party-lobby],[data-practice-lobby]) .party-pick-actions button{
+  flex-direction:column;
+  min-height:50px;
+  padding:5px 3px;
+  text-align:center;
+ }
+}
