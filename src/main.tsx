@@ -12,6 +12,7 @@ import catalog from './catalog.json'
 import {GalleryCard} from './gallery-card'
 import {localizedSeatName,I18nProvider,LanguagePicker,LocalizedGameGuide,localizedHref,localizedGameSearchText,useI18n} from './i18n'
 import {StartHere} from './start-here'
+import {QuickPlay,type QuickPlayGame} from './quick-play'
 import {gameSearchKey} from './game-search'
 import {getGameVenue} from './game-venues'
 import {BrandSeal} from './brand-seal'
@@ -122,7 +123,7 @@ function App(){
  useLayoutEffect(()=>{
   const origin=practiceOrigin.current
   if(!origin)return
-  if(practiceLobby&&origin.entering){
+  if(kind==='solo'&&(practiceLobby||matchOpen)&&origin.entering){
    origin.entering=false
    matchHeading.current?.focus({preventScroll:true})
    window.scrollTo(0,0)
@@ -131,13 +132,13 @@ function App(){
    if(origin.launcher)document.getElementById(origin.launcher)?.focus({preventScroll:true})
    window.scrollTo(0,origin.top)
   }
- },[kind,practiceLobby])
+ },[kind,practiceLobby,matchOpen])
  useEffect(()=>{
   if(!matchOpen||!briefing)return
   setBriefing(null)
   matchHeading.current?.focus()
  },[matchOpen,briefing])
- function connect(type:'host'|'join'|'global'|'solo',game:Game='blind',launcher='',resume?:GlobalGuest){
+ function connect(type:'host'|'join'|'global'|'solo',game:Game='blind',launcher='',resume?:GlobalGuest,quickStart?:true){
   const wardrobeLook=getPlayerLook()
   const options:ConnectOptions={appearance:wardrobeLook??undefined}
   let onlineName=''
@@ -167,6 +168,7 @@ function App(){
   if(type==='solo'){
    session.current=practice(listen,options.appearance)
    if(game!=='blind')session.current.send({kind:'config',settings:{...defaults,game}})
+   if(quickStart)session.current.send({kind:'start'})
   }else if(type==='global'&&resume){
    session.current=joinRoom(resume.code,resume.name,listen,{...options,publicRoom:true},resume)
   }else if(type==='global'){
@@ -265,6 +267,7 @@ function App(){
  const seasonLibrary=page==='/join'?undefined:selected
  const isLanding=!sameDevice&&!kind&&!selected&&page!=='/join'
  const openSameDevice=()=>{sameDeviceOrigin.current=window.scrollY;setSameDevice(true)}
+ const quickPlay=(game:QuickPlayGame,launcher:string)=>connect('solo',game,launcher,undefined,true)
  const sameDeviceEntry=<button id="same-device-play" type="button" className="front-cta chapter-entry-link" title={t('Same-device play')} onClick={openSameDevice}><FolioMark kind="stacks"/><span>{t('Same-device play')}</span></button>
  const roomEntry=(
    <form id="room-entry" tabIndex={-1} className="panel entrance entry-ticket-form" onSubmit={e=>{e.preventDefault();connect(submitEntry)}}>
@@ -316,7 +319,7 @@ function App(){
   <main className={'wrap'+(isLanding?' illustrated-landing':playing?' playing-arena':'')+(!kind&&!sameDevice?' collection-lobby':'')} data-live-arena={liveMatch||undefined} data-board-focus={boardFocus.focused||undefined}>
   {sameDevice?<TableLoadBoundary title="Same-device play"><Suspense fallback={<p role="status">Opening the local table…</p>}><HotSeatPlay onClose={()=>setSameDevice(false)} motionOff={motionOff} feedback={feedback}/></Suspense></TableLoadBoundary>:!kind?<>{seasonLibrary?<section className="season-heading" aria-labelledby="season-title">
    <div><p className="eyebrow">Season {seasonLibrary.id} · {seasonLibrary.year}{folio}</p><h1 id="season-title">{text(seasonLibrary.title)}</h1></div>
-   <div className="front-actions"><a className="front-cta chapter-entry-link" href="#room-entry" title={t('Create or join a room')}><FolioMark kind="invite"/><span>{t('Create or join a room')}</span></a>{sameDeviceEntry}</div>
+   <div className="front-actions"><QuickPlay season={seasonLibrary.id} open={quickPlay}/><a className="front-cta chapter-entry-link" href="#room-entry" title={t('Create or join a room')}><FolioMark kind="invite"/><span>{t('Create or join a room')}</span></a>{sameDeviceEntry}</div>
   </section>:<section className={'front-desk'+(selected?' season-desk':'')+(page==='/join'?' invite-desk':'')+(isLanding?' painted-desk':'')}>
    {isLanding&&<LandingPainting/>}
    <div className="front-copy">
@@ -325,7 +328,7 @@ function App(){
     {!selected&&page==='/join'&&<span className="invite-folio-line" aria-hidden="true">{folio}</span>}
     <h1>{selected?text(selected.title):page==='/join'?t('Join a game'):'Imp Plan'}</h1>
     <p>{selected?numberPlayable(selected.id)+' '+t('playable games'):page==='/join'?t('Enter a nickname and your friend’s room code.'):t('Strategy games inspired by The Devil’s Plan. Play solo or invite friends.')}</p>
-    {page!=='/join'&&<div className="front-actions"><a className="primary front-cta" href="#play"><LandingMark mark="table"/> {t('Browse games')}</a><a className="front-cta" href="#room-entry"><LandingMark mark="door"/> {t('Create or join a room')}</a>{sameDeviceEntry}<a className="front-cta" href="#global-entry"><FolioMark kind="join"/>{gc.label}</a>{isLanding&&<button type="button" className="front-cta opening-replay" onClick={()=>setReplayIntro(value=>value+1)} disabled={motionOff} title={motionOff?t('Play previews'):introUiCopy[locale].replay}><LandingMark mark="book"/>{introUiCopy[locale].replay}</button>}</div>}
+    {page!=='/join'&&<div className="front-actions"><QuickPlay open={quickPlay}/><a className="front-cta" href="#play"><LandingMark mark="table"/> {t('Browse games')}</a><a className="front-cta" href="#room-entry"><LandingMark mark="door"/> {t('Create or join a room')}</a>{sameDeviceEntry}<a className="front-cta" href="#global-entry"><FolioMark kind="join"/>{gc.label}</a>{isLanding&&<button type="button" className="front-cta opening-replay" onClick={()=>setReplayIntro(value=>value+1)} disabled={motionOff} title={motionOff?t('Play previews'):introUiCopy[locale].replay}><LandingMark mark="book"/>{introUiCopy[locale].replay}</button>}</div>}
    </div>
    {!isLanding&&roomEntry}
   </section>}
