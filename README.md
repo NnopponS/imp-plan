@@ -2,30 +2,30 @@
 
 # Imp Plan
 
-[![Imp Plan: The Devil’s Plan Fan Games, with the gold mask and red book logo](public/art/imp-plan-social-v2.jpg)](https://nnoppons.github.io/imp-plan/)
+[![Imp Plan: The Devil’s Plan Fan Games, with the gold mask and red book logo](public/art/imp-plan-social-v2.jpg)](https://imp-plan.pages.dev/)
 
 **64 strategy games inspired by *The Devil’s Plan*.**  
 Play solo, share a screen, or invite friends to a private table. Free, no account.
 
-[**Play Imp Plan**](https://nnoppons.github.io/imp-plan/#play) · [Game guides](https://nnoppons.github.io/imp-plan/games/) · [Report an issue](https://github.com/NnopponS/imp-plan/issues)
+[**Play Imp Plan**](https://imp-plan.pages.dev/#play) · [Game guides](https://imp-plan.pages.dev/games/) · [Report an issue](https://github.com/NnopponS/imp-plan/issues)
 
-[English](https://nnoppons.github.io/imp-plan/) · [ภาษาไทย](https://nnoppons.github.io/imp-plan/th/) · [한국어](https://nnoppons.github.io/imp-plan/ko/) · [日本語](https://nnoppons.github.io/imp-plan/ja/) · [简体中文](https://nnoppons.github.io/imp-plan/zh/)
+[English](https://imp-plan.pages.dev/) · [ภาษาไทย](https://imp-plan.pages.dev/th/) · [한국어](https://imp-plan.pages.dev/ko/) · [日本語](https://imp-plan.pages.dev/ja/) · [简体中文](https://imp-plan.pages.dev/zh/)
 
-[![Verification and GitHub Pages](https://github.com/NnopponS/imp-plan/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/NnopponS/imp-plan/actions/workflows/pages.yml?query=branch%3Amain)
+[![Verification and legacy redirects](https://github.com/NnopponS/imp-plan/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/NnopponS/imp-plan/actions/workflows/pages.yml?query=branch%3Amain)
 
 </div>
 
 ## Cinematic opening and characters
 
-[![Imp Plan's original illustrated characters around a carved strategy table](docs/media/imp-plan-opening-poster.svg)](https://nnoppons.github.io/imp-plan/)
+[![Imp Plan's original illustrated characters around a carved strategy table](docs/media/imp-plan-opening-poster.svg)](https://imp-plan.pages.dev/)
 
-**[Enter the Strategy Chambers](https://nnoppons.github.io/imp-plan/)** to watch **The Ember Gate**, an illustrated story about two rivals in a city of imps. Ash needs a key from Blind Gomoku; Rook bids his own seconds for a gear in Time Auction. Neither prize opens the gate on its own. The story plays on a fresh visit with motion enabled; direct practice and room invites go straight to their destination. Choose **Skip intro** or press Escape at any time. **Replay opening story** is on Home. The cover above is original key art, not footage from the show.
+**[Enter the Strategy Chambers](https://imp-plan.pages.dev/)** to watch **The Ember Gate**, an illustrated story about two rivals in a city of imps. Ash needs a key from Blind Gomoku; Rook bids his own seconds for a gear in Time Auction. Neither prize opens the gate on its own. The story plays on a fresh visit with motion enabled; direct practice and room invites go straight to their destination. Choose **Skip intro** or press Escape at any time. **Replay opening story** is on Home. The cover above is original key art, not footage from the show.
 
 ## Real gameplay recording
 
-[![Actual Imp Plan Blind Gomoku play recording](docs/media/imp-plan-gameplay-poster.jpg)](https://nnoppons.github.io/imp-plan/media/imp-plan-gameplay.mp4)
+[![Actual Imp Plan Blind Gomoku play recording](docs/media/imp-plan-gameplay-poster.jpg)](https://imp-plan.pages.dev/media/imp-plan-gameplay.mp4)
 
-[Watch the full-size gameplay video](https://nnoppons.github.io/imp-plan/media/imp-plan-gameplay.mp4) · [Download MP4](public/media/imp-plan-gameplay.mp4) · Silent, unedited gameplay capture. The live match now places larger full-body players beside the board on wide desktop screens.
+[Watch the full-size gameplay video](https://imp-plan.pages.dev/media/imp-plan-gameplay.mp4) · [Download MP4](public/media/imp-plan-gameplay.mp4) · Silent, unedited gameplay capture. The live match now places larger full-body players beside the board on wide desktop screens.
 
 ## Start playing
 
@@ -37,7 +37,7 @@ Play solo, share a screen, or invite friends to a private table. Free, no accoun
 | **Same-device play** | Choose **Same-device play** to pass one screen between two players in Blind Gomoku, Nine Men’s Morris, Point Gomoku, or Wall Go. |
 | **Offline practice** | Open the site online once and wait for **Ready for offline practice**. Use the same browser next time. Clearing its site storage removes the saved files. |
 
-Use the [game library](https://nnoppons.github.io/imp-plan/#play) to search by English or translated title and filter by season or venue. Every card shows its supported room count and three explicit actions: **Play**, **Watch**, and **Rules**. Its title opens a shareable game guide. **Start here** offers four short introductions before the full collection, while room setup and avatar customization remain available below it.
+Use the [game library](https://imp-plan.pages.dev/#play) to search by English or translated title and filter by season, venue, or party size. Use **Play now** to take your first turn without room setup. Every card shows its supported room count and three explicit actions: **Play**, **Watch**, and **Rules**. Its title opens a shareable game guide. **Start here** offers four short introductions before the full collection, while room setup and avatar customization remain available below it.
 
 **Watch** opens an optional three-chapter preview built from the game's original art and existing rule animation, with pause, replay, chapter selection and a direct Play action. You can play without watching it. Select **Pause previews** to stop motion, or use your browser’s reduced-motion setting. Data-saving devices keep the preview still. During a match, **Board focus** hides the player rail without interrupting play. Unknown tracks full table circuits without interrupting cube rolls. Its board shows circuit progress, roll directions, and opened rule seals. Piggy Bank moves directly from deposit to claim and doubt, with an illustrated phase cue. Games with separately scored rounds or new deals keep their round countdowns.
 
@@ -58,17 +58,17 @@ Hard opponents in **Nine Men’s Morris**, **Unknown** and **Wall Go II** use ad
 
 | Season | Games | A few to try |
 | --- | ---: | --- |
-| [1 · The First Plan](https://nnoppons.github.io/imp-plan/season/1/) | 18 | [Blind Gomoku](https://nnoppons.github.io/imp-plan/games/blind-gomoku/), Nine Men’s Morris, Zoo |
-| [2 · Death Room](https://nnoppons.github.io/imp-plan/season/2/) | 17 | Time Auction, Wall Go, Knight’s Tour |
-| [3 · Dead Again](https://nnoppons.github.io/imp-plan/season/3/) | 29 | [Count the Cubes](https://nnoppons.github.io/imp-plan/games/count-the-cubes/), [Heavy 13](https://nnoppons.github.io/imp-plan/games/heavy-13/), Color Link |
+| [1 · The First Plan](https://imp-plan.pages.dev/season/1/) | 18 | [Blind Gomoku](https://imp-plan.pages.dev/games/blind-gomoku/), Nine Men’s Morris, Zoo |
+| [2 · Death Room](https://imp-plan.pages.dev/season/2/) | 17 | Time Auction, Wall Go, Knight’s Tour |
+| [3 · Dead Again](https://imp-plan.pages.dev/season/3/) | 29 | [Count the Cubes](https://imp-plan.pages.dev/games/count-the-cubes/), [Heavy 13](https://imp-plan.pages.dev/games/heavy-13/), Color Link |
 
-The [64 game guides](https://nnoppons.github.io/imp-plan/games/) can be read without JavaScript and link directly to solo setup. Start with the worked examples for [Blind Gomoku](https://nnoppons.github.io/imp-plan/games/blind-gomoku/) and [Color Link](https://nnoppons.github.io/imp-plan/games/color-link/), also available in [Thai for Blind Gomoku](https://nnoppons.github.io/imp-plan/th/games/blind-gomoku/) and [Thai for Color Link](https://nnoppons.github.io/imp-plan/th/games/color-link/). The venue badge describes where a game appeared, not how closely its rules match the broadcast. These are fan adaptations, including a labeled unaired variant. See [player counts](docs/PLAYER_COUNTS.md), [rule sources](docs/RULE_VERIFICATION.md), and [known broadcast gaps](docs/BROADCAST_GAPS.md).
+The [64 game guides](https://imp-plan.pages.dev/games/) can be read without JavaScript and link directly to solo setup. Start with the worked examples for [Blind Gomoku](https://imp-plan.pages.dev/games/blind-gomoku/) and [Color Link](https://imp-plan.pages.dev/games/color-link/), also available in [Thai for Blind Gomoku](https://imp-plan.pages.dev/th/games/blind-gomoku/) and [Thai for Color Link](https://imp-plan.pages.dev/th/games/color-link/). The venue badge describes where a game appeared, not how closely its rules match the broadcast. These are fan adaptations, including a labeled unaired variant. See [player counts](docs/PLAYER_COUNTS.md), [rule sources](docs/RULE_VERIFICATION.md), and [known broadcast gaps](docs/BROADCAST_GAPS.md).
 
-**Search and sharing:** The [XML sitemap](https://nnoppons.github.io/imp-plan/sitemap.xml) lists 345 canonical pages across five languages. Each localized guide has a direct URL, and private room codes are not included in share metadata. Google controls when and how pages appear in search.
+**Search and sharing:** The [XML sitemap](https://imp-plan.pages.dev/sitemap.xml) lists 345 canonical pages across five languages. Each localized guide has a direct URL, and private room codes are not included in share metadata. Google controls when and how pages appear in search.
 
 ## Online play and privacy
 
-GitHub Pages serves the site. Public PeerJS handles room signaling, and WebRTC carries play between browsers. Keep the host tab open and share codes only with people you trust. Room codes aren’t strong authentication, connections can expose network information to peers, and some networks can’t connect directly. See [network troubleshooting](docs/NETWORKING.md) and the [security model](docs/SECURITY.md).
+Cloudflare Pages serves the production site and deploys updates automatically from GitHub’s `main` branch. Public PeerJS handles room signaling, and WebRTC carries play between browsers. Keep the host tab open and share codes only with people you trust. Room codes aren’t strong authentication, connections can expose network information to peers, and some networks can’t connect directly. See [network troubleshooting](docs/NETWORKING.md) and the [security model](docs/SECURITY.md).
 
 Imp Plan has no site analytics or live player counter. [GitHub Traffic](https://github.com/NnopponS/imp-plan/graphs/traffic) measures repository activity, not site visitors. There are no accounts, ads, payments, or prizes of monetary value.
 
@@ -89,7 +89,7 @@ npm run test:e2e:offline
 
 Build before running the offline browser tests. Default browser tests use a controlled loopback transport. `REAL_WEBRTC=1 npm run test:e2e` attempts native WebRTC on a local signaling server; neither mode proves connections across different networks.
 
-Pull requests run type checks, the unit suite, a production build, four isolated browser-test shards and the complete offline suite. Each browser runner retains a single worker. GitHub Pages requires this same reusable verification workflow to pass before building and publishing the live site.
+Pull requests run type checks, the unit suite, a production build, four isolated browser-test shards and the complete offline suite. Each browser runner retains a single worker. Cloudflare Pages builds production from `main`; the GitHub Pages compatibility redirects publish after GitHub’s verification workflow passes.
 
 [Architecture](docs/ARCHITECTURE.md) · [Catalog data](src/catalog.json) · [Engine](src/engine.ts) · [Test evidence](docs/PROGRESS.md) · [Preview pipeline](docs/PREVIEW-CLIPS.md)
 

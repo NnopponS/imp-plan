@@ -1,11 +1,15 @@
 import {LocalizedText} from './i18n'
-import {useEffect,useId,useRef,useState} from 'react'
+import {useEffect,useId,useRef,useState,type KeyboardEvent as ReactKeyboardEvent} from 'react'
 import {base} from './brand'
 import {hiddenNouns,type HiddenAction,type HiddenView} from './hidden-word'
 import './hidden-word.css'
 
 type Props={view:HiddenView;you:string;name:(seat:string)=>string;active:boolean;hostNow:number;receivedAt?:number;send:(action:HiddenAction)=>void}
 const norm=(value:string)=>value.trim().toLowerCase()
+// Safari can report isComposing=false on the Enter that confirms an IME candidate.
+function composingEnter(event:ReactKeyboardEvent,composing=false){
+ return event.key==='Enter'&&(composing||event.nativeEvent.isComposing||event.nativeEvent.keyCode===229)
+}
 const index=(n:number)=>String(n).padStart(2,'0')
 const phases={choose:'Choose a private noun',clue:'Publish a clue',guess:'Seal an answer',review:'Open the guesses',done:'Final standings'} as const
 
@@ -29,6 +33,7 @@ function GuessDesk({view:v,enabled,submit}:{view:HiddenView;enabled:boolean;subm
  const [bonus,setBonus]=useState(false)
  const [field,setField]=useState<'first'|'second'>('first')
  const description=useId()
+ const composing=useRef(false)
  const mine=v.mine!
  const first=norm(answer), extra=norm(second)
  const excluded=new Set([...mine.envelope,...v.misses,...v.history.map(r=>r.answer)])
@@ -37,10 +42,14 @@ function GuessDesk({view:v,enabled,submit}:{view:HiddenView;enabled:boolean;subm
  const focus=bonus&&field==='second'?extra:first
  const options=focus?usable.filter(noun=>noun.startsWith(focus)):usable
  const select=(noun:string)=>bonus&&field==='second'?setSecond(noun):setAnswer(noun)
- return <form className="hw-guess" onSubmit={event=>{
-  event.preventDefault()
-  if(enabled&&signing)submit({kind:'guess',words:bonus?[first,extra]:[first]})
- }}>
+ return <form className="hw-guess" onCompositionStart={()=>{composing.current=true}}
+  onCompositionEnd={()=>{composing.current=false}}
+  onBlur={()=>{composing.current=false}}
+  onKeyDown={event=>{if(composingEnter(event,composing.current))event.preventDefault()}}
+  onSubmit={event=>{
+   event.preventDefault()
+   if(enabled&&signing&&!composing.current)submit({kind:'guess',words:bonus?[first,extra]:[first]})
+  }}>
   <h4>Write your answer</h4>
   <p id={description} className="hw-note">Only your seat reads your draft or sealed answer. Previously ruled-out nouns are not in this word bank.</p>
   <div className="hw-drafts">
@@ -121,7 +130,8 @@ function FolioDesk({v,you,name,enabled,send}:{v:HiddenView;you:string;name:Props
 export function HiddenWordBoard({view:v,you,name,active,hostNow,receivedAt,send}:Props){
  const seconds=useSeconds(v.deadline,hostNow,receivedAt)
  const hasCase=v.phase!=='choose'&&v.phase!=='done'
- return <section className="hw-board" aria-label="Hidden Word table" data-word-phase={v.phase} data-word-round={v.round} data-word-stage={v.stage}>
+ return <section className="hw-board" aria-label="Hidden Word table" data-word-phase={v.phase} data-word-round={v.round} data-word-stage={v.stage}
+  onKeyDownCapture={event=>{if(composingEnter(event))event.preventDefault()}}>
   <header className="hw-header">
    <img src={base+'art/hidden-word-stage.svg'} alt="" decoding="async" width={1200} height={390}/>
    <div className="hw-header-copy"><span className="hw-index">Lexical observatory <i> / </i> {hasCase?'Case '+index((v.round-1)*v.order.length+v.slot+1):'Hidden Word'}</span>

@@ -1,7 +1,8 @@
 import {LocalizedText,useI18n as useActionI18n} from './i18n'
-import {useRef,useState,type ReactNode} from 'react'
+import {useCallback,useEffect,useRef,useState,type ReactNode} from 'react'
 import {base,seasons,seasonHref} from './brand'
 import type {GameVenueKind} from './game-venues'
+import {emptyGalleryFilters,galleryFilterUrl,galleryQueryLimit,readGalleryFilters,type GalleryFilters,type GalleryVenue} from './gallery-filters'
 import './folio-controls.css'
 
 type Mark='search'|'folio'|'stacks'|'venue'|'play'|'archive'|'main'|'prize'|'prison'|'secret'|'exile'|'final'|'other'|'name'|'create'|'invite'|'join'|'settings'|'arrow'
@@ -42,7 +43,7 @@ export function ChapterBookmarks({selected}:{selected?:number}){
  return <nav className="topright season-nav chapter-bookmarks" aria-label={_actionText("Seasons")}>{seasons.map(chapter=><a className="chapter-bookmark" href={href(seasonHref(chapter.id))} key={chapter.id} aria-label={_actionText('Season {number}',{number:chapter.id})} aria-current={selected===chapter.id?'page':undefined} data-chapter={chapter.id}><ChapterSeal season={chapter.id}/><span>{chapter.title}</span></a>)}</nav>
 }
 
-export const venueBins:{id:Mark;name:string;groups:GameVenueKind[]}[]=[
+export const venueBins:{id:GalleryVenue;name:string;groups:GameVenueKind[]}[]=[
  {id:'main',name:'Main',groups:['main','mini']},
  {id:'prize',name:'Prize',groups:['prize']},
  {id:'prison',name:'Prison',groups:['prison']},
@@ -51,21 +52,49 @@ export const venueBins:{id:Mark;name:string;groups:GameVenueKind[]}[]=[
  {id:'final',name:'Final',groups:['final']},
  {id:'other',name:'Other',groups:['side','unconfirmed','unaired']},
 ]
-type GalleryFilters={query:string;season:number;venue?:Mark}
-export function useGalleryFilters(){
- return useState<GalleryFilters>({query:'',season:0})
+const playerFilterCopy={
+ en:{label:'Party size',any:'Any size',solo:'Solo without bots'},
+ th:{label:'จำนวนผู้เล่น',any:'ทุกขนาดห้อง',solo:'เล่นคนเดียว ไม่ใช้บอต'},
+ ko:{label:'파티 인원',any:'인원 제한 없음',solo:'봇 없이 혼자'},
+ ja:{label:'パーティー人数',any:'人数指定なし',solo:'ボットなしのソロ'},
+ zh:{label:'队伍人数',any:'不限人数',solo:'单人（无机器人）'},
+} as const
+
+export function useGalleryFilters(chapter?:number){
+ const read=useCallback(()=>typeof window==='undefined'?emptyGalleryFilters:readGalleryFilters(new URLSearchParams(location.search),chapter),[chapter])
+ const [filters,setFilters]=useState(read)
+ useEffect(()=>{
+  const restore=()=>setFilters(read())
+  restore()
+  window.addEventListener('popstate',restore)
+  return()=>window.removeEventListener('popstate',restore)
+ },[read])
+ const change=useCallback((next:GalleryFilters,{typing=false}:{typing?:boolean}={})=>{
+  const scoped=chapter?{...next,season:0}:next
+  setFilters(scoped)
+  try{
+   const href=galleryFilterUrl(location.href,scoped)
+   if(href===location.href)return
+   // Discrete choices are navigable with Back/Forward. Typing edits the same entry.
+   if(typing)history.replaceState(history.state,'',href)
+   else history.pushState(history.state,'',href)
+  }catch{/* Filtering still works when browser history is unavailable. */}
+ },[chapter])
+ return [filters,change] as const
 }
-export function GalleryDiscovery({selected,filters,change,kinds}:{selected?:number;filters:GalleryFilters;change:(next:GalleryFilters)=>void;kinds:ReadonlySet<GameVenueKind>}){
- const {text:_actionText,href}=useActionI18n()
+export function GalleryDiscovery({selected,filters,change,kinds,empty=false}:{selected?:number;filters:GalleryFilters;change:ReturnType<typeof useGalleryFilters>[1];kinds:ReadonlySet<GameVenueKind>;empty?:boolean}){
+ const {text:_actionText,href,locale}=useActionI18n()
+ const copy=playerFilterCopy[locale]
  const search=useRef<HTMLInputElement>(null)
  const [open,setOpen]=useState(false)
- const count=Number(!!filters.season)+Number(!!filters.venue)
+ const count=Number(!!filters.season)+Number(!!filters.venue)+Number(!!filters.players)
  const hasFilters=!!filters.query||count>0
+ const clear=()=>{change(emptyGalleryFilters);search.current?.focus()}
  return <div className="gallery-browser" role="search" aria-label={_actionText("Game library")}>
   <div className="gallery-search-row">
    <label className="gallery-search-field">
     <span className="sr"><LocalizedText source="Find playable games"/></span><FolioMark kind="search"/>
-    <input ref={search} id="gallery-search" type="search" value={filters.query} onChange={event=>change({...filters,query:event.target.value})} placeholder={_actionText("Search games")} />
+    <input ref={search} id="gallery-search" type="search" value={filters.query} maxLength={galleryQueryLimit} onChange={event=>change({...filters,query:event.target.value},{typing:true})} placeholder={_actionText("Search games")} />
    </label>
    <button className="gallery-filters-toggle" type="button" aria-expanded={open} aria-controls="gallery-filters" onClick={()=>setOpen(value=>!value)}><FolioMark kind="venue"/><span><LocalizedText source="Filters"/></span>{count>0&&<small aria-label={_actionText('{count} active',{count})}>{count}</small>}</button>
    <a className="gallery-guides" href={href(base+'games/')} aria-label={_actionText("Game guides")} title={_actionText("Game guides")}><FolioMark kind="folio"/><span><LocalizedText source="Game guides"/></span></a>
@@ -79,8 +108,17 @@ export function GalleryDiscovery({selected,filters,change,kinds}:{selected?:numb
     {venueBins.filter(bin=>bin.groups.some(kind=>kinds.has(kind))||filters.venue===bin.id).map(bin=>
      <button type="button" key={bin.id} aria-pressed={filters.venue===bin.id} onClick={()=>change({...filters,venue:filters.venue===bin.id?undefined:bin.id})}><FolioMark kind={bin.id}/>{_actionText(bin.name)}</button>)}
    </div>
-   {hasFilters&&<button type="button" className="gallery-clear-filters" onClick={()=>{change({query:'',season:0});search.current?.focus()}}><LocalizedText source="Clear filters"/></button>}
+   <label className="gallery-player-filter">
+    <span>{copy.label}</span>
+    <select value={filters.players} onChange={event=>change({...filters,players:Number(event.target.value)})}>
+     <option value={0}>{copy.any}</option>
+     <option value={1}>{copy.solo}</option>
+     {Array.from({length:15},(_,i)=>i+2).map(n=><option value={n} key={n}>{_actionText('{count} players',{count:n})}</option>)}
+    </select>
+   </label>
+   {hasFilters&&!empty&&<button type="button" className="gallery-clear-filters" onClick={clear}><LocalizedText source="Clear filters"/></button>}
   </div>
+  {empty&&<div className="gallery-empty"><p role="status"><LocalizedText source="No games match."/></p>{hasFilters&&<button type="button" className="gallery-clear-filters" onClick={clear}><LocalizedText source="Clear filters"/></button>}</div>}
  </div>
 }
 

@@ -1,0 +1,14 @@
+.front-actions .front-cta.quick-play{
+ --cap-face:#f0cd8e;--cap-shadow:#cb9a5d;--cap-ink:#2b1b12;
+ display:inline-flex;align-items:center;justify-content:center;gap:5px;
+ color:var(--cap-ink);min-width:44px;min-height:44px;white-space:nowrap
+}
+.front-actions .front-cta.quick-play:hover:not(:disabled){
+ --cap-face:#ffe3a5;--cap-shadow:#d5a86b;
+ color:var(--cap-ink)
+}
+@media(max-width:355px){
+ .season-heading .quick-play{padding-inline:6px}
+ .season-heading .quick-play>span{position:static;width:auto;height:auto;margin:0;clip:auto;overflow:visible}
+ .season-heading .quick-play>svg{width:13px;height:13px}
+}

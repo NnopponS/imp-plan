@@ -100,3 +100,12 @@
  .chapter-seal,.folio-mark{color:CanvasText}
  .bar .chapter-bookmarks .chapter-bookmark[aria-current=page],.gallery-filter-group button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-3px}
 }
+
+.gallery-player-filter{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;min-width:0;color:#f6dbb6;font-size:.83rem;font-weight:650}
+.gallery-player-filter select{box-sizing:border-box;min-height:44px;max-width:100%;padding:5px 8px;font:inherit;color:#fff2d8;background:#32251c;border:1px solid #aa8661;border-radius:4px}
+.gallery-player-filter select:focus-visible,.gallery-clear-filters:focus-visible{outline:2px solid #ffdb9f;outline-offset:2px}
+.gallery-browser .gallery-empty{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-top:8px;color:#f6dbb6}
+.gallery-browser .gallery-empty p{margin:0}
+@media(forced-colors:active){
+ .gallery-player-filter select:focus-visible,.gallery-clear-filters:focus-visible{outline-color:Highlight}
+}

@@ -4,6 +4,7 @@ import {base} from '../src/brand'
 import {titles,type Game} from '../src/engine'
 import {gameGuidePath,gamePlayerInfo,trailerChapters,trailerMedia} from '../src/game-experience'
 import {requestTrailerPlayback} from '../src/game-trailer'
+import {emptyGalleryFilters,fitsGalleryPlayers,galleryFilterUrl,galleryQueryLimit,readGalleryFilters} from '../src/gallery-filters'
 
 describe('complete collection presentation',()=>{
  it('provides unique crawlable guides, real art and both trailer codecs for all 64 games',()=>{
@@ -88,5 +89,36 @@ describe('trailer playback recovery',()=>{
    expect(events.failed,guard+' '+outcome).not.toHaveBeenCalled()
    expect(events.paused,guard+' '+outcome).not.toHaveBeenCalled()
   }
+ })
+})
+
+describe('shareable gallery filters',()=>{
+ it('restricts results by implemented party sizes, not television rosters',()=>{
+  expect(fitsGalleryPlayers('bagh',2)).toBe(true)
+  expect(fitsGalleryPlayers('bagh',3)).toBe(false)
+  expect(fitsGalleryPlayers('morris',4)).toBe(true)
+  expect(fitsGalleryPlayers('morris',16)).toBe(false)
+  expect(fitsGalleryPlayers('memoryPoker',16)).toBe(true)
+  expect(fitsGalleryPlayers('rectangles',1)).toBe(true)
+  expect(fitsGalleryPlayers('bagh',1)).toBe(false)
+ })
+ it('safely round-trips gallery choices without replacing locale, practice, campaign or invite state',()=>{
+  const old='https://game.example/th/?lang=th&practice=bagh&utm_source=partner#/join?room=ZX234B'
+  const filtered={query:'ปริศนา & Thai',season:2,venue:'final' as const,players:2}
+  const updated=galleryFilterUrl(old,filtered)
+  const url=new URL(updated)
+  expect(url.pathname).toBe('/th/')
+  expect(url.hash).toBe('#/join?room=ZX234B')
+  expect(url.searchParams.get('lang')).toBe('th')
+  expect(url.searchParams.get('practice')).toBe('bagh')
+  expect(url.searchParams.get('utm_source')).toBe('partner')
+  expect(readGalleryFilters(url.searchParams)).toEqual(filtered)
+  expect(galleryFilterUrl(updated,filtered)).toBe(updated)
+  expect(galleryFilterUrl(updated,emptyGalleryFilters)).toBe(old)
+ })
+ it('rejects out-of-range and ambiguous parameters and respects the current chapter',()=>{
+  const malformed=new URLSearchParams('library-season=0&library-venue=search&library-players=17&library-q='+('a'.repeat(250)))
+  expect(readGalleryFilters(malformed)).toEqual({query:'a'.repeat(galleryQueryLimit),season:0,players:0,venue:undefined})
+  expect(readGalleryFilters(new URLSearchParams('library-season=1&library-players=02'),2)).toEqual({...emptyGalleryFilters,venue:undefined})
  })
 })

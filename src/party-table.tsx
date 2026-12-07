@@ -4,6 +4,7 @@ import {useEffect,useId,useLayoutEffect,useRef,useState,type ReactNode,type CSSP
 import {CardMark,GameDetailsDialog,GameRulePreview} from './game-details'
 import {useCardPress} from './card-press'
 import {GameVenue} from './game-identity'
+import {GameLanguageBadge} from './game-language-badge'
 import {gameSearchKey} from './game-search'
 import {GameArt} from './art'
 import {seasons} from './brand'
@@ -103,6 +104,7 @@ export function PartyTable({game,settings,practice,variant,canChoose,online,moti
   <div className="party-ident" aria-live="polite" aria-atomic="true">
    <p className="eyebrow">{row?t('Season {number}',{number:row.season}):t('Fan table')}</p>
    <h2>{gameTitle(game)}</h2>
+   <GameLanguageBadge game={game}/>
    {!practice&&<p className="party-game-meta">{text(variant==='hold'?'Hold & release':variant==='episode'?'Episode-style duel':row?.genre??'')}<span aria-hidden="true"> · </span>{people}</p>}
   </div>
   <div className="party-pick-actions" role="group" aria-label={_actionText("Game tools")}>
@@ -174,6 +176,7 @@ function PartyChoiceCard({row,current,settings,party,motionOff,select}:{row:type
     <strong>{gameTitle(row.game)}</strong><span className="party-card-stamp" aria-label={current?t('At the table'):t('Season {number}',{number:row.season})}>{current?<PartyGlyph kind="check"/>:['','Ⅰ','Ⅱ','Ⅲ'][row.season]}</span>
    </span>
   </button>
+  <GameLanguageBadge game={row.game}/>
   <div className="party-card-links"><button type="button" className="game-details-trigger" ref={details} onClick={()=>setSheet('details')} aria-label={t('Details for {game}',{game:gameTitle(row.game)})} title={_actionText("Details")} aria-haspopup="dialog"><CardMark kind="inspect"/></button></div>
   {sheet&&<GameDetailsDialog game={row.game} settings={settings} party={party} motionOff={motionOff} source={row.sources[0]} context={<GameVenue entry={row}/>}
    compact={sheet==='cover'} action={{verb:'Choose',run:()=>{close();select()}}} close={close}

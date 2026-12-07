@@ -10,6 +10,19 @@ const cues=(p:Page)=>board(p).getByRole('group',{name:'Private clue options'}).g
 const inputs=(p:Page)=>board(p).getByRole('textbox',{name:'Your answer',exact:true})
 const chooseButton=async(p:Page)=>envelope(p).first().press('Enter')
 
+test('all five languages disclose the English deck on the card and before starting',async({page,baseURL})=>{
+ const localized=[['','English words only'],['th/','ใช้คำศัพท์ภาษาอังกฤษเท่านั้น'],['ko/','영어 단어만 사용'],['ja/','英単語のみ'],['zh/','仅使用英语单词']]
+ for(const [path,label] of localized){
+  await page.goto(baseURL!+path+'season/3/'+(path?'':'?lang=en'))
+  const card=page.locator('article[data-cover-card]').filter({has:page.locator('#practice-gallery-hiddenWord')})
+  await expect(card.locator('[data-game-language]')).toHaveText(label)
+  await expect(page.locator('article[data-cover-card]').filter({has:page.locator('[data-game-language]')})).toHaveCount(1)
+  await card.locator('#practice-gallery-hiddenWord').click()
+  const setup=page.locator('[data-party-game="hiddenWord"]')
+  await expect(setup.getByText(label,{exact:true})).toBeVisible()
+ }
+})
+
 async function loopbackStun(){
  const ip='127.0.0.1',cookie=0x2112a442,socket=createSocket('udp4')
  socket.on('message',(request,peer)=>{
@@ -85,7 +98,28 @@ test('320px accountless practice reads the six-frame lesson and finishes both ro
       await table.getByText(/Browse word bank/).tap()
       const answer=table.getByRole('group',{name:'Main answer suggestions'}).getByRole('button').first()
       await answer.tap()
-      await table.getByRole('button',{name:'Seal answer',exact:true}).press('Enter')
+      const draft=inputs(page),seal=table.getByRole('button',{name:'Seal answer',exact:true})
+      await expect(seal).toBeEnabled()
+      await draft.focus()
+      // Exercise both real implicit submit and a submit event while composition owns the input.
+      await draft.dispatchEvent('compositionstart')
+      await draft.press('Enter')
+      await expect(draft).toBeVisible()
+      await table.locator('form.hw-guess').evaluate((form:HTMLFormElement)=>form.requestSubmit())
+      await expect(draft).toBeVisible()
+      await draft.dispatchEvent('compositionend')
+      // A native composition signal can still be set independently of the composition ref.
+      const nativeEnter=await draft.evaluate(el=>el.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',isComposing:true,bubbles:true,cancelable:true})))
+      expect(nativeEnter).toBe(false)
+      const safariEnter=await draft.evaluate(el=>{
+       const event=new KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true})
+       Object.defineProperty(event,'keyCode',{value:229})
+       return el.dispatchEvent(event)
+      })
+      expect(safariEnter).toBe(false)
+      await expect(draft).toBeVisible()
+      await draft.press('Enter')
+      await expect(draft).toHaveCount(0)
       submitted=true
      }else await table.getByRole('button',{name:'Pass',exact:true}).tap()
     }
@@ -154,7 +188,11 @@ test('three browsers protect selections and bonus guesses until the joint reveal
   const setter=peers[setHint.findIndex(n=>n>0)], setterNoun=selected[peers.indexOf(setter)]
   expect(setHint.filter(n=>n>0)).toEqual([2])
   const readers=peers.filter(p=>p!==setter)
-  await cues(setter).first().press('Enter')
+  const clueOption=cues(setter).first()
+  const composingActivation=await clueOption.evaluate(el=>el.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',isComposing:true,bubbles:true,cancelable:true})))
+  expect(composingActivation).toBe(false)
+  await expect(board(setter)).toHaveAttribute('data-word-phase','clue')
+  await clueOption.press('Enter')
   await Promise.all(peers.map(p=>expect(board(p)).toHaveAttribute('data-word-phase','guess')))
   const clue=(p:Page)=>board(p).locator('.hw-clues')
   expect(await clue(readers[0]).innerText()).toEqual(await clue(readers[1]).innerText())

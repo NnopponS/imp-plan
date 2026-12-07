@@ -4,6 +4,7 @@ import {GameArt} from './art'
 import {useCardPress} from './card-press'
 import {CardMark,GameDetailsDialog} from './game-details'
 import {GameCardIdentity,GameVenue} from './game-identity'
+import {GameLanguageBadge} from './game-language-badge'
 import {type Game} from './engine'
 import {gameGuidePath,gamePlayerInfo} from './game-experience'
 import {localizedHref,useI18n} from './i18n'
@@ -26,6 +27,7 @@ export function GalleryCard({game,entry,motionOff,practice}:{game:Game;entry:Com
   <button {...press} className="game-cover-hit" type="button" ref={cover} aria-label={t('Open {game}',{game:gameTitle(game)})} title={t('Game preview')} aria-haspopup="dialog"/>
   <div className="game-card-body">
    <a className="game-card-guide-link" href={localizedHref(gameGuidePath(game),locale)}><GameCardIdentity game={game} entry={entry}/></a>
+   <GameLanguageBadge game={game}/>
    <p className="game-card-objective">{gameSummary(game)}</p>
    <div className="game-card-meta"><span title={t('{count} players',{count:people.label})}><PlayerMark/>{people.label}</span><span>{people.soloBots?t('Solo + bots'):t('Solo')}</span>{entry&&<span className="game-card-season">S{entry.season}</span>}</div>
    <div className="game-card-actions">

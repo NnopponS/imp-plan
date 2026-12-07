@@ -33,6 +33,7 @@ import './landing-art.css'
 import './room-stage.css'
 import './codex.css'
 import {ChapterBookmarks,GalleryDiscovery,EntryNameplate,EntryInviteTag,FolioMark,useGalleryFilters,venueBins} from './folio-controls'
+import {fitsGalleryPlayers} from './gallery-filters'
 import {PartyActionBar,PartyGlyph,PartyMechanicPreview,PartyRoster,PartyTable} from './party-table'
 import {TableInstruments} from './table-instruments'
 import {FolioTransition,stageFolio} from './stage-folio'
@@ -91,7 +92,7 @@ function App(){
  const inviteInput=useRef<HTMLInputElement>(null)
  const [ice,setIce]=useState('')
  const selected=currentSeason()
- const [galleryFilters,setGalleryFilters]=useGalleryFilters()
+ const [galleryFilters,setGalleryFilters]=useGalleryFilters(selected?.id)
  const [briefing,setBriefing]=useState<'preview'|'start'|null>(null)
  const [globalGuest,setGlobalGuest]=useState(readGlobalGuest)
  const [muted,setMuted]=useState<ReadonlySet<string>>(()=>new Set())
@@ -235,6 +236,7 @@ function App(){
  const venueKinds=new Set(inSeason.flatMap(game=>{const row=catalogGame.get(game);return row?[getGameVenue(row).kind]:[]}))
  const shown=inSeason.filter(game=>{
   const row=catalogGame.get(game),venue=row&&getGameVenue(row)
+  if(!fitsGalleryPlayers(game,galleryFilters.players))return false
   if(venueFilter&&(!venue||!venueFilter.groups.includes(venue.kind)))return false
   const terms=gameSearchKey([localizedGameSearchText(game),row?.title,row?.genre,row?.id,row?.category,venue?.label,venue?.caption].join(' '))
   return typed.every(term=>terms.includes(term))
@@ -329,9 +331,8 @@ function App(){
   </section>}
   {isLanding&&<StartHere play={(game,launcher)=>connect('solo',game,launcher)}/>}
   {!selected&&<section className="season-directory"><div className="section-head"><div><h2><LandingMark mark="lantern"/> {t('Browse by season')}</h2></div><p>{games.length} {t('playable games')}</p></div><div className="season-cards">{seasons.map(x=><a key={x.id} className={'season-card '+x.tone} href={localizedHref(seasonHref(x.id),locale)}>{isLanding&&<ChapterArt season={x.id}/>}<span className="season-sigil" aria-hidden="true">{x.roman}</span><div><p className="eyebrow">{t('Season {number}',{number:x.id})}</p><h3>{text(x.title)}</h3><small>{numberPlayable(x.id)} {t('playable')}</small></div><span className="season-arrow" aria-hidden="true"><LandingMark mark="arrow"/></span></a>)}</div></section>}
-  <section className={'featured'+(seasonLibrary?' season-gallery':'')} id="play"><div className="section-head"><h2>{isLanding&&<LandingMark mark="table"/>}{selected?t('Play this season'):t('Pick a game')}</h2><div className="gallery-reel-actions"><p aria-live="polite">{shown.length===playable.length?playable.length+' '+t('playable'):shown.length+' / '+playable.length}</p><button className="preview-reel-control" type="button" onClick={feedback.toggleMotion}>{motionOff?t('Play previews'):t('Pause previews')}</button></div></div>
-  <GalleryDiscovery selected={selected?.id} filters={galleryFilters} change={setGalleryFilters} kinds={venueKinds}/>
-  {shown.length===0&&<p role="status" className="gallery-empty">{t('No games match.')}</p>}
+  <section className={'featured'+(seasonLibrary?' season-gallery':'')} id="play"><div className="section-head"><h2>{isLanding&&<LandingMark mark="table"/>}{selected?t('Play this season'):t('Pick a game')}</h2><div className="gallery-reel-actions"><p aria-live={shown.length===0?'off':'polite'}>{shown.length===playable.length?t('{count} playable',{count:playable.length}):t('{count} of {total}',{count:shown.length,total:playable.length})}</p><button className="preview-reel-control" type="button" onClick={feedback.toggleMotion}>{motionOff?t('Play previews'):t('Pause previews')}</button></div></div>
+  <GalleryDiscovery selected={selected?.id} filters={galleryFilters} change={setGalleryFilters} kinds={venueKinds} empty={shown.length===0}/>
   <div className="cards">{shown.map(g=><GalleryCard key={g} game={g} entry={catalogGame.get(g)} motionOff={motionOff} practice={launcher=>connect('solo',g,launcher)}/>)}</div>
   </section>
   {seasonLibrary&&<div className="front-desk season-room">{roomEntry}</div>}

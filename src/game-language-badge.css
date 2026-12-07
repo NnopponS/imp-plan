@@ -1,0 +1,7 @@
+.game-language-badge{
+ display:inline-block;align-self:flex-start;max-width:100%;padding:2px 7px;
+ border:1px solid #b09362;border-radius:4px;background:#30271e;color:#ffebc5;
+ font-size:.7rem;font-weight:650;line-height:1.4;overflow-wrap:anywhere;
+}
+.party-ident>.game-language-badge{margin-top:6px}
+.party-card>.game-language-badge{margin:0 9px 9px}
