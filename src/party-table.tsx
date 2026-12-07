@@ -114,7 +114,7 @@ export function PartyTable({game,settings,practice,variant,canChoose,online,moti
   </div>
   {(sample||guestSample)&&<GameDetailsDialog compact game={game} settings={settings} party={!practice} motionOff={motionOff} source={row?.sources[0]} context={row&&<GameVenue entry={row}/>}
    illustration={variant==='hold'?<TimingStill/>:variant==='episode'?<MemoryDuelStill/>:undefined}
-   close={()=>guestSample?closeGuestSample?.():setSample(false)} restore={()=>{if(!guestSample)tableTrigger.current?.focus({preventScroll:true})}}/>}
+   close={()=>guestSample?closeGuestSample?.():setSample(false)} restore={()=>{const trigger=guestSample?document.querySelector<HTMLElement>('.room-controls .settings-gear'):tableTrigger.current;trigger?.focus({preventScroll:true})}}/>}
   {open&&canChoose&&online&&<PartyPicker selected={game} settings={settings} party={!practice} motionOff={motionOff} error={error} choose={choose} close={()=>setOpen(false)} restore={()=>trigger.current?.focus({preventScroll:true})}/>}
  </section>
 }
