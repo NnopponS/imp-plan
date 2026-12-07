@@ -16,6 +16,7 @@ function write(locale,path,{title,description,main,graph}){
  const published=localizedPath(locale.id,path)
  const root='../'.repeat(published.split('/').filter(Boolean).length)
  const t=(key,values)=>textFor(locale.id,key,values)
+ const home=root+localizedPath(locale.id)+(locale.id==='en'?'?lang=en':'')
  const dir=new URL(published,dist)
  mkdirSync(dir,{recursive:true})
  writeFileSync(new URL('index.html',dir),`<!doctype html>
@@ -24,7 +25,9 @@ ${metadata({locale:locale.id,path,title,description,graph})}
 <meta name="theme-color" content="#251d17"><link rel="icon" href="${root}${favicon}" type="image/png" sizes="96x96">
 ${fontHead(locale.id,root)}
 <link rel="stylesheet" href="${root}games/guide.css"></head>
-<body><header><nav class="wrap main-nav" aria-label="Imp Plan"><a href="${root}${localizedPath(locale.id)}${locale.id==='en'?'?lang=en':''}"><img src="${root}art/imp-plan-mark.svg" alt="" width="32" height="32">Imp Plan</a><a href="${root}${localizedPath(locale.id,'games/')}">${t('guides')}</a></nav><div class="wrap">${languageLinks(locale.id,path,root)}</div></header>
+<body><header><div class="wrap guide-mast"><a class="guide-brand" href="${home}"><img src="${root}art/imp-plan-mark.svg" alt="" width="34" height="34">Imp Plan</a>
+<nav class="main-nav" aria-label="Imp Plan"><a href="${home}#play">${t('browseGames')}</a></nav>
+<details class="guide-language"><summary>${e(locale.name)}</summary>${languageLinks(locale.id,path,root)}</details></div></header>
 <main class="wrap">${main}</main><footer><div class="wrap"><p>${t('footer')}</p><a href="${repository}">${t('repository')}</a></div></footer></body></html>
 `)
 }
@@ -51,6 +54,8 @@ export function publishGuides(){
    const example=workedSearchExample(locale.id,game.slug)
    const path='games/'+game.slug+'/'
    const url=site+localizedPath(locale.id,path)
+   const entry=local('season/'+game.season+'/')
+   const explicitLocale=locale.id==='en'?'&amp;lang=en':''
    const title=t('guideTitle',{title:translated.title})
    const description=t('guideDescription',{title:translated.title,summary:translated.summary})
    const sameSeason=games.filter(other=>other.season===game.season&&other.slug!==game.slug)
@@ -64,12 +69,15 @@ export function publishGuides(){
    ]
    write(locale,path,{title,description,graph,main:`
    <nav class="breadcrumbs" aria-label="${t('home')}"><ol><li><a href="${local('')}${locale.id==='en'?'?lang=en':''}">Imp Plan</a></li><li><a href="${local('games/')}">${t('guides')}</a></li><li aria-current="page">${e(translated.title)}</li></ol></nav>
-   <div class="game-hero"><div><p class="kicker">${t('season',{n:game.season})} · ${e(localVenue(game,locale.id))}</p>
-   <h1>${e(translated.title)}</h1>${translated.title===game.title?'':`<p class="original-title" lang="en">${e(game.title)}</p>`}
-   ${englishWordGames.includes(game.game)?`<p class="kicker" data-game-language="en">${e(englishWordsOnly[locale.id])}</p>`:''}
-   <p class="intro">${t(game.original==='unaired'?'unaired':'fanRules')}</p>
-   <a class="play" href="${local('season/'+game.season+'/')}?practice=${game.game}${locale.id==='en'?'&amp;lang=en':''}">${e(t('practice',{title:translated.title}))}</a></div>
-   <img src="${root}art/${coverFile(game)}" alt="" width="960" height="540"></div>
+   <section class="game-hero" aria-labelledby="guide-game-title"><div class="guide-hero-copy"><p class="kicker guide-label">${t('guideLink')} <span aria-hidden="true">·</span> ${t('season',{n:game.season})}</p>
+   <h1 id="guide-game-title">${e(translated.title)}</h1>${translated.title===game.title?'':`<p class="original-title" lang="en">${e(game.title)}</p>`}
+   <div class="guide-actions">
+    <a class="play" href="${entry}?play=${game.game}${explicitLocale}"><svg width="17" height="17" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6 3.5v13l10-6.5z"/></svg>${e(t('playNow'))}</a>
+    <a class="guide-setup" href="${entry}?practice=${game.game}${explicitLocale}">${e(t('practiceSetup'))}</a>
+   </div>
+   ${englishWordGames.includes(game.game)?`<p class="language-badge" data-game-language="en">${e(englishWordsOnly[locale.id])}</p>`:''}
+   <p class="guide-context">${e(localVenue(game,locale.id))} <span aria-hidden="true">·</span> ${t(game.original==='unaired'?'unaired':'fanRules')}</p></div>
+   <img src="${root}art/${coverFile(game)}" alt="" width="960" height="540" fetchpriority="high"></section>
    <section class="guide-rules"><h2>${t('quickRules')}</h2><p>${e(translated.summary)}</p>
    <dl class="game-facts"><div><dt>${t('players')}</dt><dd>${e(facts.counts)}</dd></div><div><dt>${t('type')}</dt><dd>${e(facts.genre)}</dd></div></dl></section>
    ${locale.id==='en'?`<section class="guide-rules"><h2>${t('howToPlay')}</h2><p>${e(rules[game.game])}</p></section>`:`<p class="language-note">${t('languageNote')} <a href="${root}${path}" hreflang="en" lang="${locale.lang}">${t('englishRules')}</a></p>`}

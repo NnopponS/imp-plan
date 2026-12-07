@@ -193,9 +193,10 @@ function App(){
   if(!didAuto.current){
    if(startRoute.page==='/join'&&name&&validCode(code)){didAuto.current=true;connect('join')}
    else if(startRoute.page!=='/join'){
-    const target=new URLSearchParams(location.search).get('practice')
-    const game=games.find(id=>id===target)
-    if(game){didAuto.current=true;connect('solo',game,'practice-gallery-'+game)}
+    const query=new URLSearchParams(location.search)
+    const play=query.get('play')
+    const game=games.find(id=>id===(play??query.get('practice')))
+    if(game){didAuto.current=true;connect('solo',game,'practice-gallery-'+game,undefined,play===game?true:undefined)}
    }
   }
   return ()=>{window.removeEventListener('hashchange',handler);++sig.current;globalAbort.current?.abort();session.current?.close()}
@@ -208,7 +209,10 @@ function App(){
  function leave(){
   if(kind==='solo'){
    const current=new URL(location.href)
-   if(current.searchParams.has('practice')){current.searchParams.delete('practice');history.replaceState(history.state,'',current)}
+   if(current.searchParams.has('practice')||current.searchParams.has('play')){
+    current.searchParams.delete('practice');current.searchParams.delete('play')
+    history.replaceState(history.state,'',current)
+   }
   }
   globalAbort.current?.abort();globalAbort.current=null
   ++sig.current;session.current?.close();session.current=null

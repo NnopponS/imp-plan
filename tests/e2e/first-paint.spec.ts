@@ -98,3 +98,18 @@ test('slow module exposes the top recovery hint without removing the catalog',as
  }finally{release()}
  await expect(page.locator('[data-first-paint]')).toHaveCount(0)
 })
+
+test('retrying a blocked play link preserves the exact game and language', async ({page})=>{
+ const main='**/src/main.tsx'
+ await page.route(main,request=>request.abort())
+ await page.goto('./th/season/1/?play=tower')
+ const shell=page.locator('[data-first-paint]')
+ const retry=shell.getByRole('link',{name:'ลองโหลดเกมใหม่',exact:true})
+ await expect(retry).toHaveAttribute('href',/\/th\/season\/1\/\?play=tower&view=full$/)
+ await expect(page.locator('.room[data-game=tower]')).toHaveCount(0)
+ await page.unroute(main)
+ await retry.click()
+ await expect(page.locator('.room[data-game=tower] [data-tile]').first()).toBeVisible()
+ await expect(page.locator('html')).toHaveAttribute('lang','th')
+ await expect(shell).toHaveCount(0)
+})

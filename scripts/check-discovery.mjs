@@ -127,12 +127,15 @@ for(const locale of locales){
   }
   const summary=localGame(game,locale.id).summary
   assert(body.includes(summary.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')),'Missing visible translated summary: '+path)
-  const practice=tags(html,'a').find(link=>link.class==='play')?.href
-  assert(practice,'Missing practice target: '+path)
-  const practiceUrl=new URL(practice,site+path)
-  assert.equal(practiceUrl.origin+practiceUrl.pathname,site+localizedPath(locale.id,'season/'+game.season+'/'),'Wrong practice page: '+path)
-  assert.deepEqual([...practiceUrl.searchParams].sort(),[['practice',game.game],...(locale.id==='en'?[['lang','en']]:[])].sort(),'Wrong practice or explicit locale intent: '+path)
-  assert.equal(practiceUrl.hash,'','Unexpected practice fragment: '+path)
+  for(const [linkClass,intent] of [['play','play'],['guide-setup','practice']]){
+   const entry=tags(html,'a').find(link=>link.class===linkClass)?.href
+   assert(entry,'Missing '+intent+' target: '+path)
+   const entryUrl=new URL(entry,site+path)
+   assert.equal(entryUrl.origin+entryUrl.pathname,site+localizedPath(locale.id,'season/'+game.season+'/'),'Wrong '+intent+' page: '+path)
+   assert.deepEqual([...entryUrl.searchParams].sort(),[[intent,game.game],...(locale.id==='en'?[['lang','en']]:[])].sort(),'Wrong '+intent+' or explicit locale intent: '+path)
+   assert.equal(entryUrl.hash,'','Unexpected '+intent+' fragment: '+path)
+  }
+  assert(!/<script\b(?![^>]*type="application\/ld\+json")/i.test(html),'Guide should not mount or redirect to the game automatically: '+path)
  }
  for(const path of ['',...['1','2','3'].map(season=>'season/'+season+'/')]){
   const html=byUrl.get(site+localizedPath(locale.id,path)).html

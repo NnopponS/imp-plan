@@ -2,6 +2,7 @@ import {existsSync} from 'node:fs'
 import {describe,it,expect,vi} from 'vitest'
 import {base} from '../src/brand'
 import {titles,type Game} from '../src/engine'
+import {Host,defaults} from '../src/room'
 import {gameGuidePath,gamePlayerInfo,trailerChapters,trailerMedia} from '../src/game-experience'
 import {requestTrailerPlayback} from '../src/game-trailer'
 import {emptyGalleryFilters,fitsGalleryPlayers,galleryFilterUrl,galleryQueryLimit,readGalleryFilters} from '../src/gallery-filters'
@@ -19,6 +20,16 @@ describe('complete collection presentation',()=>{
     expect(existsSync('public/'+media.poster.slice(base.length)),game+' artwork').toBe(true)
     expect(existsSync('public/'+media.src!.split('?')[0].slice(base.length)),game+' '+chapter+' '+format).toBe(true)
    }
+  }
+ })
+ it('starts every guide Play now target with a healthy default solo table',()=>{
+  for(const game of Object.keys(titles) as Game[]){
+   const host=new Host('Player',()=>100,true)
+   expect(host.command('host','bot',host.rev,{kind:'bot'})).toBeNull()
+   if(game!=='blind')expect(host.command('host','configure',host.rev,{kind:'config',settings:{...defaults,game}}),game).toBeNull()
+   expect(host.command('host','start',host.rev,{kind:'start'}),game).toBeNull()
+   expect(host.snapshot('host')?.game?.game,game).toBe(game)
+   expect(host.snapshot('host')?.game?.done,game).toBe(false)
   }
  })
  it('shows supported room counts and distinguishes solitary puzzles from bot matches',()=>{
