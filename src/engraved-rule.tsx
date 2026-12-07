@@ -1,4 +1,5 @@
 import type {Game} from './engine'
+import {useI18n} from './i18n'
 
 const games=new Set<Game>(['morris','knight','remove','fence','codeLock'])
 export const hasEngravedRule=(game:Game)=>games.has(game)
@@ -13,11 +14,13 @@ function card(x:number,y:number,value:number|string,on=true){
  return <g opacity={on?1:.45}><rect x={x} y={y} width="38" height="58" rx="2" fill={paper} stroke={edge} strokeWidth="2"/><rect x={x+4} y={y+4} width="30" height="50" rx="1" fill="none" stroke={shade}/><text x={x+19} y={y+35} textAnchor="middle" fontSize="21" fill={ink} fontFamily="Georgia">{value}</text></g>
 }
 export function EngravedRule({game,step}:{game:Game;step:number}){
+ const {locale}=useI18n()
  let caption='',picture
  switch(game){
  case 'morris':{
   const s=clamp(step,3)
   caption=['Place a stone on a marked point.','Three along a drawn line form a mill. Remove an opponent’s stone.','After placement, slide along a line. With three stones left, fly to an open point.','Fewer than three stones, or no legal move, loses.'][s]
+  if(locale==='th')caption=['กระดานตัวอย่าง: วางหมากบนจุดที่ทำเครื่องหมาย','หมากสามตัวเรียงกันในแถวบน นำหมากคู่แข่งออกหนึ่งตัว','เลื่อนหมากตามเส้น หรือกระโดดไปจุดว่างหากเหลือสามตัว','ฝ่ายที่เหลือหมากไม่ถึงสามตัว หรือเดินไม่ได้ เป็นฝ่ายแพ้'][s]
   picture=<g><rect x="66" y="12" width="108" height="108" rx="3" fill={board} stroke={edge}/><path d="M72 18h96v96H72z M86 32h68v68H86z M100 46h40v40h-40z M120 18v28m0 40v28M72 66h28m40 0h28" fill="none" stroke={ink}/>{[[72,18],[120,18],[168,18],[72,66],[168,66],[72,114],[120,114],[168,114],[86,32],[120,32],[154,32],[86,66],[154,66],[86,100],[120,100],[154,100],[100,46],[120,46],[140,46],[100,66],[140,66],[100,86],[120,86],[140,86]].map(([x,y])=><g key={x+':'+y}>{dot(x,y,ink,1.7)}</g>)}
   {s===1&&<path d="M72 18h96" stroke={gold} strokeWidth="8" opacity=".65"/>}{dot(72,18,gold)}{dot(s===2?120:168,s===2?32:18,gold)}{s>0&&dot(120,18,gold)}
   {s<2?dot(154,100,red):<path d="M150 96l8 8m0-8-8 8" stroke={red} strokeWidth="2"/>}{s===2&&<path d="M120 22v5m-2-2 2 2 2-2" stroke={red} fill="none"/>}</g>

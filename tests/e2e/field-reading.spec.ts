@@ -59,7 +59,7 @@ for(const [id,season] of [['rectangles','1'],['chamberUnlock','1'],['mysteryMark
   await page.getByRole('button',{name:'วิธีเล่น',exact:true}).click()
   const d=page.getByRole('dialog')
   await expect(d.locator('.brief-page-copy h3')).toBeVisible()
-  await d.locator('.brief-reference summary').click()
+  await d.locator('.brief-reference > summary').click()
   for(const locator of [d.locator('.brief-localized p').first(),d.locator('.brief-page-copy p'),d.locator('.brief-reference p').first()]){
    expect(await contrast(locator)).toBeGreaterThanOrEqual(4.5)
    expect(await locator.evaluate(el=>parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(16)

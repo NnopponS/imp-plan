@@ -5,6 +5,7 @@ import {montageSource} from './montage-ui'
 import {base} from './brand'
 import {hasIllustratedGame,IllustratedGame} from './art'
 import {lessonFor,type Variant} from './lesson-book'
+import {lessonKey,thaiLessonFrames,thaiRuleReferences} from './lesson-localization'
 import {FolioTransition} from './stage-folio'
 import {localizedSeatName,LocalizedGameGuide,useI18n} from './i18n'
 import './table-briefing.css'
@@ -37,8 +38,14 @@ export function TableBriefing({game,seats,caption,close,start,inMatch=false,canS
  const instruction=variant?.rules??tutorials[game]
  const lesson=lessonFor(game,variant,hold)
  const rules=instruction.match(/[^.!?]+(?:[.!?]+(?=\s|$)|$)/g)?.map(x=>x.trim()).filter(Boolean)??[instruction]
- const frames=lesson?.frames??rules.map(caption=>({title:'Rule note',caption}))
+ const sourceFrames=lesson?.frames??rules.map(caption=>({title:'Rule note',caption}))
+ const key=lessonKey(game,hold,!!variant)
+ const thaiFrames=thaiLessonFrames(key,locale,sourceFrames)
+ const thaiRules=locale==='th'?thaiRuleReferences[key]:undefined
+ const frames=thaiFrames??sourceFrames
  const {title,caption:line}=frames[step]
+ const localizedTitle=thaiFrames?title:text(title)
+ const localizedLine=thaiFrames?line:text(line)
  const gesture=useRef<{id:number;x:number;y:number}|null>(null)
  const pageBy=(delta:number)=>setStep(s=>Math.max(0,Math.min(s+delta,frames.length-1)))
  useEffect(()=>{
@@ -70,7 +77,7 @@ export function TableBriefing({game,seats,caption,close,start,inMatch=false,canS
    <button ref={back} type="button" className="brief-back" onClick={close}><svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true"><path d="M10.5 3 5.5 8l5 5M6 8h8" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round"/></svg>{inMatch?closeGuide:start?t('Back to setup'):t('Back to lobby')}</button>
   </div>
   <div className="brief-theater-scroll">
-   {locale!=='en'&&<div className="brief-localized"><LocalizedGameGuide game={game} englishRules={instruction} variant={hold?'hold':game==='memoryPoker'&&variant?'episode':game==='montage'&&instruction!==tutorials[game]?'practice':undefined} compact/><small>{t('Shared controls and quick rules are translated. Detailed examples and some game-specific text remain in English.')}</small></div>}
+   {locale!=='en'&&<div className="brief-localized"><LocalizedGameGuide game={game} englishRules={instruction} variant={hold?'hold':game==='memoryPoker'&&variant?'episode':game==='montage'&&instruction!==tutorials[game]?'practice':undefined} compact/><small>{thaiFrames?'ปัดหรือเลื่อนไปทีละหน้าเพื่อดูตัวอย่างการเล่น':t('Shared controls and quick rules are translated. Detailed examples and some game-specific text remain in English.')}</small></div>}
    <section ref={reader} className="brief-reader" role="region" aria-label={t('How to play')} aria-roledescription={t('carousel')} aria-describedby="brief-gestures" data-lesson-kind={lesson?'worked-example':'rule-notes'} tabIndex={0}
     onKeyDown={e=>{
      if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return
@@ -94,8 +101,8 @@ export function TableBriefing({game,seats,caption,close,start,inMatch=false,canS
       {scene&&<div className="brief-scene-object">{scene}</div>}
       <SwipeCue key={step} motionOff={staticScene} finished={step===frames.length-1} canEnter={!!start}/>
      </div>
-     <div className="brief-page-copy"><div className="brief-live" aria-live="polite" aria-atomic="true"><span className="brief-scene-title">{lesson?t('Field guide'):t('Rule notes')} · {String(step+1).padStart(2,'0')} / {String(frames.length).padStart(2,'0')}</span><h3 lang={text(title)===title?'en':undefined}>{text(title)}</h3><p lang={text(line)===line?'en':undefined}>{text(line)}</p></div>
-      {frames.length>1&&<div className="brief-marks" role="group" aria-label={t('Lesson pages')}>{frames.map((frame,i)=><button key={i} type="button" aria-label={t('Go to lesson page {number}: {title}',{number:i+1,title:text(frame.title)})} aria-current={step===i?'step':undefined} title={text(frame.title)}
+     <div className="brief-page-copy"><div className="brief-live" aria-live="polite" aria-atomic="true"><span className="brief-scene-title">{lesson?t('Field guide'):t('Rule notes')} · {String(step+1).padStart(2,'0')} / {String(frames.length).padStart(2,'0')}</span><h3 lang={thaiFrames?'th':localizedTitle===title?'en':undefined}>{localizedTitle}</h3><p lang={thaiFrames?'th':localizedLine===line?'en':undefined}>{localizedLine}</p></div>
+      {frames.length>1&&<div className="brief-marks" role="group" aria-label={t('Lesson pages')}>{frames.map((frame,i)=><button key={i} type="button" aria-label={t('Go to lesson page {number}: {title}',{number:i+1,title:thaiFrames?frame.title:text(frame.title)})} aria-current={step===i?'step':undefined} title={thaiFrames?frame.title:text(frame.title)}
        onPointerDown={e=>{pageTap.current=e.pointerType==='touch'&&e.isPrimary?{id:e.pointerId,x:e.clientX,y:e.clientY,page:i}:null}}
        onPointerCancel={()=>{pageTap.current=null}}
        onPointerUp={e=>{
@@ -110,7 +117,7 @@ export function TableBriefing({game,seats,caption,close,start,inMatch=false,canS
      </div>
     </div>
    </section>
-   <details className="brief-reference"><summary>{t(locale==='en'?'Full rules':'Full rules in English')}</summary><p lang="en">{instruction}</p>{caption&&<p>{text(caption)}</p>}{setupHint&&<p>{text(setupHint)}</p>}{game==='montage'&&<p><a href={montageSource} target="_blank" rel="noreferrer">Season 1 Episode 9 transcript</a></p>}</details>
+   <details className="brief-reference"><summary>{thaiRules?'กติกาฉบับเต็ม':t(locale==='en'?'Full rules':'Full rules in English')}</summary>{thaiRules?<><p lang="th">{thaiRules}</p><details className="brief-original"><summary>{t('Full rules in English')}</summary><p lang="en">{instruction}</p></details></>:<p lang="en">{instruction}</p>}{caption&&<p>{text(caption)}</p>}{setupHint&&<p>{text(setupHint)}</p>}{game==='montage'&&<p><a href={montageSource} target="_blank" rel="noreferrer">Season 1 Episode 9 transcript</a></p>}</details>
    <Seats seats={seats}/>
   </div>
   {!inMatch&&<footer><span>{text(start?'Timers start only after you enter.':canStartFromLobby?'Back to lobby to start when you’re ready.':'Only the host can start the match.')}</span>{start&&<button ref={enter} className="primary" type="button" disabled={!start.enabled}

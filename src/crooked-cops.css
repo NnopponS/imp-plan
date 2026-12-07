@@ -73,3 +73,49 @@
  .cc-curtain button{flex:0 0 7.4rem}.cc-graph{min-height:246px}
  .cc-mast>span{font-size:.62rem}.cc-log{margin:0 .32rem .36rem}
 }
+/* Night dispatch: the one actionable order sits beside the public transit chart. */
+.cc-board{font-family:inherit;--cc-ink:#223b38;background:#cdbf9e;container-type:inline-size}
+.cc-board .cc-mast p,.cc-mast>span,.cc-panel-title small,.cc-curtain small{text-transform:uppercase}
+.cc-board .cc-mark{position:static;display:inline-block;flex:none;width:1.15rem;height:1.15rem}
+.cc-board .cc-map{display:flex;flex-direction:column}
+.cc-map-head{display:flex;align-items:center;gap:.45rem;padding:.48rem .7rem;background:#213638;color:#f6ebcf;line-height:1.35}
+.cc-map-head strong{font-size:.88rem}.cc-map-head>span{margin-inline-start:auto;font-variant-numeric:tabular-nums;font-size:.72rem;color:#d8c8a9}
+.cc-board .cc-graph{flex:1}
+.cc-board .cc-map-key{display:flex;flex-wrap:wrap;align-items:center;gap:.36rem .82rem;padding:.48rem .65rem;font:inherit;font-size:.78rem}
+.cc-map-key span{display:inline-flex;gap:.32rem;align-items:center}
+.cc-map-key i{display:inline-grid;place-items:center;width:12px;height:12px;font-style:normal}
+.cc-map-key .cc-key-line{height:0;width:17px;border-top:2px solid #b79969}
+.cc-key-patrol{background:#e8b685;border-radius:50%}.cc-key-cache{background:#f2cc76;transform:scale(.75) rotate(45deg)}
+.cc-key-crew{background:#93e2c7;color:#193530;border-radius:50%;font-size:9px;font-weight:bold}
+.cc-key-select{border:1px solid #94cbb9;border-radius:3px}.cc-map-key .cc-key-draft{height:0;width:17px;border-top:2px dotted #ebbf71}
+.cc-board .cc-panel-title{padding:.6rem .75rem;gap:.65rem;align-items:center}
+.cc-panel-title small,.cc-file-heading small{font:700 .7rem/1.35 inherit;display:block;color:#55563e;letter-spacing:.05em}
+.cc-board .cc-panel-title h4{font-family:inherit;font-size:clamp(1rem,2.65cqi,1.28rem);font-weight:750;line-height:1.35}
+.cc-panel-title [role=timer]{display:inline-flex;align-items:center;gap:.24rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cc-board .cc-curtain{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:.4rem .6rem;margin:.65rem;padding:.7rem;background:#f9efd7;border:1px solid #aa9168;border-inline-start:3px solid #896947}
+.cc-file-emblem{display:grid;place-items:center;color:#7b5637}.cc-file-emblem .cc-mark{width:1.85rem;height:1.85rem}
+.cc-board .cc-curtain strong{font-size:1rem;line-height:1.45}
+.cc-board .cc-curtain .cc-file-hint,.cc-curtain>button{grid-column:1/-1}
+.cc-board .cc-curtain p,.cc-board .cc-intel,.cc-board .cc-note,.cc-board .cc-receipt{font:inherit;font-size:.88rem;line-height:1.5;color:#253a34}
+.cc-board .cc-curtain button{display:inline-flex;align-items:center;justify-content:center;gap:.44rem}
+.cc-board .cc-curtain[data-open]{grid-template-columns:auto 1fr auto;background:#e6e9d7;border-inline-start-color:#39665b}
+.cc-board .cc-curtain[data-open] button{grid-column:auto;font-size:.7rem;max-width:8rem}
+.cc-board .cc-intel{border-inline-start:2px solid #7a9086;margin:.3rem .7rem;padding:0 .5rem;font-size:.8rem}
+.cc-board .cc-status{background:#e7e3ca;margin:.5rem .65rem;border-inline-start:3px solid #637e6b}
+.cc-board .cc-status b{display:block}
+.cc-board .cc-stop button{font-variant-numeric:tabular-nums}
+@container (max-width:650px){.cc-work{grid-template-columns:1fr}.cc-desk{grid-row:1}.cc-board .cc-graph{min-height:235px}.cc-board .cc-curtain[data-open]{margin:.35rem}.cc-board .cc-panel-title{padding:.35rem .6rem}}
+:lang(th) .cc-board :is(h3,h4,p,button,small,strong,summary,figcaption),:lang(th) .cc-demo text{font-family:inherit;letter-spacing:normal}
+.cc-board .cc-mast{position:relative;isolation:isolate;overflow:hidden;min-height:66px}
+.cc-mast>div,.cc-mast>span{position:relative;z-index:1}
+.cc-board .cc-mast .cc-skyline{position:absolute;bottom:-1px;left:43%;width:clamp(115px,32%,340px);height:94%;color:#bba078;opacity:.72;pointer-events:none}
+.cc-board .cc-graph .cc-atlas-ink path{vector-effect:none;stroke-linejoin:round;stroke-linecap:round}
+.cc-board .cc-graph .cc-land{fill:#9eb7a1;fill-opacity:.095;stroke:#96ad9b;stroke-opacity:.15;stroke-width:1}
+.cc-board .cc-graph .cc-roof{fill:none;stroke:#a6bba3;stroke-opacity:.2;stroke-width:1}
+.cc-board .cc-graph .cc-park{fill:#a2bba4;fill-opacity:.1;stroke:#93ac98;stroke-opacity:.25;stroke-width:1}
+.cc-map-key .cc-key-patrol{width:15px;height:15px;border-radius:50%;font-size:.6rem;line-height:1;font-weight:800;color:#182b2a}
+.cc-key-patrol[data-precinct="1"]{background:#97d2ae}.cc-key-patrol[data-precinct="2"]{background:#c3c5ff}
+.cc-board .cc-curtain:not([data-open]) button.cc-primary{background:#30564c;color:#fff9e4;border-color:#294f46}
+.cc-board .cc-stop button span{font-size:.64rem}
+.cc-panel-title small,.cc-file-heading small{font-size:.72rem;line-height:1.4;font-weight:650}
+@container(max-width:500px){.cc-board .cc-mast .cc-skyline{left:51%;width:29%;opacity:.45}}

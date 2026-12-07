@@ -125,7 +125,7 @@ test('Thai practice translates setup, briefing and the live cube table',async({b
   await expect(guide.getByRole('heading',{name:'อ่านแผ่นลาย'})).toBeVisible()
   await guide.press('End')
   await expect(guide.getByRole('heading',{name:'ไปให้ถึงตรากลาง'})).toBeVisible()
-  await expect(guide.getByText('ผู้ที่ไปถึงกลางก่อนชนะ ทุกสองรอบเดิน ห้องจะเผยกติกาลับหนึ่งข้อ')).toBeVisible()
+  await expect(guide.getByText('คนแรกที่ถึงชนะ ห้องเปิดกฎลับทุก 2 รอบโต๊ะ')).toBeVisible()
   await briefing.getByRole('button',{name:'เข้าแมตช์',exact:true}).tap()
   const live=table(p)
   await expect(live.getByText('ตากลิ้งของคุณ',{exact:true})).toBeVisible()

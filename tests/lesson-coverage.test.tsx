@@ -46,3 +46,20 @@ test('the two optional episode-style variants render their own visual walkthroug
  expect(renderToStaticMarkup(hold.render(3))).toContain('+1 TOKEN')
  expect(renderToStaticMarkup(duel.render(2))).toMatch(/two|lock|pick|position/i)
 })
+
+test('the Thai lesson covers every frame and rejects stale source text',async()=>{
+ const {lessonKey,thaiLessonFrames}=await import('../src/lesson-localization')
+ function check(key:ReturnType<typeof lessonKey>,lesson:NonNullable<ReturnType<typeof lessonFor>>){
+  const steps=thaiLessonFrames(key,'th',lesson.frames)
+  expect(steps?.length,key).toBe(lesson.frames.length)
+  for(const {title,caption} of steps!){
+   expect(title,key).toMatch(/\p{Script=Thai}/u)
+   expect(caption,key).toMatch(/\p{Script=Thai}/u)
+  }
+  expect(thaiLessonFrames(key,'en',lesson.frames),key).toBeUndefined()
+  expect(thaiLessonFrames(key,'th',lesson.frames.map((frame,i)=>i?frame:{...frame,caption:frame.caption+' Updated.'})),key).toBeUndefined()
+ }
+ for(const game of playable)check(lessonKey(game,false,false),lessonFor(game,variants[game])!)
+ check(lessonKey('auction',true,false),lessonFor('auction',undefined,true)!)
+ check(lessonKey('memoryPoker',false,true),lessonFor('memoryPoker',{label:'Episode duel',rules:'',demo:s=><MemoryDuelLesson step={s}/>})!)
+})

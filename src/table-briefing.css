@@ -271,3 +271,5 @@
 .briefing.briefing-theater .brief-reference p{
  color:#eee3cf;font-size:1rem;line-height:1.65;max-width:64ch;
 }
+.briefing.briefing-theater .brief-original{border-block-start:1px solid #705a4277;margin-block:.5rem}
+.briefing.briefing-theater .brief-original>summary{color:#ddc3a0;font-size:.88rem}
