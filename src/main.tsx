@@ -313,17 +313,17 @@ function App(){
   </div></header>
   <main className={'wrap'+(isLanding?' illustrated-landing':playing?' playing-arena':'')+(!kind&&!sameDevice?' collection-lobby':'')} data-live-arena={liveMatch||undefined} data-board-focus={boardFocus.focused||undefined}>
   {sameDevice?<TableLoadBoundary title="Same-device play"><Suspense fallback={<p role="status">Opening the local table…</p>}><HotSeatPlay onClose={()=>setSameDevice(false)} motionOff={motionOff} feedback={feedback}/></Suspense></TableLoadBoundary>:!kind?<>{seasonLibrary?<section className="season-heading" aria-labelledby="season-title">
-   <div><p className="eyebrow">Season {seasonLibrary.id} · {seasonLibrary.year}{folio}</p><h1 id="season-title">{text(seasonLibrary.title)}</h1></div>
+   <div><p className="eyebrow">{t('Season {number}',{number:seasonLibrary.id})} · {seasonLibrary.year}{folio}</p><h1 id="season-title">{text(seasonLibrary.title)}</h1></div>
    <div className="front-actions"><a className="front-cta chapter-entry-link" href="#room-entry" title={t('Create or join a room')}><FolioMark kind="invite"/><span>{t('Create or join a room')}</span></a>{sameDeviceEntry}</div>
   </section>:<section className={'front-desk'+(selected?' season-desk':'')+(page==='/join'?' invite-desk':'')+(isLanding?' painted-desk':'')}>
    {isLanding&&<LandingPainting/>}
    <div className="front-copy">
-    {selected&&<p className="eyebrow">Season {selected.id} · {selected.year}{folio}</p>}
+    {selected&&<p className="eyebrow">{t('Season {number}',{number:selected.id})} · {selected.year}{folio}</p>}
     {isLanding&&<p className="eyebrow landing-kicker"><LandingMark mark="lantern"/> {t('THE STRATEGY CHAMBERS')}{folio}</p>}
     {!selected&&page==='/join'&&<span className="invite-folio-line" aria-hidden="true">{folio}</span>}
     <h1>{selected?text(selected.title):page==='/join'?t('Join a game'):'Imp Plan'}</h1>
     <p>{selected?numberPlayable(selected.id)+' '+t('playable games'):page==='/join'?t('Enter a nickname and your friend’s room code.'):t('Strategy games inspired by The Devil’s Plan. Play solo or invite friends.')}</p>
-    {page!=='/join'&&<div className="front-actions"><a className="primary front-cta" href="#play"><LandingMark mark="table"/> {t('Browse games')}</a><a className="front-cta" href="#room-entry"><LandingMark mark="door"/> {t('Create or join a room')}</a>{sameDeviceEntry}<a className="front-cta" href="#global-entry"><FolioMark kind="join"/>{gc.label}</a>{isLanding&&<button type="button" className="front-cta opening-replay" onClick={()=>setReplayIntro(value=>value+1)} disabled={motionOff} title={motionOff?t('Play previews'):introUiCopy[locale].replay}><LandingMark mark="book"/>{introUiCopy[locale].replay}</button>}</div>}
+    {page!=='/join'&&<div className="front-actions"><a className="primary front-cta" href="#play"><LandingMark mark="table"/> <span>{t('Browse games')}</span></a><a className="front-cta" href="#room-entry"><LandingMark mark="door"/><span>{t('Create or join a room')}</span></a>{sameDeviceEntry}<a className="front-cta" href="#global-entry"><FolioMark kind="join"/><span>{gc.label}</span></a>{isLanding&&<button type="button" className="front-cta opening-replay" onClick={()=>setReplayIntro(value=>value+1)} disabled={motionOff} title={motionOff?t('Play previews'):introUiCopy[locale].replay}><LandingMark mark="book"/>{introUiCopy[locale].replay}</button>}</div>}
    </div>
    {!isLanding&&roomEntry}
   </section>}

@@ -51,3 +51,63 @@ body .collection-lobby .experience-card .game-card-actions>.game-practice-mark:h
 .bar.playing-bar .top{display:flex;flex-wrap:nowrap;height:auto;min-height:50px;padding-block:5px}.bar.playing-bar .language-picker{margin-inline-start:auto}.bar.playing-bar .alpha-pill{display:none}.bar.playing-bar .language-picker select{min-height:40px;max-width:10rem}
 @media(max-width:1000px){.bar .top{grid-template-columns:auto minmax(0,1fr) auto}.bar .alpha-pill{display:none}}
 @media(max-width:760px){.bar .top{grid-template-columns:minmax(0,1fr) auto;gap:8px}.bar .top>.language-picker{grid-column:2;grid-row:1}.bar .top>.chapter-bookmarks{grid-column:1/-1;grid-row:2}.bar .language-picker select{max-width:8rem}.bar .brand small{letter-spacing:.05em;max-width:20ch}.bar.playing-bar .top{min-height:50px}}
+
+/* On phones the artwork and the action key each have their own space.
+   Keep the control box intact if a localized label wraps onto two lines. */
+@media(max-width:540px){
+ body .collection-lobby.illustrated-landing .painted-desk{
+  --spread-height:218px;
+  grid-template-rows:auto;
+  margin-block:5px 9px;
+ }
+ body .illustrated-landing .painted-desk .front-copy{
+  max-width:none;
+  align-self:start;
+  margin:0;
+  padding:25px clamp(17px,5vw,28px) 0;
+  display:grid;
+  grid-template-rows:auto auto minmax(75px,auto) auto;
+ }
+ body .illustrated-landing .painted-desk .front-copy h1{font-size:clamp(2.5rem,11vw,3.55rem);margin-bottom:7px}
+ body .illustrated-landing .painted-desk .front-copy>p:not(.eyebrow){font-size:clamp(.79rem,2.65vw,.91rem);max-inline-size:min(28ch,82%);margin:0;align-self:start}
+ body .painted-desk .codex-scene .landing-painting img{object-position:70% 32%}
+ body .codex-scene .landing-painting::after{background:linear-gradient(90deg,#221615f9 8%,#211515ed 29%,#241918a1 52%,#2319134d 75%,transparent),linear-gradient(0deg,#211716ce,transparent 52%)}
+ body .illustrated-landing .painted-desk .front-copy>p:not(.eyebrow)::before{display:none}
+ body .illustrated-landing .painted-desk .front-actions{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:6px;
+  margin:17px -3px 0;
+ }
+ body .painted-desk .front-actions .front-cta{
+  min-width:0;
+  max-width:100%;
+  min-height:44px;
+  font-size:.75rem;
+  line-height:1.22;
+  gap:5px;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:6px 10px;
+ }
+ body .painted-desk .front-actions .front-cta>span{min-width:0;overflow-wrap:break-word}
+ body .painted-desk .front-actions .front-cta svg{width:16px;height:16px}
+ body .painted-desk .front-actions .opening-replay{
+  grid-column:1/-1;
+  justify-self:center;
+  padding-inline:9px;
+  color:#e1c094;
+  text-decoration:underline;
+  text-underline-offset:3px;
+ }
+ body .painted-desk .front-actions .opening-replay::before{content:none}
+ body .painted-desk .front-actions .opening-replay:hover:not(:disabled){background:#4e33234f;color:#ffe7ba}
+ .bar.landing-bar .chapter-bookmarks .chapter-bookmark{min-width:0;min-height:40px;font-size:clamp(.65rem,2.75vw,.79rem);line-height:1.23;justify-content:center}
+ .bar.landing-bar .chapter-bookmarks .chapter-bookmark span{min-width:0;overflow-wrap:break-word}
+ .start-here-picks{gap:8px}
+ .start-here-picks>button{min-height:86px;padding:9px;gap:5px}
+ .start-pick-copy{gap:2px}
+ .start-pick-copy strong{font-size:clamp(.88rem,3.6vw,1rem);line-height:1.32;overflow-wrap:break-word}
+ .start-here-picks>button img{object-position:center 45%}
+}

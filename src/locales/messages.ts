@@ -1,11 +1,13 @@
 /** Source-keyed UI copy. Every row has Thai, Korean, Japanese and Simplified Chinese. */
 import {extraMessageRows} from './extra-messages'
 import {gameMessageRows} from './game-messages'
+import {shortLessonMessageRows} from './short-lessons'
 import {unknownAndBriefingMessageRows} from './unknown-and-briefing-messages'
 export const messageRows = [
  ...extraMessageRows,
  ...gameMessageRows,
  ...unknownAndBriefingMessageRows,
+ ...shortLessonMessageRows,
  ['Language','ภาษา','언어','言語','语言'],
  ['Choose language','เลือกภาษา','언어 선택','言語を選ぶ','选择语言'],
  ['Language changes only your screen.','เปลี่ยนภาษาเฉพาะหน้าจอของคุณ','언어는 내 화면에만 적용됩니다.','言語変更は自分の画面だけに反映されます。','语言仅影响你的界面。'],
