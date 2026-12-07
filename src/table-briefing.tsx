@@ -1,6 +1,7 @@
 import {useEffect,useRef,useState,type CSSProperties,type ReactNode} from 'react'
 import {titles,tutorials,type Game} from './engine'
 import type {Seat} from './room'
+import {montageSource} from './montage-ui'
 import {base} from './brand'
 import {hasIllustratedGame,IllustratedGame} from './art'
 import {lessonFor,type Variant} from './lesson-book'
@@ -20,7 +21,7 @@ function Seats({seats}:{seats:Seat[]}){
   </div>
  </div>
 }
-export function TableBriefing({game,seats,caption,close,start,canStartFromLobby=false,variant,mechanic,setupHint,hold=false,motionOff=false}:{game:Game;hold?:boolean;seats:Seat[];caption:string;mechanic?:ReactNode;setupHint?:string;motionOff?:boolean;canStartFromLobby?:boolean;close:()=>void;start?:{enabled:boolean;confirm:()=>void};variant?:Variant}){
+export function TableBriefing({game,seats,caption,close,start,inMatch=false,canStartFromLobby=false,variant,mechanic,setupHint,hold=false,motionOff=false}:{game:Game;hold?:boolean;seats:Seat[];caption:string;mechanic?:ReactNode;setupHint?:string;motionOff?:boolean;inMatch?:boolean;canStartFromLobby?:boolean;close:()=>void;start?:{enabled:boolean;confirm:()=>void};variant?:Variant}){
  const {locale,t,text,gameTitle}=useI18n()
  const dialog=useRef<HTMLDialogElement>(null)
  const [step,setStep]=useState(0)
@@ -54,17 +55,19 @@ export function TableBriefing({game,seats,caption,close,start,canStartFromLobby=
  },[])
  const scene=lesson?lesson.render(step):mechanic??(hasIllustratedGame(game)?<IllustratedGame game={game} className="brief-theater-poster" loading="eager"/>:null)
  const blind=game==='blind'
- const showEntrance=blind&&!skipEntrance
+ const showEntrance=blind&&!skipEntrance&&!inMatch
+ const closeGuide={en:'Back to game',th:'กลับเข้าเกม',ko:'게임으로 돌아가기',ja:'ゲームに戻る',zh:'返回游戏'}[locale]
+ const timedGuide={en:'This guide does not pause the match.',th:'เปิดคู่มือแล้วเกมยังเดินต่อ',ko:'도움말을 열어도 게임은 계속됩니다.',ja:'ルールを開いても対局は止まりません。',zh:'查看规则不会暂停对局。'}[locale]
  function dismissEntrance(){
   setSkipEntrance(true)
   const next=enter.current
   if(next&&!next.disabled)next.focus({preventScroll:true})
   else back.current?.focus({preventScroll:true})
  }
- return <dialog ref={dialog} className="briefing briefing-theater" aria-labelledby="brief-game" data-brief-game={game} data-motion-off={staticScene||undefined} onCancel={e=>{e.preventDefault();close()}}>
+ return <dialog ref={dialog} className="briefing briefing-theater" aria-labelledby="brief-game" aria-describedby={inMatch?'live-guide-note':undefined} data-brief-game={game} data-motion-off={staticScene||undefined} onCancel={e=>{e.preventDefault();close()}}>
   <div className="brief-head">
-   <div><p className="eyebrow">{start?t('TABLE BRIEFING'):t('RULES PREVIEW')} · {text(variant?.label??(game==='sigilDeduction'?'ABSTRACT FAN GAME · PRISON D2':game==='chamberUnlock'?'FAN ADAPTATION · SIDE CHALLENGE':game==='dicePoker'?'ORIGINAL FAN VARIANT · UNAIRED SLOT':game==='sniperHoldem'?'FAN ADAPTATION · PRISON D3':'FAN RULES'))}<FolioTransition scene={{phase:start?'brief':'rules',game,hold}} motionOff={staticScene}/></p><h2 id="brief-game">{gameTitle(game)}</h2></div>
-   <button ref={back} type="button" className="brief-back" onClick={close}><svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true"><path d="M10.5 3 5.5 8l5 5M6 8h8" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round"/></svg>{start?t('Back to setup'):t('Back to lobby')}</button>
+   <div><p className="eyebrow">{start?t('TABLE BRIEFING'):t('RULES PREVIEW')} · {text(variant?.label??(game==='sigilDeduction'?'ABSTRACT FAN GAME · PRISON D2':game==='chamberUnlock'?'FAN ADAPTATION · SIDE CHALLENGE':game==='dicePoker'?'ORIGINAL FAN VARIANT · UNAIRED SLOT':game==='sniperHoldem'?'FAN ADAPTATION · PRISON D3':'FAN RULES'))}<FolioTransition scene={{phase:start?'brief':'rules',game,hold}} motionOff={staticScene}/></p><h2 id="brief-game">{gameTitle(game)}</h2>{inMatch&&<small id="live-guide-note" className="live-guide-note">{timedGuide}</small>}</div>
+   <button ref={back} type="button" className="brief-back" onClick={close}><svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true"><path d="M10.5 3 5.5 8l5 5M6 8h8" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round"/></svg>{inMatch?closeGuide:start?t('Back to setup'):t('Back to lobby')}</button>
   </div>
   <div className="brief-theater-scroll">
    {locale!=='en'&&<div className="brief-localized"><LocalizedGameGuide game={game} englishRules={instruction} variant={hold?'hold':game==='memoryPoker'&&variant?'episode':game==='montage'&&instruction!==tutorials[game]?'practice':undefined} compact/><small>{t('Shared controls and quick rules are translated. Detailed examples and some game-specific text remain in English.')}</small></div>}
@@ -107,10 +110,10 @@ export function TableBriefing({game,seats,caption,close,start,canStartFromLobby=
      </div>
     </div>
    </section>
-   <details className="brief-reference"><summary>{t(locale==='en'?'Full rules':'Full rules in English')}</summary><p lang="en">{instruction}</p>{caption&&<p>{text(caption)}</p>}{setupHint&&<p>{text(setupHint)}</p>}</details>
+   <details className="brief-reference"><summary>{t(locale==='en'?'Full rules':'Full rules in English')}</summary><p lang="en">{instruction}</p>{caption&&<p>{text(caption)}</p>}{setupHint&&<p>{text(setupHint)}</p>}{game==='montage'&&<p><a href={montageSource} target="_blank" rel="noreferrer">Season 1 Episode 9 transcript</a></p>}</details>
    <Seats seats={seats}/>
   </div>
-  <footer><span>{text(start?'Timers start only after you enter.':canStartFromLobby?'Back to lobby to start when you’re ready.':'Only the host can start the match.')}</span>{start&&<button ref={enter} className="primary" type="button" disabled={!start.enabled}
+  {!inMatch&&<footer><span>{text(start?'Timers start only after you enter.':canStartFromLobby?'Back to lobby to start when you’re ready.':'Only the host can start the match.')}</span>{start&&<button ref={enter} className="primary" type="button" disabled={!start.enabled}
    onPointerDown={e=>{
     skipTouchClick.current=false
     enterTap.current=e.pointerType==='touch'&&e.isPrimary?{id:e.pointerId,x:e.clientX,y:e.clientY}:null
@@ -127,7 +130,7 @@ export function TableBriefing({game,seats,caption,close,start,canStartFromLobby=
    }} onClick={e=>{
     if(skipTouchClick.current&&e.detail>0){skipTouchClick.current=false;return}
     start.confirm()
-   }}>{t('Enter match')}</button>}</footer>
+   }}>{t('Enter match')}</button>}</footer>}
  </dialog>
 }
 

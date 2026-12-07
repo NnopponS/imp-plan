@@ -12,7 +12,6 @@ const emblemPaths=[
 ]
 const colors=['#387268','#916034','#7c4c56','#635f91','#32657c']
 const sign=(n:number)=>n>0?'+'+n:n<0?'−'+String(-n):'0'
-const quote=(n:number)=>n+' '+(n===1?'chip':'chips')
 const blankTicket=()=>marketStocks.map(()=>0)
 function Seal({stock}:{stock:number}){
  return <span className="mk-seal" style={{'--mk-seal':colors[stock]} as CSSProperties}><svg aria-hidden="true" viewBox="0 0 24 24"><path d={emblemPaths[stock]}/></svg><b>{marketStocks[stock].code}</b></span>
@@ -33,7 +32,9 @@ function Tape({ticks,title}:{ticks:MarketView['history'];title:string}){
 }
 type Props={view:MarketView;you:string;name:(seat:string)=>string;hostNow:number;receivedAt?:number;active:boolean;preview?:boolean;send:(action:MarketAction)=>void}
 export function MysteryMarketBoard({view:v,you,name,hostNow,receivedAt,active,preview,send}:Props){
- const {text:_actionText}=useActionI18n()
+ const {text:_actionText,t,locale}=useActionI18n()
+ const quote=(n:number)=>locale==='en'&&n===1?'1 chip':t('{count} chips',{count:n})
+ const [editStock,setEditStock]=useState(0)
  const [ticket,setTicket]=useState(blankTicket)
  const [selected,setSelected]=useState(0)
  const stockId=useId()
@@ -58,46 +59,50 @@ export function MysteryMarketBoard({view:v,you,name,hostNow,receivedAt,active,pr
  const handle=(i:number,delta:number)=>setTicket(prev=>prev.map((n,j)=>i===j?Math.max(-Math.min(marketOrderLimit,mine?.holdings[i]??0),Math.min(marketOrderLimit,n+delta)):n))
  return <section className="mk-board" aria-label="Mystery Stock Market table" data-market-phase={v.phase}>
   <header className="mk-mast">
-   <div><p>THE EXCHANGE <span> / S3·06</span></p><h3>{phaseLabel}</h3></div>
-   <div className="mk-clock"><small><LocalizedText source="ROUND"/> {v.round} OF {marketRounds}</small><Ticks round={v.round}/>
+   <div><p>THE EXCHANGE <span> / S3·06</span></p><h3>{_actionText(phaseLabel)}</h3></div>
+   <div className="mk-clock"><small><LocalizedText source="ROUND"/> {v.round} {locale==='en'?'OF':'/'} {marketRounds}</small><Ticks round={v.round}/>
    {!done&&!preview&&<span role="timer" aria-label={seconds+' seconds to '+(review?'next phase':'seal orders')}>{seconds}<small>s</small></span>}</div>
   </header>
-  <div className="mk-signal" aria-label="Public market signal"><span>PUBLIC SIGNAL <strong>{sign(v.indicator)}</strong></span><span>Previous signal <b>{sign(v.previousIndicator)}</b></span><span>{v.round>=marketRuleRound?'All rules public':v.round>=marketFamilyRound?'Rule families public':'Rule families open at round 4'}</span></div>
+  <div className="mk-signal" aria-label="Public market signal"><span>{t('Public signal')} <strong>{sign(v.indicator)}</strong></span><span>{t('Previous signal')} <b>{sign(v.previousIndicator)}</b></span><span>{_actionText(v.round>=marketRuleRound?'All rules public':v.round>=marketFamilyRound?'Rule families public':'Rule families open at round 4')}</span></div>
   <div className="mk-work">
    <section className="mk-quotes" aria-label={review?'Public clearing ledger':'Market quotes'}>
-    <header className="mk-title-row"><h4>{done?'Closing quotes':review?'Clearing ledger':'Listed stocks'}</h4><small>{review?'Open → close':'Price in chips'}</small></header>
+    <header className="mk-title-row"><h4>{_actionText(done?'Closing quotes':review?'Clearing ledger':'Listed stocks')}</h4><small>{_actionText(review?'Open → close':'Price in chips')}</small></header>
+    {writable&&<p className="mk-order-hint">{t('Choose a stock, then set its order.')}</p>}
     <ul className="mk-stock-list" role="list">
     {marketStocks.map((s,i)=>{
      const quotes=[10,...v.history.map(t=>t.close[i])]
      const disclosure=v.disclosures[i]
      const quantity=mine?.holdings[i]??0
      const delta=display?display.close[i]-display.open[i]:0
-     return <li className="mk-stock" key={s.code}>
-      <div className="mk-listed"><Seal stock={i}/><div><strong>{s.name}</strong><small>{disclosure.rule?marketRules[disclosure.rule].title:disclosure.family?marketFamilies[disclosure.family]:'Rule sealed'}</small></div></div>
+     const rule=disclosure.rule?marketRules[disclosure.rule].title:disclosure.family?marketFamilies[disclosure.family]:null
+     const identity=<><Seal stock={i}/><span className="mk-name"><strong>{s.name}</strong>{rule&&<small>{rule}</small>}</span></>
+     return <li className="mk-stock" key={s.code} data-editing={writable&&editStock===i||undefined}>
+      {writable?<button type="button" className="mk-listed mk-pick" aria-pressed={editStock===i} aria-label={t('Edit order for {stock}',{stock:s.name})} onClick={()=>setEditStock(i)}>{identity}</button>:<div className="mk-listed">{identity}</div>}
       <div className="mk-quote"><TapeLine values={quotes}/><strong data-stock-price={s.code}>{review&&display?<><small>{display.open[i]} → </small>{v.prices[i]}</>:v.prices[i]}</strong>
        {review&&display?<small title="Aggregate net buys minus sells">Net {sign(display.net[i])}</small>:display?<small className="mk-price-delta" data-down={delta<0||undefined}>{sign(delta)}</small>:null}</div>
       {mine&&<div className="mk-trade">
-       <small data-holding={s.code}>{quantity} owned</small>
+       <small data-holding={s.code}>{t('{count} owned',{count:quantity})}</small>
        {done?null:review?<strong data-filled={s.code}>{order[i]?sign(order[i])+' filled':'No fill'}</strong>:
        mine.orders!==null?<strong>{order[i]?sign(order[i])+' sealed':'—'}</strong>:
+       (!writable||editStock!==i)?<output className="mk-inactive-order" aria-label={s.code+' draft shares'}>{order[i]?t('Order')+' '+sign(order[i]):'—'}</output>:
        <div className="mk-stepper" role="group" aria-label={s.name+' order'}>
-        <button type="button" aria-label={'Sell one '+s.code} title="Decrease order by one" disabled={!writable||ticket[i]<=-Math.min(marketOrderLimit,quantity)} onClick={()=>handle(i,-1)}>−</button>
+        <button type="button" aria-label={t('Sell one {code}',{code:s.code})} title="Decrease order by one" disabled={!writable||ticket[i]<=-Math.min(marketOrderLimit,quantity)} onClick={()=>handle(i,-1)}>−</button>
         <output aria-label={s.code+' draft shares'}>{sign(ticket[i])}</output>
-        <button type="button" aria-label={'Buy one '+s.code} title="Increase order by one" disabled={!writable||ticket[i]>=marketOrderLimit} onClick={()=>handle(i,1)}>+</button>
+        <button type="button" aria-label={t('Buy one {code}',{code:s.code})} title="Increase order by one" disabled={!writable||ticket[i]>=marketOrderLimit} onClick={()=>handle(i,1)}>+</button>
        </div>}
       </div>}
      </li>
     })}</ul>
    </section>
    <aside className="mk-wallet" aria-label={done?'Final standings area':'Your private portfolio'}>
-    <header className="mk-title-row"><h4>{done?'Final standings':'Private portfolio'}</h4><small>{done?'NET WORTH':'ONLY YOU'}</small></header>
-    {mine&&<dl className="mk-stats"><div><dt><LocalizedText source="Cash"/></dt><dd>{mine.cash}</dd></div><div><dt>{done?'Final value':'Market value'}</dt><dd>{mine.worth}</dd></div></dl>}
+    <header className="mk-title-row"><h4>{_actionText(done?'Final standings':'Private portfolio')}</h4><small>{done?'NET WORTH':t('Only you')}</small></header>
+    {mine&&<dl className="mk-stats"><div><dt><LocalizedText source="Cash"/></dt><dd>{mine.cash}</dd></div><div><dt>{_actionText(done?'Final value':'Market value')}</dt><dd>{mine.worth}</dd></div></dl>}
     {done&&v.results&&<ol className="mk-standings" role="list" aria-label={_actionText("Final standings")}>{v.results.map(r=><li key={r.seat}><b>#{r.rank}</b><span>{name(r.seat)}{r.seat===you?' (you)':''}</span><strong>{quote(r.worth)}</strong></li>)}</ol>}
-    {!done&&<p className="mk-status" role="status">{preview?'Read-only sample exchange.':!active?'Connection paused. The room clock is still running.':review?(mine?.orders===null?'No ticket was sealed. Nothing traded.':'Tickets settled at opening prices. Closing quotes now value your holdings.'):
-     !mine?'Watching the exchange.':mine.orders!==null?'Ticket sealed. Waiting for the market to clear.':seconds===0?'The order window has ended.':'Draft a ticket with + and −, then seal it once.'}</p>}
+    {!done&&<p className="mk-status" role="status">{_actionText(preview?'Read-only sample exchange.':!active?'Connection paused. The room clock is still running.':review?(mine?.orders===null?'No ticket was sealed. Nothing traded.':'Tickets settled at opening prices. Closing quotes now value your holdings.'):
+     !mine?'Watching the exchange.':mine.orders!==null?'Ticket sealed. Waiting for the market to clear.':seconds===0?'The order window has ended.':'Review your quantities, then seal the ticket.')}</p>}
     {writable&&mine&&<div className="mk-ticket">
-     <div><span>Cash after fills</span><strong aria-live="polite">{cash===null?'Over budget':quote(cash)}</strong></div>
-     <button type="button" className="mk-primary" disabled={cash===null} onClick={()=>send({kind:'lock',orders:[...ticket]})}>{draftChanged?'Seal ticket':'Seal no trade'}</button>
+     <div><span>{t('Cash after fills')}</span><strong aria-live="polite">{cash===null?t('Over budget'):quote(cash)}</strong></div>
+     <button type="button" className="mk-primary" disabled={cash===null} onClick={()=>send({kind:'lock',orders:[...ticket]})}>{_actionText(draftChanged?'Seal ticket':'Seal no trade')}</button>
      {draftChanged&&<button type="button" onClick={()=>setTicket(blankTicket())}><LocalizedText source="Clear draft"/></button>}
      <small>Sales fund buys. Tickets stay private. When the market clears, other seats see only aggregate flow.</small>
     </div>}
@@ -111,7 +116,7 @@ export function MysteryMarketBoard({view:v,you,name,hostNow,receivedAt,active,pr
    </aside>
   </div>
   <div className="mk-reference">
-   <details><summary>Market tape <small>Sample + {v.history.length} live {v.history.length===1?'round':'rounds'}</small></summary>
+   <details><summary>{t('Market tape')} <small>Sample + {v.history.length} live {v.history.length===1?'round':'rounds'}</small></summary>
     <p>The sample uses the same pricing rules; live prices reset to 10. Each cell shows closing price and signed net buys minus sells. The lower number is not the price move.</p>
     {v.history.length>0&&<Tape ticks={v.history} title="Live market tape"/>}<Tape ticks={v.sample} title="Three-step sample tape"/>
    </details>

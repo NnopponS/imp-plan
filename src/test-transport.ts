@@ -25,7 +25,7 @@ export class TestPeer extends Signals {
   this.ws.addEventListener('message',({data})=>{
    const m=JSON.parse(data)
    if(m.kind==='registered'){this.emit('open',peer);return}
-   if(m.kind==='missing'||m.kind==='duplicate'){this.emit('error',Object.assign(new Error('Test peer unavailable'),{type:m.kind==='missing'?'peer-unavailable':'unavailable-id'}));return}
+   if(m.kind==='missing'||m.kind==='duplicate'){this.emit('error',Object.assign(new Error(m.kind==='missing'?'Could not connect to peer '+m.peer:'Test peer unavailable'),{type:m.kind==='missing'?'peer-unavailable':'unavailable-id'}));return}
    if(m.kind==='dial'){
     const c=new TestConnection(this,m.from,m.key)
     this.peers.set(m.key,c);this.emit('connection',c)

@@ -343,3 +343,19 @@
  .cube-cross-section{grid-template-columns:minmax(100px,1fr) minmax(0,1fr);gap:8px}
  .puzzle-instrument .cube-layer{width:min(100%,7rem);margin:0}
 }
+
+/* Counting is the task; marking cells is optional scratch work. */
+.puzzle-instrument[data-instrument=rectangles] .puzzle-cue{display:grid;gap:.18rem}
+.puzzle-instrument[data-instrument=rectangles] .puzzle-cue strong{font-size:1rem;line-height:1.45;color:#fff0d0}
+.puzzle-instrument[data-instrument=rectangles] .puzzle-cue span{font-size:.875rem;line-height:1.42;color:#e7d4b3}
+.puzzle-instrument[data-instrument=rectangles] .puzzle-lock label{font-size:.8125rem}
+.puzzle-instrument[data-instrument=rectangles] .puzzle-lock input{background:#fff7e8;color:#322b21}
+.puzzle-instrument[data-instrument=rectangles] .puzzle-clear[hidden]{display:none}
+.room[data-playing] .match .puzzle-instrument[data-instrument=rectangles] .puzzle-lock button{min-height:44px;font-size:.87rem}
+@media(max-width:680px){
+ .puzzle-instrument[data-instrument=rectangles] .puzzle-titleplate{flex-wrap:wrap;gap:.35rem .65rem;padding:.45rem .5rem}
+ .puzzle-instrument[data-instrument=rectangles] .puzzle-titleplate .puzzle-target,.puzzle-instrument[data-instrument=rectangles] .puzzle-phase{font-size:.75rem}
+ .puzzle-instrument[data-instrument=rectangles] .puzzle-titlemark .puzzle-imprint{display:none}
+ .puzzle-instrument[data-instrument=rectangles] .puzzle-lock:has(label){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .puzzle-instrument[data-instrument=rectangles] .puzzle-lock .puzzle-clear{grid-column:1/-1;justify-self:start}
+}

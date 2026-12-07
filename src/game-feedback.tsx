@@ -197,7 +197,7 @@ export function useGameFeedback(state:GameFeedbackState){
  return {prefs,toggleSound,toggleMotion,playConfirmed}
 }
 
-export function GameFeedbackControls({feedback}:{feedback:ReturnType<typeof useGameFeedback>}){
+export function GameFeedbackControls({feedback,tableOptions,boardPreview}:{feedback:ReturnType<typeof useGameFeedback>;tableOptions?:()=>void;boardPreview?:()=>void}){
  const {locale,text:_actionText}=useActionI18n()
  const {prefs,toggleSound,toggleMotion}=feedback
  const menu=useRef<HTMLDetailsElement>(null)
@@ -252,6 +252,12 @@ export function GameFeedbackControls({feedback}:{feedback:ReturnType<typeof useG
    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 3-.4 2.3-1.8.9-2-.9-1.4 1.7 1.1 2-.5 2-2.2 1v2.1l2.2.8.6 1.9-1.2 2 1.5 1.6 2.1-.9 1.7.8.5 2h2.1l.6-2 1.9-.8 2 .9 1.4-1.6-1.1-2 .6-1.9 2.1-.8V12l-2.1-1-.6-2 1.1-2-1.4-1.7-2.1.9-1.7-.9-.5-2.3z"/><circle cx="11.25" cy="12.6" r="3.3"/></svg>
   </summary>
   <div id="game-settings-panel" className="settings-popover" ref={panel} role="group" aria-label={_actionText("Sound, motion and display")}>
+   {tableOptions&&<button type="button" className="feedback-control" onClick={()=>{if(menu.current)menu.current.open=false;tableOptions()}}>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><path d="M9 5v4m6 1v4m-4 1v4"/></svg><span><LocalizedText source="Table settings"/></span>
+   </button>}
+   {boardPreview&&<button type="button" className="feedback-control" onClick={()=>{if(menu.current)menu.current.open=false;boardPreview()}}>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h16m-8-8v16"/></svg><span><LocalizedText source="Board preview"/></span>
+   </button>}
    <div className="settings-language"><LanguagePicker/></div>
    <button type="button" className="feedback-control" aria-label={_actionText("Sound")} aria-pressed={prefs.sound} onClick={toggleSound}>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/>{prefs.sound?<path d="M16 8a6 6 0 0 1 0 8m2-10a9 9 0 0 1 0 12"/>:<path d="M16 10l5 5m0-5-5 5"/>}</svg>

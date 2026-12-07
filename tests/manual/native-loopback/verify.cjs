@@ -58,8 +58,8 @@ async function main() {
   stage = 'opening two isolated browsers';
   browser = await chromium.launch({args:['--disable-dev-shm-usage','--allow-loopback-in-peer-connection',
     '--disable-features=WebRtcHideLocalIpsWithMdns']});
-  const hc = await browser.newContext({viewport:{width:1440,height:900}, permissions:['clipboard-read','clipboard-write']});
-  const gc = await browser.newContext({viewport:{width:320,height:710}, isMobile:true, hasTouch:true});
+  const hc = await browser.newContext({reducedMotion:'reduce',viewport:{width:1440,height:900}, permissions:['clipboard-read','clipboard-write']});
+  const gc = await browser.newContext({reducedMotion:'reduce',viewport:{width:320,height:710}, isMobile:true, hasTouch:true});
   const errors = [];
   for (const ctx of [hc,gc]) {
     // Instrument the native constructor only; signaling, data and all its methods stay native.
@@ -79,12 +79,18 @@ async function main() {
   const button = (p, name) => p.getByRole('button', {name,exact:true});
   const board = p => p.getByRole('region', {name:'Wall Go territory board'});
   const activeTable = p => p.getByRole('region', {name:'Current table'});
-  const global = process.argv.includes('--global');
+  const listed = process.argv.includes('--listed');
+  const global = listed || process.argv.includes('--global');
   if(global) {
   stage = 'matching two opt-in strangers through native loopback WebRTC';
   await host.goto(base); await useStun(host, stunUrl);
-  await host.getByLabel('Nickname').fill('Copper Finch'); await button(host,'Find players').click();
-  await expect(host.getByText(/You’re hosting/)).toBeVisible();
+  await host.getByLabel('Nickname').fill('Copper Finch');
+  if(listed){
+    await button(host,'Create party').click(); await button(host,'Make room public').click();
+    await button(host,'List this room?').click(); await expect(host.getByText('Public · Waiting for players',{exact:true})).toBeVisible();
+  }else{
+    await button(host,'Find players').click(); await expect(host.getByText(/You’re hosting/)).toBeVisible({timeout:15000});
+  }
   await guest.goto(base); await useStun(guest, stunUrl);
   await guest.getByLabel('Nickname').fill('Amber Fox'); await button(guest,'Find players').tap();
   } else {
@@ -102,6 +108,19 @@ async function main() {
   for (const p of [host,guest]) await expect.poll(() => connected(p)).toBe(true);
   assert.ok(bindings > 0);
   console.log('PASS: native peer, ICE and DTLS connected on both clients using a loopback STUN binding.');
+  if(listed){
+    stage='checking playable published room, live rules, and same-seat resume';
+    const grid=p=>p.getByLabel('Blind Gomoku board',{exact:true});
+    await button(guest,'Ready up').tap(); await button(host,'Start match').click(); await button(host,'Enter match').click();
+    await button(grid(host),'Row 8, column 8, open').click();
+    await expect(button(grid(guest),'Row 8, column 8, veiled')).toBeVisible({timeout:12000});
+    await button(guest,'How to play').tap(); await expect(guest.getByRole('dialog')).toBeVisible();
+    await button(guest,'Back to game').tap();
+    await guest.reload();await useStun(guest,stunUrl);await button(guest,'Resume global table').tap();
+    await button(grid(guest),'Row 8, column 9, open').tap();
+    await expect(button(grid(host),'Row 8, column 9, veiled')).toBeVisible();
+    assert.equal(errors.length,0);console.log('PASS: published private room, live guest rules, same-seat resume and two replicated moves. Same machine only.');return;
+  }
   stage = 'checking guest game selection and preview';
   async function pick(title) {
     await button(host,'Change game').click();
@@ -123,7 +142,7 @@ async function main() {
   await button(guest,'Back to lobby').tap();
   console.log('PASS: selected gallery card and matching guest rules on separate clients.');
   stage = 'checking native Wall Go turn replication';
-  await pick('Wall Go'); await host.getByRole('radiogroup',{name:'Seconds per turn',exact:true}).getByRole('radio',{name:'45 seconds',exact:true}).press('Enter');
+  await pick('Wall Go'); await button(host,'Audio and display settings').click(); await host.locator('#game-settings-panel').getByRole('button',{name:'Table settings',exact:true}).click(); await host.getByRole('radiogroup',{name:'Seconds per turn',exact:true}).getByRole('radio',{name:'45 seconds',exact:true}).press('Enter');
   await button(guest,'Ready up').tap(); await button(host,'Start match').click();
   await button(host,'Enter match').click();
   await board(host).getByRole('button',{name:/^B2\b/}).click();

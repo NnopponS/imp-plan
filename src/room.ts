@@ -426,6 +426,7 @@ export class Host{
   this.settings.capacity=seatCapacity(this.settings,this.solo)
   this.seats=[{id:this.owner,name,ready:true,bot:false,online:true,token:'',connection:'host',appearance:this.assignAppearance(appearance),supportsRematch:true}]
  }
+ acceptsNewSeat(){return !this.solo&&!this.game&&!this.countIn&&!this.settings.locked&&this.seats.length<seatCapacity(this.settings,this.solo)}
  join(connection:string,raw:string,token?:string,appearance?:number,supportsRematch=true){
   const name=nickname(raw)
   if(!name||this.seats.some(s=>s.connection===connection))return null
@@ -438,7 +439,7 @@ export class Host{
    s.connection=connection;s.online=true;s.token=id();s.supportsRematch=supportsRematch;this.rev++
    return {id:s.id,token:s.token,old}
   }
-  if(this.solo||this.game||this.countIn||this.settings.locked||this.seats.length>=seatCapacity(this.settings,this.solo))return null
+  if(!this.acceptsNewSeat())return null
   const seat={id:id(),name,ready:false,bot:false,online:true,token:id(),connection,appearance:this.assignAppearance(appearance),supportsRematch}
   this.seats.push(seat);this.rev++
   return {id:seat.id,token:seat.token,old:''}

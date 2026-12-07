@@ -2,14 +2,15 @@ import type {Peer as PeerType,DataConnection} from 'peerjs'
 import type {TestPeer} from './test-transport'
 type Endpoint=PeerType|TestPeer
 type Channel=DataConnection|ReturnType<TestPeer['connect']>
-import {Host,decode,id,roomCode,validCode,validPublicRoom,seatCapacity,rematchVersion,type Snapshot,type Command} from './room'
+import {Host,decode,id,roomCode,validCode,validPublicRoom,rematchVersion,type Snapshot,type Command} from './room'
 import {forgetGlobalGuest,readGlobalGuest,validRoomId,writeGlobalGuest,type GlobalGuest} from './global-resume'
 import {appearancePreset,legacyAppearance,wardrobeVersion} from './wardrobe-look'
 export type ConnectOptions={iceServers?:RTCIceServer[],appearance?:number;publicRoom?:boolean}
 type JoinStage='signaling'|'peer'|'snapshot'
-export type SessionState={phase:'connecting'|'online'|'offline',snapshot:Snapshot|null,error:string,joinStage?:JoinStage,receivedAt?:number,holdRejection?:string;publicResumeEnded?:boolean}
+export type PublicListing='private'|'opening'|'listed'|'paused'|'unavailable'
+export type SessionState={publicListing?:PublicListing;phase:'connecting'|'online'|'offline',snapshot:Snapshot|null,error:string,joinStage?:JoinStage,receivedAt?:number,holdRejection?:string;publicResumeEnded?:boolean}
 type Listener=(s:SessionState)=>void
-export type Session={send:(c:Command,expectedMatch?:string)=>string|false;close:()=>void}
+export type Session={setPublicListing?:(enabled:boolean)=>Promise<boolean>;send:(c:Command,expectedMatch?:string)=>string|false;close:()=>void}
 const namespace='imp-plan-v5-'
 const capability='room-capabilities'
 const capabilityWait=400
@@ -24,7 +25,10 @@ let openPeer=async(options:ConnectOptions,code?:string):Promise<Endpoint>=>{
  const mock=import.meta.env.VITE_TEST_SIGNAL==='mock'
  const {Peer}=await import('peerjs')
  const opts={debug:0,config:{iceServers:options.iceServers??(local?[]:defaultIce)},...(local?{host:'127.0.0.1',port:Number(import.meta.env.VITE_TEST_SIGNAL_PORT??9001),path:'/peer',secure:false}:{})}
- const peer:Endpoint=mock?new (await import('./test-transport')).TestPeer(code?namespace+code:undefined):code?new Peer(namespace+code,opts):new Peer(opts)
+ // A random ephemeral ID avoids the anonymous PeerJS /id HTTP round-trip
+ // (some browsers permit signaling WebSockets but reject this cross-origin fetch).
+ const peerId=namespace+(code??'visitor-'+id())
+ const peer:Endpoint=mock?new (await import('./test-transport')).TestPeer(peerId):new Peer(peerId,opts)
  return new Promise((resolve,reject)=>{
   const timer=setTimeout(()=>fail(new Error('Signaling timed out.')),8000)
   const cleanup=()=>{clearTimeout(timer);peer.off('error',fail);peer.off('open',ready)}
@@ -48,7 +52,7 @@ export function practice(listener:Listener,appearance?:number):Session{
  update()
  return {send:c=>{const request=id();update(h.command('host',request,h.rev,c)??'');return request},close:()=>clearInterval(timer)}
 }
-export async function hostRoom(name:string,listener:Listener,options:ConnectOptions):Promise<Session&{code:string}>{
+export async function hostRoom(name:string,listener:Listener,options:ConnectOptions,reserved?:Endpoint):Promise<Session&{code:string}>{
  listener(initial)
  let peer:Endpoint|undefined,code=''
  for(let i=0;i<3;i++){
@@ -61,7 +65,11 @@ export async function hostRoom(name:string,listener:Listener,options:ConnectOpti
  const h=new Host(name,()=>Math.floor(performance.timeOrigin+performance.now()),false,options.appearance)
  const clients=new Map<string,{c:Channel,authorized:boolean,seq:number,seen:number,window:number,count:number,extendedWardrobe:boolean}>()
  let holdRejection:string|undefined
- const ownUpdate=(error='')=>listener({phase:'online',snapshot:h.snapshot('host'),error,receivedAt:performance.now(),holdRejection})
+ let closing=false
+ const ownUpdate=(error='')=>{if(!closing)listener({phase:'online',snapshot:h.snapshot('host'),error,receivedAt:performance.now(),holdRejection,publicListing:listing.state()})}
+ const joinable=()=>h.acceptsNewSeat()
+ const listing=publicListingController(options,code,options.publicRoom?code:null,reserved,joinable,(endpoint)=>listenForGuests(endpoint,true),()=>ownUpdate())
+
  const sendState=(key:string)=>{
   const info=clients.get(key)
   if(!info?.authorized)return
@@ -74,18 +82,19 @@ export async function hostRoom(name:string,listener:Listener,options:ConnectOpti
   else{send(info.c,{type:'closed',reason:'The host removed this seat.'});setTimeout(()=>info.c.close(),200)}
  }
  const update=(error='')=>{
+  listing.refresh()
   ownUpdate(error)
   for(const key of clients.keys())sendState(key)
   h.takeTimeHoldUpdates()
  }
  service.on('error',()=>ownUpdate('Signaling reported an error. New joins may be unavailable.'))
  service.on('disconnected',()=>{if(!service.destroyed)try{service.reconnect()}catch{/* already reconnecting */}})
- service.on('connection',c=>{
+ function listenForGuests(endpoint:Endpoint,publicEndpoint:boolean){endpoint.on('connection',c=>{
   if(clients.size>=32){c.on('open',()=>c.close());return}
   const key=id(),now=performance.now(),info={c,authorized:false,seq:0,seen:now,window:now,count:0,extendedWardrobe:false}
   clients.set(key,info)
   // The existing capability stays valid for v1 guests; only v2 guests acknowledge wardrobe.
-  c.on('open',()=>send(c,{type:capability,appearance:1,wardrobe:wardrobeVersion,rematch:rematchVersion,...(options.publicRoom?{epoch:h.epoch}:{})}))
+  c.on('open',()=>send(c,{type:capability,appearance:1,wardrobe:wardrobeVersion,rematch:rematchVersion,...(publicEndpoint?{epoch:h.epoch}:{})}))
   const drop=()=>{
    if(!clients.delete(key))return
    const before=h.rev;h.disconnect(key);if(h.rev!==before)update()
@@ -100,7 +109,7 @@ export async function hostRoom(name:string,listener:Listener,options:ConnectOpti
    info.seen=now
    if(m.type==='hello'){
     if(info.authorized)return
-    const result=h.join(key,m.name,m.token,m.appearance,m.rematch===rematchVersion)
+    const result=(!publicEndpoint||m.token||listing.admits())?h.join(key,m.name,m.token,m.appearance,m.rematch===rematchVersion):null
     if(!result){send(c,{type:'closed',reason:'Room is locked, full, playing, or this seat cannot be resumed.'});setTimeout(()=>c.close(),250);return}
     info.authorized=true
     info.extendedWardrobe=m.wardrobe===wardrobeVersion
@@ -129,7 +138,8 @@ export async function hostRoom(name:string,listener:Listener,options:ConnectOpti
     sendState(key)
    }else update()
   })
- })
+ })}
+ listenForGuests(service,!!options.publicRoom)
  const timer=setInterval(()=>{
   for(const [k,v] of clients)if(performance.now()-v.seen>(v.authorized?30000:8000)){
    clients.delete(k);h.disconnect(k);v.c.close();update()
@@ -141,7 +151,7 @@ export async function hostRoom(name:string,listener:Listener,options:ConnectOpti
   }
  },200)
  update()
- return {code,send:(c,expectedMatch)=>{
+ return {code,setPublicListing:listing.set,send:(c,expectedMatch)=>{
   if(expectedMatch!==undefined&&expectedMatch!==h.match)return false
   const request=id(),before=h.rev,error=h.command('host',request,h.rev,c)??''
   if(c.kind==='time-hold'){
@@ -152,9 +162,9 @@ export async function hostRoom(name:string,listener:Listener,options:ConnectOpti
   else update(error)
   return request
  },close:()=>{
-  clearInterval(timer)
+  closing=true;clearInterval(timer)
   for(const v of clients.values())send(v.c,{type:'closed',reason:'The host ended this room.'})
-  setTimeout(()=>service.destroy(),100)
+  listing.close();setTimeout(()=>service.destroy(),100)
  }}
 }
 export function joinRoom(code:string,name:string,listener:Listener,options:ConnectOptions,resume?:GlobalGuest):Session{
@@ -249,7 +259,7 @@ export function joinRoom(code:string,name:string,listener:Listener,options:Conne
       else try{sessionStorage.setItem(sessionKey(code,options),JSON.stringify({name,token}))}catch{/* storage unavailable */}
      }
      if(m.type==='snapshot'&&accepted&&m.state&&typeof m.state.match==='string'){
-      if(options.publicRoom&&(!validPublicRoom(m.state)||m.state.epoch!==publicEpoch)){endPublicResume();terminal=true;finish();return}
+      if(options.publicRoom&&(!validPublicRoom(m.state)||m.state.epoch!==publicEpoch)){error='The host sent an incompatible room state.';if(resume)endPublicResume();terminal=true;finish();return}
       const state=m.state as Snapshot
       if(!Array.isArray(state.seats)||!state.seats.every(s=>s&&typeof s==='object'&&!Array.isArray(s)))return
       const seats=state.seats.map(({appearance,...seat})=>{
@@ -310,7 +320,8 @@ function current(signal:AbortSignal){if(signal.aborted)throw cancelled()}
 function offer(endpoint:Endpoint,signal:AbortSignal,read:()=>Promise<string|null>){
  let count=0
  endpoint.on('connection',channel=>{
-  if(signal.aborted||count>=12){channel.on('open',()=>channel.close());return}
+  if(signal.aborted)return
+  if(count>=12){channel.on('open',()=>channel.close());return}
   count++
   let done=false
   const stop=()=>{if(done)return;done=true;clearTimeout(expiry);count--}
@@ -319,54 +330,147 @@ function offer(endpoint:Endpoint,signal:AbortSignal,read:()=>Promise<string|null
   channel.on('open',()=>{void read().then(room=>{if(!done&&!signal.aborted)send(channel,{v:1,room})})})
  })
 }
-async function findOffer(slot:number,options:ConnectOptions,signal:AbortSignal):Promise<string|null>{
- const peer=await openPeer(options)
- try{
-  current(signal)
-  return await new Promise<string|null>(resolve=>{
-   let done=false
-   const end=(code:string|null)=>{if(done)return;done=true;clearTimeout(timer);signal.removeEventListener('abort',abort);resolve(code)}
-   const abort=()=>{end(null)}
-   const timer=setTimeout(()=>end(null),8500)
-   signal.addEventListener('abort',abort,{once:true})
-   peer.on('error',()=>end(null))
-   try{
-    const c=peer.connect(namespace+beaconId(slot),{reliable:true,serialization:'raw'})
-    c.on('data',(raw:unknown)=>{
-     if(typeof raw!=='string'||raw.length>64)return end(null)
-     try{const m=JSON.parse(raw);end(m?.v===1&&typeof m.room==='string'&&validCode(m.room)?m.room:null)}catch{end(null)}
-    })
-    c.on('error',()=>end(null));c.on('close',()=>end(null))
-   }catch{end(null)}
-  })
- }finally{peer.destroy()}
-}
-export async function globalTable(name:string,listener:Listener,options:ConnectOptions,signal:AbortSignal):Promise<Session&{code:string}>{
- options={...options,publicRoom:true}
- // Try the same slots in order so strangers arriving independently meet.
- const started=performance.now()
- for(let slot=0;slot<publicSlots&&performance.now()-started<25000;slot++){
-  current(signal)
-  let beacon:Endpoint
-  try{beacon=await openPeer(options,beaconId(slot))}
-  catch(e){
-   current(signal)
-   if(peerErrorType(e)!=='unavailable-id')throw e
-   const code=await findOffer(slot,options,signal)
-   current(signal)
-   if(code)return {...joinRoom(code,name,listener,options),code}
-   continue
+// Share one short-lived discovery peer for a scan instead of registering a new
+// signaling connection per slot. Missing IDs are empty; a direct link timing
+// out is not evidence that there are no players.
+async function findOffer(peer:Endpoint,slot:number,signal:AbortSignal):Promise<string|null>{
+ current(signal)
+ return new Promise((resolve,reject)=>{
+  let done=false,channel:Channel|undefined
+  const end=(code:string|null,error?:Error)=>{
+   if(done)return;done=true;clearTimeout(timer);signal.removeEventListener('abort',abort)
+   peer.off('error',fail);channel?.close();if(error)reject(error);else resolve(code)
   }
-  let snapshot:Snapshot|null=null,joinCode:string|null=null
-  let ready!:()=>void;const opening=new Promise<void>(resolve=>{ready=resolve})
+  const abort=()=>end(null,cancelled())
+  const target=namespace+beaconId(slot)
+  const fail=(err:unknown)=>{
+   if(peerErrorType(err)!=='peer-unavailable'){end(null,new Error('global-unreachable'));return}
+   // PeerJS 1.5.x reports a missing ID on the peer, not on its data channel.
+   // With several probes in flight, only complete the addressed probe.
+   if(err instanceof Error&&err.message.endsWith(' '+target))end(null)
+  }
+  const timer=setTimeout(()=>end(null,new Error('global-unreachable')),7500)
+  signal.addEventListener('abort',abort,{once:true});peer.on('error',fail)
+  try{
+   channel=peer.connect(target,{reliable:true,serialization:'raw'})
+   channel.on('data',(raw:unknown)=>{
+    if(typeof raw!=='string'||raw.length>64)return end(null)
+    try{const m=JSON.parse(raw);end(m?.v===1&&typeof m.room==='string'&&validCode(m.room)?m.room:null)}catch{end(null)}
+   })
+   channel.on('error',()=>end(null,new Error('global-unreachable')));channel.on('close',()=>end(null))
+  }catch{end(null,new Error('global-unreachable'))}
+ })
+}
+
+/** A published private party gets a second random endpoint. Discovery never
+ * reveals the invitation code. Once admitted a public guest can resume through
+ * that endpoint even after the host unlists; new seats cannot. */
+function publicListingController(options:ConnectOptions,privateCode:string,initialCode:string|null,reserved:Endpoint|undefined,
+ joinable:()=>boolean,accept:(endpoint:Endpoint)=>void,changed:()=>void){
+ let wanted=!!reserved,closed=false,generation=0,alias:Endpoint|undefined,code=initialCode
+ let active:Endpoint|undefined,opening:Promise<boolean>|undefined,failed=false
+ const life=new AbortController()
+ const admits=()=>wanted&&!closed&&joinable()
+ const state=():PublicListing=>!wanted?'private':failed?'unavailable':!joinable()?'paused':active?'listed':'opening'
+ const bind=(beacon:Endpoint)=>{
+  active=beacon
+  offer(beacon,life.signal,async()=>active===beacon&&admits()?code:null)
+  const lost=()=>{if(active===beacon&&!closed){active=undefined;failed=true;beacon.destroy();changed()}}
+  beacon.on('disconnected',lost);beacon.on('error',(e:unknown)=>{if(signalErrors.has(peerErrorType(e)))lost()})
+ }
+ if(reserved)bind(reserved)
+ const suspend=()=>{if(!active&&!opening)return;++generation;const old=active;active=undefined;opening=undefined;old?.destroy()}
+ const setup=async(turn:number)=>{
+  const current=()=>turn===generation&&admits()
+  try{
+   if(!code){
+    for(let attempt=0;attempt<3;attempt++){
+     const nextCode=roomCode();if(nextCode===privateCode)continue;let next:Endpoint
+     try{next=await openPeer(options,'global-room-'+nextCode)}
+     catch(e){if(peerErrorType(e)==='unavailable-id'&&attempt<2)continue;throw e}
+     if(!current()){next.destroy();return false}
+     alias=next;code=nextCode;accept(next)
+     next.on('disconnected',()=>{if(!closed&&!next.destroyed)try{next.reconnect()}catch{/* already reconnecting */}})
+     next.on('error',(e:unknown)=>{if(!closed&&signalErrors.has(peerErrorType(e))){suspend();failed=true;changed()}})
+     break
+    }
+   }
+   for(let slot=0;slot<publicSlots&&current();slot++){
+    let beacon:Endpoint
+    try{beacon=await openPeer(options,beaconId(slot))}
+    catch(e){if(peerErrorType(e)==='unavailable-id')continue;throw e}
+    if(!current()){beacon.destroy();return false}
+    bind(beacon);return true
+   }
+  }catch{/* Unable to advertise. The original private room remains playable. */}
+  if(current())failed=true
+  return false
+ }
+ const begin=()=>{
+  if(closed||!wanted)return Promise.resolve(false)
+  if(!joinable()){suspend();return Promise.resolve(true)}
+  if(active)return Promise.resolve(true)
+  if(opening)return opening
+  if(failed)return Promise.resolve(false)
+  const turn=++generation
+  opening=setup(turn).finally(()=>{if(generation===turn){opening=undefined;changed()}})
+  return opening
+ }
+ return {admits:()=>!!active&&!failed&&admits(),state,refresh:()=>{if(wanted)void begin()},
+  set:(enabled:boolean)=>{if(closed)return Promise.resolve(false);wanted=enabled;failed=false
+   if(!enabled){suspend();changed();return Promise.resolve(true)}
+   const result=begin();changed();return result
+  },close:()=>{closed=true;wanted=false;life.abort();suspend();if(alias)setTimeout(()=>alias?.destroy(),100)}
+ }
+}
+
+export async function globalTable(name:string,listener:Listener,options:ConnectOptions,signal:AbortSignal,mode:{joinOnly?:boolean}={}):Promise<Session&{code:string}>{
+ options={...options,publicRoom:true}
+ // A public room may be in a later slot after an earlier host leaves/starts.
+ // Never reserve the first empty slot before inspecting existing advertisements.
+ const finder=await openPeer(options)
+ try{
+  const join=(code:string)=>({...joinRoom(code,name,listener,options),code})
+  // PeerServer can take five seconds to report an unused ID. Probe concurrently
+  // under one signaling registration so eight empty slots don't cost 40 seconds.
+  const scan=new AbortController(),cancelScan=()=>scan.abort()
+  signal.addEventListener('abort',cancelScan,{once:true})
   try{
    current(signal)
-   offer(beacon,signal,async()=>{await opening;return snapshot&&!snapshot.settings.locked&&!snapshot.game&&!snapshot.countIn&&snapshot.seats.length<seatCapacity(snapshot.settings)?joinCode:null})
-   const session=await hostRoom(name,state=>{snapshot=state.snapshot;listener(state)},options)
-   if(signal.aborted){session.close();throw cancelled()}
-   joinCode=session.code
-   return {...session,close:()=>{joinCode=null;beacon.destroy();session.close()}}
-  }catch(error){beacon.destroy();throw error}finally{ready()}
- }
- throw new Error('global-full')
+   const code=await Promise.any(Array.from({length:publicSlots},(_,slot)=>findOffer(finder,slot,scan.signal).then(code=>{
+    if(!code)throw new Error('empty-slot');return code
+   })))
+   current(signal);return join(code)
+  }catch(e){
+   current(signal)
+   if(!(e instanceof AggregateError)||e.errors.some(reason=>!(reason instanceof Error)||reason.message!=='empty-slot'))throw new Error('global-unreachable')
+  }finally{signal.removeEventListener('abort',cancelScan);scan.abort()}
+  if(mode.joinOnly)throw new Error('global-full')
+  // Two visitors may find an empty directory together: the loser of a slot
+  // reservation probes its winner instead of silently forking a second party.
+  for(let slot=0;slot<publicSlots;slot++){
+   current(signal)
+   let beacon:Endpoint
+   try{beacon=await openPeer(options,beaconId(slot))}
+   catch(e){
+    current(signal);if(peerErrorType(e)!=='unavailable-id')throw e
+    const code=await findOffer(finder,slot,signal);current(signal);if(code)return join(code)
+    continue
+   }
+   // Install the offer listener immediately, before reserving the room ID,
+   // so a concurrently arriving visitor can wait for this host to be ready.
+   let ready!:(code:string|null)=>void
+   const opening=new Promise<string|null>(resolve=>{ready=resolve})
+   const boot=new AbortController();offer(beacon,boot.signal,()=>opening)
+   try{
+    current(signal)
+    const host=await hostRoom(name,listener,options,beacon)
+    if(signal.aborted){host.close();throw cancelled()}
+    ready(host.code)
+    return host
+   }catch(error){ready(null);beacon.destroy();throw error}
+   finally{void opening.then(()=>boot.abort())}
+  }
+  throw new Error('global-full')
+ }finally{finder.destroy()}
 }

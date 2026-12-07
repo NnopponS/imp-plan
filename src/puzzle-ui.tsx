@@ -1,4 +1,4 @@
-import {LocalizedText} from './i18n'
+import {LocalizedText,useI18n} from './i18n'
 import {CubeView} from './cube-view'
 import {useEffect,useState,type CSSProperties} from 'react'
 import {hexCells,hexLines,isPuzzle,puzzleRounds} from './puzzles'
@@ -77,6 +77,7 @@ function InstrumentMark({kind}:{kind:keyof typeof instrumentNames}){
 }
 
 export function PuzzleBoard({snap,active,submit,name}:{snap:Snapshot,active:boolean,submit:(i:number)=>void,name:(s:string)=>string}){
+ const {text,t}=useI18n()
  const g=snap.game!, p=g.puzzle!
  const rounds=isPuzzle(g.game)?puzzleRounds(g.game):0
  const cubes=g.game==='cubes',hex=g.game==='hex',exile=g.game==='exile',study=p.stage==='study',locked=g.mine!==null
@@ -104,17 +105,17 @@ export function PuzzleBoard({snap,active,submit,name}:{snap:Snapshot,active:bool
     {hex&&!study&&<span className="hex-peg-rail" aria-hidden="true">
      {[0,1,2].map(i=><i key={i} data-occupied={i<picked.length}/>)}
     </span>}
-    <p className="puzzle-cue" role="status">{cue}</p>
+    <p className="puzzle-cue" role="status">{kind==='rectangles'&&p.target!==null&&!locked&&!g.done?<><strong>{t('How many rectangles add up to {target}?',{target:p.target})}</strong><span>{text(cue)}</span></>:text(cue)}</p>
     {!study&&<form className="puzzle-lock" onSubmit={e=>{e.preventDefault();if(enabled&&valid)submit(hex?line:Number(answer))}}>
-     {!hex&&<label>{cubes?'Cube count':'Rectangle count'}<input type="text" inputMode="numeric" pattern="[0-9]+" maxLength={3} value={answer} onChange={e=>setAnswer(e.target.value)} disabled={!enabled}/></label>}
+     {!hex&&<label>{text(cubes?'Cube count':'Rectangle count')}<input type="text" inputMode="numeric" pattern="[0-9]+" maxLength={3} value={answer} onChange={e=>setAnswer(e.target.value)} disabled={!enabled}/></label>}
      <button type="submit" className="primary" disabled={!enabled||!valid}><LocalizedText source="Lock answer"/></button>
-     {!cubes&&<button type="button" disabled={!enabled||!picked.length} onClick={()=>pick([])}><LocalizedText source="Clear"/> {hex?'selection':'highlights'}</button>}
+     {!cubes&&<button type="button" className="puzzle-clear" hidden={!hex&&!cubes&&!exile&&!picked.length} disabled={!enabled||!picked.length} onClick={()=>pick([])}>{hex?<><LocalizedText source="Clear"/> selection</>:t('Clear highlights')}</button>}
     </form>}
    </div>
  const titleplate=<header className="puzzle-titleplate">
-   <div className="puzzle-titlemark"><InstrumentMark kind={kind}/><div><p className="puzzle-imprint">{study?'Study phase':g.done?'Final record':hex?'Recall phase':'Counting table'}</p><h3>{title}</h3></div></div>
-   {!g.done&&!study&&!cubes&&<div className="puzzle-target"><span>Target sum</span><strong>{p.target}</strong></div>}
-   <div className="puzzle-phase"><span>{unit} {g.round} / {rounds}</span><span role="timer" aria-label="Time remaining" data-urgent={seconds<=5&&!g.done}>{g.done?'Finished':clock}</span></div>
+   <div className="puzzle-titlemark"><InstrumentMark kind={kind}/><div><p className="puzzle-imprint">{study?'Study phase':g.done?'Final record':hex?'Recall phase':'Counting table'}</p><h3>{text(title)}</h3></div></div>
+   {!g.done&&!study&&!cubes&&<div className="puzzle-target"><span>{t('Target sum')}</span><strong>{p.target}</strong></div>}
+   <div className="puzzle-phase"><span>{text(unit)} {g.round} / {rounds}</span><span role="timer" aria-label="Time remaining" data-urgent={seconds<=5&&!g.done}>{g.done?'Finished':clock}</span></div>
   </header>
  const visual=<div className="puzzle-visual">
    {cubes?<CubeView heights={p.values} side={p.cols}/>:
@@ -132,9 +133,9 @@ export function PuzzleBoard({snap,active,submit,name}:{snap:Snapshot,active:bool
    {exile&&answerPanel}{visual}{!exile&&answerPanel}
   </div>}</>}
   <ul className="puzzle-record" role="list" aria-label="Score record">{g.seats.map((s,i)=><li key={s}>
-   <span>{name(s)}</span><strong>{g.scores[i]} correct</strong>
+   <span>{name(s)}</span><strong>{t('{count} correct',{count:g.scores[i]})}</strong>
    {g.done&&<span className="puzzle-score-pips" aria-hidden="true">{Array.from({length:rounds},(_,pip)=><i key={pip} data-correct={pip<g.scores[i]}/>)}</span>}
-   {g.last&&<small>{g.last[i]?'Previous answer correct':'Previous round: no point'}</small>}
+   {g.last&&<small>{text(g.last[i]?'Previous answer correct':'Previous round: no point')}</small>}
   </li>)}</ul>
  </section>
 }

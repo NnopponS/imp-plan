@@ -1,3 +1,4 @@
+import {openTableSettings} from '../lobby-controls'
 import {startMatch} from './start-match'
 import {expect,test} from '@playwright/test'
 import {solveFence} from '../../src/fence'
@@ -69,6 +70,7 @@ test('Loop Fence explains the native clock and never calls a timed-out solo loop
  await page.clock.install()
  await page.goto('./season/3/')
  await page.getByRole('button',{name:'Practice Loop Fence Puzzle',exact:true}).click()
+ await openTableSettings(page)
  const settings=page.locator('details.match-limit')
  await expect(settings.locator('summary')).toContainText('No additional limit')
  await settings.locator('summary').click()

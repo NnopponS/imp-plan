@@ -28,7 +28,14 @@ export async function chooseGame(page:Page,game:Game){
  await expect(selectedGame(page,game)).toBeVisible()
 }
 
+export async function openTableSettings(page:Page){
+ const details=page.locator('.room-table-options')
+ await expect(details.locator('> summary')).toBeVisible()
+ if(await details.getAttribute('open')===null)await details.locator('> summary').click()
+}
+
 export async function chooseSetting(page:Page,name:string,value:string){
+ await openTableSettings(page)
  const radio=settingChoice(page,name,value)
  await expect(radio).toBeEnabled()
  await radio.press('Enter')

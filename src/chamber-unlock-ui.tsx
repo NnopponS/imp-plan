@@ -1,4 +1,4 @@
-import {LocalizedText} from './i18n'
+import {LocalizedText,useI18n} from './i18n'
 import {useEffect,useRef,useState} from 'react'
 import {chamberCanFit,chamberFootprint,chamberPieces,chamberRules,type ChamberAction,type ChamberView} from './chamber-unlock'
 import {ChamberDial,ChamberFragment,ChamberPlate,ChamberToken,chamberMotifs} from './chamber-unlock-art'
@@ -84,6 +84,7 @@ function Lock({mine,enabled,submit}:{mine:Mine;enabled:boolean;submit:Props['sub
  </div>
 }
 export function ChamberUnlockBoard({view:v,name,active,preview=false,hostNow,receivedAt,submit,openBlind}:Props){
+ const {text,t,gameTitle}=useI18n()
  const mine=v.mine,phase=mine?.phase??'closed'
  const seconds=useCountdown(mine?.deadline??null,hostNow,receivedAt,active&&!preview)
  const enabled=active&&!preview&&seconds>0
@@ -92,19 +93,19 @@ export function ChamberUnlockBoard({view:v,name,active,preview=false,hostNow,rec
  useEffect(()=>{if(last.current!==phase&&!preview){heading.current?.focus();last.current=phase}},[phase,preview])
  const heads=['Fit the fragments','Read the tokens','Try the lock','Chamber result']
  return <section className="unlock-table" aria-label="Secret Chamber Unlock table" data-unlock-phase={phase}>
-  <header className="unlock-mast"><div><p>Season 1 · Side challenge · Fan adaptation</p><h2>Piece / Secret Chamber Unlock</h2></div>
+  <header className="unlock-mast"><div><p>Season 1 · Side challenge · Fan adaptation</p><h2>{gameTitle('chamberUnlock')}</h2></div>
    {mine?.deadline!==null&&mine?.deadline!==undefined&&active&&!preview&&<span className="unlock-clock" data-urgent={seconds<=30||undefined} role="timer" aria-label="Chamber time remaining">{time(seconds)}</span>}</header>
-  <ol className="unlock-progress" aria-label="Puzzle stages">{['Assemble','Clues','Lock','Result'].map((x,i)=><li key={x} aria-current={i===activeStage?'step':undefined}><span>{chamberMotifs[i]}</span>{x}</li>)}</ol>
-  {mine&&<><h3 ref={heading} tabIndex={-1}>{heads[activeStage]}</h3>
+  <ol className="unlock-progress" aria-label="Puzzle stages">{['Assemble','Clues','Lock','Result'].map((x,i)=><li key={x} aria-current={i===activeStage?'step':undefined}><span>{chamberMotifs[i]}</span>{text(x)}</li>)}</ol>
+  {mine&&<><h3 ref={heading} tabIndex={-1}>{text(heads[activeStage])}</h3>
    {phase==='assemble'?<Assembly v={v} mine={mine} enabled={enabled} preview={preview} submit={submit}/>:
     phase==='clues'?<ChamberPlate><strong className="unlock-token-head">Four tokens revealed</strong><p>Read the tokens from I to IV. Each gives one digit. Keep a zero if it comes first.</p>
      <ol className="unlock-clues unlock-clues-wide" aria-label="Number clue tokens">{mine.clues?.map((c,i)=><ChamberToken clue={c} index={i} key={i}/>)}</ol>
      <button type="button" className="unlock-primary" disabled={!enabled} onClick={()=>submit({kind:'read'})}><LocalizedText source="Continue to lock"/></button></ChamberPlate>:
     phase==='lock'?<Lock mine={mine} enabled={enabled} submit={submit}/>:
-    <ChamberPlate><ChamberDial open={phase==='opened'}/><strong className="unlock-token-head">{phase==='opened'?'Chamber opened':'The safe remains sealed'}</strong>
-     <p>{phase==='opened'?(mine.adjustedMs===null?'':(mine.adjustedMs/1000).toFixed(1)+' s including penalties.')
-      :mine.reason==='attempts'?'All five attempts were used.':'The chamber clock ran out.'}</p>
-     {!v.done&&<p>Waiting for the other independent trays to finish.</p>}
+    <ChamberPlate><ChamberDial open={phase==='opened'}/><strong className="unlock-token-head">{text(phase==='opened'?'Chamber opened':'The safe remains sealed')}</strong>
+     <p>{phase==='opened'?(mine.adjustedMs===null?'':t('{seconds} s including penalties.',{seconds:(mine.adjustedMs/1000).toFixed(1)}))
+      :text(mine.reason==='attempts'?'All five attempts were used.':'The chamber clock ran out.')}</p>
+     {!v.done&&<p>{t('Waiting for the other independent trays to finish.')}</p>}
      {phase==='opened'&&openBlind&&<><button type="button" className="unlock-primary" disabled={!active||preview} onClick={openBlind}>Enter Blind Gomoku practice</button>
       <small className="unlock-caption">Optional separate game. No Pieces or stakes.</small></>}
     </ChamberPlate>}

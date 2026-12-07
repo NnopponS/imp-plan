@@ -1,0 +1,39 @@
+.room .room-controls .match-help{
+ display:inline-flex;align-items:center;gap:.32rem;min-height:40px;
+ padding:.35rem .55rem;border:1px solid #ad884b;background:#3c2c1f;color:#fff1c9;
+ font-size:.82rem;font-weight:650;line-height:1.15;white-space:normal
+}
+.match-help svg{width:1rem;height:1rem;flex:none}
+.room .room-controls .match-help:is(:hover,:focus-visible){background:#604226;color:#fff8e6}
+.room .room-controls .match-help:focus-visible{outline:2px solid #ffe0a7;outline-offset:2px}
+.room[data-guest-lobby] .party-pick-actions{display:flex}
+.room[data-guest-lobby] .party-pick-actions button{min-height:44px;flex-direction:row;padding-inline:.8rem}
+.room[data-guest-lobby] .party-main-actions > button{min-height:44px}
+@media(max-width:560px){
+ .room[data-playing] .room-leave{min-width:40px;min-height:40px;padding:0;display:grid;place-items:center}
+ .room[data-playing] .room-leave span{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+ .room[data-playing][data-layout=chamber] .room-leave .chamber-glyph{margin:0}
+ .room[data-playing] .room-leave svg{width:19px;height:19px}
+ .room[data-playing] .room-controls .match-help{max-inline-size:6.2rem}
+ .room[data-playing] .match-help svg{display:none}
+}
+.room-table-options{min-width:0;margin-block:.6rem}
+.room-table-options>summary{display:flex;align-items:center;gap:.38rem;min-height:44px;width:fit-content;cursor:pointer;color:#fff0c4;font-size:.91rem;font-weight:650}
+.room-table-options>summary::after{content:"+";margin-inline-start:.35em;color:#dfbd83}
+.room-table-options[open]>summary::after{content:"−"}
+.room-table-options>summary svg{width:1rem;height:1rem;flex:none}
+.room[data-party-lobby] .room-grid>.room-table-options{grid-area:party-settings}
+.room-table-options .party-setting-title{display:none}
+.room-listing{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem .85rem;margin-block:.45rem .85rem;color:#f1d7a4}
+.room-listing .listing-toggle{display:inline-flex;align-items:center;gap:.4rem;min-height:44px}
+.room-listing svg{width:1rem;height:1rem;flex:none}
+.room-listing .listing-confirm{flex-basis:100%;padding:.65rem .8rem;background:#282018;border:1px solid #9b7d54}
+.room-listing .listing-confirm button{margin-inline-end:.5rem;margin-block:.25rem;min-height:44px}
+.room-listing .listing-confirm p{margin:.15rem 0 .35rem;line-height:1.45;color:#fff0cd}
+.live-guide-note{display:block;margin-top:.24rem;color:#eacda5;font-size:.78rem;line-height:1.4}
+@media(max-width:370px){
+ .room[data-playing]>.section-head .room-controls{gap:.22rem}
+ .room .room-controls .match-help{padding-inline:.42rem}
+}
+.invite .room-listing{margin:0}
+.invite .listing-confirm{min-width:min(100%,16rem)}

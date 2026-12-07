@@ -1,3 +1,4 @@
+import {openTableSettings} from '../lobby-controls'
 import {expect,test} from '@playwright/test'
 
 test('party instruments expose the host selection to a read-only phone guest',async({browser,baseURL})=>{
@@ -13,6 +14,7 @@ test('party instruments expose the host selection to a read-only phone guest',as
   await guest.getByLabel('Nickname').fill('Example Guest')
   await guest.getByRole('button',{name:'Join party'}).tap()
   await expect(guest.getByRole('button',{name:'Ready up'})).toBeVisible()
+  await openTableSettings(host)
   const settings=host.getByRole('region',{name:'Table settings'})
   await expect(settings).toBeVisible()
   await expect(settings.getByRole('combobox')).toHaveCount(0)
@@ -25,6 +27,7 @@ test('party instruments expose the host selection to a read-only phone guest',as
   await sizes.getByRole('radio',{name:'7 × 7',exact:true}).focus()
   await host.keyboard.press('ArrowLeft')
   await expect(sizes.getByRole('radio',{name:'5 × 5',exact:true})).toBeChecked()
+  await openTableSettings(guest)
   const guestSize=guest.getByRole('radiogroup',{name:'Square size'}).getByRole('radio',{name:'5 × 5',exact:true})
   await expect(guestSize).toBeChecked()
   await expect(guestSize).toBeDisabled()
@@ -60,6 +63,7 @@ test('320px practice uses the game shelf and graphical controls without a native
   page.setDefaultTimeout(7000)
   await page.goto('./season/2/')
   await page.getByRole('button',{name:'Practice Knight’s Tour',exact:true}).tap()
+  await openTableSettings(page)
   const settings=page.getByRole('region',{name:'Table settings'})
   await expect(settings.getByRole('combobox')).toHaveCount(0)
   const options=settings.getByRole('radiogroup',{name:'Board size'})

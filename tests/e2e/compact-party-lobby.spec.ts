@@ -1,3 +1,4 @@
+import {openTableSettings} from '../lobby-controls'
 import {expect,test,type Locator,type Page} from '@playwright/test'
 
 const table=(page:Page)=>page.getByRole('region',{name:'Current table'})
@@ -41,7 +42,8 @@ test('mobile Wall Go lobby makes the whole host and guest readiness journey clea
    await testInfo.attach(name+'-390',{path,contentType:'image/png'})
    expect((await table(page).locator('.party-cover').boundingBox())!.height).toBeLessThanOrEqual(126)
    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(390)
-   await tapTarget(table(page).getByRole('button',{name:'Board preview',exact:true}))
+   if(name==='host')await tapTarget(table(page).getByRole('button',{name:'Board preview',exact:true}))
+   else await expect(table(page).getByRole('button',{name:'Board preview',exact:true})).toHaveCount(0)
    await tapTarget(table(page).getByRole('button',{name:'How to play',exact:true}))
   }
   for(const [width,height] of [[320,640],[640,768]]){
@@ -63,11 +65,11 @@ test('mobile Wall Go lobby makes the whole host and guest readiness journey clea
   await expect(actions(host).getByRole('status')).toHaveText('Waiting for 1 player to ready up.')
   await expect(actions(host)).toHaveAccessibleDescription('Waiting for 1 player to ready up.')
 
-  const preview=button(guest,'Board preview')
+  const preview=button(host,'Board preview')
   await preview.tap()
-  const sample=guest.getByRole('dialog',{name:'Wall Go',exact:true})
+  const sample=host.getByRole('dialog',{name:'Wall Go',exact:true})
   await expect(sample.locator('[data-real-table-preview="wallGo"] [inert]')).toHaveCount(1)
-  await guest.keyboard.press('Escape')
+  await host.keyboard.press('Escape')
   await expect(sample).toHaveCount(0)
   await expect(preview).toBeFocused()
   const tutorial=button(guest,'How to play')
@@ -142,6 +144,7 @@ test('Thai Word Tower setup has clean panel surfaces and separate touch targets'
  await expect(page.getByRole('dialog')).toBeVisible()
  await page.keyboard.press('Escape')
  await expect(preview).toBeFocused()
+ await openTableSettings(page)
  const settings=room.locator('.table-instruments')
  await settings.locator('summary').click()
  await expect(settings.locator('details[open]')).toHaveCount(1)

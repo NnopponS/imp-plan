@@ -113,7 +113,7 @@ test('two connected browser contexts keep dossiers and orders private and finish
   for(let round=1;round<=8;round++){
    await phase(host,'trade')
    await phase(guest,'trade')
-   if(round===1)await act(guest,'Buy one B').tap()
+   if(round===1){await act(guest,'Edit order for Brassworks').tap();await act(guest,'Buy one B').tap()}
    await act(guest,round===1?'Seal ticket':'Seal no trade').tap()
    await expect(table(guest).locator('.mk-status')).toContainText('Ticket sealed.')
    await expect(table(host).locator('.mk-status')).not.toContainText('Ticket sealed.')

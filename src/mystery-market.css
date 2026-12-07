@@ -110,3 +110,56 @@
  .mk-seal{flex-basis:23px;grid-template-columns:1fr;padding:.12rem}.mk-seal svg{display:none}
  .mk-spark{min-height:0;height:12px}.mk-quote{grid-template-columns:1fr}.mk-quote strong{font-size:.94rem;order:-1}
 }
+
+/* Quote + quantity are different decisions. Keep the price fixed and only
+   expose the editor for the selected stock, never five competing steppers. */
+.mk-board .mk-quotes{container-type:inline-size}
+.mk-board .mk-stock{
+ grid-template-columns:minmax(0,1fr) minmax(3rem,.43fr) minmax(7.75rem,.7fr);
+ gap:.45rem;
+}
+.mk-board .mk-listed .mk-name{display:grid;gap:.12rem}
+.mk-board .mk-listed strong{font-size:.94rem;line-height:1.25}
+.mk-board .mk-stock .mk-listed small,.mk-board .mk-stock .mk-trade small,.mk-board .mk-quote>small{
+ font-size:.77rem;line-height:1.3;color:#47534b
+}
+.room .match .mk-board .mk-pick:not(.primary):not(.cell),.mk-board .mk-pick{
+ justify-content:start;width:100%;border:1px solid transparent;border-radius:4px;
+ padding:.32rem .22rem;color:#273c35;background:transparent;text-align:start;box-shadow:none;
+}
+.room .match .mk-board .mk-pick[aria-pressed=true]:not(.primary):not(.cell),.mk-board .mk-pick[aria-pressed=true]{
+ background:#e1e9d9;border-color:#758b75;
+}
+.room .match .mk-board .mk-pick:hover:not(.primary):not(.cell){background:#e7eadc}
+.mk-board .mk-title-row h4{font-size:1.13rem}
+.mk-board .mk-stock[data-editing]{background:#ebefdf}
+.mk-board .mk-quote strong{font-size:1.15rem}
+.mk-board .mk-order-hint{margin:0;padding:.45rem .66rem;color:#374b41;font-size:.875rem;line-height:1.45}
+.mk-board .mk-inactive-order{font-size:.85rem;font-weight:750;color:#305546}
+.mk-board .mk-stepper{display:grid;grid-template-columns:44px minmax(2.2ch,auto) 44px;align-items:center;gap:.25rem}
+.mk-board .mk-stepper output{width:auto;font-size:.93rem}
+.room .match .mk-board .mk-stepper button:not(.primary):not(.cell){
+ width:44px;min-width:44px;min-height:44px;padding:0;color:#19382f;background:#fff9eb;border:1px solid #8c8061;
+}
+.room .match .mk-board .mk-primary:not(.primary):not(.cell){background:#234f44;color:#fff8df;border-color:#173a30}
+.mk-board .mk-clock>small,.mk-board .mk-mast p{color:#f0dbaf;font-size:.75rem}
+.mk-board .mk-status,.mk-board .mk-rulebook dd,.mk-board .mk-reference p{color:#394b40;font-size:.9375rem;line-height:1.5}
+.mk-board .mk-rulebook dt,.mk-board .mk-reference summary{font-size:1rem}
+.mk-board .mk-rulebook dt small{display:block;font-size:.78rem}
+.mk-board .mk-rulebook div{padding:.4rem 0}
+@container (max-width:540px){
+ .mk-board .mk-stock{
+  grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name price" "trade trade";
+  gap:.08rem .5rem;min-height:0;padding:.3rem .55rem;
+ }
+ .mk-board .mk-listed{grid-area:name}
+ .mk-board .mk-quote{grid-area:price;grid-template-columns:minmax(1.25rem,3rem) auto;gap:.1rem .38rem}
+ .mk-board .mk-quote strong{order:0;font-size:1.13rem}
+ .mk-board .mk-spark{height:18px}
+ .mk-board .mk-trade{
+  grid-area:trade;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.24rem .6rem;padding-inline:.26rem;
+ }
+ .mk-board .mk-trade:has(.mk-stepper){padding-block:.25rem}
+ .mk-board .mk-seal{flex-basis:24px;grid-template-columns:1fr}
+ .mk-board .mk-seal svg{display:none}
+}

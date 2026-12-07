@@ -85,8 +85,8 @@ export function PartyMechanicPreview({game,variant,motionOff}:{game:Game;variant
  const illustration=variant==='hold'?<TimingStill/>:variant==='episode'?<MemoryDuelStill/>:game==='mancala'?<MancalaStill/>:undefined
  return <GameRulePreview game={game} motionOff={motionOff} illustration={illustration}/>
 }
-type PartyTableProps={game:Game;settings:Settings;practice?:boolean;variant?:Variant;canChoose:boolean;online:boolean;motionOff?:boolean;error:string;choose:(game:Game)=>void;preview:()=>void}
-export function PartyTable({game,settings,practice,variant,canChoose,online,motionOff,error,choose,preview}:PartyTableProps){
+type PartyTableProps={game:Game;settings:Settings;practice?:boolean;variant?:Variant;canChoose:boolean;online:boolean;motionOff?:boolean;error:string;guestSample?:boolean;closeGuestSample?:()=>void;choose:(game:Game)=>void;preview:()=>void}
+export function PartyTable({game,settings,practice,variant,canChoose,online,motionOff,error,guestSample,closeGuestSample,choose,preview}:PartyTableProps){
  const {text:_actionText,t,gameTitle}=useActionI18n()
  const text=_actionText
  const row=forGame.get(game)
@@ -108,13 +108,13 @@ export function PartyTable({game,settings,practice,variant,canChoose,online,moti
    {!practice&&<p className="party-game-meta">{text(variant==='hold'?'Hold & release':variant==='episode'?'Episode-style duel':row?.genre??'')}<span aria-hidden="true"> · </span>{people}</p>}
   </div>
   <div className="party-pick-actions" role="group" aria-label={_actionText("Game tools")}>
-   <button type="button" aria-haspopup="dialog" ref={tableTrigger} onClick={()=>setSample(true)}><CardMark kind="inspect"/><span><LocalizedText source="Board preview"/></span></button>
+   {(canChoose||practice)&&<button type="button" aria-haspopup="dialog" ref={tableTrigger} onClick={()=>setSample(true)}><CardMark kind="inspect"/><span><LocalizedText source="Board preview"/></span></button>}
    <button type="button" aria-haspopup="dialog" onClick={e=>{e.currentTarget.focus({preventScroll:true});preview()}}><CardMark kind="rules"/><span><LocalizedText source="How to play"/></span></button>
    {canChoose&&<button type="button" className="party-choose" aria-haspopup="dialog" ref={trigger} disabled={!online} onClick={()=>setOpen(true)}><PartyGlyph kind="cards"/><span><LocalizedText source="Change game"/></span></button>}
   </div>
-  {sample&&<GameDetailsDialog compact game={game} settings={settings} party={!practice} motionOff={motionOff} source={row?.sources[0]} context={row&&<GameVenue entry={row}/>}
+  {(sample||guestSample)&&<GameDetailsDialog compact game={game} settings={settings} party={!practice} motionOff={motionOff} source={row?.sources[0]} context={row&&<GameVenue entry={row}/>}
    illustration={variant==='hold'?<TimingStill/>:variant==='episode'?<MemoryDuelStill/>:undefined}
-   close={()=>setSample(false)} restore={()=>tableTrigger.current?.focus({preventScroll:true})}/>}
+   close={()=>guestSample?closeGuestSample?.():setSample(false)} restore={()=>{if(!guestSample)tableTrigger.current?.focus({preventScroll:true})}}/>}
   {open&&canChoose&&online&&<PartyPicker selected={game} settings={settings} party={!practice} motionOff={motionOff} error={error} choose={choose} close={()=>setOpen(false)} restore={()=>trigger.current?.focus({preventScroll:true})}/>}
  </section>
 }

@@ -1,5 +1,5 @@
 import {test,expect,type Page} from '@playwright/test'
-import {chooseGame,selectedGame,tableSwitch} from '../lobby-controls'
+import {openTableSettings,chooseGame,selectedGame,tableSwitch} from '../lobby-controls'
 import {acceptRematch,startMatch} from './start-match'
 
 const table=(page:Page)=>page.getByRole('region',{name:'Memory Poker table'})
@@ -29,11 +29,13 @@ test('two players play four hands, keep locks and assistance private, then revie
   await host.getByLabel('Nickname').fill('Ari')
   await host.getByRole('button',{name:'Create party'}).click()
   await chooseGame(host,'memoryPoker')
+  await openTableSettings(host)
   await tableSwitch(host,'Allow one-card peek (−1 point)').click()
   const code=(await host.getByTestId('room-code').textContent())!
   await guest.goto(baseURL!+'#/join?room='+code)
   await guest.getByLabel('Nickname').fill('Bee')
   await guest.getByRole('button',{name:'Join party'}).click()
+  await openTableSettings(guest)
   await expect(tableSwitch(guest,'Allow one-card peek (−1 point)')).toBeChecked()
   await guest.getByRole('button',{name:'Ready up'}).click()
   await startMatch(host)
@@ -113,6 +115,7 @@ test('unnamed mobile solo entry stays offline, starts with no bots and records a
   await page.getByRole('button',{name:'Practice Memory Poker',exact:true}).tap()
   await expect(page.getByRole('heading',{name:'Practice lobby'})).toBeVisible()
   await expect(selectedGame(page,'memoryPoker')).toBeVisible()
+  await openTableSettings(page)
   await expect(tableSwitch(page,'Allow one-card peek (−1 point)')).not.toBeChecked()
   await expect(page.getByRole('button',{name:'Add bot'})).toBeDisabled()
   await startMatch(page)

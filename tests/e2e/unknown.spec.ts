@@ -1,5 +1,5 @@
 import {expect,test,type Page} from '@playwright/test'
-import {chooseGame} from '../lobby-controls'
+import {openTableSettings,chooseGame} from '../lobby-controls'
 import {startMatch} from './start-match'
 
 const table=(p:Page)=>p.locator('.room[data-playing]:not([inert]) [data-unknown-table]')
@@ -116,6 +116,7 @@ test('Thai practice translates setup, briefing and the live cube table',async({b
   const p=await context.newPage()
   await p.clock.install()
   await p.goto(baseURL!+'th/?practice=unknown')
+  await openTableSettings(p)
   await expect(p.getByRole('radiogroup',{name:'วินาทีต่อตา'})).toBeVisible()
   await expect(p.locator('.roster').getByText('บอต 1',{exact:true})).toBeVisible()
   await p.getByRole('button',{name:'เริ่มแมตช์',exact:true}).tap()

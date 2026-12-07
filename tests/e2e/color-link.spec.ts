@@ -1,6 +1,6 @@
 import {expect,test,type Page} from '@playwright/test'
 import {acceptRematch,startMatch} from './start-match'
-import {chooseGame,chooseSetting,settingChoice} from '../lobby-controls'
+import {openTableSettings,chooseGame,chooseSetting,settingChoice} from '../lobby-controls'
 
 const board=(page:Page)=>page.getByRole('region',{name:'Color Link board'})
 const cell=(page:Page,name:string)=>board(page).getByRole('button',{name:new RegExp('^'+name+'\\b')})
@@ -24,6 +24,7 @@ test('Color Link private duel hides drafts, races on six pairs and completes a r
   await chooseGame(host,'colorLink')
   await expect(host.getByRole('button',{name:'Increase seat limit'})).toBeDisabled()
   await expect(host.getByRole('group',{name:'Table format'})).toHaveCount(0)
+  await openTableSettings(host)
   await expect(settingChoice(host,'Seconds to place or respond','45')).toBeChecked()
   await chooseSetting(host,'Seconds to place or respond','60')
   await guest.goto(baseURL!+'#/join?room='+code,{waitUntil:'domcontentloaded'})

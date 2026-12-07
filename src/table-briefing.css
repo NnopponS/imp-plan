@@ -238,3 +238,36 @@
 .brief-marks [aria-current=step] i{width:9px;height:9px;background:#e8c187;box-shadow:inset 0 0 0 1px #2e221a}
 .briefing.briefing-theater .brief-marks button:hover{background:#4c3928;color:#ffe1a9}
 @media(max-width:600px){.brief-live{gap:5px}.brief-page .brief-page-copy{gap:1px;padding-block:9px}}
+
+/* Set the reading surface and its ink together: table materials must not
+   decide the contrast of a rulebook opened from that table. */
+.briefing.briefing-theater .brief-localized{
+ background:#23332d;color:#f6f2df;padding:12px clamp(14px,3vw,25px);
+}
+.briefing.briefing-theater .brief-localized .localized-game-guide p{
+ max-width:63ch;margin:0;color:#f6f2df;font-size:1.04rem;line-height:1.65;
+}
+.briefing.briefing-theater .brief-localized>small{
+ display:block;color:#c6d1c5;font-size:.8125rem;line-height:1.48;margin-top:.4rem;
+}
+.briefing.briefing-theater .brief-page-copy{
+ background:#30251d;color:#fff2d8;
+}
+.briefing.briefing-theater .brief-page-copy .brief-scene-title{
+ color:#e5c28d;font-size:.78rem;letter-spacing:.055em;line-height:1.45;
+}
+.briefing.briefing-theater .brief-page-copy h3{
+ color:#fff3d9;font-size:clamp(1.4rem,1.22rem + .8vw,1.95rem);line-height:1.2;
+}
+.briefing.briefing-theater .brief-page-copy p{
+ color:#f7e9ce;font-size:1rem;line-height:1.58;max-width:42ch;
+}
+.briefing.briefing-theater .brief-reference{
+ background:#28221d;color:#f6e9cc;border-top:1px solid #705a42;
+}
+.briefing.briefing-theater .brief-reference summary{
+ color:#f8db9f;font-size:.9375rem;font-weight:650;
+}
+.briefing.briefing-theater .brief-reference p{
+ color:#eee3cf;font-size:1rem;line-height:1.65;max-width:64ch;
+}

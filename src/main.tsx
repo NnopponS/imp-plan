@@ -1,6 +1,6 @@
 import {opensWithRoundScene,scenePlayers} from './round-scene'
 import {RoundCountIn} from './round-count-in'
-import {MontageLesson,montagePracticeRules,montageSource} from './montage-ui'
+import {MontageLesson,montagePracticeRules} from './montage-ui'
 import {MemoryDuelLesson} from './memory-duel-ui'
 import {total} from './mancala'
 import React,{Suspense,lazy,useEffect,useLayoutEffect,useRef,useState} from 'react'
@@ -10,7 +10,7 @@ import {defaults,explain,episodePokerRoster,episodePokerRules,holdAuctionRules,i
 import {globalTable,hostRoom,joinRoom,practice,type SessionState,type ConnectOptions,type Session} from './session'
 import catalog from './catalog.json'
 import {GalleryCard} from './gallery-card'
-import {localizedSeatName,I18nProvider,LanguagePicker,LocalizedGameGuide,localizedHref,localizedGameSearchText,useI18n} from './i18n'
+import {localizedSeatName,I18nProvider,LanguagePicker,localizedHref,localizedGameSearchText,useI18n} from './i18n'
 import {StartHere} from './start-here'
 import {QuickPlay,type QuickPlayGame} from './quick-play'
 import {gameSearchKey} from './game-search'
@@ -47,7 +47,9 @@ import {ArenaTable,warmTable,loadTimeHold,loadHeavy13,loadThreeRow,loadRelay,loa
 import './game-experience.css'
 import './typography.css'
 import './global-table.css'
+import './room-guidance.css'
 import {globalCopy} from './global-copy'
+import {publicListingCopy} from './public-listing-copy'
 import {readGlobalGuest,forgetGlobalGuest,writeGlobalGuest,type GlobalGuest} from './global-resume'
 import {TableChat} from './table-chat'
 const HotSeatPlay=lazy(()=>loadTable(()=>import('./hot-seat-ui')).then(module=>({default:module.HotSeatPlay})))
@@ -94,11 +96,24 @@ function App(){
  const [ice,setIce]=useState('')
  const selected=currentSeason()
  const [galleryFilters,setGalleryFilters]=useGalleryFilters(selected?.id)
- const [briefing,setBriefing]=useState<'preview'|'start'|null>(null)
+ const [briefing,setBriefing]=useState<'preview'|'start'|'live'|null>(null)
  const [globalGuest,setGlobalGuest]=useState(readGlobalGuest)
  const [muted,setMuted]=useState<ReadonlySet<string>>(()=>new Set())
  const toggleMute=(id:string)=>setMuted(old=>{const next=new Set(old);if(next.has(id))next.delete(id);else next.add(id);return next})
  const gc=globalCopy[locale]
+ const listingCopy=publicListingCopy[locale]
+ const [publicPrompt,setPublicPrompt]=useState(false)
+ const [boardSample,setBoardSample]=useState(false)
+ const listing=state.publicListing
+ const isPublic=listing==='listed'||listing==='paused'
+ const tableSettings=useRef<HTMLDetailsElement>(null)
+ function showTableSettings(){
+  const panel=tableSettings.current
+  if(!panel)return
+  panel.open=true
+  panel.querySelector('summary')?.focus({preventScroll:true})
+  panel.scrollIntoView({block:'nearest'})
+ }
  const globalAbort=useRef<AbortController|null>(null)
  const [joinWardrobe,setJoinWardrobe]=useState(false)
  const wardrobeToggle=useRef<HTMLButtonElement>(null)
@@ -134,10 +149,16 @@ function App(){
   }
  },[kind,practiceLobby,matchOpen])
  useEffect(()=>{
-  if(!matchOpen||!briefing)return
-  setBriefing(null)
-  matchHeading.current?.focus()
- },[matchOpen,briefing])
+  if(!matchOpen){
+   setBriefing(mode=>mode==='live'?null:mode)
+   return
+  }
+  setBriefing(mode=>mode==='live'?mode:null)
+  setBoardSample(false)
+  if(countIn||kind==='solo'||!snap||snap.you===snap.host)return
+  const frame=requestAnimationFrame(()=>matchHeading.current?.focus())
+  return ()=>cancelAnimationFrame(frame)
+ },[matchOpen,!!countIn])
  function connect(type:'host'|'join'|'global'|'solo',game:Game='blind',launcher='',resume?:GlobalGuest,quickStart?:true){
   const wardrobeLook=getPlayerLook()
   const options:ConnectOptions={appearance:wardrobeLook??undefined}
@@ -159,7 +180,7 @@ function App(){
   setMuted(new Set(resume?.muted))
   const attempt=++sig.current
   session.current?.close();session.current=null
-  setJoinWardrobe(false);setPendingEntry(null);setNotice('');setInviteCopy(null);setKind(type);setState({phase:'connecting',snapshot:null,error:''});setRoom(type==='join'?code:resume?.code??'')
+  setJoinWardrobe(false);setPublicPrompt(false);setBoardSample(false);setPendingEntry(null);setNotice('');setInviteCopy(null);setKind(type);setState({phase:'connecting',snapshot:null,error:''});setRoom(type==='join'?code:resume?.code??'')
   const listen=(v:SessionState)=>{
    if(attempt!==sig.current)return
    if(type==='global'&&(v.snapshot||v.publicResumeEnded))setGlobalGuest(readGlobalGuest())
@@ -176,7 +197,7 @@ function App(){
    void globalTable(onlineName,listen,options,controller.signal).then(s=>{
     if(attempt!==sig.current){s.close();return}
     session.current=s;setRoom(s.code)
-   }).catch(e=>listen({phase:'offline',snapshot:null,error:e instanceof Error&&e.message==='global-full'?gc.busy:gc.failed}))
+   }).catch(e=>listen({phase:'offline',snapshot:null,error:e instanceof Error&&e.message==='global-full'?gc.busy:e instanceof Error&&e.message==='global-unreachable'?listingCopy.unreachable:gc.failed}))
   }else if(type==='join'){
    location.hash='/join?room='+code
    session.current=joinRoom(code,onlineName,listen,options)
@@ -218,7 +239,7 @@ function App(){
   ++sig.current;session.current?.close();session.current=null
   if(kind==='global'){forgetGlobalGuest();setGlobalGuest(null)}
   else if(room)try{sessionStorage.removeItem('arena-resume-'+room)}catch{/* storage unavailable */}
-  setBriefing(null);setKind(null);setRoom('');setState({phase:'offline',snapshot:null,error:''});setNotice('');setInviteCopy(null);if(!practiceOrigin.current)location.hash='/'
+  setBriefing(null);setBoardSample(false);setKind(null);setRoom('');setState({phase:'offline',snapshot:null,error:''});setNotice('');setInviteCopy(null);if(!practiceOrigin.current)location.hash='/'
  }
  useEffect(()=>{if(inviteCopy==='manual'){inviteInput.current?.focus();inviteInput.current?.select()}},[inviteCopy])
  async function copyInvite(){
@@ -296,7 +317,20 @@ function App(){
  const setupHint=snap?.settings.game==='auction'&&kind!=='solo'&&snap.seats.some(seat=>seat.bot)?'Remove bots to use Hold & release.':
   snap?.settings.game==='memoryPoker'&&kind!=='solo'&&!episodeRoster?'Episode-style duel needs two connected human players.':
   snap?.settings.game==='knight'&&(snap.settings.size??5)===5?'Closed tours are available on the 6 × 6 and 8 × 8 boards.':undefined
- const lobbySettings=snap&&!snap.game?<TableInstruments snap={snap} solo={kind==='solo'} readOnly={!host||state.phase!=='online'} config={changes=>command({kind:'config',settings:{...snap.settings,...changes}})}/>:null
+ const listingControl=partyLobby&&host&&listing!==undefined&&<div className="room-listing">
+    {publicPrompt&&!isPublic&&listing!=='opening'?<div className="listing-confirm" aria-label={listingCopy.confirm} role="group">
+     <p>{listingCopy.explain}</p><button type="button" className="primary" onClick={()=>{setPublicPrompt(false);void session.current?.setPublicListing?.(true)}}>{listingCopy.confirm}</button>
+     <button type="button" onClick={()=>setPublicPrompt(false)}>{listingCopy.cancel}</button>
+    </div>:<button type="button" disabled={listing==='opening'||state.phase!=='online'} className="listing-toggle" onClick={()=>isPublic?void session.current?.setPublicListing?.(false):setPublicPrompt(true)}>
+     <PartyGlyph kind="open"/>{listing==='opening'?listingCopy.working:isPublic?listingCopy.hide:listingCopy.share}
+    </button>}
+    {isPublic&&<span role="status">{listing==='paused'?listingCopy.paused:listingCopy.listed}</span>}
+    {listing==='unavailable'&&<span role="status">{listingCopy.failed}</span>}
+   </div>
+ const lobbySettings=snap&&!snap.game?<details className="room-table-options" ref={tableSettings}>
+  <summary><FolioMark kind="settings"/>{t('Table settings')}</summary>
+  <TableInstruments snap={snap} solo={kind==='solo'} readOnly={!host||state.phase!=='online'} config={changes=>command({kind:'config',settings:{...snap.settings,...changes}})}/>
+ </details>:null
  const tableChat=snap&&<TableChat key={snap.epoch} snap={snap} muted={muted} toggle={toggleMute} online={state.phase==='online'} send={text=>command({kind:'chat',text})}/>
  const finished=snap?.game?.done
  const consentNeeded=!!snap&&kind!=='solo'&&snap.seats.filter(seat=>!seat.bot).length>1
@@ -345,19 +379,20 @@ function App(){
   {seasonLibrary&&<div className="front-desk season-room">{roomEntry}</div>}
   {isLanding&&<section className="friends-corner" aria-label={t('Play with friends')}><div>{roomEntry}</div><div className="landing-table"><PlayerWardrobe/></div></section>}
   </>
-  :<section className="room" inert={!!countIn} data-party-lobby={partyLobby||undefined} data-practice-lobby={practiceLobby||undefined} data-playing={playing||undefined} data-live-match={liveMatch||undefined} data-board-focus={boardFocus.focused||undefined} data-game={snap?.game?.game} data-layout={snap?.game?.game==='blind'?'chamber':undefined}>
-   <div className="section-head"><div><p className="eyebrow">{kind==='solo'?t('OFFLINE PRACTICE'):kind==='global'?gc.label:t('PRIVATE PARTY')}{folio}</p><h1 ref={matchHeading} tabIndex={snap?.game||kind==='solo'?-1:undefined}>{snap?.game?gameTitle(snap.game.game):kind==='solo'?t('Practice lobby'):t('Party room')}</h1></div><div className="room-controls"><GameFeedbackControls feedback={feedback}/><button className="room-leave" onClick={leave}>{snap?.game?.game==='blind'&&<ChamberGlyph icon="exit"/>}{t('Leave room')}</button></div></div>
+  :<section className="room" inert={!!countIn} data-party-lobby={partyLobby||undefined} data-guest-lobby={partyLobby&&!host||undefined} data-practice-lobby={practiceLobby||undefined} data-playing={playing||undefined} data-live-match={liveMatch||undefined} data-board-focus={boardFocus.focused||undefined} data-game={snap?.game?.game} data-layout={snap?.game?.game==='blind'?'chamber':undefined}>
+   <div className="section-head"><div><p className="eyebrow">{kind==='solo'?t('OFFLINE PRACTICE'):kind==='global'||isPublic?gc.label:t('PRIVATE PARTY')}{folio}</p><h1 ref={matchHeading} tabIndex={snap?.game||kind==='solo'?-1:undefined}>{snap?.game?gameTitle(snap.game.game):kind==='solo'?t('Practice lobby'):t('Party room')}</h1></div><div className="room-controls">{playing&&<button type="button" className="match-help" aria-haspopup="dialog" onClick={()=>setBriefing('live')}><PartyGlyph kind="cards"/>{t('How to play')}</button>}<GameFeedbackControls feedback={feedback} tableOptions={lobbySettings?showTableSettings:undefined} boardPreview={partyLobby&&!host?()=>setBoardSample(true):undefined}/><button className="room-leave" onClick={leave}>{playing&&<ChamberGlyph icon="exit"/>}<span>{t('Leave room')}</span></button></div></div>
    {kind==='global'&&host&&snap&&!snap.game&&snap.seats.length===1&&<p role="status">{gc.waiting}</p>}
-   {kind!=='global'&&room&&!liveMatch&&<div className="invite">{partyLobby&&<PartyGlyph kind="invite"/>}<span>{t('Invite code')} <strong data-testid="room-code">{room}</strong></span>{snap&&<button onClick={()=>{void copyInvite()}}>{t('Copy invite')}</button>}
+   {kind!=='global'&&room&&!liveMatch&&<div className="invite">{partyLobby&&<PartyGlyph kind="invite"/>}<span>{t('Invite code')} <strong data-testid="room-code">{room}</strong></span>{snap&&<button onClick={()=>{void copyInvite()}}>{t('Copy invite')}</button>}{listingControl}
     {inviteCopy==='copied'&&<small role="status">{t('Invite copied.')}</small>}
     {inviteCopy==='manual'&&<div className="invite-manual"><p id="invite-copy-help">Couldn’t copy automatically. Copy the link below or share the invite code.</p><label>Invite link<input ref={inviteInput} readOnly value={invite(room)} aria-describedby="invite-copy-help" onFocus={e=>e.currentTarget.select()}/></label></div>}
    </div>}
+   {kind==='global'&&listingControl}
    <p role="status" className="notice">{state.phase==='connecting'?joinStatus[state.joinStage??'signaling']:state.phase==='offline'?'Disconnected.':''}</p>
    {state.error&&<p role="alert" className="error">{text(state.error)}</p>}
    {state.phase==='offline'&&<div className="actions">{(!state.publicResumeEnded||kind!=='global')&&<button onClick={()=>{const saved=kind==='global'?readGlobalGuest():null;if(saved)connect(kind,'blind','',saved);else connect(kind)}}>{t('Retry')}</button>}<button onClick={()=>connect('solo')}>{t('Solo practice')}</button></div>}
    {!countIn&&liveMatch&&snap?.game&&<MatchInstruments snap={{...snap,game:snap.game}} title={gameTitle(snap.game.game)} active={state.phase==='online'} control={boardFocus}/>}
    {snap&&!countIn&&<div className="room-grid"><div>
-    {!snap.game?<><section className="panel lobby party-workspace"><PartyTable practice={kind==='solo'} game={snap.settings.game} settings={snap.settings} variant={holdAuction?'hold':episodePoker?'episode':undefined} canChoose={host} online={state.phase==='online'} motionOff={feedback.prefs.motion==='off'} error={state.error} choose={game=>command({kind:'config',settings:{...snap.settings,game}})} preview={()=>setBriefing('preview')}/>
+    {!snap.game?<><section className="panel lobby party-workspace"><PartyTable practice={kind==='solo'} game={snap.settings.game} settings={snap.settings} variant={holdAuction?'hold':episodePoker?'episode':undefined} canChoose={host} online={state.phase==='online'} motionOff={feedback.prefs.motion==='off'} error={state.error} guestSample={boardSample} closeGuestSample={()=>{setBoardSample(false);document.querySelector<HTMLElement>('.room-controls .settings-gear')?.focus({preventScroll:true})}} choose={game=>command({kind:'config',settings:{...snap.settings,game}})} preview={()=>setBriefing('preview')}/>
       <PartyActionBar note={partyLobby?partyNote:undefined}>
        {host?<><button className="primary" disabled={!canStart} onClick={()=>setBriefing('start')}>{t('Start match')}</button><button disabled={state.phase!=='online'||snap.seats.length>=limit||botBlocked} onClick={()=>command({kind:'bot'})}><PartyGlyph kind="bot"/> {t('Add bot')}</button></>:<button className="primary" disabled={state.phase!=='online'} onClick={()=>command({kind:'ready'})}>{youReady?t('Unready'):t('Ready up')}</button>}
       </PartyActionBar>
@@ -373,7 +408,7 @@ function App(){
       extra:finished?<LeagueStandings snap={snap} name={nameOf}/>:undefined,
       resultFolio:finished?<FolioTransition key={scene.key} scene={scene} motionOff={motionOff}/>:undefined,
      }:undefined}>
-     <details className="match-rules"><summary>{t('How to play')}</summary><LocalizedGameGuide game={snap.game.game} variant={snap.game.timeHold?'hold':snap.game.memoryDuel?'episode':snap.game.montage?.mode==='practice'?'practice':undefined} englishRules={snap.game.timeHold?holdAuctionRules:snap.game.memoryDuel?episodePokerRules:snap.game.montage?.mode==='practice'?montagePracticeRules:tutorials[snap.game.game]}/>{snap.game.montage&&<p><a href={montageSource} target="_blank" rel="noreferrer">Season 1 Episode 9 transcript</a> · The deck, countdown and host-receipt timing are fan rules.</p>}</details>
+
      {finished?<MatchRecord snap={snap} name={nameOf} active={state.phase==='online'} onExport={()=>exportMatch(snap)}
       onReturn={host?()=>command({kind:'lobby'}):undefined} onNext={nextResult} folio={<FolioTransition key={scene.key} scene={scene} motionOff={motionOff}/>}/>
       :host&&<ReturnToLobby active={state.phase==='online'} onReturn={()=>{if(window.confirm('End this match and return to the lobby?'))command({kind:'lobby'})}}/>}
@@ -384,7 +419,7 @@ function App(){
    {kind!=='solo'&&(!snap.game?.fragments?.strict||snap.game.done)&&(liveMatch?<details className="panel chat match-chat"><summary><PartyGlyph kind="chat"/>{t('Table talk')}</summary>{tableChat}</details>:<section className="panel chat"><h2>{partyLobby&&<PartyGlyph kind="chat"/>}{t('Table talk')}</h2>{tableChat}</section>)}</aside>}{partyLobby&&lobbySettings}</div>}
   </section>}
    {snap&&countIn&&<RoundCountIn key={countIn.label+countIn.round+snap.match} title={gameTitle(snap.settings.game)} round={countIn.round??1} label={countIn.label} seats={scenePlayers(snap,countIn.seats??snap.seats.map(s=>s.id))} between={countIn.between} until={countIn.until} hostNow={snap.hostNow} receivedAt={state.receivedAt} motionOff={motionOff} cancel={host&&(countIn.cancellable??!snap.game)?()=>command({kind:'cancel-count-in'}):undefined}/>}
-   {briefing&&snap&&!snap.game&&!countIn&&<TableBriefing canStartFromLobby={host} key={snap.settings.game+':'+episodePoker+':'+holdAuction+':'+(snap.settings.flagsMode??'')} game={snap.settings.game} seats={snap.seats} hold={holdAuction} motionOff={motionOff} setupHint={briefing==='preview'?setupHint:undefined} mechanic={briefing==='preview'?<PartyMechanicPreview game={snap.settings.game} variant={holdAuction?'hold':episodePoker?'episode':undefined} motionOff={feedback.prefs.motion==='off'}/>:undefined} caption={holdAuction?'The table shares the round clock and results, never your live bid.':episodePoker?'Two duelists. The grid is read together; each pair is locked privately.':explain(snap.settings.game,snap.seats.length)} variant={holdAuction?{label:'Hold & release · episode-inspired',rules:holdAuctionRules,demo:()=> <img style={{display:'block',width:'100%',height:'auto',borderRadius:4}} src={base+'art/time-auction-chamber.svg'} alt="The timekeepers’ cabinet" width={1200} height={660}/>}:episodePoker?{label:'Episode-style duel',rules:episodePokerRules,demo:step=><MemoryDuelLesson step={step}/>} :snap.settings.game==='montage'?{label:montagePractice?'FAN RULES · SOLO PRACTICE':'FAN RULES',rules:montagePractice?montagePracticeRules:tutorials.montage,demo:step=><MontageLesson step={step}/>} :snap.settings.game==='colorLink'?{label:'6 × 6 FAN TABLE',rules:tutorials.colorLink,demo:step=><TableLoadBoundary title="Color Link"><Suspense fallback={<span data-lesson-pending role="status">Preparing route example…</span>}><ColorLinkLesson step={step}/></Suspense></TableLoadBoundary>} :snap.settings.game==='coopPuzzle'?{label:'FAN RULES · MOSAIC RELAY',rules:tutorials.coopPuzzle,demo:step=><TableLoadBoundary title="Cooperative Puzzle"><Suspense fallback={<span data-lesson-pending role="status">Preparing the mosaic…</span>}><RelayLesson step={step}/></Suspense></TableLoadBoundary>}:snap.settings.game==='gradation'?{label:'FAN RULES · WEIGHT ALLOCATION',rules:tutorials.gradation,demo:step=><TableLoadBoundary title="Gradation"><Suspense fallback={<span data-lesson-pending role="status">Opening the cabinet…</span>}><GradationLesson step={step}/></Suspense></TableLoadBoundary>}:snap.settings.game==='bigSmall'?{label:'FAN RULES · FICTIONAL CHIPS',rules:tutorials.bigSmall,demo:step=><TableLoadBoundary title="Big Small"><Suspense fallback={<span data-lesson-pending role="status">Preparing the comparison…</span>}><BigSmallLesson step={step}/></Suspense></TableLoadBoundary>}:snap.settings.game==='tripleDice'?{label:'FAN RULES · DICE & FORECAST',rules:tutorials.tripleDice,demo:step=><TableLoadBoundary title="Triple Dice"><Suspense fallback={<span data-lesson-pending role="status">Opening tray example…</span>}><TripleDiceLesson step={step}/></Suspense></TableLoadBoundary>}:snap.settings.game==='flags'?{label:'FAN RULES · FLAG MEMORY',rules:tutorials.flags,demo:step=><TableLoadBoundary title="Flags Around the World"><Suspense fallback={<span data-lesson-pending role="status">Preparing the flag archive…</span>}><FlagsLesson step={step}/></Suspense></TableLoadBoundary>}:snap.settings.game==='threeRow'?{label:'FAN RULES · SEALED ROLES',rules:tutorials.threeRow,demo:step=><TableLoadBoundary title="Four-Player Three in a Row"><Suspense fallback={<span data-lesson-pending role="status">Preparing the print block…</span>}><ThreeRowLesson step={step}/></Suspense></TableLoadBoundary>} :snap.settings.game==='symmetry'?{label:'FAN RULES · PRIVATE BOARDS',rules:tutorials.symmetry,demo:step=><TableLoadBoundary title="Symmetrical Puzzle"><Suspense fallback={<span data-lesson-pending role="status">Preparing mirror tiles…</span>}><SymmetryPuzzleLesson step={step}/></Suspense></TableLoadBoundary>} :snap.settings.game==='heavy13'?{label:'FAN RULES · 2–7 SEATS',rules:tutorials.heavy13,demo:step=><TableLoadBoundary title="Heavy 13"><Suspense fallback={<span data-lesson-pending role="status">Preparing example…</span>}><Heavy13Lesson step={step}/></Suspense></TableLoadBoundary>} :undefined} close={()=>setBriefing(null)} start={briefing==='start'&&host?{enabled:canStart,confirm:()=>{if(!holdAuction&&opensWithRoundScene(snap.settings.game,snap.seats.length)){setBriefing(null);command({kind:'start',countIn:true})}else command({kind:'start'})}}:undefined}/>}
+   {briefing&&snap&&(!snap.game||briefing==='live')&&!countIn&&<TableBriefing inMatch={briefing==='live'} canStartFromLobby={host} key={snap.settings.game+':'+episodePoker+':'+holdAuction+':'+(snap.settings.flagsMode??'')} game={snap.settings.game} seats={snap.seats} hold={holdAuction} motionOff={motionOff} setupHint={briefing==='preview'?setupHint:undefined} mechanic={briefing==='preview'?<PartyMechanicPreview game={snap.settings.game} variant={holdAuction?'hold':episodePoker?'episode':undefined} motionOff={feedback.prefs.motion==='off'}/>:undefined} caption={holdAuction?'The table shares the round clock and results, never your live bid.':episodePoker?'Two duelists. The grid is read together; each pair is locked privately.':explain(snap.settings.game,snap.seats.length)} variant={holdAuction?{label:'Hold & release · episode-inspired',rules:holdAuctionRules,demo:()=> <img style={{display:'block',width:'100%',height:'auto',borderRadius:4}} src={base+'art/time-auction-chamber.svg'} alt="The timekeepers’ cabinet" width={1200} height={660}/>}:episodePoker?{label:'Episode-style duel',rules:episodePokerRules,demo:step=><MemoryDuelLesson step={step}/>} :snap.settings.game==='montage'?{label:montagePractice?'FAN RULES · SOLO PRACTICE':'FAN RULES',rules:montagePractice?montagePracticeRules:tutorials.montage,demo:step=><MontageLesson step={step}/>} :snap.settings.game==='colorLink'?{label:'6 × 6 FAN TABLE',rules:tutorials.colorLink,demo:step=><TableLoadBoundary title="Color Link"><Suspense fallback={<span data-lesson-pending role="status">Preparing route example…</span>}><ColorLinkLesson step={step}/></Suspense></TableLoadBoundary>} :snap.settings.game==='coopPuzzle'?{label:'FAN RULES · MOSAIC RELAY',rules:tutorials.coopPuzzle,demo:step=><TableLoadBoundary title="Cooperative Puzzle"><Suspense fallback={<span data-lesson-pending role="status">Preparing the mosaic…</span>}><RelayLesson step={step}/></Suspense></TableLoadBoundary>}:snap.settings.game==='gradation'?{label:'FAN RULES · WEIGHT ALLOCATION',rules:tutorials.gradation,demo:step=><TableLoadBoundary title="Gradation"><Suspense fallback={<span data-lesson-pending role="status">Opening the cabinet…</span>}><GradationLesson step={step}/></Suspense></TableLoadBoundary>}:snap.settings.game==='bigSmall'?{label:'FAN RULES · FICTIONAL CHIPS',rules:tutorials.bigSmall,demo:step=><TableLoadBoundary title="Big Small"><Suspense fallback={<span data-lesson-pending role="status">Preparing the comparison…</span>}><BigSmallLesson step={step}/></Suspense></TableLoadBoundary>}:snap.settings.game==='tripleDice'?{label:'FAN RULES · DICE & FORECAST',rules:tutorials.tripleDice,demo:step=><TableLoadBoundary title="Triple Dice"><Suspense fallback={<span data-lesson-pending role="status">Opening tray example…</span>}><TripleDiceLesson step={step}/></Suspense></TableLoadBoundary>}:snap.settings.game==='flags'?{label:'FAN RULES · FLAG MEMORY',rules:tutorials.flags,demo:step=><TableLoadBoundary title="Flags Around the World"><Suspense fallback={<span data-lesson-pending role="status">Preparing the flag archive…</span>}><FlagsLesson step={step}/></Suspense></TableLoadBoundary>}:snap.settings.game==='threeRow'?{label:'FAN RULES · SEALED ROLES',rules:tutorials.threeRow,demo:step=><TableLoadBoundary title="Four-Player Three in a Row"><Suspense fallback={<span data-lesson-pending role="status">Preparing the print block…</span>}><ThreeRowLesson step={step}/></Suspense></TableLoadBoundary>} :snap.settings.game==='symmetry'?{label:'FAN RULES · PRIVATE BOARDS',rules:tutorials.symmetry,demo:step=><TableLoadBoundary title="Symmetrical Puzzle"><Suspense fallback={<span data-lesson-pending role="status">Preparing mirror tiles…</span>}><SymmetryPuzzleLesson step={step}/></Suspense></TableLoadBoundary>} :snap.settings.game==='heavy13'?{label:'FAN RULES · 2–7 SEATS',rules:tutorials.heavy13,demo:step=><TableLoadBoundary title="Heavy 13"><Suspense fallback={<span data-lesson-pending role="status">Preparing example…</span>}><Heavy13Lesson step={step}/></Suspense></TableLoadBoundary>} :undefined} close={()=>setBriefing(null)} start={briefing==='start'&&host?{enabled:canStart,confirm:()=>{if(!holdAuction&&opensWithRoundScene(snap.settings.game,snap.seats.length)){setBriefing(null);command({kind:'start',countIn:true})}else command({kind:'start'})}}:undefined}/>}
   </main>
   <footer className={'wrap footer'+(isLanding?' landing-footer':'')}><strong>{isLanding&&<BrandSeal/>}{brand}</strong><span>{t('Fan-made and not affiliated with Netflix. No real stakes.')}</span></footer>
  </>

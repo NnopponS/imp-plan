@@ -1,5 +1,5 @@
 import {test,expect,type Browser,type Page} from '@playwright/test'
-import {chooseGame,chooseSetting,settingChoice} from '../lobby-controls'
+import {openTableSettings,chooseGame,chooseSetting,settingChoice} from '../lobby-controls'
 import {rankPokerHand} from '../../src/memory-poker'
 import {startMatch} from './start-match'
 
@@ -66,6 +66,7 @@ test('actual copied invite opens a clean guest, finishes a Memory duel, and rest
   })
   await chooseGame(host,'memoryPoker')
   await chooseSetting(host,'Memory Poker mode','episode')
+  await openTableSettings(guest)
   await expect(settingChoice(guest,'Memory Poker mode','episode')).toBeChecked()
   await guest.getByRole('button',{name:'Ready up'}).click()
   await startMatch(host)

@@ -1,5 +1,5 @@
 import {test,expect,type Page,type Locator} from '@playwright/test'
-import {chooseGame,chooseSetting,settingChoice,tableSetting} from '../lobby-controls'
+import {openTableSettings,chooseGame,chooseSetting,settingChoice,tableSetting} from '../lobby-controls'
 import type {Snapshot} from '../../src/room'
 
 const plunger=(p:Page)=>p.getByRole('button',{name:'Hold to bid'})
@@ -37,6 +37,7 @@ test('optional hold/release is sealed on the wire in both directions until the s
   await host.getByLabel('Nickname').fill('Ari')
   await click(host.getByRole('button',{name:'Create party'}))
   await chooseGame(host,'auction')
+  await openTableSettings(host)
   await expect(settingChoice(host,'Time Auction mode','sealed')).toBeChecked()
   await expect(tableSetting(host,'Seconds to submit')).toBeVisible()
   const code=await host.getByTestId('room-code').textContent()
@@ -47,6 +48,7 @@ test('optional hold/release is sealed on the wire in both directions until the s
    await click(p.getByRole('button',{name:'Ready up'}))
   }
   await chooseSetting(host,'Time Auction mode','hold')
+  await openTableSettings(observer)
   await expect(settingChoice(observer,'Time Auction mode','hold')).toBeChecked()
   await expect(tableSetting(host,'Seconds to submit')).toHaveCount(0)
   await expect(host.getByRole('button',{name:'Add bot'})).toBeDisabled()

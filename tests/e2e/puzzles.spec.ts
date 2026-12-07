@@ -1,5 +1,5 @@
 import {startMatch} from './start-match'
-import {chooseGame,selectedGame,chooseSetting,settingChoice} from '../lobby-controls'
+import {openTableSettings,chooseGame,selectedGame,chooseSetting,settingChoice} from '../lobby-controls'
 import {test,expect} from '@playwright/test'
 import {countRectangles} from '../../src/puzzles'
 test('play four rectangle rounds on mobile and start a rematch',async({page})=>{
@@ -113,6 +113,7 @@ test('Divine Test solves with keyboard at a phone viewport and keeps its fixed t
  await page.goto('./season/3/')
  await page.getByLabel('Nickname').fill('Solver')
  await page.getByRole('button',{name:/Practice Divine Test/}).click()
+ await openTableSettings(page)
  await expect(settingChoice(page,'Time limit','600')).toBeChecked()
  await chooseSetting(page,'Square size','3')
  await startMatch(page)

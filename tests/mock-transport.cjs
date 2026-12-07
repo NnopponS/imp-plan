@@ -10,7 +10,7 @@ server.on('connection',(ws,req)=>{
  ws.on('message',raw=>{
   let m;try{m=JSON.parse(raw)}catch{return}
   const target=sockets.get(m.to)
-  if(!target){if(m.kind==='dial')ws.send(JSON.stringify({kind:'missing'}));return}
+  if(!target){if(m.kind==='dial')ws.send(JSON.stringify({kind:'missing',peer:m.to}));return}
   if(m.kind==='dial'||m.kind==='ack')contacts.set(m.key,m.to)
   if(m.kind==='close')contacts.delete(m.key)
   target.send(JSON.stringify({...m,from:id}))

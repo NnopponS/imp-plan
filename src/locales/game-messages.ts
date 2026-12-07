@@ -1,4 +1,6 @@
+import {fieldTableMessages} from './field-table-messages'
 export const gameMessageRows=[
+ ...fieldTableMessages,
  ['Choose {game}','เลือก {game}','{game} 선택','{game}を選ぶ','选择{game}'],
  ['Return to lobby','กลับห้องเตรียม','대기실로 돌아가기','ロビーに戻る','返回大厅'],
  ['Export result','ส่งออกผล','결과 내보내기','結果を書き出す','导出结果'],

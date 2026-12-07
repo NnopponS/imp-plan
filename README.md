@@ -33,9 +33,11 @@ Play solo, share a screen, or invite friends to a private table. Free, no accoun
 | --- | --- |
 | **Solo practice** | Find a game, choose **Play**, then **Start match**. No nickname needed. For games with bots, choose Easy, Standard, or Hard. |
 | **Private party** | Choose **Create party** and share the invite link or six-character code. Friends join with a nickname. Seat counts and bot support vary by game. |
-| **Global table** | Enter a nickname and choose **Find players**. Join a reachable waiting table, or host one and leave the tab open. No code or account needed. [How public tables work](docs/NETWORKING.md#global-tables). |
+| **Global table** | Enter a nickname and choose **Find players**. Join a reachable waiting table, or host one and leave the tab open. To list a party you already created, choose **Make room public** in the lobby. No code or account is needed for public discovery. [How public tables work](docs/NETWORKING.md#global-tables). |
 | **Same-device play** | Choose **Same-device play** to pass one screen between two players in Blind Gomoku, Nine Men’s Morris, Point Gomoku, or Wall Go. |
 | **Offline practice** | Open the site online once and wait for **Ready for offline practice**. Use the same browser next time. Clearing its site storage removes the saved files. |
+
+Guests can open **How to play** before readying or during the game. It shows the same illustrated lesson and does not pause an active clock. The gear contains display and audio controls, table setup, and a guest board preview in the lobby.
 
 Use the [game library](https://imp-plan.pages.dev/#play) to search by English or translated title and filter by season, venue, or party size. Use **Play now** to take your first turn without room setup. Every card shows its supported room count and three explicit actions: **Play**, **Watch**, and **Rules**. Its title opens a shareable game guide. **Start here** offers four short introductions before the full collection, while room setup and avatar customization remain available below it.
 

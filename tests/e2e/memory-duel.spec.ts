@@ -1,5 +1,5 @@
 import {test,expect,type Page} from '@playwright/test'
-import {chooseGame,chooseSetting,settingChoice,tableSwitch} from '../lobby-controls'
+import {openTableSettings,chooseGame,chooseSetting,settingChoice,tableSwitch} from '../lobby-controls'
 import {rankPokerHand} from '../../src/memory-poker'
 
 const table=(page:Page)=>page.getByRole('region',{name:'Episode-style Memory Poker duel'})
@@ -33,7 +33,9 @@ test('episode-style two-human duel waits for Enter, seals picks, redeals a tie a
   await host.getByLabel('Nickname').fill('Ari')
   await host.getByRole('button',{name:'Create party'}).click()
   await chooseGame(host,'memoryPoker')
+  await openTableSettings(host)
   await expect(settingChoice(host,'Memory Poker mode','fan')).toBeChecked()
+  await openTableSettings(host)
   await expect(settingChoice(host,'Memory Poker mode','episode')).toBeDisabled()
   const code=(await host.getByTestId('room-code').textContent())!
   const guestWire:string[]=[]
@@ -41,8 +43,10 @@ test('episode-style two-human duel waits for Enter, seals picks, redeals a tie a
   await guest.goto(baseURL!+'#/join?room='+code)
   await guest.getByLabel('Nickname').fill('Bee')
   await guest.getByRole('button',{name:'Join party'}).click()
+  await openTableSettings(host)
   await expect(settingChoice(host,'Memory Poker mode','episode')).toBeEnabled()
   await chooseSetting(host,'Memory Poker mode','episode')
+  await openTableSettings(guest)
   await expect(settingChoice(guest,'Memory Poker mode','episode')).toBeChecked()
   await expect(tableSwitch(host,'Allow one-card peek (−1 point)')).toHaveCount(0)
   await guest.getByRole('button',{name:'Ready up'}).click()
@@ -112,6 +116,7 @@ test('episode-style two-human duel waits for Enter, seals picks, redeals a tie a
   }
   expect(await guest.evaluate(()=>document.documentElement.scrollWidth)).toBe(360)
   await host.getByRole('button',{name:'Return to lobby'}).click()
+  await openTableSettings(host)
   await expect(settingChoice(host,'Memory Poker mode','episode')).toBeChecked()
   await chooseSetting(host,'Memory Poker mode','fan')
   await expect(tableSwitch(host,'Allow one-card peek (−1 point)')).toBeVisible()

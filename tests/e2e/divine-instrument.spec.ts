@@ -1,11 +1,12 @@
 import {test,expect} from '@playwright/test'
-import {chooseGame,chooseSetting,settingChoice,tableSetting,tableSwitch} from '../lobby-controls'
+import {openTableSettings,chooseGame,chooseSetting,settingChoice,tableSetting,tableSwitch} from '../lobby-controls'
 import {startMatch} from './start-match'
 
 test('Divine solo starter puts the first move, numerical value and key in reach on a short phone',async({page})=>{
  await page.setViewportSize({width:320,height:568})
  await page.goto('./season/3/')
  await page.getByRole('button',{name:'Practice Divine Test',exact:true}).click()
+ await openTableSettings(page)
  await expect(settingChoice(page,'Square size','3')).toBeChecked({timeout:2500})
  const options=tableSetting(page,'Square size').getByRole('radio')
  expect(await options.allTextContents()).toEqual(['3 × 3','5 × 5','7 × 7'])
@@ -61,6 +62,7 @@ test('Divine online defaults to 7×7 and the on-screen hard rack never decodes i
   await host.getByRole('button',{name:'Create party'}).click()
   const code=await host.getByTestId('room-code').textContent()
   await chooseGame(host,'divine')
+  await openTableSettings(host)
   await expect(settingChoice(host,'Square size','7')).toBeChecked()
   await tableSwitch(host,'Deduce the numeral key').click()
   await guest.goto(baseURL!+'#/join?room='+code)

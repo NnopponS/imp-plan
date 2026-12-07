@@ -68,6 +68,7 @@ test('the lobby preview of the two-human duel opens the same engraved sixteen-ca
   await chooseGame(host,'memoryPoker')
   await chooseSetting(host,'Memory Poker mode','episode')
   await expect(guest.getByRole('region',{name:'Current table'})).toContainText('Episode-style duel')
+  await guest.getByRole('button',{name:'Audio and display settings'}).tap()
   await guest.getByRole('button',{name:'Board preview',exact:true}).tap()
   const sample=guest.locator('[data-real-table-preview][data-sample-variant="episode"]')
   expect(await art(sample.locator('.memory-card'))).toHaveLength(16)

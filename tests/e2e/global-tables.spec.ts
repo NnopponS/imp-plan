@@ -124,3 +124,41 @@ test('an ended Global table is forgotten without automatically scanning for a ne
   await expect(guest.getByRole('button',{name:'Resume global table',exact:true})).toHaveCount(0)
  }finally{await Promise.allSettled(contexts.map(c=>c.close()))}
 })
+
+test('publishing an existing party preserves its invite and seats; matchmaking skips an empty earlier slot and plays',async({browser,baseURL})=>{
+ test.setTimeout(70000)
+ const contexts=await Promise.all([0,1,2].map(()=>browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'})))
+ try{
+  const [earlier,host,guest]=await Promise.all(contexts.map(c=>c.newPage()))
+  for(const [p,n] of [[earlier,'Early'],[host,'Ink']] as const){
+   await p.goto(baseURL!);await p.getByLabel('Nickname').fill(n)
+   await p.getByRole('button',{name:'Create party',exact:true}).click()
+   const list=p.getByRole('button',{name:'Make room public',exact:true})
+   await expect(list).toBeVisible()
+   await list.click()
+   await p.getByRole('button',{name:'Keep private',exact:true}).click()
+   await expect(list).toBeVisible()
+   await list.click();await p.getByRole('button',{name:'List this room?',exact:true}).click()
+   await expect(p.getByText('Public · Waiting for players',{exact:true})).toBeVisible()
+  }
+  const invite=await host.getByTestId('room-code').innerText()
+  await earlier.getByRole('button',{name:'Make room private',exact:true}).click()
+  await guest.goto(baseURL!);await guest.getByLabel('Nickname').fill('Rune')
+  await guest.getByRole('button',{name:'Find players',exact:true}).click()
+  await expect(host.getByRole('region',{name:'Seats'}).getByText('Rune',{exact:true})).toBeVisible({timeout:18000})
+  await expect(earlier.getByRole('region',{name:'Seats'}).getByText('Rune',{exact:true})).toHaveCount(0)
+  await expect(host.getByTestId('room-code')).toHaveText(invite)
+  const alias=await guest.evaluate(()=>JSON.parse(sessionStorage.getItem('imp-plan-global-guest-v1')!).code)
+  expect(alias).toMatch(/^[A-HJ-NP-Z2-9]{6}$/);expect(alias).not.toBe(invite)
+  // A full room releases its public advertisement. Hiding it does not evict its existing guest.
+  await expect(host.getByText('Public · Not accepting new players now',{exact:true})).toBeVisible()
+  await host.getByRole('button',{name:'Make room private',exact:true}).click()
+  await guest.getByRole('button',{name:'Ready up',exact:true}).click();await startMatch(host)
+  const board=(p:Page)=>p.getByLabel('Blind Gomoku board',{exact:true})
+  await board(host).getByRole('button',{name:'Row 8, column 8, open',exact:true}).click()
+  await expect(board(guest).getByRole('button',{name:'Row 8, column 8, veiled',exact:true})).toBeVisible()
+  await guest.reload();await guest.getByRole('button',{name:'Resume global table',exact:true}).click()
+  await board(guest).getByRole('button',{name:'Row 8, column 9, open',exact:true}).click()
+  await expect(board(host).getByRole('button',{name:'Row 8, column 9, veiled',exact:true})).toBeVisible()
+ }finally{await Promise.allSettled(contexts.map(c=>c.close()))}
+})

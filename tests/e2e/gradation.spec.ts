@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test'
-import {chooseGame} from '../lobby-controls'
+import {openTableSettings,chooseGame} from '../lobby-controls'
 import {startMatch} from './start-match'
 test('320px: enter through Season 3, distribute and swap weights, seal, watch every gate and complete the match',async({page,baseURL})=>{
  await page.setViewportSize({width:320,height:760})
@@ -52,6 +52,7 @@ test('two isolated room peers cannot see each other’s sealed allocations or ma
   await host.getByRole('button',{name:'Create party'}).click()
   const code=await host.getByTestId('room-code').innerText()
   await chooseGame(host,'gradation')
+  await openTableSettings(host)
   await host.getByRole('switch',{name:'Secret double-point gate'}).click()
   await guest.goto(baseURL!+'#/join?room='+code)
   await guest.getByLabel('Nickname').fill('Reed')

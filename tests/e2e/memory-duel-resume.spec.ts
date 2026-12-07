@@ -1,5 +1,5 @@
 import {test,expect,type Page} from '@playwright/test'
-import {chooseGame,chooseSetting,settingChoice} from '../lobby-controls'
+import {openTableSettings,chooseGame,chooseSetting,settingChoice} from '../lobby-controls'
 const table=(p:Page)=>p.getByRole('region',{name:'Episode-style Memory Poker duel'})
 const cards=(p:Page)=>table(p).getByRole('group',{name:'Duel card layout'}).getByRole('button')
 // Advance both browser clocks, letting heartbeat traffic arrive before the
@@ -48,8 +48,9 @@ for(const [width,height] of [[320,568],[390,844]])test('Memory duel at '+width+'
  await h.goto(baseURL!);await h.getByLabel('Nickname').fill('H');await h.getByRole('button',{name:'Create party'}).click();await chooseGame(h,'memoryPoker')
  const code=await h.getByTestId('room-code').innerText()
  await g.goto(baseURL!+'#/join?room='+code);await g.getByLabel('Nickname').fill('G');await g.getByRole('button',{name:'Join party'}).click()
+ await openTableSettings(h)
  await expect(settingChoice(h,'Memory Poker mode','episode')).toBeEnabled()
- await chooseSetting(h,'Memory Poker mode','episode');await expect(settingChoice(g,'Memory Poker mode','episode')).toBeChecked();await g.getByRole('button',{name:'Ready up'}).tap();await h.getByRole('button',{name:'Start match',exact:true}).click();await h.getByRole('button',{name:'Enter match',exact:true}).click()
+ await chooseSetting(h,'Memory Poker mode','episode');await openTableSettings(g);await expect(settingChoice(g,'Memory Poker mode','episode')).toBeChecked();await g.getByRole('button',{name:'Ready up'}).tap();await h.getByRole('button',{name:'Start match',exact:true}).click();await h.getByRole('button',{name:'Enter match',exact:true}).click()
  await expect(cards(g)).toHaveCount(16)
  await validateGeom(g,'study');const first=await names(g)
  await reload(g);await expect(cards(g)).toHaveCount(16);expect(await names(g)).toEqual(first);await validateGeom(g,'resumed study')

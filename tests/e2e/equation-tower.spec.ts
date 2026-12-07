@@ -1,7 +1,7 @@
 import {test,expect,type Locator,type Page} from '@playwright/test'
 import {findTowerPath,type TowerShift} from '../../src/equation-tower'
 import {startMatch} from './start-match'
-import {chooseGame} from '../lobby-controls'
+import {openTableSettings,chooseGame} from '../lobby-controls'
 
 const stand=(loc:Locator,index:number)=>loc.locator('[data-equation-stand="'+('ABCD'[index])+'"]')
 const table=(page:Page)=>page.getByRole('region',{name:'Tower of Equations table'})
@@ -100,6 +100,7 @@ test('two browser contexts: Quick preview matches the selected pace; private dra
   await host.getByRole('button',{name:'Create party'}).click()
   const invite=await host.getByTestId('room-code').innerText()
   await chooseGame(host,'equationTower')
+  await openTableSettings(host)
   await host.getByRole('radio',{name:'Quick clock',exact:true}).click()
   await host.getByRole('button',{name:'Board preview',exact:true}).click()
   const sample=host.locator('[data-real-table-preview="equationTower"]')
@@ -149,6 +150,7 @@ test('the party picker previews the 2-seat standard clock before choice and reta
  await expect(first).toHaveAttribute('data-sample-variant','standard')
  await expect(first.locator('[data-equation-tower]')).toHaveAttribute('data-equation-pace','standard')
  await page.getByRole('button',{name:'Choose Tower of Equations',exact:true}).click()
+ await openTableSettings(page)
  await page.getByRole('radio',{name:'Quick clock',exact:true}).click()
  const current=await details()
  await expect(current).toHaveAttribute('data-sample-variant','quick')

@@ -1,5 +1,5 @@
 import {expect,test} from '@playwright/test'
-import {chooseGame} from '../lobby-controls'
+import {openTableSettings,chooseGame} from '../lobby-controls'
 
 test('a two-player room moves to minimum three for Remove One and Secret Number without dropping guests',async({browser,baseURL})=>{
  const hostContext=await browser.newContext({reducedMotion:'reduce'})
@@ -10,6 +10,7 @@ test('a two-player room moves to minimum three for Remove One and Secret Number 
   await host.getByLabel('Nickname').fill('Host')
   await host.getByRole('button',{name:'Create party',exact:true}).click()
   await chooseGame(host,'morris')
+  await openTableSettings(host)
   const form=host.getByRole('region',{name:'Seat limit',exact:true})
   await expect(form.getByLabel('2 seats allowed')).toBeVisible()
   await expect(form.getByRole('button',{name:'Duel',exact:true})).toHaveAttribute('aria-pressed','true')
@@ -28,6 +29,7 @@ test('a two-player room moves to minimum three for Remove One and Secret Number 
    for(let count=16;count>3;count--)await down.click()
    await expect(form.getByLabel('3 seats allowed')).toBeVisible()
    await expect(down).toBeDisabled()
+   await openTableSettings(guest)
    await expect(guest.getByRole('region',{name:'Seat limit',exact:true}).getByLabel('3 seats allowed')).toBeVisible()
    await expect(host.getByRole('button',{name:'Start match',exact:true})).toBeDisabled()
    await expect(host.getByText('Add 1 more player.',{exact:true})).toBeVisible()

@@ -1,3 +1,4 @@
+import {openTableSettings} from '../lobby-controls'
 import {expect,test} from '@playwright/test'
 
 test('320px Fragments briefing, custom match time and full player figure coexist in real play',async({browser,baseURL},info)=>{
@@ -7,6 +8,7 @@ test('320px Fragments briefing, custom match time and full player figure coexist
   await page.addInitScript(()=>localStorage.setItem('imp-plan-player-wardrobe-v1','17'))
   await page.goto(baseURL!+'season/1/')
   await page.getByRole('button',{name:'Practice Fragments of Memory',exact:true}).tap()
+  await openTableSettings(page)
   const limit=page.getByText('Match limit',{exact:true})
   await expect(limit).toBeVisible()
   await limit.tap()

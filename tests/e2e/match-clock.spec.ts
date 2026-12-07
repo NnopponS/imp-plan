@@ -1,3 +1,4 @@
+import {openTableSettings} from '../lobby-controls'
 import {test,expect} from '@playwright/test'
 import {startMatch} from './start-match'
 
@@ -7,6 +8,7 @@ test('custom match time is enforced in an otherwise untimed practice game',async
  await page.clock.install()
  await page.goto('./season/1/')
  await page.getByRole('button',{name:'Practice Blind Gomoku',exact:true}).click()
+ await openTableSettings(page)
  await page.getByText('Match limit', {exact:true}).click()
  await page.getByLabel('Minutes',{exact:true}).fill('1')
  await page.getByLabel('Seconds',{exact:true}).fill('17')
@@ -37,10 +39,12 @@ test('the party host shares the match limit with a read-only guest',async({brows
   await guest.getByLabel('Nickname').fill('Guest')
   await guest.getByRole('button',{name:'Join party'}).tap()
   await guest.getByRole('button',{name:'Ready up'}).tap()
+  await openTableSettings(host)
   await host.getByText('Match limit',{exact:true}).click()
   await host.getByLabel('Minutes',{exact:true}).fill('2')
   await host.getByLabel('Seconds',{exact:true}).fill('9')
   await host.getByRole('button',{name:'Apply match limit'}).click()
+  await openTableSettings(guest)
   await expect(guest.getByText('2:09',{exact:true})).toBeVisible()
   await guest.getByText('Match limit',{exact:true}).tap()
   await expect(guest.getByRole('button',{name:'Apply match limit'})).toHaveCount(0)
@@ -56,8 +60,10 @@ test('Fragments shows separate configured whole-match, study and recall clocks',
  await page.clock.install()
  await page.goto('./season/1/')
  await page.getByRole('button',{name:'Practice Fragments of Memory',exact:true}).click()
+ await openTableSettings(page)
  await page.getByRole('radiogroup',{name:'Exhibit study time'}).getByRole('radio',{name:'30 seconds',exact:true}).click()
  await page.getByRole('radiogroup',{name:'Seconds per recall question'}).getByRole('radio',{name:'15 seconds',exact:true}).click()
+ await openTableSettings(page)
  await page.getByText('Match limit',{exact:true}).click()
  await page.getByLabel('Minutes',{exact:true}).fill('1')
  await page.getByLabel('Seconds',{exact:true}).fill('30')
