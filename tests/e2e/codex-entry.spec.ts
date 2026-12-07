@@ -182,3 +182,17 @@ test('opening brings in the keeper character before the covers part',async({page
  await page.getByRole('button',{name:'Skip intro'}).click()
  await expect(actor).toHaveCount(0)
 })
+
+test('a shared Home link with campaign tracking still starts the Thai story',async({page})=>{
+ await page.goto('./th/?utm_source=facebook&utm_medium=video&fbclid=example')
+ await expect(page.getByRole('button',{name:'ข้ามบทนำ'})).toBeVisible()
+})
+
+test('campaign tags never turn a direct practice or room link into a Home intro',async({page})=>{
+ await page.goto('./?view=full&utm_source=trailer#/join?room=ABC234')
+ await expect(page.getByRole('textbox',{name:'Invite code'})).toHaveValue('ABC234')
+ await expect(page.locator('.codex-entry')).toHaveCount(0)
+ await page.goto('./?practice=blind&utm_source=trailer')
+ await expect(page.getByRole('heading',{name:'Practice lobby',exact:true})).toBeVisible()
+ await expect(page.locator('.codex-entry')).toHaveCount(0)
+})
