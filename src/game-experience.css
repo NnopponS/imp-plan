@@ -103,7 +103,7 @@ body .collection-lobby .experience-card .game-card-actions>.game-practice-mark:h
  }
  body .painted-desk .front-actions .opening-replay::before{content:none}
  body .painted-desk .front-actions .opening-replay:hover:not(:disabled){background:#4e33234f;color:#ffe7ba}
- .bar.landing-bar .chapter-bookmarks .chapter-bookmark{min-width:0;min-height:40px;font-size:clamp(.65rem,2.75vw,.79rem);line-height:1.23;justify-content:center}
+ .bar.landing-bar .chapter-bookmarks .chapter-bookmark{min-width:0;min-height:44px;font-size:clamp(.65rem,2.75vw,.79rem);line-height:1.23;justify-content:center}
  .bar.landing-bar .chapter-bookmarks .chapter-bookmark span{min-width:0;overflow-wrap:break-word}
  .start-here-picks{gap:8px}
  .start-here-picks>button{min-height:86px;padding:9px;gap:5px}

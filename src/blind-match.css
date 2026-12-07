@@ -57,7 +57,7 @@
   radial-gradient(ellipse at 42% 38%,#fff1bf8f,transparent 75%),
   repeating-linear-gradient(3deg,#e2bd81 0 5px,#e4c187 6px 8px,#dcba81 9px 13px);
 }
-.engraved-match .chamber-grid .cell::before,.engraved-match .chamber-grid .cell::after{background:#57412ba9}
+.engraved-match .chamber-grid .cell::before,.engraved-match .chamber-grid .cell::after{background:#674629}
 .engraved-match .chamber-grid .cell:focus-visible{z-index:3;outline:2px solid #653634;outline-offset:-2px}
 .room[data-layout=chamber] .engraved-match .chamber-grid .cell:hover:not([aria-disabled=true]){background:#fbdda1}
 .engraved-match .chamber-grid .cell[data-winning] .inlaid-stone{
@@ -112,4 +112,12 @@
  .engraved-match .chamber-scene .chamber-artwork{aspect-ratio:2.8}
  .engraved-match .chamber-scene .chamber-artwork img{object-position:64% 41%}
  .engraved-match .duel-actions{margin-top:8px}
+}
+
+.room[data-live-match][data-layout=chamber] .duel-coordinate-controls :is(select,button){min-height:44px}
+@media(orientation:landscape) and (min-width:600px) and (max-height:535px){
+ .room[data-live-match][data-layout=chamber] .duel-board-column{max-width:100%}
+}
+@media(max-height:760px){
+ .room[data-live-match][data-layout=chamber] .chamber-table{padding:clamp(5px,1vw,11px)}
 }

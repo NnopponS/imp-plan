@@ -114,7 +114,7 @@ export function BlindMatchStage({game:g,you,name,active,practice,leg,legs,submit
   {clock}
   <div className="duel-layout">
    <div className="duel-board-column">
-    <BoardViewport label={t("Blind Gomoku board")}><div className="chamber-table">
+    <BoardViewport fit={!g.done} label={t("Blind Gomoku board")}><div className="chamber-table">
      {(['nw','ne','sw','se'] as const).map(at=><Corner key={at} at={at}/>)}
      <div className="board gomoku chamber-grid" aria-label={_actionText("Blind Gomoku board")} role="group">
       {g.board.map((value,i)=>{

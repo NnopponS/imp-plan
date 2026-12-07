@@ -4,6 +4,7 @@ import {base} from './brand'
 import {SeatFigure} from './seat-figure'
 import type {Seat} from './room'
 import {CarvedBoard,MorrisMark,MorrisPawn,morrisPosition as p} from './morris-art'
+import {useBoardFit} from './use-board-fit'
 import './morris.css'
 
 type Move=number|{from:number;to:number}
@@ -28,6 +29,8 @@ export function MorrisBoard({v,you,name,active,seats,submit}:{v:GameView;you:str
  const buttons=useRef<Array<HTMLButtonElement|null>>([])
  const seenStage=useRef(false)
  const guide=useId()
+ const surface=useRef<HTMLDivElement>(null)
+ useBoardFit(surface,!v.done,300)
  useLayoutEffect(()=>{seenStage.current=true},[])
  const moves=v.legal.filter((move):move is Exclude<Move,number>=>typeof move==='object')
  const myTurn=active&&!v.done&&v.turn===you
@@ -54,7 +57,7 @@ export function MorrisBoard({v,you,name,active,seats,submit}:{v:GameView;you:str
   </header>
   <p role="status" className="morris-cue"><MorrisMark mark={phase}/><span>{cue}</span></p>
   <p className="sr" id={guide}>Arrow keys move between points. Enter or Space selects a point. Escape clears a selected stone.</p>
-  <div className="morris-surface" data-morris-board role="group" aria-label="Nine Men’s Morris board" aria-describedby={guide}>
+  <div ref={surface} className="morris-surface" data-morris-board role="group" aria-label="Nine Men’s Morris board" aria-describedby={guide}>
    <CarvedBoard lit={lit}/>
    {points.map(([x,y],i)=>{
     const value=v.board[i]

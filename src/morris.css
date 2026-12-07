@@ -157,3 +157,7 @@
  .morris-stone .morris-pawn-sign,.morris-point-mark{stroke:Canvas}
  .morris-point-mark:is([data-point-mark=selected],[data-point-mark=target]){stroke:Highlight}
 }
+
+.room[data-live-match]:not([data-sample-table]) .morris-surface{
+ width:min(100%,528px,var(--live-board-fit,528px));align-self:start;justify-self:center
+}

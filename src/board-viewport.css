@@ -12,3 +12,33 @@
 @media (orientation:landscape) and (max-height:520px){
  .board-viewer[data-enlarged] .board-camera-window{max-height:69svh}
 }
+
+/* Keep camera labels readable on every hand-painted table and leave a single
+   scrollable surface only when the player explicitly enlarges it. */
+.room[data-live-match]:not([data-sample-table]) .board-viewer{
+ --board-ui-ink:#ffebc9;--board-ui-face:#2b211a;--board-ui-stroke:#b68e61
+}
+.room[data-live-match]:not([data-sample-table]) .board-viewer .board-camera{
+ width:fit-content;max-width:100%;margin-inline:auto;gap:4px;padding:2px;border:1px solid var(--board-ui-stroke);
+ border-radius:4px;color:var(--board-ui-ink);background:var(--board-ui-face)
+}
+.room[data-live-match]:not([data-sample-table]) .board-viewer .board-camera :is(output,.point-camera-hint){color:var(--board-ui-ink)}
+.room[data-live-match]:not([data-sample-table]) .board-viewer .board-camera .point-camera-hint{margin-inline:6px 2px}
+.room[data-live-match]:not([data-sample-table]) .match .board-viewer .board-camera button:not(.cell){
+ min-width:44px;min-height:44px;color:var(--board-ui-ink);background:#433123;border-color:var(--board-ui-stroke)
+}
+.room[data-live-match]:not([data-sample-table]) .match .board-viewer .board-camera button:not(.cell):hover:not(:disabled){color:#fff4da;background:#5e4330;border-color:#ffe1a5}
+.room[data-live-match]:not([data-sample-table]) .match .board-viewer .board-camera button:focus-visible{outline:2px solid #ffe1a5;outline-offset:-3px}
+.room[data-live-match]:not([data-sample-table]) .board-camera-window{width:min(100%,var(--live-board-fit,100%));margin-inline:auto}
+.room[data-live-match]:not([data-sample-table]) .board-viewer[data-enlarged] .board-camera-window{max-height:min(100cqw,var(--live-board-fit,73svh))}
+.room[data-live-match]:not([data-sample-table]) .board-viewer{container-type:inline-size}
+@media(orientation:landscape) and (min-width:600px) and (max-height:535px){
+ .room[data-live-match]:not([data-sample-table]) .board-viewer{
+  display:grid;grid-template-columns:minmax(0,min(var(--live-board-fit,100%),calc(100% - 56px))) auto;justify-content:center;align-items:start;gap:5px
+ }
+ .room[data-live-match]:not([data-sample-table]) .board-viewer .board-camera{
+  grid-column:2;grid-row:1;flex-direction:column;margin:0
+ }
+ .room[data-live-match]:not([data-sample-table]) .board-viewer .board-camera-window{grid-column:1;grid-row:1}
+ .room[data-live-match]:not([data-sample-table]) .board-viewer .point-camera-hint{display:none}
+}
