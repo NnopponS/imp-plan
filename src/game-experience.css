@@ -51,3 +51,73 @@ body .collection-lobby .experience-card .game-card-actions>.game-practice-mark:h
 .bar.playing-bar .top{display:flex;flex-wrap:nowrap;height:auto;min-height:50px;padding-block:5px}.bar.playing-bar .language-picker{margin-inline-start:auto}.bar.playing-bar .alpha-pill{display:none}.bar.playing-bar .language-picker select{min-height:40px;max-width:10rem}
 @media(max-width:1000px){.bar .top{grid-template-columns:auto minmax(0,1fr) auto}.bar .alpha-pill{display:none}}
 @media(max-width:760px){.bar .top{grid-template-columns:minmax(0,1fr) auto;gap:8px}.bar .top>.language-picker{grid-column:2;grid-row:1}.bar .top>.chapter-bookmarks{grid-column:1/-1;grid-row:2}.bar .language-picker select{max-width:8rem}.bar .brand small{letter-spacing:.05em;max-width:20ch}.bar.playing-bar .top{min-height:50px}}
+
+/* On phones, the illustration is a cover rather than a backdrop for dense controls.
+   Leave desktop, season pages and the actual game boards on their own layouts. */
+@media(max-width:540px){
+ .collection-lobby.illustrated-landing .painted-desk{
+  --spread-height:clamp(120px,34vw,176px);
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:var(--spread-height) auto;
+  gap:12px;margin-block:14px 28px
+ }
+ .collection-lobby.illustrated-landing .painted-desk .front-copy{
+  grid-row:2;align-self:start;margin:0;padding:0 2px;max-width:none;min-width:0
+ }
+ .collection-lobby.illustrated-landing .painted-desk .front-copy h1{
+  font-size:clamp(2.5rem,11vw,3.5rem);margin:2px 0 8px
+ }
+ .collection-lobby.illustrated-landing .painted-desk .front-copy>p:not(.eyebrow){
+  max-width:38ch;font-size:1rem;line-height:1.55;margin-bottom:16px;color:#eee5d6
+ }
+ .painted-desk .codex-scene .landing-painting img{object-position:62% 29%}
+ .painted-desk .codex-scene .landing-painting::after{
+  background:linear-gradient(0deg,#2319178a,transparent 45%)
+ }
+ .collection-lobby.illustrated-landing .painted-desk .front-actions{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px
+ }
+ .collection-lobby.illustrated-landing .painted-desk .front-actions>.front-cta{
+  min-width:0;min-height:44px;padding:8px 10px;gap:6px;
+  white-space:normal;line-height:1.35;text-align:center;font-size:.875rem
+ }
+ .collection-lobby.illustrated-landing .painted-desk .front-actions>:nth-child(-n+2){
+  min-height:50px;font-size:.975rem
+ }
+ .collection-lobby.illustrated-landing .painted-desk .front-actions>:nth-child(n+3):not(.primary){
+  border-color:#615a4b;border-radius:6px;background:#25251f;color:#eadcc6;box-shadow:none
+ }
+ .collection-lobby.illustrated-landing .painted-desk .front-actions>:nth-child(n+3)::before{content:none}
+ .collection-lobby.illustrated-landing .painted-desk .front-actions>:nth-child(n+3):hover:not(:disabled){
+  background:#383329;border-color:#ab9165
+ }
+ .collection-lobby.illustrated-landing .start-here{padding-block:20px 0}
+ .collection-lobby.illustrated-landing .start-here-heading{align-items:center;flex-wrap:wrap;gap:5px 12px}
+ .collection-lobby.illustrated-landing .start-here-heading h2{font-size:1.4rem}
+ .collection-lobby.illustrated-landing .start-here-heading>span{font-size:.85rem}
+ .collection-lobby.illustrated-landing .start-here-picks{grid-template-columns:minmax(0,1fr);gap:8px}
+ .collection-lobby.illustrated-landing .start-here-picks>button{
+  min-height:66px;align-items:center;gap:12px;padding:8px 12px 8px 8px;background:#22261f
+ }
+ .collection-lobby.illustrated-landing .start-here-picks>button::after{content:none}
+ .collection-lobby.illustrated-landing .start-here-picks>button img{
+  position:static;z-index:auto;flex:none;width:68px;height:48px;border-radius:4px
+ }
+ .collection-lobby.illustrated-landing .start-pick-copy small{
+  font-size:.8125rem;letter-spacing:0;text-transform:none;color:#d3c8af
+ }
+ .collection-lobby.illustrated-landing .start-pick-copy strong{font-size:1rem;line-height:1.35}
+ .collection-lobby.illustrated-landing .season-cards{grid-template-columns:minmax(0,1fr);gap:10px}
+ .collection-lobby.illustrated-landing .season-card{min-height:108px;padding:14px}
+ .collection-lobby.illustrated-landing .season-card h3{font-size:1.2rem}
+ .collection-lobby.illustrated-landing .cards{grid-template-columns:minmax(0,1fr);gap:16px}
+ body .collection-lobby.illustrated-landing .experience-card>.game-card-body{padding:12px;gap:8px}
+ body .collection-lobby.illustrated-landing .experience-card .game-card-title h3{font-size:1.2rem}
+ body .collection-lobby.illustrated-landing .experience-card .game-card-objective{font-size:.9375rem;line-height:1.45}
+ body .collection-lobby.illustrated-landing .experience-card .game-card-meta{font-size:.8125rem}
+ body .collection-lobby.illustrated-landing .experience-card .game-card-actions{grid-template-columns:repeat(3,minmax(0,1fr))}
+ body .collection-lobby.illustrated-landing .experience-card .game-card-actions>.game-practice-mark{grid-column:auto}
+ body .collection-lobby.illustrated-landing .experience-card .game-card-actions>button{
+  min-width:0;font-size:.8125rem;white-space:normal;line-height:1.25;overflow-wrap:anywhere
+ }
+}
