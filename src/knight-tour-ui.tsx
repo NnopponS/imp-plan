@@ -1,4 +1,5 @@
 import {useEffect,useId,useRef,useState,type CSSProperties,type KeyboardEvent} from 'react'
+import {useBoardFit} from './use-board-fit'
 import type {Snapshot} from './room'
 import './knight-tour.css'
 
@@ -57,6 +58,8 @@ export function KnightTourBoard({snap,active,submit,name}:{snap:Snapshot,active:
  const [focus,setFocus]=useState(Math.max(0,current))
  const refs=useRef<(HTMLButtonElement|null)[]>([])
  const instructions=useId()
+ const boardwell=useRef<HTMLDivElement>(null)
+ useBoardFit(boardwell,!g.done,248)
  const labels=Array.from({length:size},(_,i)=>i)
  const visited=new Map(g.path.map((cell,step)=>[cell,step+1]))
  const candidates=new Set<number>(active&&!g.done?g.legal.filter((m):m is number=>typeof m==='number'&&m>=0):[])
@@ -84,7 +87,7 @@ export function KnightTourBoard({snap,active,submit,name}:{snap:Snapshot,active:
    <TourClock snap={snap}/>
   </header>
   <div className="knight-desk">
-   <div className="knight-boardwell" style={{'--knight-side':size} as CSSProperties}>
+   <div ref={boardwell} className="knight-boardwell" style={{'--knight-side':size} as CSSProperties}>
     <EtchedFrame/>
     <div className="knight-coordinates">
      <div aria-hidden="true" className="knight-files">{labels.map(i=><span key={i}>{file(i)}</span>)}</div>

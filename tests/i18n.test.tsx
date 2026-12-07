@@ -13,6 +13,7 @@ import {UnknownBoard} from '../src/unknown-ui'
 import {unknownStart,unknownView} from '../src/unknown'
 import {RoundCountIn} from '../src/round-count-in'
 import {TableBriefing} from '../src/table-briefing'
+import {lessonFor} from '../src/lesson-book'
 
 const gameIds=catalog.flatMap(entry=>entry.game?[entry.game as Game]:[])
 const placeholders=(text:string)=>[...text.matchAll(/\{(\w+)\}/g)].map(match=>match[1]).sort()
@@ -52,6 +53,21 @@ describe('complete original locale dictionaries',()=>{
     expect(item.title.length,game+': '+locale).toBeGreaterThan(1)
     expect(item.summary.length,game+': '+locale).toBeGreaterThan(locale==='zh'?35:locale==='ja'||locale==='ko'?55:100)
     if(locale!=='en')expect(item.summary,game+': '+locale).toMatch(script[locale])
+   }
+  }
+ })
+ it('localizes the actual worked examples on seven tables and the three chapter titles',()=>{
+  const upgraded=['blind','auction','morris','knight','fence','colorLink','fragments'] as const
+  for(const locale of ['th','ko','ja','zh'] as const){
+   for(const title of ['The First Plan','Death Room','Dead Again'])expect(translateText(locale,title)).toMatch(script[locale])
+   for(const game of upgraded){
+    const lesson=lessonFor(game,game==='colorLink'?{label:'6 × 6 FAN TABLE',rules:'',demo:()=>null}:undefined)
+    expect(lesson?.frames.length??0,game).toBeGreaterThan(0)
+    for(const {title,caption} of lesson!.frames)for(const source of [title,caption]){
+     const localized=translateText(locale,source)
+     expect(localized,locale+' '+game+': '+source).not.toBe(source)
+     expect(localized).toMatch(script[locale])
+    }
    }
   }
  })

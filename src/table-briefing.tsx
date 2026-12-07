@@ -38,6 +38,7 @@ export function TableBriefing({game,seats,caption,close,start,canStartFromLobby=
  const rules=instruction.match(/[^.!?]+(?:[.!?]+(?=\s|$)|$)/g)?.map(x=>x.trim()).filter(Boolean)??[instruction]
  const frames=lesson?.frames??rules.map(caption=>({title:'Rule note',caption}))
  const {title,caption:line}=frames[step]
+ const nativeExample=locale!=='en'&&frames.every(frame=>text(frame.title)!==frame.title&&text(frame.caption)!==frame.caption)
  const gesture=useRef<{id:number;x:number;y:number}|null>(null)
  const pageBy=(delta:number)=>setStep(s=>Math.max(0,Math.min(s+delta,frames.length-1)))
  useEffect(()=>{
@@ -64,10 +65,10 @@ export function TableBriefing({game,seats,caption,close,start,canStartFromLobby=
  return <dialog ref={dialog} className="briefing briefing-theater" aria-labelledby="brief-game" data-brief-game={game} data-motion-off={staticScene||undefined} onCancel={e=>{e.preventDefault();close()}}>
   <div className="brief-head">
    <div><p className="eyebrow">{start?t('TABLE BRIEFING'):t('RULES PREVIEW')} · {text(variant?.label??(game==='sigilDeduction'?'ABSTRACT FAN GAME · PRISON D2':game==='chamberUnlock'?'FAN ADAPTATION · SIDE CHALLENGE':game==='dicePoker'?'ORIGINAL FAN VARIANT · UNAIRED SLOT':game==='sniperHoldem'?'FAN ADAPTATION · PRISON D3':'FAN RULES'))}<FolioTransition scene={{phase:start?'brief':'rules',game,hold}} motionOff={staticScene}/></p><h2 id="brief-game">{gameTitle(game)}</h2></div>
-   <button ref={back} type="button" className="brief-back" onClick={close}><svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true"><path d="M10.5 3 5.5 8l5 5M6 8h8" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round"/></svg>{start?t('Back to setup'):t('Back to lobby')}</button>
+   <button ref={back} type="button" className="brief-back" onClick={close}><svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true"><path d="M10.5 3 5.5 8l5 5M6 8h8" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round"/></svg><span className="brief-back-label">{start?t('Back to setup'):t('Back to lobby')}</span></button>
   </div>
-  <div className="brief-theater-scroll">
-   {locale!=='en'&&<div className="brief-localized"><LocalizedGameGuide game={game} englishRules={instruction} variant={hold?'hold':game==='memoryPoker'&&variant?'episode':game==='montage'&&instruction!==tutorials[game]?'practice':undefined} compact/><small>{t('Shared controls and quick rules are translated. Detailed examples and some game-specific text remain in English.')}</small></div>}
+  <div className="brief-theater-scroll" data-native-example={nativeExample||undefined}>
+   {locale!=='en'&&<div className="brief-localized"><LocalizedGameGuide game={game} englishRules={instruction} variant={hold?'hold':game==='memoryPoker'&&variant?'episode':game==='montage'&&instruction!==tutorials[game]?'practice':undefined} compact/></div>}
    <section ref={reader} className="brief-reader" role="region" aria-label={t('How to play')} aria-roledescription={t('carousel')} aria-describedby="brief-gestures" data-lesson-kind={lesson?'worked-example':'rule-notes'} tabIndex={0}
     onKeyDown={e=>{
      if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return
@@ -107,7 +108,7 @@ export function TableBriefing({game,seats,caption,close,start,canStartFromLobby=
      </div>
     </div>
    </section>
-   <details className="brief-reference"><summary>{t(locale==='en'?'Full rules':'Full rules in English')}</summary><p lang="en">{instruction}</p>{caption&&<p>{text(caption)}</p>}{setupHint&&<p>{text(setupHint)}</p>}</details>
+   <details className="brief-reference"><summary>{t(locale==='en'?'Full rules':'Full rules in English')}</summary>{locale!=='en'&&<p className="brief-translation-note">{t('Shared controls and quick rules are translated. Detailed examples and some game-specific text remain in English.')}</p>}<p lang="en">{instruction}</p>{caption&&<p>{text(caption)}</p>}{setupHint&&<p>{text(setupHint)}</p>}</details>
    <Seats seats={seats}/>
   </div>
   <footer><span>{text(start?'Timers start only after you enter.':canStartFromLobby?'Back to lobby to start when you’re ready.':'Only the host can start the match.')}</span>{start&&<button ref={enter} className="primary" type="button" disabled={!start.enabled}

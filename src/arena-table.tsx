@@ -335,13 +335,13 @@ function Board({v,name,active,submit,preview}:{v:GameView,name:(s:string)=>strin
   return <>
    <div className="point-table-scene" data-point-preview={preview||undefined}>
     <PointScores game={v} name={name} active={active}/>
-    <div className="point-table-play">{preview?plate:<BoardViewport label={t('{game} board',{game:gameTitle('point')})} hint={<span className="point-camera-hint">{_actionText(v.done||!active?'Arrows: inspect':'Arrows: inspect · Enter: place')}</span>}>{plate}</BoardViewport>}</div>
+    <div className="point-table-play">{preview?plate:<BoardViewport fit={!v.done} label={t('{game} board',{game:gameTitle('point')})} hint={<span className="point-camera-hint">{_actionText(v.done||!active?'Arrows: inspect':'Arrows: inspect · Enter: place')}</span>}>{plate}</BoardViewport>}</div>
     <PointScoreRuler/>
    </div>
    {coordinates}
   </>
  }
- return <><p className="board-hint">{_actionText(v.capture?'Mill formed. Choose an opposing stone to remove.':'Use the arrow keys to inspect points and Enter to play.')}</p>{linear?<BoardViewport label={t('{game} board',{game:gameTitle(v.game)})}><div className={'board '+(linear?'gomoku':'morris-board')} style={linear?{gridTemplateColumns:'repeat('+size+',1fr)',gridTemplateRows:'repeat('+size+',1fr)'}:{}} aria-label={t('{game} board',{game:gameTitle(v.game)})}>
+ return <><p className="board-hint">{_actionText(v.capture?'Mill formed. Choose an opposing stone to remove.':'Use the arrow keys to inspect points and Enter to play.')}</p>{linear?<BoardViewport fit={!v.done} label={t('{game} board',{game:gameTitle(v.game)})}><div className={'board '+(linear?'gomoku':'morris-board')} style={linear?{gridTemplateColumns:'repeat('+size+',1fr)',gridTemplateRows:'repeat('+size+',1fr)'}:{}} aria-label={t('{game} board',{game:gameTitle(v.game)})}>
  {linear?null:<svg viewBox="0 0 100 100" aria-hidden="true">{mills.map((m,i)=><line key={i} x1={7+points[m[0]][0]*86/6} y1={7+points[m[0]][1]*86/6} x2={7+points[m[2]][0]*86/6} y2={7+points[m[2]][1]*86/6}/>)}</svg>}
  {v.board.map((_,i)=>cell(i))}</div></BoardViewport>:<div className={'board '+(linear?'gomoku':'morris-board')} style={linear?{gridTemplateColumns:'repeat('+size+',1fr)',gridTemplateRows:'repeat('+size+',1fr)'}:{}} aria-label={t('{game} board',{game:gameTitle(v.game)})}>
  {linear?null:<svg viewBox="0 0 100 100" aria-hidden="true">{mills.map((m,i)=><line key={i} x1={7+points[m[0]][0]*86/6} y1={7+points[m[0]][1]*86/6} x2={7+points[m[2]][0]*86/6} y2={7+points[m[2]][1]*86/6}/>)}</svg>}

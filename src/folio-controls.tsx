@@ -39,7 +39,7 @@ function ChapterSeal({season}:{season:number}){
 }
 export function ChapterBookmarks({selected}:{selected?:number}){
  const {text:_actionText,href}=useActionI18n()
- return <nav className="topright season-nav chapter-bookmarks" aria-label={_actionText("Seasons")}>{seasons.map(chapter=><a className="chapter-bookmark" href={href(seasonHref(chapter.id))} key={chapter.id} aria-label={_actionText('Season {number}',{number:chapter.id})} aria-current={selected===chapter.id?'page':undefined} data-chapter={chapter.id}><ChapterSeal season={chapter.id}/><span>{chapter.title}</span></a>)}</nav>
+ return <nav className="topright season-nav chapter-bookmarks" aria-label={_actionText("Seasons")}>{seasons.map(chapter=><a className="chapter-bookmark" href={href(seasonHref(chapter.id))} key={chapter.id} aria-label={_actionText('Season {number}',{number:chapter.id})} aria-current={selected===chapter.id?'page':undefined} data-chapter={chapter.id}><ChapterSeal season={chapter.id}/><span title={chapter.title}>{_actionText(chapter.title)}</span></a>)}</nav>
 }
 
 export const venueBins:{id:Mark;name:string;groups:GameVenueKind[]}[]=[
