@@ -1,6 +1,7 @@
 import {useEffect,useState} from 'react'
 import {describeSpecimen,regionBox,regionName,spotDeal,type Specimen} from './spot'
 import type {Snapshot} from './room'
+import observatoryChart from './spot-art/observatory-chart.webp'
 import './spot.css'
 
 const ink=['#9b422e','#14685f','#234b6b','#754568']
@@ -14,18 +15,25 @@ const forms=[
 function Tray({cells,marks,select,enabled,label,example=false}:{cells:Specimen[],marks:Map<number,boolean>,select:(i:number)=>void,enabled:boolean,label:string,example?:boolean}){
  return <figure className="spot-tray"><figcaption className={example?'brief-visible-caption':undefined}>{label}</figcaption><div className="spot-picture">
   <svg viewBox="0 0 288 216" aria-hidden="true">
-   <rect width="288" height="216" fill="#493d31"/>
+   <rect width="288" height="216" fill="#e6ca97"/>
+   {/* One identically aligned illustration under both trays. Only the rule engine's
+       specimens can differ, never the scenery, even when the image doesn't load. */}
+   <image className="spot-chart" href={observatoryChart} width="288" height="216"/>
+   <rect x="1" y="1" width="286" height="214" rx="6" fill="none" stroke="#62462a" strokeWidth="2"/>
    {cells.map((v,i)=>{
     const [x,y,w,h]=regionBox(i),marked=marks.get(i)
-    return <g key={i}><rect x={x} y={y} width={w} height={h} rx="6" fill="#f9eace" stroke="#bfa477"/>
-     <circle cx={x+32} cy={y+32} r="24" stroke="#cfb78d" strokeDasharray="1 3" fill="none"/>
-     <text x={x+4} y={y+11} fill="#584836" fontSize="8">{regionName(i)}</text>
+    return <g key={i}><rect x={x} y={y} width={w} height={h} rx="6" fill="#fff1c8" fillOpacity=".21" stroke="#664623" strokeOpacity=".82"/>
+     <circle cx={x+32} cy={y+32} r="24" stroke="#8d6a40" strokeDasharray="1 3" fill="#fff2d2" fillOpacity=".87"/>
+     <path d={`M${x+32} ${y+8}v4m0 40v4M${x+8} ${y+32}h4m40 0h4`} stroke="#8d6a40" fill="none"/>
+     <rect x={x+2} y={y+2} width="14" height="12" rx="3" fill="#fff0cf"/>
+     <text x={x+4} y={y+11} fill="#3c2717" fontSize="8" fontWeight="700">{regionName(i)}</text>
      {v.shown&&<g transform={`translate(${x+32+[0,-7,7][v.shift]} ${y+33}) scale(${[.78,.54,1][v.scale]})`}>
       <path d={forms[v.shape]} fill={ink[v.ink]} stroke="#302928" strokeWidth="1"/>
       <path d="M-7 5H7M-4 1H4 M-3-3H3" stroke="#fff0cd" strokeWidth="1.6" strokeLinecap="round" strokeDasharray={['','2 2','5 2','1 2'][v.ink]}/>
      </g>}
      {marked!==undefined&&<g className="spot-mark"><rect x={x+1} y={y+1} width={w-2} height={h-2} rx="6" stroke={marked?'#126150':'#a23823'} strokeWidth="3" fill="none"/>
-      <text x={x+53} y={y+57} fontSize="14" fontWeight="bold" textAnchor="middle" fill={marked?'#126150':'#9b3924'}>{marked?'✓':'×'}</text></g>}
+      <circle cx={x+53} cy={y+53} r="9" fill="#fff3d7"/>
+      <text x={x+53} y={y+57} fontSize="13" fontWeight="bold" textAnchor="middle" fill={marked?'#126150':'#9b3924'}>{marked?'✓':'×'}</text></g>}
     </g>
    })}
   </svg>

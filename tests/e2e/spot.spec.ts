@@ -10,6 +10,13 @@ test('spots differences by touch and keyboard across zoom and rotation',async({b
   await page.getByRole('button',{name:/Practice Spot the Difference/}).click()
   await startMatch(page)
   const game=page.getByRole('region',{name:'Spot the Difference'})
+  await expect(game.locator('.spot-chart')).toHaveCount(2)
+  const charts=await game.locator('.spot-chart').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('href')))
+  expect(charts).toHaveLength(2)
+  expect(charts[0]).toMatch(/observatory-chart.*\.webp$/)
+  expect(charts[0]).toBe(charts[1])
+  const chartUrl=new URL(charts[0]!,page.url()).href
+  expect((await ctx.request.get(chartUrl)).headers()['content-type']).toContain('image/webp')
   await game.getByText('Compare by region (text and keyboard)').click()
   const rows=await game.locator('.spot-list>div').all()
   expect(rows).toHaveLength(12)
