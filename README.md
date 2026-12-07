@@ -15,6 +15,15 @@ Play solo, share a screen, or invite friends to a private table. Free, no accoun
 
 </div>
 
+## Illustrated Imp Plan trailer
+
+**One minute in the Strategy Chambers.** Watch the pieces flip in Blind Gomoku, bid away the seconds in Time Auction, and trace the routes in Color Link. Animated in HTML Canvas from Imp Plan’s original illustrated art.
+
+https://github.com/user-attachments/assets/2c4a7274-6c71-4cf8-9a81-8f8fe1c82cad
+
+**Watch in your language:** [English](https://github.com/user-attachments/assets/2c4a7274-6c71-4cf8-9a81-8f8fe1c82cad) · [ภาษาไทย](https://github.com/user-attachments/assets/02b7bf6f-e156-490a-9e65-1bbb4e13e7c1) · [한국어](https://github.com/user-attachments/assets/2d7a4301-9b82-4c8e-a0a5-6a4a7d9dbb20) · [日本語](https://github.com/user-attachments/assets/8d10fa1f-9831-40ab-a020-453083d675f7) · [简体中文](https://github.com/user-attachments/assets/2da60ae0-f7f8-47f4-b9ad-38f106bd0f5e)  
+[Scene guide and credits](docs/media/imp-plan-trailer.md)
+
 ## Cinematic opening and characters
 
 [![Imp Plan's original illustrated characters around a carved strategy table](docs/media/imp-plan-opening-poster.svg)](https://nnoppons.github.io/imp-plan/)
