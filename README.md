@@ -17,20 +17,20 @@ Play solo, share a screen, or invite friends to a private table. Free, no accoun
 
 ## Imp Plan launch trailer
 
-**See all 64 games across three seasons.** Four playable-game highlights lead into the complete illustrated lineup. Six in-game avatars and the original 120 BPM score, *The Gambit Engine*, appear in this 60-second cut.
+**See all 64 games across three seasons.** Four game highlights lead into the complete illustrated lineup. This 60-second cut features six in-game avatars and a single-instrument 120 BPM score.
 
-https://github.com/user-attachments/assets/21726cc5-fd8c-4a38-96fb-cf3aeda3b988
+https://github.com/user-attachments/assets/a07dc828-c9e0-4631-bdb5-55195310d15e
 
-**Watch in your language:** [English](https://github.com/user-attachments/assets/21726cc5-fd8c-4a38-96fb-cf3aeda3b988) · [ภาษาไทย](https://github.com/user-attachments/assets/bde44cd2-2b67-4a7d-b7a4-bc34f53be2d4) · [한국어](https://github.com/user-attachments/assets/940f4bd6-5f6c-4fd7-9c84-7a559f891ca4) · [日本語](https://github.com/user-attachments/assets/9c64b610-d764-4c2e-8ddb-fa4b406ed41f) · [简体中文](https://github.com/user-attachments/assets/838ecaee-5cc5-4d6d-916f-eec8e41d1b5c)  
+**Watch in your language:** [English](https://github.com/user-attachments/assets/a07dc828-c9e0-4631-bdb5-55195310d15e) · [ภาษาไทย](https://github.com/user-attachments/assets/1c10bf0f-f66d-410d-8cbd-c648d53d2e21) · [한국어](https://github.com/user-attachments/assets/cb6b8ea0-735c-4e3d-9755-1a9d193dba8c) · [日本語](https://github.com/user-attachments/assets/f55f10bd-8a31-453c-b6ba-0b4e98eb24f8) · [简体中文](https://github.com/user-attachments/assets/15a67ba8-813f-4174-9c9b-d7429008e837)  
 [Scene guide and credits](docs/media/imp-plan-trailer.md)
 
 ## How to play online
 
 Create a private room, share a link or code, ready up with a friend, or find a public table without an invite. This 91-second tutorial shows the actual interface using two test profiles.
 
-https://github.com/user-attachments/assets/fac28d0c-b69d-40b0-a534-a9652fffed66
+https://github.com/user-attachments/assets/047c5f0a-2812-4881-8edb-4c156339eefe
 
-[Watch the Thai tutorial](https://github.com/user-attachments/assets/9eabd6ac-6e25-4c08-866c-40141652ec8e) · [Online quick start](https://nnoppons.github.io/imp-plan/#room-entry) · [How public tables work](docs/NETWORKING.md#global-tables)
+[Watch the Thai tutorial](https://github.com/user-attachments/assets/63b97eaf-d8dd-42c7-9a04-d29e042c6863) · [Online quick start](https://nnoppons.github.io/imp-plan/#room-entry) · [How public tables work](docs/NETWORKING.md#global-tables)
 
 ## Cinematic opening and characters
 
