@@ -64,7 +64,7 @@ export function firstPaint({data,description,season,seasons,entries,locale='en'}
   return '<li class="boot-card"><article><a class="boot-card-link" data-game-guide href="'+link('games/'+gameSlug(entry)+'/')+'"><div class="boot-cover"><img src="'+cover(entry)+'" width="960" height="540" alt=""'+(index>=4?' loading="lazy"':'')+' decoding="async"><span class="boot-venue boot-venue-'+style+'">'+escapeHtml(localVenue(entry,locale))+'</span></div><h3>'+escapeHtml(game.title)+'</h3><span class="boot-guide-label">'+t('guideLink')+'</span></a><p class="boot-summary">'+escapeHtml(game.summary)+'</p></article></li>'
  }).join('')
  return '<div class="boot-shell" data-first-paint><header class="boot-header"><div class="boot-wrap"><div class="boot-mast"><a class="boot-brand" href="'+link('')+'"><img src="'+artUrl+'imp-plan-logo-512.png" width="34" height="34" alt=""><span><strong>Imp Plan</strong><small>'+t('fanProject')+'</small></span></a><span class="boot-alpha">'+t('alpha')+'</span></div><nav aria-label="'+t('seasons')+'">'+nav+'</nav>'+languageLinks(locale,season?'season/'+season+'/':'')+'</div></header>'
-  +'<main class="boot-wrap">'+hero+chapters+'<section id="play"><div class="boot-gallery-head boot-rule"><h2>'+t(season?'playSeason':'pickGame')+'</h2><span>'+t('playable',{count:cards.length})+'</span></div>'
+  +'<main class="boot-wrap"><aside class="boot-recovery" data-boot-recovery hidden><p role="status">'+t('bootPending')+'</p>'+button('?view=full',t('bootRetry'))+'</aside>'+hero+chapters+'<section id="play"><div class="boot-gallery-head boot-rule"><h2>'+t(season?'playSeason':'pickGame')+'</h2><span>'+t('playable',{count:cards.length})+'</span></div>'
   +'<div class="boot-tools"><a href="#room-entry">'+t('gameControls')+'</a><a href="'+link('games/')+'">'+t('guides')+'</a></div><ul class="boot-cards">'+gallery+'</ul></section>'
   +'<section class="boot-entry boot-rule" id="room-entry"><h2>'+t('openControls')+'</h2><p>'+t('reloadHelp')+'</p>'+button('?view=full',t('reload'))+'<p>'+t('noScript')+'</p></section>'
   +'</main>'
@@ -75,11 +75,24 @@ export function firstPaint({data,description,season,seasons,entries,locale='en'}
 // This tiny inline helper must run even if the main module never arrives.
 export const firstPaintRecovery = `(() => {
  const shell = document.querySelector('[data-first-paint]');
- const retry = shell.querySelector('a[href="?view=full"]');
+ if (!shell) return;
+ const retries = [...shell.querySelectorAll('a[href="?view=full"]')];
+ const notice = shell.querySelector('[data-boot-recovery]');
+ // Leave fast visits and non-scripted indexing unchanged. The fallback
+ // stays navigable if the module hangs or fails to load.
+ const showRecovery = () => { if (shell.isConnected && notice) notice.hidden = false; };
+ const onBootError = ({target}) => {
+  if (target instanceof HTMLScriptElement && target.type === 'module') showRecovery();
+ };
+ window.addEventListener('error', onBootError, true);
+ window.setTimeout(() => {
+  showRecovery();
+  window.removeEventListener('error', onBootError, true);
+ }, 4500);
  const syncRetry = () => {
   const target = new URL(location.href);
   target.searchParams.set('view', 'full');
-  retry.href = target.href;
+  for (const retry of retries) retry.href = target.href;
  };
  syncRetry();
  shell.addEventListener('focusin', syncRetry);
@@ -88,10 +101,10 @@ export const firstPaintRecovery = `(() => {
   const link = event.target.closest('a');
   if (!link || !shell.contains(link)) return;
   if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  if (link === retry) {
+  if (retries.includes(link)) {
    syncRetry();
    // A link to the same URL with a fragment need not request a new document.
-   if (retry.href === location.href) {
+   if (link.href === location.href) {
     event.preventDefault();
     location.reload();
    }

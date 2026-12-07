@@ -65,3 +65,36 @@ test('retrying the same full-view invite reloads the document',async({page})=>{
  await page.locator('[data-first-paint]').getByRole('link',{name:'Reload game controls'}).click()
  await expect(page.getByRole('textbox',{name:'Invite code'})).toHaveValue('ABC234')
 })
+
+test('failed Thai entry explains the fallback near the top and can start the story on retry',async({page})=>{
+ const main='**/src/main.tsx'
+ await page.setViewportSize({width:390,height:844})
+ await page.route(main, request=>request.abort())
+ await page.goto('./th/?utm_source=trailer')
+ const notice=page.locator('[data-boot-recovery]')
+ const retry=notice.getByRole('link',{name:'ลองโหลดเกมใหม่'})
+ await expect(notice.getByRole('status')).toContainText('ส่วนควบคุมเกมยังโหลดไม่เสร็จ')
+ await expect(retry).toBeInViewport()
+ await page.unroute(main)
+ await retry.click()
+ await expect(page).toHaveURL(/utm_source=trailer&view=full$/)
+ await expect(page.getByRole('button',{name:'ข้ามบทนำ'})).toBeVisible()
+ await expect(notice).toHaveCount(0)
+})
+
+test('slow module exposes the top recovery hint without removing the catalog',async({page})=>{
+ let release!:()=>void
+ const hold=new Promise<void>(resolve=>{release=resolve})
+ await page.clock.install()
+ await page.route('**/src/main.tsx',async request=>{await hold;await request.continue()})
+ try{
+  await page.goto('./th/',{waitUntil:'commit'})
+  const notice=page.locator('[data-boot-recovery]')
+  await expect(notice).toBeAttached()
+  await expect(notice).toBeHidden()
+  await page.clock.fastForward(4600)
+  await expect(notice).toBeVisible()
+  await expect(page.locator('[data-first-paint] #play h2')).toHaveText('เลือกเกม')
+ }finally{release()}
+ await expect(page.locator('[data-first-paint]')).toHaveCount(0)
+})

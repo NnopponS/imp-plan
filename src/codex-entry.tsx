@@ -8,7 +8,10 @@ import {introUiCopy} from './intro-story-copy'
 import './codex-entry.css'
 
 const reducedMotion='(prefers-reduced-motion: reduce)'
-const allowedQuery=(search:string)=>[...new URLSearchParams(search).keys()].every(key=>key==='lang')
+// The HTML recovery link and attribution tags still point to Home, not a game.
+const campaignKeys=new Set(['fbclid','gclid','dclid','gbraid','wbraid','msclkid','ttclid','igshid','mibextid','_gl'])
+const allowedQuery=(search:string)=>[...new URLSearchParams(search)].every(([key,value])=>
+ key==='lang'||(key==='view'&&value==='full')||campaignKeys.has(key)||/^utm_[a-z0-9_]+$/i.test(key))
 
 function shouldOpen(motionOff:boolean){
  if(motionOff||typeof window==='undefined'||location.hash||!allowedQuery(location.search)||document.hidden||scrollY>24||window.matchMedia?.(reducedMotion)?.matches)return false
