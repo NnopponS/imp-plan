@@ -15,14 +15,14 @@ Play solo, share a screen, or invite friends to a private table. Free, no accoun
 
 </div>
 
-## Illustrated Imp Plan trailer
+## Imp Plan launch trailer
 
-**One minute in the Strategy Chambers.** Watch the pieces flip in Blind Gomoku, bid away the seconds in Time Auction, and trace the routes in Color Link. Animated in HTML Canvas from Imp Plan’s original illustrated art.
+The Keeper takes you from covered stones to cube stacks, color routes and a clock you can bid on. **64 free strategy games across three seasons.** No account needed.
 
-https://github.com/user-attachments/assets/2c4a7274-6c71-4cf8-9a81-8f8fe1c82cad
+https://github.com/user-attachments/assets/c2fc58b2-10a3-4af4-923c-b44c62c23d62
 
-**Watch in your language:** [English](https://github.com/user-attachments/assets/2c4a7274-6c71-4cf8-9a81-8f8fe1c82cad) · [ภาษาไทย](https://github.com/user-attachments/assets/02b7bf6f-e156-490a-9e65-1bbb4e13e7c1) · [한국어](https://github.com/user-attachments/assets/2d7a4301-9b82-4c8e-a0a5-6a4a7d9dbb20) · [日本語](https://github.com/user-attachments/assets/8d10fa1f-9831-40ab-a020-453083d675f7) · [简体中文](https://github.com/user-attachments/assets/2da60ae0-f7f8-47f4-b9ad-38f106bd0f5e)  
-[Scene guide and credits](docs/media/imp-plan-trailer.md)
+**Watch in your language:** [English](https://github.com/user-attachments/assets/c2fc58b2-10a3-4af4-923c-b44c62c23d62) · [ภาษาไทย](https://github.com/user-attachments/assets/5d03b8d2-197e-4f86-b451-8ed0ba0887ae) · [한국어](https://github.com/user-attachments/assets/2431a537-6e7a-45f2-b9dd-45ea586c9c79) · [日本語](https://github.com/user-attachments/assets/98909cb1-cece-446e-8174-f72327c9fb51) · [简体中文](https://github.com/user-attachments/assets/8bec61e0-5922-44f7-b560-49f67c02d4c1)  
+[Thai short cut (21 seconds)](https://github.com/user-attachments/assets/5c604cf7-cb84-4fed-9a3c-27a983e6098f) · [Scene guide and credits](docs/media/imp-plan-trailer.md)
 
 ## Cinematic opening and characters
 
