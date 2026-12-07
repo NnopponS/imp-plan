@@ -2,6 +2,10 @@
 
 The 60-second trailer is available in English, Thai, Korean, Japanese, and Simplified Chinese (1920 × 1080). It uses official Imp Plan cover illustrations and six avatars from the game. The Thai typography uses [Kanit](https://github.com/google/fonts/tree/main/ofl/kanit) (SIL Open Font License 1.1).
 
+https://github.com/user-attachments/assets/a07dc828-c9e0-4631-bdb5-55195310d15e
+
+**Watch in your language:** [English](https://github.com/user-attachments/assets/a07dc828-c9e0-4631-bdb5-55195310d15e) · [ภาษาไทย](https://github.com/user-attachments/assets/1c10bf0f-f66d-410d-8cbd-c648d53d2e21) · [한국어](https://github.com/user-attachments/assets/cb6b8ea0-735c-4e3d-9755-1a9d193dba8c) · [日本語](https://github.com/user-attachments/assets/f55f10bd-8a31-453c-b6ba-0b4e98eb24f8) · [简体中文](https://github.com/user-attachments/assets/15a67ba8-813f-4174-9c9b-d7429008e837)
+
 | Time | On screen |
 | --- | --- |
 | 0:00 | The masked Keeper introduces Imp Plan |
@@ -19,9 +23,13 @@ The 60-second trailer is available in English, Thai, Korean, Japanese, and Simpl
 
 Each of the 64 games gets its own artwork and localized title. Pause the roll call, or browse the [full game guides](https://nnoppons.github.io/imp-plan/games/).
 
-The original 120 BPM score, **The Gambit Engine**, is synthesized without samples. The animated game shots are illustrations, not recordings of live matches. No television footage, logos, or third-party trailer footage is used.
+The new original 120 BPM pulse is a single synthesized instrument, with no extra layers or effects. The tutorial uses a quieter single-pluck cue. The animated game shots are illustrations, not recordings of live matches. No television footage, logos, or third-party trailer footage is used.
 
 ## Online tutorial
+
+https://github.com/user-attachments/assets/63b97eaf-d8dd-42c7-9a04-d29e042c6863
+
+[Watch English](https://github.com/user-attachments/assets/047c5f0a-2812-4881-8edb-4c156339eefe) · [ดูภาษาไทย](https://github.com/user-attachments/assets/63b97eaf-d8dd-42c7-9a04-d29e042c6863)
 
 The tutorial uses the actual Imp Plan interface with two demonstration profiles and local test signaling. It does not represent a cross-network connectivity test.
 
