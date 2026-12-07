@@ -11,6 +11,7 @@ const attributes=tag=>Object.fromEntries([...tag.matchAll(/([\w:-]+)="([^"]*)"/g
 const tags=(html,name)=>[...html.matchAll(new RegExp('<'+name+'\\b[^>]*>','g'))].map(match=>attributes(match[0]))
 const read=path=>readFileSync(new URL(path,dist),'utf8')
 const byUrl=new Map()
+assert(read('robots.txt').includes('Sitemap: '+site+'sitemap.xml'),'robots.txt must announce the same canonical sitemap')
 for(const [file,size] of [[brandLogo,512],[favicon,96]]){
  const buffer=readFileSync(new URL(file,dist))
  assert.equal(buffer.toString('hex',0,8),'89504e470d0a1a0a',file+' PNG signature')

@@ -1,6 +1,8 @@
 import {readFileSync} from 'node:fs'
 
-export const site='https://nnoppons.github.io/imp-plan/'
+export const site=process.env.CF_PAGES==='1'
+ ? 'https://imp-plan.pages.dev/'
+ : 'https://nnoppons.github.io/imp-plan/'
 export const brandLogo='art/imp-plan-logo-512.png'
 export const favicon='art/imp-plan-favicon-96.png'
 export const shareCard='art/imp-plan-social-v2.jpg'

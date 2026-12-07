@@ -42,3 +42,4 @@ writeFileSync(new URL('../src/locales/page-meta.json',import.meta.url),JSON.stri
 // Only canonical, published pages belong here. Avoid fabricated lastmod dates:
 // build time does not tell us when a page's substantive content last changed.
 writeFileSync(new URL('../public/sitemap.xml',import.meta.url),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[...appPaths,...guidePaths].map(path=>'  <url><loc>'+site+path+'</loc></url>').join('\n')+'\n</urlset>\n')
+writeFileSync(new URL('../public/robots.txt',import.meta.url),'User-agent: *\nAllow: /\nSitemap: '+site+'sitemap.xml\n')
