@@ -250,7 +250,7 @@
  .briefing.briefing-theater .brief-back-label{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
  .brief-theater-scroll{display:flex;flex-direction:column}
  .brief-theater-scroll>*{flex:none}
- .brief-theater-scroll>.brief-reader{order:-1}
+ .brief-theater-scroll[data-native-example]>.brief-reader{order:-1}
  .brief-page .brief-theater-scene{min-height:0;padding-inline:5px}
  .briefing[data-brief-game=blind] .brief-theater-scene .rule-demo .rule-demo-board{
   inline-size:min(clamp(196px,70vw,292px),max(195px,37dvh),100%);
