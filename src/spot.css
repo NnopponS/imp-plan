@@ -6,21 +6,30 @@
 .spot-zoom .spot-spread{min-width:700px}
 .spot-tray{margin:0;min-width:0}
 .spot-tray figcaption{padding:.2rem 0 .4rem;font-weight:700;font-size:clamp(.65rem,2vw,.85rem)}
-.spot-picture{position:relative;border-radius:6px;overflow:hidden}
+.spot-picture{position:relative;border-radius:6px;overflow:hidden;background:#e6ca97}
 .spot-picture svg{display:block;width:100%;height:auto}
 .spot-picture .spot-area{all:unset;box-sizing:border-box;position:absolute;cursor:crosshair;border-radius:9%;touch-action:manipulation}
 /* Keep the SVG specimens visible beneath the transparent interactive regions,
    including when a pointer hovers one. Generic match buttons have opaque faces. */
 .room[data-playing] .match[data-rendered-table=spot] .spot-picture button.spot-area{background:transparent}
 .spot-picture .spot-area:disabled{cursor:default}
-.spot-picture .spot-area:hover:not(:disabled){box-shadow:inset 0 0 0 2px #14685f}
+.spot-picture .spot-area:hover:not(:disabled){box-shadow:inset 0 0 0 2px #fff5d9,inset 0 0 0 4px #105447}
 .spot-compare{padding:.7rem;border:1px solid #bbab92;border-radius:8px}
 .spot-list{display:grid;gap:.45rem;margin-top:.65rem}
 .spot-list>div,.spot-results li{display:flex;align-items:center;justify-content:space-between;gap:.4rem;flex-wrap:wrap;padding:.45rem;background:#fbf4e7;border-radius:6px}
 .spot-list span{display:block;font-size:.8rem}
+.spot-list>div,.spot-results li{color:#33261a}
 .spot-results{display:grid;gap:.35rem;padding:0;list-style:none}
 
 .spot-lesson{width:min(100%,29rem);color:#fae4b8}
 .spot-lesson p{margin:.34rem 0 0;font:650 .78rem system-ui,sans-serif;text-align:center;color:#f3c093}
 .spot-lesson .spot-mark{animation:spot-lesson-mark .38s ease-out both}
 @keyframes spot-lesson-mark{from{opacity:.2}to{opacity:1}}
+
+@media(prefers-reduced-motion:reduce){.spot-lesson .spot-mark{animation:none}}
+
+/* Match scenery is dark; preserve readable paper-faced counters and controls. */
+.room[data-playing] .match .spot-game :is(.spot-tools>span,figcaption,p[role=status],.spot-compare>summary){color:#f8e7c7}
+.room[data-playing] .match .spot-game .spot-compare{border-color:#9b805c;background:#302622}
+.room[data-playing] .match .spot-game .spot-compare>summary{min-height:26px;cursor:pointer}
+.room[data-playing] .match .spot-game :is(.spot-tools>button,.spot-list button,.spot-compare>summary):focus-visible{outline:2px solid #ffdb86;outline-offset:3px}
