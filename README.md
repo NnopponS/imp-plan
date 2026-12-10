@@ -15,6 +15,23 @@ Play solo, share a screen, or invite friends to a private table. Free, no accoun
 
 </div>
 
+## Imp Plan launch trailer
+
+**See all 64 games across three seasons.** Four game highlights lead into the complete illustrated lineup. This 60-second cut features six in-game avatars and a single-instrument 120 BPM score.
+
+https://github.com/user-attachments/assets/88735c8b-b659-4590-afbc-04b57b9da136
+
+**Watch in your language:** [English](https://github.com/user-attachments/assets/88735c8b-b659-4590-afbc-04b57b9da136) · [ภาษาไทย](https://github.com/user-attachments/assets/4ee49fdd-ae1d-4f06-b01d-40e0fcf47e5c) · [한국어](https://github.com/user-attachments/assets/2b9e9d57-1d80-4614-91e6-27638d0e6f00) · [日本語](https://github.com/user-attachments/assets/35dcd73d-22f6-4be7-b6ce-79f0ff305f79) · [简体中文](https://github.com/user-attachments/assets/91ffc6f3-1022-4e57-8dc4-02ff0efddef9)  
+[Scene guide and credits](docs/media/imp-plan-trailer.md)
+
+## How to play online
+
+Create a private room, share a link or code, ready up with a friend, or find a public table without an invite. This 91-second tutorial shows the actual interface using two test profiles.
+
+https://github.com/user-attachments/assets/83c15591-d392-46e6-a779-3d293e67e0ac
+
+[Watch the Thai tutorial](https://github.com/user-attachments/assets/bb49e4c9-eaf3-49f6-8de6-de00e2badb51) · [Online quick start](https://nnoppons.github.io/imp-plan/#room-entry) · [How public tables work](docs/NETWORKING.md#global-tables)
+
 ## Cinematic opening and characters
 
 [![Imp Plan's original illustrated characters around a carved strategy table](docs/media/imp-plan-opening-poster.svg)](https://imp-plan.pages.dev/)
