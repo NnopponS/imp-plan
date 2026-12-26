@@ -68,3 +68,38 @@
  .cl-tools{padding:.4rem}
  .cl-example{grid-template-columns:minmax(4.5rem,6.2rem) minmax(0,1fr)}
 }
+
+/* A hollow ring marks the next reachable step even without color. */
+.room .match .color-link .cl-cell[data-link-next]::after{
+ content:'';position:absolute;inset:9%;border-radius:50%;border:2px dashed #ffdf98;pointer-events:none
+}
+.brief-page .cl-example{grid-template-columns:minmax(0,1fr);justify-items:center}
+.brief-page .cl-example .cl-sample{width:min(100%,12rem,42dvh)}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-game-motion=off]) .cl-cell[data-link-next]::after{animation:link-step .36s ease-out}
+ .briefing:not([data-motion-off]) .cl-sample .cl-traces polyline{
+  stroke-dasharray:1;animation:link-draw .52s ease-in-out backwards;animation-delay:var(--trace-delay,0s)
+ }
+ .cl-sample .cl-tone-1{--trace-delay:.15s}
+ .cl-sample .cl-tone-2{--trace-delay:.3s}
+ .cl-sample .cl-tone-3{--trace-delay:.45s}
+ .cl-sample .cl-tone-4{--trace-delay:.6s}
+ .cl-sample .cl-tone-5{--trace-delay:.75s}
+}
+@keyframes link-step{from{opacity:.3;transform:scale(.63)}}
+@keyframes link-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media(orientation:landscape) and (min-width:550px) and (max-height:535px){
+ .room[data-live-match][data-game=colorLink] .match>h2{
+  position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)
+ }
+ .room[data-live-match] .color-link{
+  grid-template-columns:minmax(0,1fr) minmax(15rem,1fr);
+  grid-template-areas:"board mast" "board status" "board tools";
+  grid-template-rows:auto auto 1fr;gap:6px;align-items:start
+ }
+ .room[data-live-match] .cl-shell{inline-size:min(100%,max(232px,calc(100dvh - 105px)));padding:2px}
+ .room[data-live-match] .cl-mast{padding:3px;gap:4px;letter-spacing:0}
+ .room[data-live-match] .cl-tools{padding:4px}
+ .room[data-live-match] .cl-race{grid-template-columns:auto 1fr;gap:4px}
+ .room[data-live-match] .cl-race>:is(span,.cl-route-picks){grid-column:1/-1}
+}

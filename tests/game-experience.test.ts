@@ -1,3 +1,5 @@
+import {gameGoal} from '../src/game-goals'
+import {locales} from '../src/i18n'
 import {existsSync} from 'node:fs'
 import {describe,it,expect,vi} from 'vitest'
 import {base} from '../src/brand'
@@ -132,4 +134,15 @@ describe('shareable gallery filters',()=>{
   expect(readGalleryFilters(malformed)).toEqual({query:'a'.repeat(galleryQueryLimit),season:0,players:0,venue:undefined})
   expect(readGalleryFilters(new URLSearchParams('library-season=1&library-players=02'),2)).toEqual({...emptyGalleryFilters,venue:undefined})
  })
+})
+
+it('gives each game a concise goal and switches the instructions with the rules',()=>{
+ for(const locale of locales){
+  const goals=(Object.keys(titles) as Game[]).map(game=>gameGoal(game,locale))
+  for(const goal of goals)expect(goal.trim().length).toBeGreaterThan(0)
+  for(const [game,variant] of [['auction','hold'],['memoryPoker','episode'],['montage','practice']] as const)
+   expect(gameGoal(game,locale,variant)).not.toBe(gameGoal(game,locale))
+ }
+ expect(gameGoal('colorLink','th')).toContain('หกช่องรวมปลายทั้งสอง')
+ expect(gameGoal('dicePoker','en')).toContain('Reroll')
 })
