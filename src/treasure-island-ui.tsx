@@ -1,4 +1,4 @@
-import {LocalizedText} from './i18n'
+import {LocalizedText,useI18n} from './i18n'
 import {useEffect,useId,useMemo,useRef,useState} from 'react'
 import {ArrowTile,IslandMap} from './treasure-island-map'
 import {islandArrows,islandCellName,islandDirections,islandRounds,islandRoute,type Direction,type IslandAction,type IslandPiece,type IslandView} from './treasure-island'
@@ -41,10 +41,11 @@ export function TreasureIslandBoard({view:v,you,name,active,hostNow,receivedAt,p
   const next=[...route,{arrow:selected.id,turn}]
   if(islandRoute(arrows??[],next)){setRoute(next);setPicked(null)}
  }
- const stage=result?'Expedition results':v.phase==='auction'?'Arrow exchange':'Plot your expedition'
+ const th=useI18n().locale==='th'
+ const stage=th?(result?'ผลสำรวจ':v.phase==='auction'?'ประมูลลูกศร':'วางเส้นทาง'):result?'Expedition results':v.phase==='auction'?'Arrow exchange':'Plot your expedition'
  return <div className="island-table" data-island-phase={v.phase}>
   <header className="island-header">
-   <div><p className="island-kicker">{result?'CHART CLOSED':v.phase==='auction'?`SEALED LOT ${v.lot} / ${v.lotCount}`:`EXPEDITION ${v.round} / ${islandRounds}`}</p><h2 tabIndex={-1} ref={heading}>{stage}</h2></div>
+   <div><p className="island-kicker">{result?'CHART CLOSED':v.phase==='auction'?`${th?'ชุดที่':'SEALED LOT'} ${v.lot} / ${v.lotCount}`:`${th?'สำรวจครั้งที่':'EXPEDITION'} ${v.round} / ${islandRounds}`}</p><h2 tabIndex={-1} ref={heading}>{stage}</h2></div>
    {!preview&&v.deadline!==null&&<PhaseClock deadline={v.deadline} hostNow={hostNow} receivedAt={receivedAt}/>}
   </header>
   <div className="island-layout">
@@ -54,11 +55,11 @@ export function TreasureIslandBoard({view:v,you,name,active,hostNow,receivedAt,p
    </figure>
    <div className="island-console">
     {v.phase==='auction'&&v.arrow&&<>
-     <div className="island-lot"><ArrowTile shape={v.arrow.shape}/><div><p className="island-kicker">CURRENT ARROW</p><h3>{islandArrows[v.arrow.shape].name}</h3><small>Only the highest bidder pays.</small></div></div>
+     <div className="island-lot"><ArrowTile shape={v.arrow.shape}/><div><p className="island-kicker">{th?'ลูกศรที่ประมูล':'CURRENT ARROW'}</p><h3>{islandArrows[v.arrow.shape].name}</h3><small>{th?'ผู้ชนะประมูลจ่ายชิปคนเดียว':'Only the highest bidder pays.'}</small></div></div>
      {v.lastLot&&<p className="island-receipt">Lot {v.lastLot.lot}: {v.lastLot.winner?`${name(v.lastLot.winner)} won for ${v.lastLot.price} chip${v.lastLot.price===1?'':'s'}${v.lastLot.tied?' on priority':''}.`:'No winning bid.'}</p>}
-     {v.seatCount>1&&v.priority&&<p className="island-priority">First in a tie: <strong>{name(v.priority)}</strong></p>}
+     {v.seatCount>1&&v.priority&&<p className="island-priority">{th?'ราคาเท่ากัน ให้สิทธิ์ ':'First in a tie: '}<strong>{name(v.priority)}</strong></p>}
      <div className="island-private">
-      <div className="island-sidehead"><h3>Your purse</h3><strong>{v.mine?.chips??0} chips</strong></div>
+      <div className="island-sidehead"><h3>{th?'ชิปที่เหลือ':'Your purse'}</h3><strong>{v.mine?.chips??0} {th?'ชิป':'chips'}</strong></div>
       <div className="island-cabinet" aria-label="Your arrows">{arrows?.map(a=><span key={a.id} title={islandArrows[a.shape].name}><ArrowTile shape={a.shape}/><span>{islandArrows[a.shape].name}</span></span>)}</div>
       {sealed?<p role="status">Your {v.mine?.bid===0?'pass':`${v.mine?.bid}-chip bid`} is sealed.</p>:!preview&&v.mine&&<div className="island-bid">
        <label htmlFor={bidId}><LocalizedText source="Bid amount"/></label><div className="island-stepper">
@@ -72,12 +73,14 @@ export function TreasureIslandBoard({view:v,you,name,active,hostNow,receivedAt,p
     {v.phase==='explore'&&<>
      <div className="island-private">
       <div className="island-sidehead"><h3><LocalizedText source="Your route"/></h3><span>{route.length} of {arrows?.length??0} arrows laid</span></div>
-      <p>Choose an arrow, then the direction of its first step. The chart outlines your endpoint.</p>
+      <p>{th?'เลือกลูกศรและทิศเริ่มต้น ดูจุดขุดบนแผนที่':'Choose an arrow, then the direction of its first step. The chart outlines your endpoint.'}</p>
       <div className="island-cabinet" aria-label="Your arrows">
        {arrows?.map(a=><button key={a.id} type="button" aria-pressed={selected?.id===a.id&&!route.some(p=>p.arrow===a.id)} aria-label={islandArrows[a.shape].name+' arrow '+a.id} disabled={!open||route.some(p=>p.arrow===a.id)} onClick={()=>setPicked(a.id)}><ArrowTile shape={a.shape}/><span>{islandArrows[a.shape].name}</span></button>)}
       </div>
       {!sealed&&!preview&&<div className="island-bearings" role="group" aria-label="Rotate and lay selected arrow">
-       {directions.map(d=><button type="button" key={d} disabled={!open||!selected||!islandRoute(arrows??[],[...route,{arrow:selected.id,turn:d}])} onClick={()=>add(d)}>{islandDirections[d]}</button>)}
+       {directions.map(d=><button type="button" key={d} disabled={!open||!selected||!islandRoute(arrows??[],[...route,{arrow:selected.id,turn:d}])} onClick={()=>add(d)} aria-label={th?['เหนือ','ตะวันออก','ใต้','ตะวันตก'][d]:islandDirections[d]}>
+       <svg aria-hidden="true" viewBox="0 0 32 32" width="28" height="28"><path transform={'rotate('+d*90+' 16 16)'} d="M16 2L28 29 16 23 4 29Z" fill="currentColor"/><path transform={'rotate('+d*90+' 16 16)'} d="M16 3V23L27 28Z" fill="#c8964c"/></svg>
+      </button>)}
       </div>}
       <p className="island-endpoint" aria-live="polite">{sealed?(v.mine?.route?.length?`Route to ${islandCellName(v.mine.route.at(-1)!)} sealed.`:'Your pass is sealed.'):route.length?`Dig at ${islandCellName(cells.at(-1)!)}.`:'Start at landing point E5.'}</p>
       {!sealed&&!preview&&<div className="island-cta">

@@ -47,7 +47,7 @@ export function RoundHeading({game,you,active,children}:{game:GameView,you:strin
  if(game.done&&game.seats.length===1&&(game.game==='knight'||game.fence))return <h2>{text(resultLabel(game).label)}</h2>
  const hasTurn=['point','morris','bagh','mancala'].includes(game.game)
  if(!hasTurn||game.done){
-  const redundant=!game.done&&(children===titles[game.game]||game.game==='memoryPoker'||game.game==='heavy13')
+  const redundant=!game.done&&(children===titles[game.game]||['memoryPoker','heavy13','equationHighLow','hiddenWord','tripleDice','mysteryMarket','hitStay','doubtBet','bigSmall','gradation','equationTower','coopPuzzle','threeRow','wallGo','flags','auctionBingo','auction','fragments','montage'].includes(game.game))
   const caption=typeof children==='string'&&locale==='th'?(tableTH[children]??text(children)):children
   return <h2 className={redundant?'sr':undefined}>{caption}</h2>
  }

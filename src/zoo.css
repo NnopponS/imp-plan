@@ -52,3 +52,14 @@
 .zoo-lesson-row>strong{color:#f2dd8b;min-width:4.5rem}
 @container(max-width:525px){.zoo-layout{grid-template-columns:minmax(0,1fr)}.zoo-grid,.zoo-column-picks{max-width:none}}
 .zoo-next-tile{min-height:42px}.zoo-next-tile>small{font:700 .6rem ui-monospace,monospace;color:var(--zoo-dim);margin-right:.14rem}
+
+/* The reserve is empty until the auction. Show the player's trail first. */
+@container(max-width:525px){
+ .zoo[data-zoo-phase=goals] .zoo-goal-form{grid-row:1}
+}
+
+.zoo-inline.zoo-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.zoo .zoo-choices button{display:grid;justify-items:center;gap:4px;padding:7px 1px;border-radius:9px;min-width:0;position:relative;overflow-wrap:anywhere}
+.zoo-choices button .zoo-tile{width:40px}
+.zoo .zoo-choices button[aria-pressed=true]{border-color:#ffe1a3;box-shadow:inset 0 0 0 1px #ffc668}
+.zoo .zoo-choices button[aria-pressed=true]::after{content:'';position:absolute;top:0;right:0;width:14px;height:14px;border-radius:0 8px;background:#ffcc72;clip-path:polygon(0 0,100% 0,100% 100%)}

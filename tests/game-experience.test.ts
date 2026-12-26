@@ -165,3 +165,20 @@ it('distinguishes the quick tables from episode-inspired alternatives',()=>{
  expect(editionNote('hex','en')).toContain('eight targets')
  expect(editionNote('colorLink','th')).toContain('14 คู่')
 })
+
+import guides from '../src/play-guides.openui'
+import {GuideArt} from '../src/guide-art'
+import {createElement} from 'react'
+import {renderToStaticMarkup} from 'react-dom/server'
+
+it('compiles an illustrated path for every table and both rules variants',()=>{
+ expect(Object.keys(guides).sort()).toEqual([...Object.keys(titles),'hold','episode'].sort())
+ for(const path of Object.values(guides)){
+  expect(path).toHaveLength(3)
+  for(const {icon,en,th} of path){
+   expect(th).toMatch(/[ก-๙]/)
+   expect(en).toMatch(/[a-z]/i)
+   expect(renderToStaticMarkup(createElement(GuideArt,{icon})),icon).toMatch(/<(path|circle|rect|ellipse) /)
+  }
+ }
+})

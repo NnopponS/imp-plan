@@ -43,3 +43,24 @@
 .seat-figure-art{display:contents}
 
 @media(min-width:540px) and (max-height:430px){.round-count-in .round-lineup:has(li:nth-child(9)){--lineup-columns:var(--lineup-single-row);--figure-height:clamp(58px,21dvh,88px);column-gap:clamp(2px,.6vw,8px)}}
+
+/* The same cover as the shelf, without a video decoder or a second clock. */
+.round-painting{position:absolute;inset:0;overflow:hidden;z-index:-2;pointer-events:none;background:#091517}
+.round-painting img{width:100%;height:100%;object-fit:cover;opacity:.7;filter:saturate(1.22)}
+.round-painting::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,#09171bd9 0%,#09171b8c 48%,#09171b22),linear-gradient(0deg,#0c1519,transparent 45%)}
+.round-count-in:has(.round-painting)::before{border-color:#eac483aa;outline-color:#f5d29e54}
+.round-count-in .round-count-in-rune .game-token{width:clamp(30px,8vmin,72px);margin:auto}
+.round-count-in-inner{text-shadow:0 2px 8px #070f14}
+.round-count-in-inner>p:not(.sr){color:#ffdda5;letter-spacing:.065em}
+.round-count-in-inner>h2{color:#fff3d7}
+.round-count-in-count{display:grid;place-items:center;position:relative;margin:.12em auto;width:1.34em;height:1.34em;font-size:clamp(3.6rem,17vmin,9.4rem)}
+.round-count-in-count::before,.round-count-in-count::after{content:'';position:absolute;inset:0;border:1px solid #ffdc93aa;border-radius:50%;pointer-events:none}
+.round-count-in-count::after{inset:5px;border:2px dotted #ffd58a77}
+@media(prefers-reduced-motion:no-preference){
+ .round-count-in:not([data-motion-off]) .round-count-in-count::after{animation:round-sweep 1s linear}
+}
+@keyframes round-sweep{from{transform:rotate(-38deg)}}
+@media(max-height:540px){
+ .round-count-in .round-count-in-rune{display:none}
+ .round-count-in .round-count-in-count{font-size:14vmin}
+}

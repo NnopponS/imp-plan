@@ -55,3 +55,11 @@ Netflix [describes the tournament](https://www.netflix.com/tudum/articles/the-de
 Run `npm test` for the host replays and rules. With Playwright Chromium installed, run `npx playwright test` for the full browser suite. The two additional puzzle completions can be isolated with `npx playwright test puzzle-finishes.spec.ts`. The three season walks in `lesson-reader.spec.ts` check that the final page explains scoring for every practice table.
 
 For GitHub Pages, run `npm run build` followed by `node scripts/legacy-pages-redirects.mjs`. Serve the resulting dist directory under /imp-plan/. The direct game lives under /imp-plan/play/ with its own asset and offline scope. Original routes continue to forward to Cloudflare.
+
+## Illustrated play guides
+
+Every game has a three-picture guide in the practice lobby. During a match, select the title to show it again. This leaves the match running. The book still opens the full lesson.
+
+Authors can edit [the OpenUI collection](../../src/play-guides.openui). Each Guide takes the game key and three Step components with an icon, English caption and Thai caption. Hold auctions and episode poker have distinct guides. Other languages show the pictures with the existing localized objective. Keep examples independent of hidden roles, hands and puzzle solutions. The Vite plugin compiles these local components with OpenUI Lang Core and checks the catalog before shipping. The browser uses just the resulting data and original SVGs. There is no model call.
+
+Use npm with the project install script policy. On older npm releases set `OPENUI_TELEMETRY_DISABLED=1` before installing dependencies. Run `npm run build`, `npx vitest run tests/game-experience.test.ts` and `npx playwright test tests/e2e/visual-guide.spec.ts` after changing a guide.

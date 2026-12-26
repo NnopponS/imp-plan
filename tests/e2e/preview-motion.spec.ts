@@ -112,10 +112,13 @@ test('original covers and mobile crops have dormant authored motion',async({page
 })
 
 test('gallery gives a mobile visitor a persistent way to pause looping covers',async({page})=>{
+ // The compact shelf now fits several rows. Low-core phones animate only
+ // the two covers nearest the centre, even when the first row is visible.
+ await page.addInitScript(()=>Object.defineProperty(navigator,'hardwareConcurrency',{value:2}))
  await page.setViewportSize({width:390,height:844})
  await page.goto('./#play')
  const art=page.locator('[data-preview-game="blind"]')
- await art.scrollIntoViewIfNeeded()
+ await meet(page,'blind')
  await expect(art).toHaveAttribute('data-preview-state','playing')
  await page.getByRole('button',{name:'Pause previews',exact:true}).click()
  await expect(art).toHaveAttribute('data-preview-state','idle')
@@ -123,7 +126,7 @@ test('gallery gives a mobile visitor a persistent way to pause looping covers',a
  await expect(page.getByRole('button',{name:'Play previews',exact:true})).toBeVisible()
  await expect(art).toHaveAttribute('data-preview-state','idle')
  await page.getByRole('button',{name:'Play previews',exact:true}).click()
- await art.scrollIntoViewIfNeeded()
+ await meet(page,'blind')
  await expect(art).toHaveAttribute('data-preview-state','playing')
 })
 

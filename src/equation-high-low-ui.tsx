@@ -1,4 +1,4 @@
-import {LocalizedText} from './i18n'
+import {useI18n,LocalizedText} from './i18n'
 import {Fragment,useEffect,useState} from 'react'
 import {base} from './brand'
 import {useCardPress} from './card-press'
@@ -122,6 +122,8 @@ function Showdown({v,name,active,submit}:{v:EquationView;name:Props['name'];acti
 }
 
 export function EquationHighLowBoard({view:v,you,active,name,hostNow,submit}:Props){
+ const th=useI18n().locale==='th'
+ const phasesTH={opening:'เดิมพันครั้งแรก',closing:'เดิมพันครั้งสุดท้าย',seal:'จัดสมการ',review:'เปิดไพ่',finished:'ผลรวมชิป'}
  const seconds=useClock(v.deadline,hostNow)
  const mine=v.mine,bet=v.phase==='opening'||v.phase==='closing',finished=v.phase==='finished'
  const betting=bet&&v.turn===you&&active
@@ -129,7 +131,7 @@ export function EquationHighLowBoard({view:v,you,active,name,hostNow,submit}:Pro
  const roster=finished?v.table.slice().sort((a,b)=>b.stack-a.stack):v.table
  return <section className="eh-board" aria-label="Equation High-Low table" data-eh-phase={v.phase}>
   <header className="eh-header">
-   <div><span className="eh-index">S1 / 11 · Arithmetic salon</span><h3>{phases[v.phase]}</h3><p>Deal {v.round} of {equationRounds} · {v.pot} {chipWord(v.pot)} in pot</p></div>
+   <div><span className="eh-index">S1 / 11 · Arithmetic salon</span><h3>{th?phasesTH[v.phase]:phases[v.phase]}</h3><p>{th?'รอบ':'Deal'} {v.round} / {equationRounds} · {v.pot} {th?'ชิปกองกลาง':chipWord(v.pot)+' in pot'}</p></div>
    <img src={base+'art/equation-high-low-instrument.svg'} alt="" width="280" height="96"/>
    {v.deadline!==null&&<span className="eh-clock" role="timer" aria-label={seconds+' seconds remaining'}>{seconds}s</span>}
   </header>
@@ -137,15 +139,15 @@ export function EquationHighLowBoard({view:v,you,active,name,hostNow,submit}:Pro
    <div>
     {bet&&<div className="eh-work eh-wager">
      <span className="eh-index">{v.phase==='opening'?'01 · Two open numbers':'02 · Final open number'}</span>
-     <h4>{v.turn===you?'Your wager':name(v.turn!)+' to act'}</h4>
+     <h4>{th?(v.turn===you?'เลือกเดิมพัน':'รอ '+name(v.turn!)):v.turn===you?'Your wager':name(v.turn!)+' to act'}</h4>
      {mine?.live&&<div className="eh-rack" aria-label="Your number cards">
       {mine.hand.map((card,i)=><EquationCard key={i} card={card} kind={i===0?'Private':undefined}/>)}
       {mine.hand.length===3&&<EquationCard card={null}/>}
      </div>}
-     {mine?.live&&<div className="eh-wager-rail"><p className="eh-note">{v.price===0?'No wager yet. Check or open the betting.':v.toCall>0?v.toCall+' to call.':'Your wager already matches.'} Current wager cap: {v.cap}.</p>
+     {mine?.live&&<div className="eh-wager-rail"><p className="eh-note">{th?(v.toCall?'ตามอีก '+v.toCall+' ชิป':'ผ่านหรือเพิ่มชิป')+' · สูงสุด '+v.cap:<>{v.price===0?'No wager yet. Check or open the betting.':v.toCall>0?v.toCall+' to call.':'Your wager already matches.'} Current wager cap: {v.cap}.</>}</p>
       <div className="eh-actions" aria-label="Wager actions" role="group">
-       <button type="button" className="eh-primary" disabled={!betting} onClick={()=>submit({kind:'call'})}>{v.toCall?'Call '+v.toCall:'Check'}</button>
-       {raise.map(n=><button type="button" key={n} disabled={!betting} onClick={()=>submit({kind:'raise',to:n})}>Raise to {n}</button>)}
+       <button type="button" className="eh-primary" disabled={!betting} onClick={()=>submit({kind:'call'})}>{v.toCall?(th?'ตาม ':'Call ')+v.toCall:th?'ผ่าน':'Check'}</button>
+       {raise.map(n=><button type="button" key={n} disabled={!betting} onClick={()=>submit({kind:'raise',to:n})}>{th?'เพิ่มเป็น':'Raise to'} {n}</button>)}
        <button type="button" disabled={!betting} onClick={()=>submit({kind:'fold'})}><LocalizedText source="Fold"/></button>
       </div></div>}
      {!mine?.live&&<p className="eh-note">You are watching this deal.</p>}

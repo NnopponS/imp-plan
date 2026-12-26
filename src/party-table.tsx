@@ -12,6 +12,7 @@ import catalog from './catalog.json'
 import {titles,type Game} from './engine'
 import {makeMancala,pitType,plant,sow} from './mancala'
 import {seatRules,type Settings,type Snapshot} from './room'
+import {VisualGuide} from './visual-guide'
 import {gameGoal} from './game-goals'
 import './party-table.css'
 import {CoverDial} from './table-ornaments'
@@ -110,13 +111,13 @@ export function PartyTable({game,settings,practice,variant,canChoose,online,moti
    <GameLanguageBadge game={game}/>
    {!practice&&<p className="party-game-meta">{text(variant==='hold'?'Hold & release':variant==='episode'?'Episode-style duel':row?.genre??'')}<span aria-hidden="true"> · </span>{people}</p>}
   </div>
-  <p className="table-goal" key={game}>
+  {practice?<VisualGuide game={game} variant={game==='montage'?'practice':variant} motionOff={motionOff}/>:<p className="table-goal" key={game}>
    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
     <circle cx="10.5" cy="13.5" r="8.5"/><circle cx="10.5" cy="13.5" r="4.5"/>
     <path d="M10.5 13.5 18 6m0 0V3l3-2v3h2l-2 2z"/>
    </svg>
-   {gameGoal(game,locale,practice&&game==='montage'?'practice':variant)}
-  </p>
+   {gameGoal(game,locale,variant)}
+  </p>}
   <div className="party-pick-actions" role="group" aria-label={_actionText("Game tools")}>
    {(canChoose||practice)&&<button type="button" aria-haspopup="dialog" title={t('Board preview')} ref={tableTrigger} onClick={()=>setSample(true)}><CardMark kind="inspect"/><span><LocalizedText source="Board preview"/></span></button>}
    <button type="button" aria-haspopup="dialog" title={t('How to play')} onClick={e=>{e.currentTarget.focus({preventScroll:true});preview()}}><CardMark kind="rules"/><span><LocalizedText source="How to play"/></span></button>

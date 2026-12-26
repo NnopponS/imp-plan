@@ -1,5 +1,8 @@
 import {useEffect,useLayoutEffect,useRef,useState,type CSSProperties} from 'react'
 import './round-count-in.css'
+import {gameArtSources} from './art'
+import {GameToken} from './game-identity'
+import type {Game} from './engine'
 import type {Seat} from './room'
 import {SeatFigure} from './seat-figure'
 import {localizedSeatName,useI18n} from './i18n'
@@ -17,7 +20,7 @@ export function RoundLineup({seats,compact=false}:{seats:Seat[];compact?:boolean
   </li>})}
  </ul>
 }
-export function RoundCountIn({title,round,label='Round',seats,until,hostNow,receivedAt,motionOff,cancel,between=false}:{title:string;round:number;label?:CountInScene['label'];seats:Seat[];until:number;hostNow:number;receivedAt?:number;motionOff:boolean;cancel?:()=>void;between?:boolean}){
+export function RoundCountIn({game,title,round,label='Round',seats,until,hostNow,receivedAt,motionOff,cancel,between=false}:{game?:Game;title:string;round:number;label?:CountInScene['label'];seats:Seat[];until:number;hostNow:number;receivedAt?:number;motionOff:boolean;cancel?:()=>void;between?:boolean}){
  const {t}=useI18n()
  const [mounted]=useState(()=>performance.now())
  const [clock,setClock]=useState(mounted)
@@ -30,13 +33,18 @@ export function RoundCountIn({title,round,label='Round',seats,until,hostNow,rece
   const timer=window.setInterval(update,80)
   return ()=>window.clearInterval(timer)
  },[])
+ const cover=game&&gameArtSources(game)
  const left=Math.max(0,Math.min(3,Math.ceil((until-hostNow-Math.max(0,clock-(receivedAt??mounted)))/1000)))
  return <section className="round-count-in" data-motion-off={motionOff||undefined} role="dialog" aria-modal="true" aria-labelledby="round-count-in-heading" onKeyDown={event=>{
   if(event.key==='Tab'){event.preventDefault();(cancelButton.current??heading.current)?.focus({preventScroll:true})}
   if(event.key==='Escape'&&cancel){event.preventDefault();cancel()}
  }}>
+  {cover&&<picture className="round-painting" aria-hidden="true">
+   {cover.mobile&&<source media="(max-width:640px)" srcSet={cover.mobile}/>}
+   <img alt="" src={cover.src}/>
+  </picture>}
   <div className="round-count-in-inner">
-   <span className="round-count-in-rune" aria-hidden="true">◇</span>
+   <span className="round-count-in-rune" aria-hidden="true">{game?<GameToken game={game}/>:'◇'}</span>
    {between&&<span className="round-next-label">{t('Next up')}</span>}
    <p>{title}</p>
    <h2 ref={heading} tabIndex={-1} id="round-count-in-heading">{t(`${label} {number}`,{number:round})}</h2>

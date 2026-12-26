@@ -1,0 +1,52 @@
+.visual-guide{
+ background:linear-gradient(180deg,#102322,#162e2c);
+ padding:5px 8px 10px;color:#f9ead5;grid-column:1/-1;min-width:0
+}
+.visual-guide ol{
+ list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:510px;
+ padding:0;margin:0 auto;align-items:start
+}
+.visual-guide li{
+ position:relative;display:grid;justify-items:center;text-align:center;gap:2px;
+ font-size:clamp(.78rem,3.4vw,.96rem);font-weight:600;line-height:1.3;overflow-wrap:anywhere
+}
+.visual-guide li+li::before{
+ content:'';position:absolute;left:-9px;top:22px;width:18px;height:9px;background:#a6d5bf;
+ clip-path:polygon(0 40%,66% 40%,56% 0,100% 50%,56% 100%,66% 60%,0 60%)
+}
+.guide-object{
+ display:grid;place-items:center;width:54px;height:54px;border-radius:50%;
+ border:1px solid #89b49888;box-shadow:inset 0 0 0 3px #142b2b;
+ background:radial-gradient(circle at 42% 40%,#396864,#162526)
+}
+.visual-guide li:last-child .guide-object{border-color:#ffd897;background:radial-gradient(#987449,#2e2920)}
+.guide-object svg{width:39px;height:39px;filter:drop-shadow(0 2px 1px #040f11b8)}
+body .room[data-practice-lobby] .party-table .visual-guide p.table-goal,
+body .room .visual-guide p.table-goal{
+ display:block;text-align:center;text-wrap:balance;padding:7px 4px 0;margin:0 auto;
+ background:none;color:#b8e1d3;border:none;max-width:55ch;line-height:1.35;font-size:.91rem
+}
+body .room[data-live-match]>.section-head h1 .guide-toggle{
+ display:flex;align-items:center;gap:6px;justify-content:flex-start;
+ font:inherit;letter-spacing:inherit;color:inherit;min-height:44px;text-align:start;
+ background:none;padding:0;border:0;box-shadow:none;min-width:0;max-width:100%;text-transform:none
+}
+.guide-toggle span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.guide-toggle>svg:last-child{flex:none;color:#f2cd8d}
+.guide-toggle[aria-expanded=true]>svg:last-child{transform:rotate(180deg)}
+#table-quick-guide{border:1px solid #6b9184;border-radius:13px;margin:0 0 8px;grid-column:1/-1}
+.room[data-live-match] .match[data-table-material]{border-radius:13px}
+.room[data-live-match] .match[data-table-material] :is(button.primary,button[class$="-primary"]):enabled:not([aria-pressed]):not([data-eh-pick]){
+ background:linear-gradient(155deg,#ffe7ac,#e9ae5f);border:1px solid #ad7843;
+ border-radius:9px;color:#271708;text-shadow:none;box-shadow:inset 0 -2px #713a1733,0 2px 5px #1c10092b
+}
+.room[data-live-match] .match button[aria-pressed=true]:enabled:focus-visible{outline:3px solid #6fcef0;outline-offset:2px}
+@media(max-height:620px){
+ .guide-object{width:38px;height:38px}
+ .guide-object svg{width:30px;height:30px}
+ .visual-guide li+li::before{top:15px}
+}
+@media(orientation:landscape) and (max-height:535px){
+ .room[data-live-match]:not([data-board-focus])>.section-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px}
+ .room[data-live-match]:not([data-board-focus])>.section-head .room-controls{flex-wrap:nowrap}
+}

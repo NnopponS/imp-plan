@@ -88,3 +88,8 @@
  .island-layout { grid-template-columns:minmax(0,1fr); }
  .island-chart { width:min(100%,390px); justify-self:center; }
 }
+
+/* Keep the amount and seal above the map only while bidding. */
+@media(max-width:690px){
+ .island-table[data-island-phase=auction] .island-console {grid-row:1}
+}
