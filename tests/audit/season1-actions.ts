@@ -212,7 +212,8 @@ const actions:GameActions={
   await expect(t).toContainText('Reroll used. Lock these dice.')
   await expect(t.getByRole('button',{name:/^Reroll/})).toHaveCount(0)
   await t.getByRole('button',{name:'Lock hand',exact:true}).tap()
-  await expect(t.getByRole('heading',{name:'Hand locked',exact:true})).toBeVisible()
+  // If the bot already locked, locking our hand goes straight to the wager.
+  await expect(t.getByRole('heading',{name:/^(Hand locked|Wager or fold)$/})).toBeVisible()
   for(let attempt=0;attempt<8&&await t.locator('[data-poker-phase]').getAttribute('data-poker-phase')==='draw';attempt++)await advance(page)
   await expect(t.locator('[data-poker-phase]')).toHaveAttribute('data-poker-phase','wager')
   return result('One selected die rerolled and the resulting private hand locked','The wager phase opened','Blank reroll disabled and reroll controls removed after the one allowed reroll')

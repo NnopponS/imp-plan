@@ -12,6 +12,8 @@ function solve(values:number[],target:string){
  throw Error('No expression for visible target')
 }
 test('Equation Pyramid completes all eight rounds with keyboard and touch',async({browser,baseURL})=>{
+ // All eight three-second transitions run on the real clock.
+ test.setTimeout(75000)
  const ctx=await browser.newContext({viewport:{width:360,height:780},hasTouch:true})
  try{
   const page=await ctx.newPage()
@@ -25,7 +27,12 @@ test('Equation Pyramid completes all eight rounds with keyboard and touch',async
   const grouping=frame.getByRole('radiogroup',{name:'Grouping'})
   await page.evaluate(()=>window.scrollTo(0,0))
   await expect(grouping).toBeInViewport({ratio:1})
-  await expect(page.getByRole('button',{name:'Lock answer'})).toBeInViewport({ratio:1})
+  const confirm=page.getByRole('button',{name:'Lock answer'})
+  await expect(confirm).toBeInViewport({ratio:1})
+  expect((await confirm.boundingBox())!.height).toBeGreaterThanOrEqual(44)
+  const toolbar=page.locator('.room .section-head').first()
+  await expect(toolbar).toBeInViewport({ratio:1})
+  expect((await toolbar.boundingBox())!.height).toBeLessThan(65)
   const operators=['Add','Subtract','Multiply','Divide']
   const groupOption=(right:boolean)=>grouping.getByRole('radio',{name:right?'Group last two tiles':'Group first two tiles',exact:true})
   const expression=frame.getByLabel('Your expression')

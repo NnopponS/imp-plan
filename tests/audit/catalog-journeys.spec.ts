@@ -80,9 +80,11 @@ for(const entry of catalog.filter(row=>!requested||requested.includes(row.id))){
    }
    const enterIndex=events.length
    await briefing.getByRole('button',{name:'Enter match',exact:true}).tap()
-   await page.clock.fastForward(3500)
+   // Run the countdown ticks in sequence. Jumping straight to the end
+   // can leave the old scene mounted on a busy browser.
+   await page.clock.runFor(3100)
    const table=page.locator(`.room[data-playing]:not([inert]) [data-rendered-table="${game}"]`)
-   await expect(table).toBeVisible()
+   await expect(table).toBeVisible({timeout:10000})
    // A synthetic click after a touch must not activate a newly exposed board control.
    expect(events.slice(enterIndex).filter(e=>(e as {label:string}).label!=='Enter match')).toEqual([])
    for(const [width,height] of sizes){
@@ -112,8 +114,8 @@ for(const entry of catalog.filter(row=>!requested||requested.includes(row.id))){
    while(await page.getByRole('button',{name:'Next leg',exact:true}).count()){
     expect(completedLegs).toBeLessThan(16)
     await page.getByRole('button',{name:'Next leg',exact:true}).tap()
-    await page.clock.fastForward(3500)
-    await expect(table).toBeVisible()
+    await page.clock.runFor(4000)
+    await expect(table).toBeVisible({timeout:10000})
     await page.clock.fastForward(601_000)
     await expect(page.getByRole('region',{name:'Match record',exact:true})).toBeVisible()
     completedLegs++
@@ -121,8 +123,8 @@ for(const entry of catalog.filter(row=>!requested||requested.includes(row.id))){
    log.completedLegs=completedLegs
    const rematch=page.getByRole('button',{name:'Rematch',exact:true})
    await rematch.tap()
-   await page.clock.fastForward(3500)
-   await expect(table).toBeVisible()
+   await page.clock.runFor(4000)
+   await expect(table).toBeVisible({timeout:10000})
    await expect(page.getByRole('region',{name:'Match record',exact:true})).toHaveCount(0)
    log.rematch='Fresh table visible; prior result removed'
    await page.getByRole('button',{name:'Leave room',exact:true}).click()

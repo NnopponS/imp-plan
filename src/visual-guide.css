@@ -50,3 +50,18 @@ body .room[data-live-match]>.section-head h1 .guide-toggle{
  .room[data-live-match]:not([data-board-focus])>.section-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px}
  .room[data-live-match]:not([data-board-focus])>.section-head .room-controls{flex-wrap:nowrap}
 }
+
+/* Keep the tools next to long names so a second toolbar row doesn't push
+   the last answer control below the fold. Allow the title itself to wrap. */
+@media(max-width:600px){
+ body .room[data-live-match]:not([data-board-focus])>.section-head{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center
+ }
+ .room[data-live-match]>.section-head>div:first-child{min-width:0}
+ body .room[data-live-match]>.section-head h1 .guide-toggle{
+  gap:4px;font-size:clamp(1rem,4.7vw,1.32rem);line-height:1.16;white-space:normal
+ }
+ .room[data-live-match]>.section-head h1 .guide-toggle span{text-wrap:balance}
+ body .room[data-live-match]>.section-head .room-controls{flex-wrap:nowrap}
+ .room[data-live-match] .pyramid-game .primary{min-height:44px}
+}
