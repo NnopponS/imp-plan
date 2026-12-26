@@ -77,7 +77,8 @@ function InstrumentMark({kind}:{kind:keyof typeof instrumentNames}){
 }
 
 export function PuzzleBoard({snap,active,submit,name}:{snap:Snapshot,active:boolean,submit:(i:number)=>void,name:(s:string)=>string}){
- const {text,t}=useI18n()
+ const {text,t,locale}=useI18n()
+ const th=locale==='th'
  const g=snap.game!, p=g.puzzle!
  const rounds=isPuzzle(g.game)?puzzleRounds(g.game):0
  const cubes=g.game==='cubes',hex=g.game==='hex',exile=g.game==='exile',study=p.stage==='study',locked=g.mine!==null
@@ -96,7 +97,7 @@ export function PuzzleBoard({snap,active,submit,name}:{snap:Snapshot,active:bool
  const clock=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')
  const kind=cubes?'cubes':hex?'hex':exile?'exile':'rectangles'
  const [label,title,unit]=instrumentNames[kind]
- const cue=locked?'Answer locked. Waiting for the other seats.':study?'Study the board. Then the numbers disappear.':
+ const cue=th&&hex?(locked?'ส่งแล้ว รอผู้เล่นอื่น':study?'จำตำแหน่งตัวเลขก่อนพลิกแผ่น':picked.length===3&&line<0?'เลือก 3 ช่องติดกันในแนวตรง':line>=0?'ครบ 3 ช่องแล้ว กดยืนยันได้':picked.length+' / 3 ช่อง · เรียงเป็นเส้นตรง'):locked?'Answer locked. Waiting for the other seats.':study?'Study the board. Then the numbers disappear.':
   hex?picked.length===3&&line<0?'That is not a straight line.':line>=0?'Straight line selected.':`${picked.length} / 3 tiles · one straight line`:
   cubes?'Include hidden supports.':exile?'Count every rectangle that balances to zero.':'Squares and single tiles count.'
  const answerPanel=<div className="puzzle-answer">
@@ -109,11 +110,11 @@ export function PuzzleBoard({snap,active,submit,name}:{snap:Snapshot,active:bool
     {!study&&<form className="puzzle-lock" onSubmit={e=>{e.preventDefault();if(enabled&&valid)submit(hex?line:Number(answer))}}>
      {!hex&&<label>{text(cubes?'Cube count':'Rectangle count')}<input type="text" inputMode="numeric" pattern="[0-9]+" maxLength={3} value={answer} onChange={e=>setAnswer(e.target.value)} disabled={!enabled}/></label>}
      <button type="submit" className="primary" disabled={!enabled||!valid}><LocalizedText source="Lock answer"/></button>
-     {!cubes&&<button type="button" className="puzzle-clear" hidden={!hex&&!cubes&&!exile&&!picked.length} disabled={!enabled||!picked.length} onClick={()=>pick([])}>{hex?<><LocalizedText source="Clear"/> selection</>:t('Clear highlights')}</button>}
+     {!cubes&&<button type="button" className="puzzle-clear" hidden={!hex&&!cubes&&!exile&&!picked.length} disabled={!enabled||!picked.length} onClick={()=>pick([])}>{hex?th?'เลือกใหม่':<><LocalizedText source="Clear"/> selection</>:t('Clear highlights')}</button>}
     </form>}
    </div>
  const titleplate=<header className="puzzle-titleplate">
-   <div className="puzzle-titlemark"><InstrumentMark kind={kind}/><div><p className="puzzle-imprint">{study?'Study phase':g.done?'Final record':hex?'Recall phase':'Counting table'}</p><h3>{text(title)}</h3></div></div>
+   <div className="puzzle-titlemark"><InstrumentMark kind={kind}/><div><p className="puzzle-imprint">{th&&hex?(study?'จำตัวเลข':g.done?'ผลเกม':'หาผลรวม'):study?'Study phase':g.done?'Final record':hex?'Recall phase':'Counting table'}</p><h3>{th&&hex?'หกเหลี่ยม':text(title)}</h3></div></div>
    {!g.done&&!study&&!cubes&&<div className="puzzle-target"><span>{t('Target sum')}</span><strong>{p.target}</strong></div>}
    <div className="puzzle-phase"><span>{text(unit)} {g.round} / {rounds}</span><span role="timer" aria-label="Time remaining" data-urgent={seconds<=5&&!g.done}>{g.done?'Finished':clock}</span></div>
   </header>

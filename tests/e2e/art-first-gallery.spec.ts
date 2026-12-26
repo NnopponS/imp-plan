@@ -20,6 +20,8 @@ for(const [width,height,columns] of [[320,568,1],[390,844,2],[1440,900,3]]){
   await expect(first.locator('.game-venue-badge')).toHaveText('Prison Match')
   await expect(first.locator('.game-venue-place')).toBeHidden()
   const objective=first.locator('.game-card-objective')
+  await expect(objective).toBeHidden()
+  await page.getByRole('button',{name:'Game objectives',exact:true}).click()
   await expect(objective).toHaveCount(1)
   await expect(objective).toBeVisible()
   await expect(objective).not.toHaveText('')

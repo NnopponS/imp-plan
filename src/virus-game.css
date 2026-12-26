@@ -27,3 +27,14 @@
 .virus-results th,.virus-results td{border-bottom:1px solid #625746;padding:7px 4px}.virus-results thead th{color:var(--vg-sub);font-size:.75rem}
 .virus-results tr[data-you]{background:#394232}.room .match[data-virus-stage] .virus-endnote{color:#554636;font-size:.8rem}
 @media(max-width:650px){.virus-columns{grid-template-columns:minmax(0,1fr)}.virus-head .eyebrow{font-size:.59rem!important}.virus-ring{max-width:300px}}
+.virus-private .virus-role{display:grid;grid-template-columns:clamp(70px,23%,110px) minmax(0,1fr);align-items:center;gap:13px;background:radial-gradient(ellipse at 10% 30%,#36635a,#162d2a 72%);padding:9px;border-color:#658579}
+.council-portrait{display:block;width:100%;align-self:start;filter:drop-shadow(0 4px 4px #0d191866)}
+.virus-private .virus-role h4{font-size:1.35rem;color:#fff0c8}
+.virus-role summary{cursor:pointer;display:list-item;color:#bcebd4;min-height:36px;padding:6px 0;font-size:.9rem}
+.virus-role small{font-size:.74rem;color:#e2b978}
+.room .match[data-virus-stage] .virus-controls button:not(.primary){display:flex;align-items:center;justify-content:center;gap:7px;font-size:.87rem;background:#233d39;border-color:#55786d;border-radius:8px}
+.room .match[data-virus-stage] .virus-controls button[aria-pressed=true]:not(.primary){background:#a7e2c6;color:#132719;border-color:#85bda3}
+.virus-options button svg{flex:none}
+.room .match[data-virus-stage] .virus-controls button.primary{width:100%}
+.room .match[data-virus-stage] .virus-private .virus-role p{color:#e6edda}
+@media(max-width:650px){.virus-table,.virus-columns{gap:7px}.virus-table .virus-head{padding:8px 10px}.virus-table .virus-head h3{font-size:1.18rem}}

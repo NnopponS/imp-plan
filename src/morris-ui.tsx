@@ -5,6 +5,7 @@ import {SeatFigure} from './seat-figure'
 import type {Seat} from './room'
 import {CarvedBoard,MorrisMark,MorrisPawn,morrisPosition as p} from './morris-art'
 import './morris.css'
+import {useI18n} from './i18n'
 
 type Move=number|{from:number;to:number}
 const direction:Record<string,readonly [number,number]>={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}
@@ -33,7 +34,8 @@ export function MorrisBoard({v,you,name,active,seats,submit}:{v:GameView;you:str
  const myTurn=active&&!v.done&&v.turn===you
  const selection=myTurn&&moves.some(move=>move.from===from)?from:null
  const lit=v.capture?mills.filter(line=>line.every(i=>v.board[i]===v.turn)):[]
- const cue=v.done?(v.winner?name(v.winner)+' wins':'Shared result'):!active?'Waiting for connection':!v.seats.includes(you)?'Watching this leg':!myTurn?name(v.turn)+'’s turn'+(v.capture?' · Mill':''):v.capture?'Mill · Remove a stone':selection!==null?'Choose a destination':moves.length?'Choose a stone':'Place a stone'
+ const th=useI18n().locale==='th'
+ const cue=th?(v.done?(v.winner?name(v.winner)+' ชนะ':'เสมอ'):!active?'กำลังเชื่อมต่อ':!v.seats.includes(you)?'ชมเกม':!myTurn?'ตา '+name(v.turn)+(v.capture?' · เก็บหมาก':''):v.capture?'ครบสาม เลือกหมากคู่แข่งออก 1 ตัว':selection!==null?'เลือกจุดปลายทาง':moves.length?'เลือกหมากที่จะย้าย':'แตะจุดว่างเพื่อวางหมาก'):v.done?(v.winner?name(v.winner)+' wins':'Shared result'):!active?'Waiting for connection':!v.seats.includes(you)?'Watching this leg':!myTurn?name(v.turn)+'’s turn'+(v.capture?' · Mill':''):v.capture?'Mill · Remove a stone':selection!==null?'Choose a destination':moves.length?'Choose a stone':'Place a stone'
  const phase=v.done?'record':v.capture?'capture':!myTurn?'wait':moves.length?
   (v.board.filter(value=>value===you).length===3?'fly':'slide'):'place'
  const movingSide=v.seats.indexOf(you)

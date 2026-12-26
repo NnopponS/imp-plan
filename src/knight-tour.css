@@ -109,3 +109,4 @@
  .knight-boardwell{width:min(100%,max(250px,calc(100svh - 89px)));justify-self:start}
  .knight-readout{grid-template-columns:minmax(0,1fr)}
 }
+.room[data-playing] .knight-board>button[data-current=true]{overflow:visible;z-index:3}

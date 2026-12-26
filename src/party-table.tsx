@@ -14,6 +14,8 @@ import {makeMancala,pitType,plant,sow} from './mancala'
 import {seatRules,type Settings,type Snapshot} from './room'
 import {gameGoal} from './game-goals'
 import './party-table.css'
+import {CoverDial} from './table-ornaments'
+import {GameToken} from './game-identity'
 
 const gallery=catalog.flatMap(row=>row.game&&Object.hasOwn(titles,row.game)?[{...row,game:row.game as Game}]:[])
 const forGame=new Map(gallery.map(row=>[row.game,row]))
@@ -101,10 +103,10 @@ export function PartyTable({game,settings,practice,variant,canChoose,online,moti
  const seats=min===max?String(min):min+'–'+max
  const people=variant==='episode'||variant==='hold'?t('{count} humans',{count:seats}):fixtureSize&&max>2?t('2 per board · up to {count} in a tournament',{count:max}):t('{count} players',{count:seats})
  return <section className="party-table" aria-label={_actionText("Current table")} data-party-game={game} data-chapter={row?.season}>
-  <div className="party-cover" aria-hidden="true"><GameArt mode={game} motionOff={motionOff}/></div>
+  <div className="party-cover" aria-hidden="true"><GameArt mode={game} motionOff={motionOff}/>{practice&&<CoverDial/>}</div>
   <div className="party-ident" aria-live="polite" aria-atomic="true">
    <p className="eyebrow">{row?t('Season {number}',{number:row.season}):t('Fan table')}</p>
-   <h2>{gameTitle(game)}</h2>
+   <h2>{practice&&<GameToken game={game}/>}{gameTitle(game)}</h2>
    <GameLanguageBadge game={game}/>
    {!practice&&<p className="party-game-meta">{text(variant==='hold'?'Hold & release':variant==='episode'?'Episode-style duel':row?.genre??'')}<span aria-hidden="true"> · </span>{people}</p>}
   </div>

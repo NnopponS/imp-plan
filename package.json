@@ -21,6 +21,7 @@
     "test:discovery": "node scripts/check-discovery.mjs"
   },
   "dependencies": {
+    "gsap": "3.15.1",
     "peerjs": "1.5.5",
     "react": "19.2.0",
     "react-dom": "19.2.0",

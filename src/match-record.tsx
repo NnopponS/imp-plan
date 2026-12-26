@@ -1,7 +1,7 @@
 import {useI18n as useActionI18n} from './i18n'
 import {LocalizedText} from './i18n'
 import type {ReactNode} from 'react'
-import {isDuel,type GameView} from './engine'
+import {titles,isDuel,type GameView} from './engine'
 import type {Snapshot} from './room'
 import './match-record.css'
 import {PointBowl} from './point-table-art'
@@ -30,18 +30,34 @@ function TableMark({kind}:{kind:RoundMark|ActionMark}){
  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">{lines[kind]}</svg>
 }
 
+const tableTH:Record<string,string>={
+ 'Trace your tour':'เดินม้าให้ครบทุกช่อง','Submit in secret':'ประมูลลับ','Lowest unique card wins':'ไพ่ต่ำสุดที่ไม่ซ้ำชนะ',
+ 'Play to 21':'เก็บแต้มไม่ให้เกิน 21','Read the hidden cards':'ทายไพ่ลับ','Play the two targets':'เลือกสูงหรือต่ำ','Fit the mosaic':'ต่อชิ้นส่วนให้เต็ม',
+ 'Arrange the seven gates':'เรียงประตูทั้งเจ็ด','Read the weight register':'ดูน้ำหนัก','Compare your cards':'เทียบไพ่','Trade in secret':'ซื้อขายลับ',
+ 'Choose a lot':'เลือกช่อง','Seal your bid':'ยืนยันราคา','Read the price ledger':'ดูราคา','Round scores':'คะแนนรอบนี้','Seal three dice':'เลือกลูกเต๋า 3 ลูก',
+ 'Build the equation':'ต่อสมการ','The lexical observatory':'ค้นหาคำลับ','Study the flag archive':'จำธงชาติ','Seal your dispatch':'เลือกธง',
+ 'Seal your suspicion':'ลงคะแนนลับ','Print three in a row':'เรียงให้ครบสาม','Assemble the reflection':'ต่อภาพสะท้อน','Route the pairs':'ลากเส้นเชื่อมสี',
+ 'Recognize the repeat':'จับภาพซ้ำ','Draft your crew':'เลือกทีม','Partition the fortress':'แบ่งพื้นที่','Fence the board':'กั้นเขต','Fill the silhouette':'ต่อให้เต็มเงา',
+ 'Build the word tower':'เรียงคำแนวตั้ง','Build one closed loop':'ลากเส้นเป็นวงปิด','Balance the minerals':'ชั่งแร่','Recall together':'ช่วยกันจำ',
+ 'Balance the three stands':'วางลูกบาศก์บนแท่น','Memory Poker table':'โป๊กเกอร์ความจำ',
+}
 // Give existing turn captions a quiet marker without adding another row to the board.
 export function RoundHeading({game,you,active,children}:{game:GameView,you:string,active:boolean,children:ReactNode}){
- const {text}=useActionI18n()
+ const {text,locale}=useActionI18n()
  if(game.done&&game.seats.length===1&&(game.game==='knight'||game.fence))return <h2>{text(resultLabel(game).label)}</h2>
  const hasTurn=['point','morris','bagh','mancala'].includes(game.game)
- if(!hasTurn||game.done)return <h2>{children}</h2>
+ if(!hasTurn||game.done){
+  const redundant=!game.done&&(children===titles[game.game]||game.game==='memoryPoker'||game.game==='heavy13')
+  const caption=typeof children==='string'&&locale==='th'?(tableTH[children]??text(children)):children
+  return <h2 className={redundant?'sr':undefined}>{caption}</h2>
+ }
  const mark:RoundMark=!active?'paused':!game.seats.includes(you)?'watch':game.turn===you?'move':'wait'
  return <h2 className="round-heading" aria-live="polite" aria-atomic="true"><span data-round-mark={mark}><TableMark kind={mark}/></span><span>{active?typeof children==='string'?text(children):children:text('Controls paused')}</span></h2>
 }
 
 export function ReturnToLobby({active,onReturn}:{active:boolean,onReturn:()=>void}){
- return <button className="match-action match-return" type="button" disabled={!active} onClick={onReturn}><TableMark kind="lobby"/><LocalizedText source="Return to lobby"/></button>
+ const {t}=useActionI18n()
+ return <button title={t('Return to lobby')} className="match-action match-return" type="button" disabled={!active} onClick={onReturn}><TableMark kind="lobby"/><span><LocalizedText source="Return to lobby"/></span></button>
 }
 
 function TableSeal({kind}:{kind:ResultMark}){

@@ -1,0 +1,156 @@
+/* The compact shelf and its expanded reading view share the same controls. */
+body .collection-lobby .gallery-reel-actions .shelf-toggle{
+ display:grid;place-items:center;order:2;min-width:44px;height:44px;padding:0;
+ background:#172d2b;border:1px solid #718779;border-radius:50%;color:#a6e6cd
+}
+.collection-lobby .gallery-reel-actions .shelf-toggle[aria-pressed=true]{background:#30544b;color:#fff0bf}
+body .collection-lobby .featured .experience-card{
+ background:radial-gradient(ellipse at top,#23483e88,transparent 72%),linear-gradient(145deg,#1e302d,#121d1d);
+ border-color:#50645b;border-radius:14px;box-shadow:0 7px 15px #070e0e55
+}
+body .collection-lobby .featured .experience-card:is(:hover,:focus-within){border-color:#e0ba73}
+body .collection-lobby .featured .experience-card .game-art{border-color:#907448}
+body .collection-lobby .featured .experience-card img[data-arena-art]{filter:saturate(1.25) brightness(1.12)}
+body .collection-lobby .featured .experience-card .game-venue-badge{background:#0b1919de;border-color:#c6aa70a6;color:#ffdf9f}
+body .collection-lobby .featured .experience-card .game-card-meta{color:#c8e6da;gap:9px}
+.game-card-meta .card-solo{display:inline-flex;gap:5px;align-items:center}
+body .collection-lobby .featured .experience-card .game-card-season{color:#f9d58c}
+body .collection-lobby .featured .experience-card .game-card-actions>button{border-radius:10px;background:#213b38;border-color:#45645d;color:#d7f1df}
+body .collection-lobby .featured .experience-card .game-card-actions>button:is(:focus-visible,:hover){background:#32574d}
+body .collection-lobby .featured .experience-card .game-card-actions>.game-practice-mark,
+body .room[data-practice-lobby] .party-workspace .party-main-actions>button.primary:enabled{
+ border:1px solid #ffe1a0;color:#23180c;background:linear-gradient(160deg,#ffe3a0,#dba356);
+ box-shadow:inset 0 -3px #93572950,0 2px 9px #050a0c4d;text-shadow:none
+}
+body .collection-lobby .featured .experience-card .game-card-actions>.game-practice-mark:is(:hover,:focus-visible){background:#ffebaf}
+body .collection-lobby .featured .experience-card .game-card-actions .card-mark{display:block;width:21px;height:21px}
+body .collection-lobby .featured [data-art-view] .experience-card .game-card-objective{display:none}
+body .collection-lobby .featured [data-art-view] .card-solo>span,
+body .collection-lobby .featured [data-art-view] .game-card-actions span,
+.room[data-live-match]>.section-head .eyebrow,.room[data-live-match] .match>p.eyebrow,
+.room[data-live-match] .match-return>span{
+ position:absolute;clip-path:inset(50%);overflow:hidden;white-space:nowrap;margin:0!important;width:1px;height:1px;min-height:0;min-width:0;padding:0
+}
+body .collection-lobby .featured [data-art-view] .experience-card .game-card-meta{margin-top:auto}
+body .collection-lobby .featured [data-art-view] .experience-card .game-card-actions{margin-top:2px}
+body .collection-lobby .featured [data-art-view] .experience-card .game-card-actions>.game-practice-mark{gap:0}
+@media(min-width:380px) and (max-width:540px){
+ body .collection-lobby .featured .experience-card :is(.game-art,.game-cover-hit){aspect-ratio:1.47}
+}
+@media(max-width:540px){
+ body .collection-lobby .gallery-reel-actions{gap:4px}
+ body .collection-lobby .gallery-reel-actions .preview-reel-control{font-size:0;display:grid;place-items:center;width:44px;padding:0}
+ body .collection-lobby .gallery-reel-actions .preview-reel-control::after{content:"";width:12px;height:16px;box-sizing:border-box;border-inline:4px solid currentColor}
+ html[data-game-motion=off] body .collection-lobby .gallery-reel-actions .preview-reel-control::after{border:8px solid transparent;border-left:13px solid currentColor;margin-left:10px}
+}
+@media(prefers-reduced-motion:reduce){body .collection-lobby .gallery-reel-actions .preview-reel-control{display:none}}
+
+/* One full bleed painting doubles as the title plate for the selected game. */
+body .room[data-practice-lobby] .party-workspace{
+ border:1px solid #927b54;background:linear-gradient(145deg,#233735,#112323);padding:0;
+ border-radius:16px;overflow:hidden;box-shadow:0 12px 32px #0e0c0a66
+}
+body .room[data-practice-lobby] .party-workspace .party-table{
+ display:grid;grid-template-columns:minmax(0,1fr);gap:0;isolation:isolate
+}
+body .room[data-practice-lobby] .party-workspace .party-cover{
+ grid-area:1/1;align-self:stretch;height:auto;min-height:clamp(172px,43vw,304px);
+ border:0;aspect-ratio:auto;border-radius:0;box-shadow:none
+}
+body .room[data-practice-lobby] .party-cover>.game-art{position:absolute;inset:0;width:100%;height:100%;border:0;clip-path:none;border-radius:0}
+body .room[data-practice-lobby] .party-cover::after{
+ z-index:2;box-shadow:none;border:none;
+ background:linear-gradient(0deg,#102322 0%,#0c191acc 15%,transparent 62%),linear-gradient(85deg,#03151666,transparent 66%)
+}
+.table-dial{width:clamp(120px,42%,230px);position:absolute;top:-23%;right:-12%;z-index:3;color:#f8d589;opacity:.63;pointer-events:none}
+body .room[data-practice-lobby] .party-ident{
+ grid-area:1/1;align-self:end;z-index:3;margin:0;padding:26px 15px 10px;color:#ffdf99;pointer-events:none
+}
+body .room[data-practice-lobby] .party-ident .eyebrow{color:#ffe29c;letter-spacing:.06em}
+body .room[data-practice-lobby] .party-ident h2,.room[data-playing]>.section-head h1{
+ display:flex;align-items:center;gap:9px;color:#fff3d8;line-height:1.18;text-shadow:0 2px 6px #000
+}
+.room[data-playing]>.section-head h1 .game-token,.party-ident h2 .game-token{display:block;flex:none;width:34px;height:34px;position:static}
+body .room[data-practice-lobby] .party-table .table-goal{
+ grid-column:1;padding:10px 14px;margin:0;color:#e4f0e6;background:#102322;
+ border:0;border-radius:0;font-size:1rem;line-height:1.44
+}
+body .room[data-practice-lobby] .party-table .table-goal svg{color:#88dec4}
+body .room[data-practice-lobby] .party-table .party-pick-actions{display:grid;grid-template-columns:48px 1fr 48px;grid-auto-flow:column;gap:8px;margin:12px 14px 0}
+body .room[data-practice-lobby] .party-action-bar{padding:10px 14px 14px;margin:0;background:none;border:0}
+body .room[data-practice-lobby] .party-workspace :is(.party-pick-actions,.party-main-actions) button{
+ border:1px solid #607b6c;border-radius:11px;background:#233c38;color:#ecf8e7;min-height:46px;clip-path:none
+}
+body .room[data-practice-lobby] .party-workspace :is(.party-pick-actions,.party-main-actions) button::before,
+body .room[data-practice-lobby] .party-workspace :is(.party-pick-actions,.party-main-actions) button::after{content:none}
+body .room[data-practice-lobby] .party-main-actions>.primary{font-size:1.03rem}
+body .room[data-practice-lobby] .party-main-actions button:has(.sr){width:48px;padding:0}
+@media(max-height:650px){
+ body .room[data-practice-lobby] .party-workspace .party-cover{min-height:112px}
+ body .room[data-practice-lobby] .party-ident{padding:10px}
+}
+.brief-theater .brief-reference .brief-localized{margin:5px 0;padding:10px 12px;border-radius:6px;background:#1b3431;color:#eef6e5}
+.brief-theater .brief-reference .brief-localized p{font-size:1rem;color:#eef6e5}
+.brief-theater .brief-reader .lesson-nav .brief-marks button[aria-current=true] i{background:#9de3c9;border-color:#a3f3d9}
+
+/* The character art, active player and focus button share a single rail. */
+.room[data-live-match]>.section-head h1{min-width:0;overflow-wrap:anywhere}
+.room[data-live-match] .match-instruments{
+ border-radius:12px;border-color:#50665b;background:linear-gradient(112deg,#19312e,#111c1b);
+ box-shadow:0 3px 9px #120c0855;align-items:center
+}
+.room[data-live-match] .board-focus-switch{border-radius:10px;border-color:#577267;background:#233e38;color:#ffdc97}
+.room[data-live-match] .match-seat{
+ border-radius:9px;background:#182825;border-color:#41544c;box-shadow:none
+}
+.room[data-live-match] .match-seat[data-turn-seat]{
+ background:linear-gradient(110deg,#3a604e,#173830);border-color:#eabe70;box-shadow:inset 0 -2px #fbd77e
+}
+.room[data-live-match] .match-seat-copy small{color:#a6d6c5}
+.room[data-live-match] .match-seat[data-turn-seat] small{color:#ffe199}
+@media(max-width:999px) and (min-height:651px){
+ body .room[data-live-match]:not([data-board-focus])>.match-instruments{padding:3px 5px;margin:0 0 7px}
+ body .room[data-live-match] .match-seats,
+ body .room[data-live-match] .match-seats:not([data-crowded]):has(.match-opponents>div:only-child){
+  --figure-height:63px;--seat-width:clamp(105px,32vw,150px);justify-content:flex-start
+ }
+ body .room[data-live-match] .match-seat{
+  grid-template-columns:43px minmax(0,1fr);grid-template-rows:auto;align-items:center;text-align:left;gap:4px
+ }
+ body .room[data-live-match] .match-seat-character{
+  align-self:stretch;padding:0;border:0;border-radius:8px;background:radial-gradient(ellipse,#66857380,#10252100)
+ }
+ body .room[data-live-match] .match-seat-character::before{inset:9px 1px;border-radius:50%;border-color:#c69e5d88}
+ body .room[data-live-match] .match-seat-copy{padding-inline:0 3px}
+ body .room[data-live-match] .match-seat-copy strong{font-size:.79rem}
+ body .room[data-live-match] .match-seat-copy small{font-size:.67rem;line-height:1.25}
+ body .room[data-live-match] .match-seats:not(:has(.match-opponents)){--figure-height:48px;--seat-width:139px}
+}
+@media(max-width:560px){
+ .room[data-playing]>.section-head h1 .game-token{width:29px;height:29px}
+ .room[data-live-match]>.section-head .room-controls button{border-radius:11px}
+}
+.table-flash,.table-flash i{position:fixed;pointer-events:none;z-index:9999}
+.table-flash{width:44px;height:44px;margin:-22px;border:2px solid #ffe3a5;border-radius:50%;box-shadow:0 0 11px #dbbb6f90;opacity:0}
+.table-flash i{position:absolute;left:calc(50% - 2px);top:calc(50% - 2px);width:5px;height:5px;transform:rotate(45deg);background:#fff1c0}
+body .room[data-live-match] .match>h2.sr{position:absolute!important;inset:auto;clip-path:inset(50%);margin:0;width:1px;height:1px;overflow:hidden}
+body .room[data-live-match] .match button.match-return{display:grid;place-items:center;width:44px;min-height:44px;padding:0}
+body .room[data-live-match] .match button.match-return svg{width:23px;height:23px}
+body .room[data-practice-lobby] .party-ident{background:linear-gradient(to top,#091d1ef5,transparent)}
+body .collection-lobby .featured .section-head .gallery-reel-actions p{margin:0;width:auto;flex:none}
+@media(max-width:540px){
+ body .collection-lobby .featured .section-head .gallery-reel-actions{display:flex;flex-flow:row;align-items:center}
+ body .collection-lobby .featured .section-head .gallery-reel-actions p{font-size:.72rem}
+}
+@media(max-width:355px){
+ body .collection-lobby .featured .section-head .gallery-reel-actions p{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+ body .collection-lobby .featured .experience-card :is(.game-art,.game-cover-hit){aspect-ratio:2.1}
+}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-game-motion=off]) .h13-gauge i[data-filled]{animation:light-segment .24s ease-out}
+ html:not([data-game-motion=off]) .h13-stand .h13-cube:last-child{animation:place-cube .28s ease-out}
+ html:not([data-game-motion=off]) .council-portrait{animation:raise-mask .36s ease-out}
+}
+@keyframes light-segment{from{transform:scaleY(.3);background:#fff5e2}}
+@keyframes place-cube{from{transform:translateY(-11px) rotate(-10deg)}65%{transform:translateY(2px)}}
+@keyframes raise-mask{from{transform:perspective(250px) rotateY(-38deg);opacity:.6}}

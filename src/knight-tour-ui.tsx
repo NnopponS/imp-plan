@@ -1,6 +1,8 @@
+import {useKnightJump} from './table-motion'
 import {useEffect,useId,useRef,useState,type CSSProperties,type KeyboardEvent} from 'react'
 import type {Snapshot} from './room'
 import './knight-tour.css'
+import {useI18n} from './i18n'
 
 function KnightCarving(){
  return <svg viewBox="0 0 76 82" className="knight-carving" aria-hidden="true" focusable="false">
@@ -56,13 +58,15 @@ export function KnightTourBoard({snap,active,submit,name}:{snap:Snapshot,active:
  const currentScore=g.scores[g.seats.indexOf(snap.you)]??0
  const [focus,setFocus]=useState(Math.max(0,current))
  const refs=useRef<(HTMLButtonElement|null)[]>([])
+ useKnightJump(refs,current)
  const instructions=useId()
  const labels=Array.from({length:size},(_,i)=>i)
  const visited=new Map(g.path.map((cell,step)=>[cell,step+1]))
  const candidates=new Set<number>(active&&!g.done?g.legal.filter((m):m is number=>typeof m==='number'&&m>=0):[])
  const canUndo=active&&!g.done&&g.legal.includes(-1)
  const finishedRoute=g.path.length===total
- const status=finishedRoute?'Tour complete.':g.done?'Round ended. Best trail recorded.':!active?'Connection paused.':
+ const th=useI18n().locale==='th'
+ const status=th?(finishedRoute?'ครบทุกช่องแล้ว':g.done?'จบเกมแล้ว':!active?'ขาดการเชื่อมต่อ':!candidates.size?(canUndo?'เดินต่อไม่ได้ ลองย้อนกลับ':'เดินต่อไม่ได้'):g.closed&&g.path.length===total-1?'ช่องสุดท้ายต้องกระโดดกลับจุดเริ่มได้':'เลือกได้ '+candidates.size+' ช่อง'):finishedRoute?'Tour complete.':g.done?'Round ended. Best trail recorded.':!active?'Connection paused.':
   candidates.size===0?(canUndo?'No legal landing. Undo a step.':'No legal landing.'):
   g.closed&&g.path.length===total-1?'The last landing must be one jump from the start.':
   candidates.size+' legal '+(candidates.size===1?'landing':'landings')+'.'
@@ -80,7 +84,7 @@ export function KnightTourBoard({snap,active,submit,name}:{snap:Snapshot,active:
  const trace=g.path.map(i=>(i%size+.5)+','+(Math.floor(i/size)+.5)).join(' ')
  return <section className="knight-atlas" aria-label="Knight’s Tour table">
   <header className="knight-plaque">
-   <strong>{size} × {size} · {g.closed?'Closed tour':'Open tour'}</strong>
+   <strong>{size} × {size} · {th?(g.closed?'วงปิด':'วงเปิด'):g.closed?'Closed tour':'Open tour'}</strong>
    <TourClock snap={snap}/>
   </header>
   <div className="knight-desk">
@@ -114,17 +118,17 @@ export function KnightTourBoard({snap,active,submit,name}:{snap:Snapshot,active:
    </div>
    <div className="knight-readout">
     <div className="knight-progress">
-     <p className="knight-count"><strong>{g.path.length} / {total}</strong> visited</p>
+     <p className="knight-count"><strong>{g.path.length} / {total}</strong> {th?'ช่อง':'visited'}</p>
      <div className="knight-tally" role="progressbar" aria-label="Tour progress" aria-valuemin={0} aria-valuemax={total} aria-valuenow={g.path.length}
       style={{'--knight-side':size} as CSSProperties}>
       {labels.map(i=><span key={i} style={{'--knight-ink':Math.min(1,Math.max(0,(g.path.length-i*size)/size))*100+'%'} as CSSProperties}/>)}
      </div>
      <p className="knight-status" role="status"><GuideGlyph kind={!g.done&&candidates.size>0?'landing':'spent'}/><span>{status}</span></p>
     </div>
-    <button className="knight-undo" type="button" disabled={!canUndo} onClick={()=>submit(-1)}><GuideGlyph kind="undo"/>Undo step</button>
+    <button className="knight-undo" type="button" disabled={!canUndo} onClick={()=>submit(-1)}><GuideGlyph kind="undo"/>{th?'ย้อนกลับ':'Undo step'}</button>
     {g.seats.length>1?<ul className="knight-scores" aria-label="Best trails" role="list">{g.seats.map((seat,i)=><li key={seat} data-winner={g.done&&g.winner===seat||undefined}>
      <span>{name(seat)}</span><strong>{g.scores[i]} visited (best)</strong>
-    </li>)}</ul>:<p className="knight-best"><span>Best trail</span><strong>{currentScore} visited (best)</strong></p>}
+    </li>)}</ul>:<p className="knight-best"><span>{th?'สถิติดีที่สุด':'Best trail'}</span><strong>{currentScore} {th?'ช่อง':'visited (best)'}</strong></p>}
    </div>
   </div>
   <p id={instructions} className="sr">Use arrow keys, Home or End to inspect squares. Press Enter or Space on a marked landing to move. Each square may only be visited once.</p>

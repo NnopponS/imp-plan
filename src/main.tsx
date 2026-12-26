@@ -48,6 +48,10 @@ import './game-experience.css'
 import './typography.css'
 import './global-table.css'
 import './room-guidance.css'
+import {GoalToggle} from './table-ornaments'
+import {GameToken} from './game-identity'
+import {useTableMotion} from './table-motion'
+import './table-polish.css'
 import {globalCopy} from './global-copy'
 import {publicListingCopy} from './public-listing-copy'
 import {readGlobalGuest,forgetGlobalGuest,writeGlobalGuest,type GlobalGuest} from './global-resume'
@@ -71,6 +75,12 @@ const cleanCode=(x:string)=>x.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6)
 const invite=(code:string)=>location.origin+base+'#/join?room='+code
 const joinStatus={signaling:'Contacting signaling…',peer:'Opening a direct connection…',snapshot:'Waiting for the host’s room state…'} as const
 function App(){
+ // The pre-rendered shelf and the interactive home have different heights.
+ // Resolve a direct gallery link again after React replaces the static page.
+ useLayoutEffect(()=>{
+  if(location.hash==='#play')document.getElementById('play')?.scrollIntoView({behavior:'instant'})
+ },[])
+ const [showGoals,setShowGoals]=useState(false)
  const {locale,t,text,gameTitle}=useI18n()
  const startRoute=route()
  const [code,setCode]=useState(cleanCode(startRoute.room))
@@ -348,6 +358,7 @@ function App(){
   game:snap?.game?.game??choice,match:playing?snap?.match:undefined,finished,hold:holdAuction})
  const turnScreen:PageTurnScreen|undefined=!kind?(page==='/join'?'invite':selected?`season-${selected.id}`:'home'):
   !snap?undefined:playing?(finished?'result':'match'):kind==='solo'?'practice':'party'
+ useTableMotion(motionOff,turnScreen,countIn?'countdown':snap?.settings.game)
  const folio=scene.phase==='result'?null:<FolioTransition key={scene.key} scene={scene} motionOff={motionOff} suspend={!!briefing&&!playing}/>
  return <>
   {!sameDevice&&<PageTurn screen={turnScreen} motionOff={motionOff}/>}
@@ -375,15 +386,15 @@ function App(){
   </section>}
   {isLanding&&<StartHere play={(game,launcher)=>connect('solo',game,launcher)}/>}
   {!selected&&<section className="season-directory"><div className="section-head"><div><h2><LandingMark mark="lantern"/> {t('Browse by season')}</h2></div><p>{games.length} {t('playable games')}</p></div><div className="season-cards">{seasons.map(x=><a key={x.id} className={'season-card '+x.tone} href={localizedHref(seasonHref(x.id),locale)}>{isLanding&&<ChapterArt season={x.id}/>}<span className="season-sigil" aria-hidden="true">{x.roman}</span><div><p className="eyebrow">{t('Season {number}',{number:x.id})}</p><h3>{text(x.title)}</h3><small>{numberPlayable(x.id)} {t('playable')}</small></div><span className="season-arrow" aria-hidden="true"><LandingMark mark="arrow"/></span></a>)}</div></section>}
-  <section className={'featured'+(seasonLibrary?' season-gallery':'')} id="play"><div className="section-head"><h2>{isLanding&&<LandingMark mark="table"/>}{selected?t('Play this season'):t('Pick a game')}</h2><div className="gallery-reel-actions"><p aria-live={shown.length===0?'off':'polite'}>{shown.length===playable.length?t('{count} playable',{count:playable.length}):t('{count} of {total}',{count:shown.length,total:playable.length})}</p><button className="preview-reel-control" type="button" onClick={feedback.toggleMotion}>{motionOff?t('Play previews'):t('Pause previews')}</button></div></div>
+  <section className={'featured'+(seasonLibrary?' season-gallery':'')} id="play"><div className="section-head"><h2>{isLanding&&<LandingMark mark="table"/>}{selected?t('Play this season'):t('Pick a game')}</h2><div className="gallery-reel-actions"><GoalToggle show={showGoals} toggle={()=>setShowGoals(s=>!s)}/><p aria-live={shown.length===0?'off':'polite'}>{shown.length===playable.length?t('{count} playable',{count:playable.length}):t('{count} of {total}',{count:shown.length,total:playable.length})}</p><button className="preview-reel-control" title={motionOff?t('Play previews'):t('Pause previews')} type="button"  onClick={feedback.toggleMotion}>{motionOff?t('Play previews'):t('Pause previews')}</button></div></div>
   <GalleryDiscovery selected={selected?.id} filters={galleryFilters} change={setGalleryFilters} kinds={venueKinds} empty={shown.length===0}/>
-  <div className="cards">{shown.map(g=><GalleryCard key={g} game={g} entry={catalogGame.get(g)} motionOff={motionOff} practice={launcher=>connect('solo',g,launcher)}/>)}</div>
+  <div className="cards" data-art-view={!showGoals||undefined}>{shown.map(g=><GalleryCard key={g} game={g} entry={catalogGame.get(g)} motionOff={motionOff} practice={launcher=>connect('solo',g,launcher)}/>)}</div>
   </section>
   {seasonLibrary&&<div className="front-desk season-room">{roomEntry}</div>}
   {isLanding&&<section className="friends-corner" aria-label={t('Play with friends')}><div>{roomEntry}</div><div className="landing-table"><PlayerWardrobe/></div></section>}
   </>
   :<section className="room" inert={!!countIn} data-party-lobby={partyLobby||undefined} data-guest-lobby={partyLobby&&!host||undefined} data-practice-lobby={practiceLobby||undefined} data-playing={playing||undefined} data-live-match={liveMatch||undefined} data-board-focus={boardFocus.focused||undefined} data-game={snap?.game?.game} data-layout={snap?.game?.game==='blind'?'chamber':undefined}>
-   <div className="section-head"><div><p className="eyebrow">{kind==='solo'?t('OFFLINE PRACTICE'):kind==='global'||isPublic?gc.label:t('PRIVATE PARTY')}{folio}</p><h1 ref={matchHeading} tabIndex={snap?.game||kind==='solo'?-1:undefined}>{snap?.game?gameTitle(snap.game.game):kind==='solo'?t('Practice lobby'):t('Party room')}</h1></div><div className="room-controls">{playing&&<MatchHelp open={()=>setBriefing('live')}/>}<GameFeedbackControls feedback={feedback} tableOptions={lobbySettings?showTableSettings:undefined} boardPreview={partyLobby&&!host?()=>setBoardSample(true):undefined}/><button className="room-leave" title={t('Leave room')} onClick={leave}>{playing&&<ChamberGlyph icon="exit"/>}<span>{t('Leave room')}</span></button></div></div>
+   <div className="section-head"><div><p className="eyebrow">{kind==='solo'?t('OFFLINE PRACTICE'):kind==='global'||isPublic?gc.label:t('PRIVATE PARTY')}{folio}</p><h1 ref={matchHeading} tabIndex={snap?.game||kind==='solo'?-1:undefined}>{snap?.game?<><GameToken game={snap.game.game}/>{gameTitle(snap.game.game)}</>:kind==='solo'?t('Practice lobby'):t('Party room')}</h1></div><div className="room-controls">{playing&&<MatchHelp open={()=>setBriefing('live')}/>}<GameFeedbackControls feedback={feedback} tableOptions={lobbySettings?showTableSettings:undefined} boardPreview={partyLobby&&!host?()=>setBoardSample(true):undefined}/><button className="room-leave" title={t('Leave room')} onClick={leave}>{playing&&<ChamberGlyph icon="exit"/>}<span>{t('Leave room')}</span></button></div></div>
    {kind==='global'&&host&&snap&&!snap.game&&snap.seats.length===1&&<p role="status">{gc.waiting}</p>}
    {kind!=='global'&&room&&!liveMatch&&<div className="invite">{partyLobby&&<PartyGlyph kind="invite"/>}<span>{t('Invite code')} <strong data-testid="room-code">{room}</strong></span>{snap&&<button onClick={()=>{void copyInvite()}}>{t('Copy invite')}</button>}{listingControl}
     {inviteCopy==='copied'&&<small role="status">{t('Invite copied.')}</small>}
@@ -397,7 +408,7 @@ function App(){
    {snap&&!countIn&&<div className="room-grid"><div>
     {!snap.game?<><section className="panel lobby party-workspace"><PartyTable practice={kind==='solo'} game={snap.settings.game} settings={snap.settings} variant={holdAuction?'hold':episodePoker?'episode':undefined} canChoose={host} online={state.phase==='online'} motionOff={feedback.prefs.motion==='off'} error={state.error} guestSample={boardSample} closeGuestSample={()=>setBoardSample(false)} choose={game=>command({kind:'config',settings:{...snap.settings,game}})} preview={()=>setBriefing('preview')}/>
       <PartyActionBar note={partyLobby?partyNote:missingSeats?t('Add a bot for each empty required seat to start.'):undefined}>
-       {host?<><button className="primary" disabled={!canStart} onClick={()=>setBriefing('start')}><FolioMark kind="play"/>{t('Start match')}</button><button disabled={state.phase!=='online'||snap.seats.length>=limit||botBlocked} onClick={()=>command({kind:'bot'})}><PartyGlyph kind="bot"/> {t('Add bot')}</button></>:<button className="primary" disabled={state.phase!=='online'} onClick={()=>command({kind:'ready'})}>{youReady?t('Unready'):t('Ready up')}</button>}
+       {host?<><button className="primary" disabled={!canStart} onClick={()=>setBriefing('start')}><FolioMark kind="play"/>{t('Start match')}</button><button title={t('Add bot')} disabled={state.phase!=='online'||snap.seats.length>=limit||botBlocked} onClick={()=>command({kind:'bot'})}><PartyGlyph kind="bot"/><span className={practiceLobby&&botBlocked?'sr':undefined}>{t('Add bot')}</span></button></>:<button className="primary" disabled={state.phase!=='online'} onClick={()=>command({kind:'ready'})}>{youReady?t('Unready'):t('Ready up')}</button>}
       </PartyActionBar>
      </section>
      {practiceLobby&&lobbySettings}</>:<ArenaTable snap={{...snap,game:snap.game}} active={state.phase==='online'} nameOf={nameOf} command={command} resumeDiscardFocus={resumeDiscardFocus}

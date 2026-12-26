@@ -20,7 +20,7 @@ export function GameToken({game}:{game:Game}){
  return <svg className="game-token" data-enamel={tokenEnamel[game]} viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" focusable="false">
   <path className="token-rim" d="M11 2h18l9 9v18l-9 9H11l-9-9V11z"/>
   <path className="token-inlay" d="M12 5h16l7 7v16l-7 7H12l-7-7V12z"/>
-  <g data-token-engraving fill="none" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{engravings[game]}</g>
+  <g data-token-engraving fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{engravings[game]}</g>
  </svg>
 }
 export function GameVenue({entry,compact=false}:{entry:VenueEntry;compact?:boolean}){

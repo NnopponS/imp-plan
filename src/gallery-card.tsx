@@ -30,7 +30,10 @@ export function GalleryCard({game,entry,motionOff,practice}:{game:Game;entry:Com
    <a className="game-card-guide-link" href={localizedHref(gameGuidePath(game),locale)}><GameCardIdentity game={game} entry={entry}/></a>
    <GameLanguageBadge game={game}/>
    <p className="game-card-objective">{gameGoal(game,locale)}</p>
-   <div className="game-card-meta"><span title={t('{count} players',{count:people.label})}><PlayerMark/>{people.label}</span><span>{people.soloBots?t('Solo + bots'):t('Solo')}</span>{entry&&<span className="game-card-season">S{entry.season}</span>}</div>
+   <div className="game-card-meta"><span title={t('{count} players',{count:people.label})}><PlayerMark/>{people.label}</span><span className="card-solo" title={people.soloBots?t('Solo + bots'):t('Solo')}>
+    <svg width="19" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
+     {people.soloBots?<path d="M12 3v4m-1-4h2M6 7h12q3 0 3 3v7q0 3-3 3H6q-3 0-3-3v-7q0-3 3-3ZM8 12v2m8-2v2m-6 3h4M1 12v3m22-3v3"/>:<path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 1 0 0 9Zm-8 9q0-7 8-7t8 7Z"/>}
+    </svg><span>{people.soloBots?t('Solo + bots'):t('Solo')}</span></span>{entry&&<span className="game-card-season">S{entry.season}</span>}</div>
    <div className="game-card-actions">
     <button type="button" className="game-practice-mark" id={launcher} onClick={play} aria-label={t('Practice {game}',{game:gameTitle(game)})} title={t('Play')}><CardMark kind="play"/><span>{t('Play')}</span></button>
     <button type="button" className="game-watch-trigger" ref={watch} title={t('Watch')} onClick={()=>setSheet('trailer')} aria-label={t('Watch {game}',{game:gameTitle(game)})} aria-haspopup="dialog"><CardMark kind="inspect"/><span>{t('Watch')}</span></button>
