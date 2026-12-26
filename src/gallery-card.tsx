@@ -8,11 +8,12 @@ import {GameLanguageBadge} from './game-language-badge'
 import {type Game} from './engine'
 import {gameGuidePath,gamePlayerInfo} from './game-experience'
 import {localizedHref,useI18n} from './i18n'
+import {gameGoal} from './game-goals'
 import './card-shelf.css'
 const GameTrailer=lazy(()=>import('./game-trailer').then(module=>({default:module.GameTrailer})))
 
 export function GalleryCard({game,entry,motionOff,practice}:{game:Game;entry:ComponentProps<typeof GameCardIdentity>['entry']&{sources:string[]}|undefined;motionOff:boolean;practice:(launcher:string)=>void}){
- const {locale,t,gameTitle,gameSummary}=useI18n()
+ const {locale,t,gameTitle}=useI18n()
  const [sheet,setSheet]=useState<'cover'|'details'|'trailer'|null>(null)
  const cover=useRef<HTMLButtonElement>(null)
  const detail=useRef<HTMLButtonElement>(null)
@@ -28,11 +29,11 @@ export function GalleryCard({game,entry,motionOff,practice}:{game:Game;entry:Com
   <div className="game-card-body">
    <a className="game-card-guide-link" href={localizedHref(gameGuidePath(game),locale)}><GameCardIdentity game={game} entry={entry}/></a>
    <GameLanguageBadge game={game}/>
-   <p className="game-card-objective">{gameSummary(game)}</p>
+   <p className="game-card-objective">{gameGoal(game,locale)}</p>
    <div className="game-card-meta"><span title={t('{count} players',{count:people.label})}><PlayerMark/>{people.label}</span><span>{people.soloBots?t('Solo + bots'):t('Solo')}</span>{entry&&<span className="game-card-season">S{entry.season}</span>}</div>
    <div className="game-card-actions">
     <button type="button" className="game-practice-mark" id={launcher} onClick={play} aria-label={t('Practice {game}',{game:gameTitle(game)})} title={t('Play')}><CardMark kind="play"/><span>{t('Play')}</span></button>
-    <button type="button" className="game-watch-trigger" ref={watch} onClick={()=>setSheet('trailer')} aria-label={t('Watch {game}',{game:gameTitle(game)})} aria-haspopup="dialog"><CardMark kind="inspect"/><span>{t('Watch')}</span></button>
+    <button type="button" className="game-watch-trigger" ref={watch} title={t('Watch')} onClick={()=>setSheet('trailer')} aria-label={t('Watch {game}',{game:gameTitle(game)})} aria-haspopup="dialog"><CardMark kind="inspect"/><span>{t('Watch')}</span></button>
     <button type="button" className="game-details-trigger" ref={detail} onClick={()=>setSheet('details')} aria-label={t('Details for {game}',{game:gameTitle(game)})} title={t('Rules')} aria-haspopup="dialog"><CardMark kind="rules"/><span>{t('Rules')}</span></button>
    </div>
   </div>

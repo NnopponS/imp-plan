@@ -1,8 +1,9 @@
+import {openTableSettings} from '../lobby-controls'
 import {expect,test} from '@playwright/test'
 import {mkdir} from 'node:fs/promises'
 
 const stage=process.env.AUDIT_STAGE??'after'
-const evidence='docs/audit/evidence/guidance'
+const evidence=process.env.AUDIT_EVIDENCE??'docs/audit/evidence/guidance'
 test.beforeEach(async({page})=>{
  await mkdir(evidence,{recursive:true})
  await page.emulateMedia({reducedMotion:'reduce'})
@@ -45,6 +46,7 @@ test('Color Link states the six-cell minimum before endpoint placement',async({p
 
 test('Loop Fence distinguishes its fixed puzzle clock from the optional match cap',async({page})=>{
  await page.getByRole('button',{name:'Practice Loop Fence Puzzle',exact:true}).click()
+ await openTableSettings(page)
  const settings=page.getByRole('region',{name:'Table settings',exact:true})
  await settings.screenshot({path:`${evidence}/fence-clock-${stage}.png`})
  await expect(settings).toContainText('Puzzle clock: 4 minutes')
@@ -82,3 +84,28 @@ for(const [name,seconds,label] of [['Knight’s Tour',190,'Time expired · tour 
   await expect(page.getByRole('button',{name:'Practice '+name,exact:true})).toBeFocused()
  })
 }
+
+test('a player can restore a missing bot and page through help without leaving board focus',async({page})=>{
+ const button=(name:string)=>page.getByRole('button',{name,exact:true})
+ await button('Practice Nine Men’s Morris').tap()
+ await expect(page.locator('.table-goal')).toContainText('Line up three')
+ await button('Remove Bot 1 from seat 2').tap()
+ await expect(button('Start match')).toBeDisabled()
+ await expect(page.locator('.party-action-bar [role=status]')).toContainText('Add a bot')
+ await button('Add bot').tap()
+ await button('Start match').tap()
+ await button('Enter match').tap()
+ await button('Board focus').tap()
+ await button('How to play').tap()
+ await expect(button('Previous example')).toBeDisabled()
+ await button('Next example').tap()
+ await expect(page.locator('.brief-live h3')).toHaveText('Form a mill')
+ await button('Previous example').tap()
+ await expect(page.locator('.brief-live h3')).toHaveText('Place a stone')
+ await page.keyboard.press('Escape')
+ await expect(page.getByRole('dialog')).toHaveCount(0)
+ await expect(button('Exit focus')).toBeVisible()
+ await expect(button('How to play')).toBeFocused()
+ await page.keyboard.press('Escape')
+ await expect(button('Board focus')).toBeFocused()
+})

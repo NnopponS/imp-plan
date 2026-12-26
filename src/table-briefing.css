@@ -273,3 +273,28 @@
 }
 .briefing.briefing-theater .brief-original{border-block-start:1px solid #705a4277;margin-block:.5rem}
 .briefing.briefing-theater .brief-original>summary{color:#ddc3a0;font-size:.88rem}
+
+.lesson-nav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:4px;align-items:center;margin-top:5px}
+.briefing.briefing-theater .lesson-nav>button{
+ display:grid;place-items:center;padding:0;width:44px;min-height:44px;
+ background:#483526;color:#ffdf9e;border:1px solid #ae8755;border-radius:50%
+}
+.briefing.briefing-theater .lesson-nav>button:disabled{opacity:.33}
+.briefing.briefing-theater .lesson-nav>button:enabled:hover{background:#735134}
+.lesson-nav .brief-marks{width:100%;justify-content:center;margin:0}
+.briefing.briefing-theater .lesson-nav .brief-marks button{min-height:36px}
+@media(prefers-reduced-motion:no-preference){
+ .briefing:not([data-motion-off]) .lesson-nav [aria-current=step] i{animation:lesson-diamond .32s ease-out}
+ .briefing:not([data-motion-off]) .lesson-nav>button:enabled:last-child svg{animation:lesson-turn .8s .4s ease-in-out 2}
+}
+@keyframes lesson-diamond{from{transform:rotate(-45deg) scale(.4)}65%{transform:rotate(45deg) scale(1.25)}}
+@keyframes lesson-turn{50%{transform:translateX(4px)}}
+@media(min-width:550px) and (max-height:400px){
+ .briefing.briefing-theater .brief-page{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+ .briefing.briefing-theater .brief-page-copy{padding:5px 10px;gap:2px}
+ .briefing.briefing-theater .brief-page-copy h3{font-size:1.25rem}
+ .briefing.briefing-theater .brief-page-copy p{font-size:.94rem;line-height:1.35}
+ .briefing.briefing-theater .brief-live{gap:3px}
+ .briefing.briefing-theater .lesson-nav{margin-top:1px}
+ .briefing.briefing-theater .brief-page .brief-theater-scene{padding:3px}
+}

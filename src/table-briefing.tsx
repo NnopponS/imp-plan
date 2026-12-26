@@ -32,7 +32,7 @@ export function TableBriefing({game,seats,caption,close,start,inMatch=false,canS
  const enter=useRef<HTMLButtonElement>(null)
  const enterTap=useRef<{id:number;x:number;y:number}|null>(null)
  const pageTap=useRef<{id:number;x:number;y:number;page:number}|null>(null)
- const skipTouchClick=useRef(false)
+ const validTap=useRef(false)
  const [reduced,setReduced]=useState(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches)
  const staticScene=motionOff||reduced
  const instruction=variant?.rules??tutorials[game]
@@ -102,7 +102,9 @@ export function TableBriefing({game,seats,caption,close,start,inMatch=false,canS
       <SwipeCue key={step} motionOff={staticScene} finished={step===frames.length-1} canEnter={!!start}/>
      </div>
      <div className="brief-page-copy"><div className="brief-live" aria-live="polite" aria-atomic="true"><span className="brief-scene-title">{lesson?t('Field guide'):t('Rule notes')} · {String(step+1).padStart(2,'0')} / {String(frames.length).padStart(2,'0')}</span><h3 lang={thaiFrames?'th':localizedTitle===title?'en':undefined}>{localizedTitle}</h3><p lang={thaiFrames?'th':localizedLine===line?'en':undefined}>{localizedLine}</p></div>
-      {frames.length>1&&<div className="brief-marks" role="group" aria-label={t('Lesson pages')}>{frames.map((frame,i)=><button key={i} type="button" aria-label={t('Go to lesson page {number}: {title}',{number:i+1,title:thaiFrames?frame.title:text(frame.title)})} aria-current={step===i?'step':undefined} title={thaiFrames?frame.title:text(frame.title)}
+      {frames.length>1&&<div className="lesson-nav">
+       <PageArrow back disabled={step===0} turn={()=>pageBy(-1)}/>
+       <div className="brief-marks" role="group" aria-label={t('Lesson pages')}>{frames.map((frame,i)=><button key={i} type="button" aria-label={t('Go to lesson page {number}: {title}',{number:i+1,title:thaiFrames?frame.title:text(frame.title)})} aria-current={step===i?'step':undefined} title={thaiFrames?frame.title:text(frame.title)}
        onPointerDown={e=>{pageTap.current=e.pointerType==='touch'&&e.isPrimary?{id:e.pointerId,x:e.clientX,y:e.clientY,page:i}:null}}
        onPointerCancel={()=>{pageTap.current=null}}
        onPointerUp={e=>{
@@ -113,7 +115,9 @@ export function TableBriefing({game,seats,caption,close,start,inMatch=false,canS
         // A post-pan touch may omit click. Selecting the same page again is
         // harmless if the normal mouse/keyboard-compatible click also arrives.
         setStep(i)
-       }} onClick={()=>setStep(i)}><i aria-hidden="true"/></button>)}</div>}
+       }} onClick={()=>setStep(i)}><i aria-hidden="true"/></button>)}</div>
+       <PageArrow disabled={step===frames.length-1} turn={()=>pageBy(1)}/>
+      </div>}
      </div>
     </div>
    </section>
@@ -122,7 +126,7 @@ export function TableBriefing({game,seats,caption,close,start,inMatch=false,canS
   </div>
   {!inMatch&&<footer><span>{text(start?'Timers start only after you enter.':canStartFromLobby?'Back to lobby to start when you’re ready.':'Only the host can start the match.')}</span>{start&&<button ref={enter} className="primary" type="button" disabled={!start.enabled}
    onPointerDown={e=>{
-    skipTouchClick.current=false
+    validTap.current=false
     enterTap.current=e.pointerType==='touch'&&e.isPrimary?{id:e.pointerId,x:e.clientX,y:e.clientY}:null
    }} onPointerCancel={()=>{enterTap.current=null}}
    onPointerUp={e=>{
@@ -130,15 +134,26 @@ export function TableBriefing({game,seats,caption,close,start,inMatch=false,canS
     if(!tap||tap.id!==e.pointerId||Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>12)return
     const target=e.currentTarget.getBoundingClientRect()
     if(e.clientX<target.left||e.clientX>target.right||e.clientY<target.top||e.clientY>target.bottom)return
-    // A carousel drag can suppress the browser's next synthetic click. Activate
-    // a deliberate touch tap directly; don't submit twice if click follows it.
-    skipTouchClick.current=true
+    validTap.current=true
+   }} onTouchEnd={e=>{
+    // Keep the dialog mounted through touchend. Otherwise a compatibility
+    // click can land on a live board control under the departing button.
+    if(!validTap.current||!e.cancelable)return
+    validTap.current=false
+    e.preventDefault()
     start.confirm()
-   }} onClick={e=>{
-    if(skipTouchClick.current&&e.detail>0){skipTouchClick.current=false;return}
-    start.confirm()
-   }}>{t('Enter match')}</button>}</footer>}
+   }} onClick={start.confirm}>{t('Enter match')}</button>}</footer>}
  </dialog>
+}
+
+function PageArrow({back=false,disabled,turn}:{back?:boolean;disabled:boolean;turn:()=>void}){
+ const {t}=useI18n()
+ const label=t(back?'Previous example':'Next example')
+ return <button type="button" disabled={disabled} aria-label={label} title={label} onClick={turn}>
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+   <path d={back?'M20 12H4l6-6m-6 6 6 6':'M4 12h16l-6-6m6 6-6 6'}/>
+  </svg>
+ </button>
 }
 
 function SwipeCue({motionOff,finished,canEnter}:{motionOff:boolean;finished:boolean;canEnter:boolean}){

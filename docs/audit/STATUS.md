@@ -1,5 +1,7 @@
 # Player-audit ledger
 
+See the [26 December playability review](PLAYABILITY-2026-12-26.md) for the action verified in each of the 64 practice games and the limits of that test.
+
 The Dec 7 reference audit examined the static Thai Season 3 HTML only. Treat rules inferred there as hypotheses; compare the interactive build and engine before changing them.
 
 | ID | Current assessment | Evidence / next step |

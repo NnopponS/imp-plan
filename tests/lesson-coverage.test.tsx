@@ -6,7 +6,8 @@ import type {Game} from '../src/engine'
 import {lessonFor,type Variant} from '../src/lesson-book'
 import catalog from '../src/catalog.json'
 import {FlagsLesson} from '../src/flags-ui'
-import {ColorLinkLesson} from '../src/color-link-ui'
+import {colorLinkProof} from '../src/color-link'
+import {ColorLinkLesson,raceExample} from '../src/color-link-ui'
 import {MontageLesson} from '../src/montage-ui'
 import {SymmetryPuzzleLesson} from '../src/symmetry-ui'
 import {ThreeRowLesson} from '../src/three-row-ui'
@@ -62,4 +63,13 @@ test('the Thai lesson covers every frame and rejects stale source text',async()=
  for(const game of playable)check(lessonKey(game,false,false),lessonFor(game,variants[game])!)
  check(lessonKey('auction',true,false),lessonFor('auction',undefined,true)!)
  check(lessonKey('memoryPoker',false,true),lessonFor('memoryPoker',{label:'Episode duel',rules:'',demo:s=><MemoryDuelLesson step={s}/>})!)
+})
+
+test('Color Link teaches a complete legal race on the last illustrated page',()=>{
+ const pairs=raceExample.map(path=>[path[0],path.at(-1)!] as const)
+ expect(pairs).toHaveLength(6)
+ expect(colorLinkProof(pairs,raceExample)).toBe(true)
+ const lesson=lessonFor('colorLink',variants.colorLink)!
+ const html=renderToStaticMarkup(lesson.render(lesson.frames.length-1))
+ expect(html.match(/data-link-trace/g)).toHaveLength(6)
 })

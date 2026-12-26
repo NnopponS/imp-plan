@@ -6,6 +6,7 @@ import {tutorials} from './engine'
 import {createHotSeat,hotSeatGames,type HotSeatGame,type LocalFrame} from './hot-seat'
 import {MatchInstruments,useBoardFocus} from './match-play'
 import {GameFeedbackControls,type useGameFeedback} from './game-feedback'
+import {TableBriefing} from './table-briefing'
 import './hot-seat.css'
 import {MatchRecord} from './match-record'
 
@@ -29,6 +30,7 @@ function Table({frame,game,onMove,onNext,motionOff}:{frame:AtTable;game:HotSeatG
  const {t,gameTitle}=useActionI18n()
  const snap=frame.snapshot
  const done=frame.kind==='result'
+ const [reading,read]=useState(false)
  const name=(id:string)=>snap.seats.find(seat=>seat.id===id)?.name??t('Player')
  const focus=useBoardFocus(done?undefined:snap.match,done?snap.match:undefined)
  const rematch={label:t('Rematch'),run:onNext}
@@ -38,7 +40,8 @@ function Table({frame,game,onMove,onNext,motionOff}:{frame:AtTable;game:HotSeatG
   <h2 className={done?'hot-seat-turn':'sr hot-seat-turn-announcement'} tabIndex={-1} ref={heading}>
    {done?(snap.game.winner?t('{name} wins the match',{name:name(snap.game.winner)}):t('Drawn match')):t('{name} to move.',{name:name(snap.you)})}
   </h2>
-  {!done&&<MatchInstruments snap={snap} title={gameTitle(game)} active control={focus}/>}
+  {!done&&<MatchInstruments onHelp={()=>read(true)} snap={snap} title={gameTitle(game)} active control={focus}/>}
+  {reading&&!done&&<TableBriefing inMatch game={game} seats={snap.seats} caption="" motionOff={motionOff} close={()=>read(false)}/>}
   <div className="room-grid"><ArenaTable snap={snap} active nameOf={name} command={onMove} send={()=>false} practice={false}
    motionOff={motionOff} blindActions={done&&game==='blind'?{next:rematch}:undefined}>
    {done&&game!=='blind'&&<MatchRecord snap={snap} name={name} active onNext={rematch.run}/>}

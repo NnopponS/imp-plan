@@ -39,7 +39,7 @@ import {PartyActionBar,PartyGlyph,PartyMechanicPreview,PartyRoster,PartyTable} f
 import {TableInstruments} from './table-instruments'
 import {FolioTransition,stageFolio} from './stage-folio'
 import {LeagueStandings,MatchRecord,ReturnToLobby} from './match-record'
-import {MatchInstruments,useBoardFocus} from './match-play'
+import {MatchHelp,MatchInstruments,useBoardFocus} from './match-play'
 import {RematchConsent} from './rematch-consent'
 import {useOfflinePractice} from './offline-practice'
 import {loadTable,TableLoadBoundary} from './lazy-table'
@@ -155,8 +155,11 @@ function App(){
   }
   setBriefing(mode=>mode==='live'?mode:null)
   setBoardSample(false)
-  if(countIn||kind==='solo'||!snap||snap.you===snap.host)return
-  const frame=requestAnimationFrame(()=>matchHeading.current?.focus())
+  if(countIn||!snap||resumeDiscardFocus)return
+  // On tables without a countdown the removed briefing can leave focus on the body.
+  const frame=requestAnimationFrame(()=>{
+   if(document.activeElement===document.body)matchHeading.current?.focus()
+  })
   return ()=>cancelAnimationFrame(frame)
  },[matchOpen,!!countIn])
  function connect(type:'host'|'join'|'global'|'solo',game:Game='blind',launcher='',resume?:GlobalGuest,quickStart?:true){
@@ -282,7 +285,7 @@ function App(){
  const canStart=!!snap&&host&&state.phase==='online'&&!seatStartError(snap.settings,snap.seats,kind==='solo')
  const partyLobby=kind!=='solo'&&!!snap&&!snap.game
  const youReady=snap?.seats.find(s=>s.id===snap.you)?.ready
- const missingSeats=snap?Math.max(0,seatRules(snap.settings).min-snap.seats.length):0
+ const missingSeats=snap?Math.max(0,seatRules(snap.settings,kind==='solo').min-snap.seats.length):0
  const waitingSeats=snap?.seats.filter(s=>s.online&&!s.ready).length??0
  const partyNote=state.phase!=='online'?'Waiting for a connection.':!host?(youReady?'Ready. Waiting for the host.':'Ready up when you’re set.'):canStart?'The table is ready.':
   episodePoker&&!episodeRoster?'Episode-style duel needs two connected humans.':botBlocked&&snap?.seats.some(s=>s.bot)?'Remove bots to play this game.':
@@ -380,7 +383,7 @@ function App(){
   {isLanding&&<section className="friends-corner" aria-label={t('Play with friends')}><div>{roomEntry}</div><div className="landing-table"><PlayerWardrobe/></div></section>}
   </>
   :<section className="room" inert={!!countIn} data-party-lobby={partyLobby||undefined} data-guest-lobby={partyLobby&&!host||undefined} data-practice-lobby={practiceLobby||undefined} data-playing={playing||undefined} data-live-match={liveMatch||undefined} data-board-focus={boardFocus.focused||undefined} data-game={snap?.game?.game} data-layout={snap?.game?.game==='blind'?'chamber':undefined}>
-   <div className="section-head"><div><p className="eyebrow">{kind==='solo'?t('OFFLINE PRACTICE'):kind==='global'||isPublic?gc.label:t('PRIVATE PARTY')}{folio}</p><h1 ref={matchHeading} tabIndex={snap?.game||kind==='solo'?-1:undefined}>{snap?.game?gameTitle(snap.game.game):kind==='solo'?t('Practice lobby'):t('Party room')}</h1></div><div className="room-controls">{playing&&<button type="button" className="match-help" aria-haspopup="dialog" onClick={()=>setBriefing('live')}><PartyGlyph kind="cards"/>{t('How to play')}</button>}<GameFeedbackControls feedback={feedback} tableOptions={lobbySettings?showTableSettings:undefined} boardPreview={partyLobby&&!host?()=>setBoardSample(true):undefined}/><button className="room-leave" onClick={leave}>{playing&&<ChamberGlyph icon="exit"/>}<span>{t('Leave room')}</span></button></div></div>
+   <div className="section-head"><div><p className="eyebrow">{kind==='solo'?t('OFFLINE PRACTICE'):kind==='global'||isPublic?gc.label:t('PRIVATE PARTY')}{folio}</p><h1 ref={matchHeading} tabIndex={snap?.game||kind==='solo'?-1:undefined}>{snap?.game?gameTitle(snap.game.game):kind==='solo'?t('Practice lobby'):t('Party room')}</h1></div><div className="room-controls">{playing&&<MatchHelp open={()=>setBriefing('live')}/>}<GameFeedbackControls feedback={feedback} tableOptions={lobbySettings?showTableSettings:undefined} boardPreview={partyLobby&&!host?()=>setBoardSample(true):undefined}/><button className="room-leave" title={t('Leave room')} onClick={leave}>{playing&&<ChamberGlyph icon="exit"/>}<span>{t('Leave room')}</span></button></div></div>
    {kind==='global'&&host&&snap&&!snap.game&&snap.seats.length===1&&<p role="status">{gc.waiting}</p>}
    {kind!=='global'&&room&&!liveMatch&&<div className="invite">{partyLobby&&<PartyGlyph kind="invite"/>}<span>{t('Invite code')} <strong data-testid="room-code">{room}</strong></span>{snap&&<button onClick={()=>{void copyInvite()}}>{t('Copy invite')}</button>}{listingControl}
     {inviteCopy==='copied'&&<small role="status">{t('Invite copied.')}</small>}
@@ -390,11 +393,11 @@ function App(){
    <p role="status" className="notice">{state.phase==='connecting'?joinStatus[state.joinStage??'signaling']:state.phase==='offline'?'Disconnected.':''}</p>
    {state.error&&<p role="alert" className="error">{text(state.error)}</p>}
    {state.phase==='offline'&&<div className="actions">{(!state.publicResumeEnded||kind!=='global')&&<button onClick={()=>{const saved=kind==='global'?readGlobalGuest():null;if(saved)connect(kind,'blind','',saved);else connect(kind)}}>{t('Retry')}</button>}<button onClick={()=>connect('solo')}>{t('Solo practice')}</button></div>}
-   {!countIn&&liveMatch&&snap?.game&&<MatchInstruments snap={{...snap,game:snap.game}} title={gameTitle(snap.game.game)} active={state.phase==='online'} control={boardFocus}/>}
+   {!countIn&&liveMatch&&snap?.game&&<MatchInstruments onHelp={()=>setBriefing('live')} snap={{...snap,game:snap.game}} title={gameTitle(snap.game.game)} active={state.phase==='online'} control={boardFocus}/>}
    {snap&&!countIn&&<div className="room-grid"><div>
     {!snap.game?<><section className="panel lobby party-workspace"><PartyTable practice={kind==='solo'} game={snap.settings.game} settings={snap.settings} variant={holdAuction?'hold':episodePoker?'episode':undefined} canChoose={host} online={state.phase==='online'} motionOff={feedback.prefs.motion==='off'} error={state.error} guestSample={boardSample} closeGuestSample={()=>setBoardSample(false)} choose={game=>command({kind:'config',settings:{...snap.settings,game}})} preview={()=>setBriefing('preview')}/>
-      <PartyActionBar note={partyLobby?partyNote:undefined}>
-       {host?<><button className="primary" disabled={!canStart} onClick={()=>setBriefing('start')}>{t('Start match')}</button><button disabled={state.phase!=='online'||snap.seats.length>=limit||botBlocked} onClick={()=>command({kind:'bot'})}><PartyGlyph kind="bot"/> {t('Add bot')}</button></>:<button className="primary" disabled={state.phase!=='online'} onClick={()=>command({kind:'ready'})}>{youReady?t('Unready'):t('Ready up')}</button>}
+      <PartyActionBar note={partyLobby?partyNote:missingSeats?t('Add a bot for each empty required seat to start.'):undefined}>
+       {host?<><button className="primary" disabled={!canStart} onClick={()=>setBriefing('start')}><FolioMark kind="play"/>{t('Start match')}</button><button disabled={state.phase!=='online'||snap.seats.length>=limit||botBlocked} onClick={()=>command({kind:'bot'})}><PartyGlyph kind="bot"/> {t('Add bot')}</button></>:<button className="primary" disabled={state.phase!=='online'} onClick={()=>command({kind:'ready'})}>{youReady?t('Unready'):t('Ready up')}</button>}
       </PartyActionBar>
      </section>
      {practiceLobby&&lobbySettings}</>:<ArenaTable snap={{...snap,game:snap.game}} active={state.phase==='online'} nameOf={nameOf} command={command} resumeDiscardFocus={resumeDiscardFocus}

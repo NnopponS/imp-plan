@@ -1,3 +1,4 @@
+import {openTableSettings} from '../lobby-controls'
 import {expect,test} from '@playwright/test'
 import {mkdir,writeFile} from 'node:fs/promises'
 import path from 'node:path'
@@ -62,8 +63,10 @@ for(const entry of catalog.filter(row=>!requested||requested.includes(row.id))){
    await entryButton.tap()
    await expect(page.getByRole('heading',{name:'Practice lobby',exact:true})).toBeVisible()
    await expect(page.getByRole('textbox',{name:'Nickname'})).toHaveCount(0)
+   await expect(page.locator('.table-goal')).toHaveText(/\S/)
    log.setupText=(await page.getByRole('region',{name:'Current table',exact:true}).innerText()).slice(0,1500)
    log.seats=await page.locator('.room aside').innerText().catch(()=> 'Seat panel unavailable; see setup screenshot and seat-declarations.json')
+   await openTableSettings(page)
    await page.getByText('Match limit',{exact:true}).click()
    await page.getByRole('spinbutton',{name:'Minutes',exact:true}).fill('10')
    await page.getByRole('spinbutton',{name:'Seconds',exact:true}).fill('0')
@@ -75,10 +78,13 @@ for(const entry of catalog.filter(row=>!requested||requested.includes(row.id))){
     const file=path.join(evidence,`${entry.id}-setup.png`)
     await page.screenshot({path:file});(log.screens as string[]).push(file)
    }
+   const enterIndex=events.length
    await briefing.getByRole('button',{name:'Enter match',exact:true}).tap()
    await page.clock.fastForward(3500)
    const table=page.locator(`.room[data-playing]:not([inert]) [data-rendered-table="${game}"]`)
    await expect(table).toBeVisible()
+   // A synthetic click after a touch must not activate a newly exposed board control.
+   expect(events.slice(enterIndex).filter(e=>(e as {label:string}).label!=='Enter match')).toEqual([])
    for(const [width,height] of sizes){
     await page.setViewportSize({width,height})
     const metric=await table.evaluate(node=>({documentWidth:document.documentElement.scrollWidth,

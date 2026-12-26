@@ -53,7 +53,7 @@ export function useBoardFocus(match:string|undefined,finishedMatch:string|undefi
   if(!focused)return
   function leave(event:KeyboardEvent){
    // Game controls get first refusal (e.g. cancel a wall draft or release a bid).
-   if(event.key!=='Escape'||event.defaultPrevented||event.repeat||event.altKey||event.ctrlKey||event.metaKey)return
+   if(document.querySelector('dialog[open]')||event.key!=='Escape'||event.defaultPrevented||event.repeat||event.altKey||event.ctrlKey||event.metaKey)return
    setChosen(undefined)
    button.current?.focus({preventScroll:true})
   }
@@ -80,7 +80,17 @@ function MatchSeat({seat,you,watching,turn,featured=false,teammate=false,ordinal
  </div>
 }
 
-export function MatchInstruments({snap,title,active,control}:{snap:ActiveSnapshot;title:string;active:boolean;control:ReturnType<typeof useBoardFocus>}){
+export function MatchHelp({open}:{open:()=>void}){
+ const {t}=useActionI18n()
+ return <button type="button" className="match-help" aria-haspopup="dialog" aria-label={t('How to play')} title={t('How to play')}
+  onClick={event=>{event.currentTarget.focus({preventScroll:true});open()}}>
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
+   <path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14M5 9h4m-4 4h4m6-4h4m-4 4h3"/>
+  </svg>
+ </button>
+}
+
+export function MatchInstruments({snap,title,active,control,onHelp}:{onHelp:()=>void;snap:ActiveSnapshot;title:string;active:boolean;control:ReturnType<typeof useBoardFocus>}){
  const {text:_actionText}=useActionI18n()
  const {game,you}=snap
  const byId=new Map(snap.seats.map(seat=>[seat.id,seat]))
@@ -100,7 +110,8 @@ export function MatchInstruments({snap,title,active,control}:{snap:ActiveSnapsho
    </div>}
    <span className="sr" role="status">{moving?_actionText('{name} to move.',{name:moving.name}):''}</span>
   </section>:<div className="match-focus-title" aria-hidden="true"><small><LocalizedText source="BOARD VIEW"/></small><strong>{title}</strong></div>}
-  <div className="match-instrument-controls"><button type="button" className="board-focus-switch" ref={control.button} aria-pressed={control.focused}
+  {control.focused&&<MatchHelp open={onHelp}/>}
+  <div className="match-instrument-controls"><button type="button" className="board-focus-switch" ref={control.button} aria-pressed={control.focused} aria-label={_actionText(control.focused?'Exit focus':'Board focus')}
    onClick={control.toggle} title={_actionText(control.focused?'Exit focus (Esc)':'Enlarge the table and hide side information')}>
    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
     {control.focused?<path d="M3 8h5V3m8 0v5h5M3 16h5v5m8 0v-5h5"/>:<path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5M10 10h4v4h-4z"/>}

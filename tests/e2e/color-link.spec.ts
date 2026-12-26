@@ -22,9 +22,9 @@ test('Color Link private duel hides drafts, races on six pairs and completes a r
   await host.getByRole('button',{name:'Create party'}).click()
   const code=(await host.getByTestId('room-code').textContent())!
   await chooseGame(host,'colorLink')
+  await openTableSettings(host)
   await expect(host.getByRole('button',{name:'Increase seat limit'})).toBeDisabled()
   await expect(host.getByRole('group',{name:'Table format'})).toHaveCount(0)
-  await openTableSettings(host)
   await expect(settingChoice(host,'Seconds to place or respond','45')).toBeChecked()
   await chooseSetting(host,'Seconds to place or respond','60')
   await guest.goto(baseURL!+'#/join?room='+code,{waitUntil:'domcontentloaded'})
@@ -63,7 +63,7 @@ test('Color Link private duel hides drafts, races on six pairs and completes a r
    await control(reviewer,'Accept').click()
   }
   await expect(board(guest)).toHaveAttribute('data-phase','race')
-  await expect(board(guest).getByRole('status')).toContainText('6+ cells')
+  await expect(board(guest).getByRole('status')).toContainText('exactly 6 cells')
   await expect(control(host,'Submit proof')).toBeDisabled()
   await expect(board(host)).toHaveAttribute('data-phase','race')
   await cell(host,'A1').click()
@@ -78,7 +78,12 @@ test('Color Link private duel hides drafts, races on six pairs and completes a r
   await expect(radio(host,'A')).toBeChecked()
   await expect(radio(host,'A')).toBeFocused()
   await expect(radio(host,'A').locator('svg[data-link-route-glyph]')).toBeVisible()
+  await expect(cell(host,'B1')).toHaveAttribute('data-link-next','true')
+  await expect(cell(guest,'B1')).not.toHaveAttribute('data-link-next','true')
   await cell(host,'B1').click()
+  await expect(board(host).getByRole('status')).toContainText('Route A · 2 of 6 cells')
+  await expect(cell(host,'B2')).not.toHaveAttribute('data-link-next','true')
+  await expect(cell(host,'C1')).toHaveAttribute('data-link-next','true')
   for(const label of ['Undo step','Clear route'])expect((await control(host,label).boundingBox())!.width).toBeGreaterThanOrEqual(44)
   await expect(control(host,'Undo step')).toBeEnabled()
   await expect(cell(guest,'B1')).toHaveAccessibleName('B1 · Open')
@@ -165,4 +170,18 @@ test('Color Link loops its own painted traces, shows its final venue, and keeps 
  const details=page.getByRole('dialog',{name:'Color Link'})
  await expect(details.locator('[data-real-table-preview="colorLink"] [data-rendered-table="colorLink"]')).toBeVisible()
  await expect(details.getByText('Season 3 · Final game 2')).toBeVisible()
+})
+
+test('short landscape keeps the route grid and placement action together',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'})
+ await page.setViewportSize({width:568,height:320})
+ await page.goto('./season/3/')
+ await page.locator('#practice-gallery-colorLink').click()
+ await startMatch(page)
+ for(const [width,height] of [[568,320],[844,390]]){
+  await page.setViewportSize({width,height})
+  await expect(board(page).getByRole('grid')).toBeInViewport({ratio:.94})
+  await expect(control(page,'Place pair A')).toBeInViewport({ratio:1})
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width)
+ }
 })

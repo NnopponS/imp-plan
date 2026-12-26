@@ -21,10 +21,10 @@ body .collection-lobby .experience-card .game-card-title h3{color:#f8ecd6;font:n
 body .collection-lobby .experience-card .game-card-title .game-token{position:static;width:30px;height:30px;flex:none}
 body .collection-lobby .experience-card .game-card-provenance{position:absolute;top:10px;left:10px;max-width:calc(100% - 20px)}
 body .collection-lobby .experience-card .game-venue-badge{background:#161b15d9;color:#e7d9b8;border:1px solid #b9a5796b;border-radius:5px;font-size:.62rem;letter-spacing:.02em;padding:4px 7px}
-body .collection-lobby .experience-card .game-card-objective{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0!important;min-height:2.8em;font-size:.77rem;line-height:1.4;color:#bebfae}
+body .collection-lobby .experience-card .game-card-objective{display:block;margin:0!important;min-height:2.8em;font-size:.77rem;line-height:1.4;color:#bebfae}
 body .collection-lobby .experience-card .game-card-meta{display:flex;align-items:center;gap:10px;color:#c2c5b4;font-size:.67rem;min-height:20px}
 .game-card-meta>span:first-child{display:inline-flex;align-items:center;gap:4px}.game-card-meta .game-card-season{margin-inline-start:auto;color:#b6a173;font:600 .65rem ui-monospace,monospace}
-body .collection-lobby .experience-card .game-card-actions{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:6px;margin-top:auto;width:100%;padding-top:5px}
+body .collection-lobby .experience-card .game-card-actions{display:grid;grid-template-columns:minmax(0,1fr) 44px 44px;gap:6px;margin-top:auto;width:100%;padding-top:5px}
 body .collection-lobby .experience-card .game-card-actions>button{display:flex;justify-content:center;align-items:center;gap:5px;width:100%;min-height:44px;padding:7px 4px;border:1px solid #5c604d;border-radius:6px;background:#2e3328;color:#e9e5d6;font-size:.72rem;font-weight:600;box-shadow:none}
 body .collection-lobby .experience-card .game-card-actions>button::before,body .collection-lobby .experience-card .game-card-actions>button::after{content:none}
 body .collection-lobby .experience-card .game-card-actions>.game-practice-mark{background:#dfc38d;border-color:#f2daa8;color:#272b20}
@@ -115,9 +115,46 @@ body .collection-lobby .experience-card .game-card-actions>.game-practice-mark:h
  body .collection-lobby.illustrated-landing .experience-card .game-card-title h3{font-size:1.2rem}
  body .collection-lobby.illustrated-landing .experience-card .game-card-objective{font-size:.9375rem;line-height:1.45}
  body .collection-lobby.illustrated-landing .experience-card .game-card-meta{font-size:.8125rem}
- body .collection-lobby.illustrated-landing .experience-card .game-card-actions{grid-template-columns:repeat(3,minmax(0,1fr))}
+ body .collection-lobby.illustrated-landing .experience-card .game-card-actions{grid-template-columns:minmax(0,1fr) 48px 48px}
  body .collection-lobby.illustrated-landing .experience-card .game-card-actions>.game-practice-mark{grid-column:auto}
  body .collection-lobby.illustrated-landing .experience-card .game-card-actions>button{
   min-width:0;font-size:.8125rem;white-space:normal;line-height:1.25;overflow-wrap:anywhere
  }
 }
+
+/* Preserve the verb for the main action. Secondary actions use book and eye icons. */
+.collection-lobby .experience-card .game-card-actions button:not(.game-practice-mark)>span,
+.room[data-playing] .board-focus-switch>span,
+.room[data-playing] .room-leave>span,
+.room[data-practice-lobby] .party-pick-actions button:not(:nth-child(2))>span{
+ position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap
+}
+body .collection-lobby .experience-card .game-card-actions .card-mark{width:21px;height:21px}
+.room[data-playing] .room-controls :is(.room-leave,.settings-gear),
+.room[data-playing] .match-instruments .board-focus-switch{
+ display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;margin:0
+}
+.room[data-playing] .match-instruments .board-focus-switch svg,.room[data-playing] .room-controls .room-leave svg{
+ width:21px;height:21px;margin:0
+}
+.room .party-table .table-goal{
+ grid-column:1/-1;display:flex;gap:9px;align-items:center;margin:5px 0;min-width:0;
+ color:#f4e4c7;font-size:.94rem;line-height:1.42;text-wrap:pretty
+}
+.table-goal svg{flex:none;width:24px;height:24px;color:#ecc180}
+.room .party-main-actions>.primary svg{color:inherit}
+.room[data-practice-lobby] .party-table .party-pick-actions{
+ display:grid;grid-column:1/-1;grid-template-columns:48px minmax(0,1fr) 48px;gap:6px
+}
+.room[data-practice-lobby] .party-table .party-pick-actions button{min-height:44px;padding-inline:2px;flex-direction:row}
+.room[data-practice-lobby] .party-table .party-pick-actions svg{width:20px;height:20px}
+.room[data-practice-lobby] .party-main-actions{width:100%}
+.room[data-practice-lobby] .party-main-actions>.primary{flex:1}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-game-motion=off]) .table-goal svg path{animation:aim-in .42s cubic-bezier(.2,.85,.35,1) both}
+ html:not([data-game-motion=off]) :is(.game-card-actions,.party-pick-actions,.room-controls,.match-instruments) button:is(:hover,:focus-visible) svg{
+  animation:tool-lift .28s ease-out
+ }
+}
+@keyframes aim-in{from{transform:translate(9px,-9px);opacity:0}}
+@keyframes tool-lift{50%{transform:translateY(-2px) scale(1.1)}}

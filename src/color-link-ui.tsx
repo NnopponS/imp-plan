@@ -7,15 +7,19 @@ import {InstrumentPicker} from './instrument-picker'
 import './color-link.css'
 
 type LinkCommand=Extract<Command,{kind:'color-link'}>['action']
+// The final race has six disjoint routes in 36 cells. Every route must
+// therefore use exactly the minimum, even if longer early proofs are valid.
+export const raceExample:LinkPaths=Array.from({length:linkPairLimit},(_,row)=>
+ Array.from({length:linkSide},(_,column)=>row*linkSide+column))
 const letters='ABCDEF', cells=Array.from({length:linkCells},(_,i)=>i)
 const coordinate=(cell:number)=>letters[cell%linkSide]+(Math.floor(cell/linkSide)+1)
 const xy=(cell:number)=>[(cell%linkSide)*20+10,Math.floor(cell/linkSide)*20+10]
 function Traces({paths}:{paths:LinkPaths}){
  return <svg className="cl-traces" viewBox="0 0 120 120" aria-hidden="true">
   {paths.map((path,i)=>path.length>=2&&<g data-link-trace key={i} className={'cl-tone-'+i}>
-   <polyline points={path.map(c=>xy(c).join(',')).join(' ')} className="cl-trace-shadow"/>
-   <polyline points={path.map(c=>xy(c).join(',')).join(' ')} className="cl-trace-inlay"/>
-   <polyline points={path.map(c=>xy(c).join(',')).join(' ')} className="cl-trace-shine"/>
+   <polyline pathLength="1" points={path.map(c=>xy(c).join(',')).join(' ')} className="cl-trace-shadow"/>
+   <polyline pathLength="1" points={path.map(c=>xy(c).join(',')).join(' ')} className="cl-trace-inlay"/>
+   <polyline pathLength="1" points={path.map(c=>xy(c).join(',')).join(' ')} className="cl-trace-shine"/>
   </g>)}
  </svg>
 }
@@ -124,8 +128,19 @@ export function ColorLinkBoard({snap,name,active,receivedAt,submit}:{snap:Snapsh
   if(document.activeElement instanceof HTMLButtonElement&&!document.activeElement.classList.contains('cl-cell'))buttons.current[focus]?.focus({preventScroll:true})
   submit(a)
  }
+ const fullLength=selected.length>=linkMinRouteCells
+ // Avoid pointing at a step that puts the other end out of reach.
+ const destination=draft.route===null?undefined:v.pairs[draft.route]?.cells.find(c=>c!==selected[0])
+ function withinReach(c:number){
+  if(destination===undefined)return false
+  const remaining=linkMinRouteCells-selected.length-1
+  const distance=Math.abs(c%linkSide-destination%linkSide)+Math.abs(Math.floor(c/linkSide)-Math.floor(destination/linkSide))
+  return distance<=remaining&&(remaining-distance)%2===0
+ }
+ const tooLong=selected.length>linkMinRouteCells||draft.route!==null&&fullLength&&!routeComplete(draft.route)
  const status=v.review?roundMessage(v.review,name):!active?'Connection interrupted.':seconds===0?'Time is up. Waiting for the table.':
-  v.phase==='race'?'Connect each pair in 6+ cells.':
+  v.phase==='race'?(tooLong?_actionText('Backtrack to finish on the sixth cell.'):
+   draft.route===null?_actionText('Use exactly 6 cells per pair in the race.'):_actionText('Route {letter} · {count} of 6 cells',{letter:letters[draft.route],count:selected.length})):
   v.phase==='respond'?(v.actor===me?'Your call. Can each pair connect in 6+ cells?':name(v.actor!)+' is deciding whether to challenge.'):
   v.retry&&v.actor===me?'Search was inconclusive. Choose a different placement.':
   v.actor===me?'Your turn. Pick two cells for '+letters[pair]+'.':name(v.actor!)+' is placing '+letters[pair]+'.'
@@ -148,8 +163,11 @@ export function ColorLinkBoard({snap,name,active,receivedAt,submit}:{snap:Snapsh
       {cells.slice(i*linkSide,(i+1)*linkSide).map(c=>{
        const terminal=terminals.get(c), preview=v.phase==='place'&&draft.placement.includes(c), routed=pathOwners.get(c)
        const available=eligible(c), key=terminal??(preview?pair:undefined)
+       const extend=canRoute&&available&&selected.length>0&&!fullLength&&!pathOwners.has(c)&&
+        (terminal===undefined||terminal===draft.route)&&linkAdjacent(selected.at(-1)!,c)&&withinReach(c)
        return <div key={c} role="gridcell" className="cl-tile">
         <button type="button" className="cl-cell" aria-label={coordinate(c)+' · '+(terminal!==undefined?'Pair '+letters[terminal]+' endpoint':preview?'Pair '+letters[pair]+' draft':routed!==undefined?'Route '+letters[routed]:'Open')}
+         data-link-next={extend||undefined}
          tabIndex={focus===c?0:-1} aria-pressed={preview||(v.phase==='race'&&routed===draft.route&&routed!==undefined)} aria-disabled={!available}
          ref={el=>{buttons.current[c]=el}} onFocus={()=>setFocus(c)} onKeyDown={e=>gridKey(e,c)} onClick={()=>pressCell(c)}>
          {key!==undefined&&<span className={'cl-token cl-tone-'+key} data-link-terminal={terminal!==undefined?letters[terminal]:undefined}
@@ -188,11 +206,11 @@ export function ColorLinkBoard({snap,name,active,receivedAt,submit}:{snap:Snapsh
 }
 
 export function ColorLinkLesson({step}:{step:number}){
- const routes:LinkPaths=[[0,6,12,13,14,15,16,10,11],[1,7,8,9,3,4,5],[24,25,26,27,33,34]]
+ const routes:LinkPaths=step>=4?raceExample:[[0,6,12,13,14,15,16,10,11],[1,7,8,9,3,4,5]]
  return <figure className="cl-example" role="img" aria-label="Color Link rule example">
   <div className="cl-sample" aria-hidden="true">
-   <Traces paths={step<2?[]:step<4?routes.slice(0,2):routes}/>
-   {(step===0?routes.slice(0,1):step<4?routes.slice(0,2):routes).map((path,i)=>[path[0],path.at(-1)!].map(c=>{
+   <Traces key={step} paths={step<2?[]:routes}/>
+   {(step===0?routes.slice(0,1):routes).map((path,i)=>[path[0],path.at(-1)!].map(c=>{
     const [x,y]=xy(c)
     return <span key={c} className={'cl-token cl-tone-'+i} style={{left:x/1.2+'%',top:y/1.2+'%'}}>{letters[i]}</span>
    }))}
