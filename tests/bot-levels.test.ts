@@ -111,6 +111,9 @@ it('completes host-driven hard-bot replays for every AI-capable catalog table',(
   expect(replaySeats.map(seat=>seat.id)).toEqual(h.snapshot('host')!.seats.map(seat=>seat.id))
   for(const seat of replaySeats){seat.bot=true;seat.ready=true}
   expect(send({kind:'start'}),game).toBeNull()
+  const initialMatch=h.match
+  const initialRev=h.rev
+  expect(h.snapshot('host')!.matchClock,game).toBeUndefined()
   for(let tick=0;tick<1600&&!h.game?.done;tick++){
    clock+=1000
    // Big Small deliberately waits for a human to acknowledge each reveal.
@@ -120,6 +123,14 @@ it('completes host-driven hard-bot replays for every AI-capable catalog table',(
   }
   expect(h.game?.done,game).toBe(true)
   expect(h.game?.scores.every(Number.isFinite),game).toBe(true)
+  expect(h.rev,game).toBeGreaterThan(initialRev)
+  const record=h.snapshot('host')!
+  expect(record.game?.done,game).toBe(true)
+  expect(record.matchClock?.expired,game).not.toBe(true)
+  expect(record.game?.game,game).toBe(game)
+  expect(send({kind:'next'}),game).toBeNull()
+  expect(h.match,game).not.toBe(initialMatch)
+  expect(h.game?.done,game).toBe(false)
  }
 },20_000)
 

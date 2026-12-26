@@ -298,3 +298,7 @@
  .briefing.briefing-theater .lesson-nav{margin-top:1px}
  .briefing.briefing-theater .brief-page .brief-theater-scene{padding:3px}
 }
+
+.brief-finish{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#252c26;color:#f5e8d2;line-height:1.45;font-size:.95rem}
+.brief-finish svg{flex:none;color:#e4b86d}
+.brief-finish strong{display:block;color:#ffda94}

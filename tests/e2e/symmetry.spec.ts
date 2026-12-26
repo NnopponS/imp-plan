@@ -1,12 +1,12 @@
 import {expect,test,type Page} from '@playwright/test'
 import {startMatch} from './start-match'
-import {chooseGame,tableRadio} from '../lobby-controls'
+import {chooseGame,tableRadio,openTableSettings} from '../lobby-controls'
 
 const table=(page:Page)=>page.getByRole('region',{name:'Symmetrical Puzzle board',exact:true})
 const piece=(page:Page)=>table(page).getByRole('button',{name:/^Moth, \d+ cells, in tray$/})
 const anchor=(page:Page)=>table(page).locator('button[data-spot="0"]')
 const placed=(page:Page,count:number)=>table(page).getByLabel(new RegExp('^'+count+' of [0-9]+ pieces placed$'))
-const startConfig=async(page:Page)=>{await tableRadio(page,'Mirror axis','Diagonal').click();await expect(tableRadio(page,'Mirror axis','Diagonal')).toBeChecked()}
+const startConfig=async(page:Page)=>{await openTableSettings(page);await tableRadio(page,'Mirror axis','Diagonal').click();await expect(tableRadio(page,'Mirror axis','Diagonal')).toBeChecked()}
 
 test('320px solo practice places and lifts by keyboard, keeps the board in focus and rematches after time',async({browser,baseURL})=>{
  const phone=await browser.newContext({viewport:{width:320,height:730},hasTouch:true,isMobile:true,reducedMotion:'reduce'})

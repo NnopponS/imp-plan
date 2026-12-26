@@ -120,6 +120,7 @@ for(const season of [1,2,3]){
    await expect(title).not.toHaveText(firstTitle)
    expect(await pic.innerHTML(),key+' illustration must change').not.toBe(firstArt)
    await region.press('End')
+   await expect(dialog.locator('.brief-finish'),key).toContainText('How to finish')
    await expect(region.getByRole('group',{name:'Lesson pages'}).getByRole('button').last()).toHaveAttribute('aria-current','step')
    await expect(dialog.getByRole('timer')).toHaveCount(0)
    await expect(dialog.getByRole('button',{name:'Enter match'})).toBeInViewport({ratio:1})

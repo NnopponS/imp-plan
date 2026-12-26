@@ -7,7 +7,10 @@ test('gallery search filters playable cards without leaving the season',async({p
  await page.getByRole('searchbox',{name:'Find playable games'}).fill('morris')
  await expect(page.locator('.featured .card')).toHaveCount(1)
  await expect(page.getByRole('button',{name:'Practice Nine Men’s Morris'})).toBeVisible()
- await expect(page).toHaveURL(/\/season\/1\/$/)
+ await expect(page).toHaveURL(url=>url.pathname.endsWith('/season/1/')&&url.searchParams.get('library-q')==='morris')
+ await page.reload()
+ await expect(page.getByRole('searchbox',{name:'Find playable games'})).toHaveValue('morris')
+ await expect(page.locator('.featured .card')).toHaveCount(1)
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(390)
 })
 

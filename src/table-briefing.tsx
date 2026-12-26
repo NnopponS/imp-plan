@@ -1,6 +1,7 @@
 import {useEffect,useRef,useState,type CSSProperties,type ReactNode} from 'react'
 import {titles,tutorials,type Game} from './engine'
 import type {Seat} from './room'
+import {editionNote,finishCue} from './finish-cues'
 import {montageSource} from './montage-ui'
 import {base} from './brand'
 import {hasIllustratedGame,IllustratedGame} from './art'
@@ -22,7 +23,7 @@ function Seats({seats}:{seats:Seat[]}){
   </div>
  </div>
 }
-export function TableBriefing({game,seats,caption,close,start,inMatch=false,canStartFromLobby=false,variant,mechanic,setupHint,hold=false,motionOff=false}:{game:Game;hold?:boolean;seats:Seat[];caption:string;mechanic?:ReactNode;setupHint?:string;motionOff?:boolean;inMatch?:boolean;canStartFromLobby?:boolean;close:()=>void;start?:{enabled:boolean;confirm:()=>void};variant?:Variant}){
+export function TableBriefing({strictRecall,closedTour,game,seats,caption,close,start,inMatch=false,canStartFromLobby=false,variant,mechanic,setupHint,hold=false,motionOff=false}:{strictRecall?:boolean;closedTour?:boolean;game:Game;hold?:boolean;seats:Seat[];caption:string;mechanic?:ReactNode;setupHint?:string;motionOff?:boolean;inMatch?:boolean;canStartFromLobby?:boolean;close:()=>void;start?:{enabled:boolean;confirm:()=>void};variant?:Variant}){
  const {locale,t,text,gameTitle}=useI18n()
  const dialog=useRef<HTMLDialogElement>(null)
  const [step,setStep]=useState(0)
@@ -36,6 +37,10 @@ export function TableBriefing({game,seats,caption,close,start,inMatch=false,canS
  const [reduced,setReduced]=useState(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches)
  const staticScene=motionOff||reduced
  const instruction=variant?.rules??tutorials[game]
+ const finishMode=hold?'hold':game==='memoryPoker'&&variant?'episode':
+  game==='montage'&&seats.length===1?'practice':game==='equationTower'&&seats.length===1?'workshop':
+  game==='fragments'&&strictRecall?'strict':game==='knight'&&closedTour?'closed':undefined
+ const edition=editionNote(game,locale,finishMode)
  const lesson=lessonFor(game,variant,hold)
  const rules=instruction.match(/[^.!?]+(?:[.!?]+(?=\s|$)|$)/g)?.map(x=>x.trim()).filter(Boolean)??[instruction]
  const sourceFrames=lesson?.frames??rules.map(caption=>({title:'Rule note',caption}))
@@ -121,7 +126,15 @@ export function TableBriefing({game,seats,caption,close,start,inMatch=false,canS
      </div>
     </div>
    </section>
-   <details className="brief-reference"><summary>{thaiRules?'กติกาฉบับเต็ม':t(locale==='en'?'Full rules':'Full rules in English')}</summary>{thaiRules?<><p lang="th">{thaiRules}</p><details className="brief-original"><summary>{t('Full rules in English')}</summary><p lang="en">{instruction}</p></details></>:<p lang="en">{instruction}</p>}{caption&&<p>{text(caption)}</p>}{setupHint&&<p>{text(setupHint)}</p>}{game==='montage'&&<p><a href={montageSource} target="_blank" rel="noreferrer">Season 1 Episode 9 transcript</a></p>}</details>
+   {step===frames.length-1&&(locale==='en'||locale==='th')&&<div className="brief-finish" role="note">
+    <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+     <path d="M6 3h12v4c0 5-3 8-6 8S6 12 6 7zM6 5H2q0 6 6 6m10-6h4q0 6-6 6m-4 4v5m-4 1h8"/>
+    </svg>
+    <div><strong>{locale==='th'?'เกณฑ์ตัดสิน':'How to finish'}</strong> {finishCue(game,locale,finishMode)}</div>
+   </div>}
+   <details className="brief-reference"><summary>{thaiRules?'กติกาฉบับเต็ม':t(locale==='en'?'Full rules':'Full rules in English')}</summary>
+    {edition&&<p className="brief-edition"><strong>{locale==='th'?'กติกาเวอร์ชันนี้':'This edition'}</strong> {edition}</p>}
+    {thaiRules?<><p lang="th">{thaiRules}</p><details className="brief-original"><summary>{t('Full rules in English')}</summary><p lang="en">{instruction}</p></details></>:<p lang="en">{instruction}</p>}{caption&&<p>{text(caption)}</p>}{setupHint&&<p>{text(setupHint)}</p>}{game==='montage'&&<p><a href={montageSource} target="_blank" rel="noreferrer">Season 1 Episode 9 transcript</a></p>}</details>
    <Seats seats={seats}/>
   </div>
   {!inMatch&&<footer><span>{text(start?'Timers start only after you enter.':canStartFromLobby?'Back to lobby to start when you’re ready.':'Only the host can start the match.')}</span>{start&&<button ref={enter} className="primary" type="button" disabled={!start.enabled}

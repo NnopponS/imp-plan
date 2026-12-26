@@ -2,7 +2,7 @@ import {createHash} from 'node:crypto'
 import {readFileSync,readdirSync,writeFileSync} from 'node:fs'
 import {appPaths} from './site-data.mjs'
 
-const dist=new URL('../dist/',import.meta.url)
+const dist=new URL(process.argv.includes('--pages-play')?'../dist/play/':'../dist/',import.meta.url)
 const sha256=(bytes,encoding)=>createHash('sha256').update(bytes).digest(encoding)
 const pages=appPaths.map(path=>path+'index.html')
 function files(dir){

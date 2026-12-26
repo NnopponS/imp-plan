@@ -1,6 +1,6 @@
 import {expect,test,type Page} from '@playwright/test'
 import {startMatch} from './start-match'
-import {chooseGame,tableRadio} from '../lobby-controls'
+import {chooseGame,tableRadio,openTableSettings} from '../lobby-controls'
 
 const board=(p:Page)=>p.locator('[data-fa-phase]')
 const study=(p:Page)=>p.locator('[data-fa-study] img')
@@ -74,6 +74,7 @@ test('room peers receive the same named archive and private lock receipts before
   await host.getByRole('button',{name:'Create party'}).click()
   const code=(await host.getByTestId('room-code').textContent())!
   await chooseGame(host,'flags')
+  await openTableSettings(host)
   await tableRadio(host,'Flag challenge','Match flags to names').click()
   await expect(tableRadio(host,'Flag challenge','Match flags to names')).toBeChecked()
   await guest.goto(baseURL!+'#/join?room='+code)

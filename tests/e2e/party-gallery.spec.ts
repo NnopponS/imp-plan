@@ -1,5 +1,5 @@
 import {expect,test,type Page} from '@playwright/test'
-import {selectedGame,tableSetting} from '../lobby-controls'
+import {openTableSettings,selectedGame,tableSetting} from '../lobby-controls'
 
 const stage=(page:Page)=>page.getByRole('region',{name:'Current table'})
 const picker=(page:Page)=>page.getByRole('dialog',{name:'Choose a game'})
@@ -110,6 +110,7 @@ test('a 320px touch host filters the image-first shelf by season and switches ga
   await expect(dialog).toHaveCount(0)
   await expect(stage(host).getByRole('heading',{name:'Time Auction'})).toBeVisible()
   await expect(host.locator('[data-game-preview]')).toHaveCount(0)
+  await openTableSettings(host)
   await expect(tableSetting(host,'Time Auction mode')).toBeVisible()
   expect(await host.evaluate(()=>document.documentElement.scrollWidth)).toBe(320)
  }finally{await context.close()}

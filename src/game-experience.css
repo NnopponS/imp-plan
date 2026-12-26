@@ -158,3 +158,15 @@ body .collection-lobby .experience-card .game-card-actions .card-mark{width:21px
 }
 @keyframes aim-in{from{transform:translate(9px,-9px);opacity:0}}
 @keyframes tool-lift{50%{transform:translateY(-2px) scale(1.1)}}
+
+/* A pair of cards fits once the three 44px actions have room on each card. */
+@media(min-width:380px) and (max-width:540px){
+ .collection-lobby.illustrated-landing .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ body .collection-lobby.illustrated-landing .experience-card>.game-card-body{padding:9px 7px;gap:6px}
+ body .collection-lobby.illustrated-landing .experience-card .game-card-title h3{font-size:1.04rem}
+ body .collection-lobby.illustrated-landing .experience-card .game-card-objective{font-size:.875rem;line-height:1.35;overflow-wrap:anywhere}
+ body .collection-lobby.illustrated-landing .experience-card .game-card-meta{font-size:.75rem;gap:6px;flex-wrap:wrap}
+ body .collection-lobby.illustrated-landing .experience-card .game-card-actions{grid-template-columns:minmax(44px,1fr) 44px 44px;gap:4px}
+ body .collection-lobby.illustrated-landing .experience-card .game-practice-mark .card-mark{display:none}
+ body .collection-lobby.illustrated-landing .experience-card .game-card-actions>button{padding-inline:2px}
+}

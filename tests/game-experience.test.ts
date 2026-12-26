@@ -1,3 +1,4 @@
+import {editionNote,finishCue} from '../src/finish-cues'
 import {gameGoal} from '../src/game-goals'
 import {locales} from '../src/i18n'
 import {existsSync} from 'node:fs'
@@ -145,4 +146,22 @@ it('gives each game a concise goal and switches the instructions with the rules'
  }
  expect(gameGoal('colorLink','th')).toContain('หกช่องรวมปลายทั้งสอง')
  expect(gameGoal('dicePoker','en')).toContain('Reroll')
+})
+
+it('explains the end of each table and changes the target for special modes',()=>{
+ for(const game of Object.keys(titles) as Game[]){
+  expect(finishCue(game,'th'),game).toMatch(/\p{Script=Thai}/u)
+  expect(finishCue(game,'en'),game).toMatch(/[A-Za-z]/)
+ }
+ for(const [game,mode] of [['auction','hold'],['memoryPoker','episode'],['montage','practice'],['equationTower','workshop'],['fragments','strict'],['knight','closed']] as const)
+  for(const locale of ['en','th'] as const)expect(finishCue(game,locale,mode)).not.toBe(finishCue(game,locale))
+})
+
+it('distinguishes the quick tables from episode-inspired alternatives',()=>{
+ expect(editionNote('auction','en')).toContain('Hold & release')
+ expect(editionNote('auction','en','hold')).toBeUndefined()
+ expect(editionNote('memoryPoker','th','episode')).toBeUndefined()
+ expect(editionNote('montage','en','practice')).toContain('one slower round')
+ expect(editionNote('hex','en')).toContain('eight targets')
+ expect(editionNote('colorLink','th')).toContain('14 คู่')
 })

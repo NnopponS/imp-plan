@@ -1,5 +1,5 @@
 import {expect,test,type Page} from '@playwright/test'
-import {chooseGame,tableRadio} from '../lobby-controls'
+import {chooseGame,tableRadio,openTableSettings} from '../lobby-controls'
 import {startMatch} from './start-match'
 
 const cabinet=(page:Page)=>page.locator('[data-tr-phase]')
@@ -58,6 +58,7 @@ test('narrow practice opens without a nickname and offers bot difficulty',async(
   await page.goto(baseURL!+'season/1/')
   await page.getByRole('button',{name:'Practice Four-Player Three in a Row',exact:true}).tap()
   await expect(page.getByRole('textbox',{name:'Nickname'})).toHaveCount(0)
+  await openTableSettings(page)
   await tableRadio(page,'Bot difficulty','Hard').tap()
   await expect(tableRadio(page,'Bot difficulty','Hard')).toBeChecked()
   await page.getByRole('button',{name:'Start match',exact:true}).tap()
