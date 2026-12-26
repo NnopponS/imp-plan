@@ -65,3 +65,12 @@ body .room[data-live-match]>.section-head h1 .guide-toggle{
  body .room[data-live-match]>.section-head .room-controls{flex-wrap:nowrap}
  .room[data-live-match] .pyramid-game .primary{min-height:44px}
 }
+/* At narrow landscape widths the roster shares this row with the title.
+   Keep up to two lines inside the existing 44px tap target. */
+@media(max-width:600px) and (orientation:landscape) and (max-height:535px){
+ body .room[data-live-match]>.section-head h1 .guide-toggle{font-size:1rem}
+ .room[data-live-match]>.section-head h1 .guide-toggle .game-token{display:none}
+ .room[data-live-match]>.section-head h1 .guide-toggle span{
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2
+ }
+}
